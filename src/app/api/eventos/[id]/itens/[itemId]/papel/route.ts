@@ -8,8 +8,12 @@ type Params = { params: Promise<{ id: string; itemId: string }> };
 
 export async function POST(request: Request, contexto: Params) {
   const { id, itemId } = await contexto.params;
-  if (!(await buscarItem(id, itemId))) {
+  const item = await buscarItem(id, itemId);
+  if (!item) {
     return erro("Item não encontrado.", 404);
+  }
+  if (item.compra_feita) {
+    return erro("Essa compra já foi feita. Reabra o item para mudar quem compra.", 400);
   }
 
   const participanteId = textoDoCampo(await lerJson(request), "participanteId");
@@ -33,8 +37,12 @@ export async function POST(request: Request, contexto: Params) {
 
 export async function DELETE(request: Request, contexto: Params) {
   const { id, itemId } = await contexto.params;
-  if (!(await buscarItem(id, itemId))) {
+  const item = await buscarItem(id, itemId);
+  if (!item) {
     return erro("Item não encontrado.", 404);
+  }
+  if (item.compra_feita) {
+    return erro("Essa compra já foi feita. Reabra o item para mudar quem compra.", 400);
   }
 
   const participanteId = textoDoCampo(await lerJson(request), "participanteId");

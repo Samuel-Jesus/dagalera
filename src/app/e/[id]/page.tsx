@@ -7,6 +7,7 @@ import type { EventoAberto, EventoFechado, EventoResumo, ItemPublico, PessoaPubl
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { BlocoBrincadeiras } from "@/componentes/bloco-brincadeiras";
 import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
+import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import { CampoTelefone } from "@/componentes/campo-telefone";
 import { EditorRico } from "@/componentes/editor-rico";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
@@ -219,6 +220,29 @@ export default function PaginaEvento() {
     setLinkEvento(window.location.href.split("#")[0]);
     return () => document.removeEventListener("visibilitychange", aoVoltar);
   }, [carregar]);
+
+  async function enviarFormulario(url: string, corpo: FormData) {
+    setErro("");
+    setEnviando(true);
+    try {
+      const resposta = await fetch(url, {
+        method: "POST",
+        body: corpo,
+      });
+      const dados = (await resposta.json()) as EventoAberto & { erro?: string };
+      if (!resposta.ok || !dados.autenticado) {
+        setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
+        return null;
+      }
+      aplicar(dados);
+      return dados;
+    } catch {
+      setErro("Não foi possível concluir. Tente de novo.");
+      return null;
+    } finally {
+      setEnviando(false);
+    }
+  }
 
   async function enviar(url: string, metodo: string, corpo?: unknown) {
     setErro("");
@@ -1172,6 +1196,28 @@ export default function PaginaEvento() {
           </section>
           ) : null}
 
+          {tela === "compras" ? (
+            <BlocoNotasCompra
+              eventoId={eventoId}
+              notas={dados.notas ?? []}
+              eu={dados.eu}
+              organizador={dados.organizador}
+              enviando={enviando}
+              onGuardar={async (nomeNota, fotoNota) => {
+                const corpo = new FormData();
+                corpo.set("nome", nomeNota);
+                corpo.set("foto", fotoNota, "nota.jpg");
+                const ok = Boolean(await enviarFormulario(`/api/eventos/${eventoId}/notas`, corpo));
+                if (ok) setAviso("Nota guardada.");
+                return ok;
+              }}
+              onRemover={async (notaId) => {
+                const ok = Boolean(await enviar(`/api/eventos/${eventoId}/notas/${notaId}`, "DELETE"));
+                if (ok) setAviso("Nota tirada.");
+              }}
+            />
+          ) : null}
+
           {tela === "tarefas" ? (
           <section className="cartao bloco" id="tarefas">
             <h2 className="titulo-secao">
@@ -1705,17 +1751,19 @@ function CartaoItem({
             >
               Editar item
             </button>
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuAberto(false);
-                setRemovendo(false);
-                setEscolha(escolha === escolhaCompra ? null : escolhaCompra);
-              }}
-            >
-              Colocar alguém para comprar
-            </button>
+            {item.compraFeita ? null : (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuAberto(false);
+                  setRemovendo(false);
+                  setEscolha(escolha === escolhaCompra ? null : escolhaCompra);
+                }}
+              >
+                Colocar alguém para comprar
+              </button>
+            )}
             <button
               className="perigo"
               type="button"
@@ -1740,7 +1788,7 @@ function CartaoItem({
                 <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
                 {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
               </span>
-              {organizador ? (
+              {organizador && !item.compraFeita ? (
                 <button
                   className="botao-mini"
                   type="button"
@@ -1755,29 +1803,33 @@ function CartaoItem({
           ))}
         </ul>
       ) : null}
-      <div className="linha-acoes item-acoes-compactas">
-        <button
-          className={`botao-mini${euCompro ? "" : " botao-assumir"}`}
-          type="button"
-          onClick={() => void onPapel(!euCompro)}
-          disabled={enviando}
-          aria-label={`${euCompro ? "Não vou comprar" : "Eu compro"} ${item.nome}`}
-        >
-          {euCompro ? "Não vou comprar" : "Eu compro"}
-        </button>
-        {organizador || euCompro ? (
-          <button
-            className="botao-mini botao-mini-apoio"
-            type="button"
-            onClick={() => void onFeito(!item.compraFeita)}
-            disabled={enviando}
-          >
-            {item.compraFeita ? "Reabrir" : "Marcar feito"}
-          </button>
-        ) : null}
-      </div>
+      {!item.compraFeita || organizador || euCompro ? (
+        <div className="linha-acoes item-acoes-compactas">
+          {item.compraFeita ? null : (
+            <button
+              className={`botao-mini${euCompro ? " botao-mini-quiet" : " botao-assumir"}`}
+              type="button"
+              onClick={() => void onPapel(!euCompro)}
+              disabled={enviando}
+              aria-label={`${euCompro ? "Não vou comprar" : "Eu compro"} ${item.nome}`}
+            >
+              {euCompro ? "Não vou comprar" : "Eu compro"}
+            </button>
+          )}
+          {organizador || euCompro ? (
+            <button
+              className={`botao-mini ${item.compraFeita ? "botao-mini-apoio" : "botao-mini-feito"}`}
+              type="button"
+              onClick={() => void onFeito(!item.compraFeita)}
+              disabled={enviando}
+            >
+              {item.compraFeita ? "Reabrir" : "Marcar feito"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
-      {escolha === escolhaCompra ? (
+      {escolha === escolhaCompra && !item.compraFeita ? (
         <div className="item-escolha">
           <p className="ajuda">Toque no nome de quem vai comprar.</p>
           <EscolhaPessoas
@@ -1947,17 +1999,19 @@ function CartaoTarefa({
             >
               Editar tarefa
             </button>
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuAberto(false);
-                setRemovendo(false);
-                setEscolha(escolha === escolhaId ? null : escolhaId);
-              }}
-            >
-              Colocar alguém
-            </button>
+            {tarefa.feita ? null : (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuAberto(false);
+                  setRemovendo(false);
+                  setEscolha(escolha === escolhaId ? null : escolhaId);
+                }}
+              >
+                Colocar alguém
+              </button>
+            )}
             <button
               className="perigo"
               type="button"
@@ -1987,7 +2041,7 @@ function CartaoTarefa({
                 <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
                 {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
               </span>
-              {organizador ? (
+              {organizador && !tarefa.feita ? (
                 <button
                   className="botao-mini"
                   type="button"
@@ -2002,28 +2056,32 @@ function CartaoTarefa({
           ))}
         </ul>
       ) : null}
-      <div className="linha-acoes papel-acoes">
-        <button
-          className={`botao-mini${euFaco ? "" : " botao-assumir"}`}
-          type="button"
-          disabled={enviando}
-          aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
-          onClick={() => void onPapel(!euFaco)}
-        >
-          {euFaco ? "Não vou fazer" : "Eu faço"}
-        </button>
-        {organizador || (euFaco && tarefa.responsaveis.length > 0) ? (
-          <button
-            className="botao-mini botao-mini-apoio"
-            type="button"
-            disabled={enviando}
-            onClick={() => void onFeito(!tarefa.feita)}
-          >
-            {tarefa.feita ? "Reabrir" : "Marcar feita"}
-          </button>
-        ) : null}
-      </div>
-      {escolha === escolhaId ? (
+      {!tarefa.feita || organizador || euFaco ? (
+        <div className="linha-acoes papel-acoes">
+          {tarefa.feita ? null : (
+            <button
+              className={`botao-mini${euFaco ? " botao-mini-quiet" : " botao-assumir"}`}
+              type="button"
+              disabled={enviando}
+              aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
+              onClick={() => void onPapel(!euFaco)}
+            >
+              {euFaco ? "Não vou fazer" : "Eu faço"}
+            </button>
+          )}
+          {organizador || (euFaco && tarefa.responsaveis.length > 0) ? (
+            <button
+              className={`botao-mini ${tarefa.feita ? "botao-mini-apoio" : "botao-mini-feito"}`}
+              type="button"
+              disabled={enviando}
+              onClick={() => void onFeito(!tarefa.feita)}
+            >
+              {tarefa.feita ? "Reabrir" : "Marcar feita"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {escolha === escolhaId && !tarefa.feita ? (
         <div className="item-escolha">
           <p className="ajuda">Toque no nome de quem vai fazer.</p>
           <EscolhaPessoas

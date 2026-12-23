@@ -176,6 +176,22 @@ O organizador adiciona itens que precisam ser comprados para o evento. Cada item
 - Item sem responsável fica marcado como pendente.
 - Só o organizador cria, edita ou remove item.
 
+### RF-13b — Guardar fotos das notas de compra
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Quem confirmou presença pode guardar a foto da nota, do cupom ou do comprovante do que foi comprado. As fotos ficam no bloco **Notas das compras**, na tela de compras. O nome do lugar, como mercado ou açougue, é opcional.
+
+**Aceite:**
+
+- A tela de compras mostra o bloco de notas, separado da lista de itens.
+- Quem confirmou abre a câmera, fotografa a nota e guarda a foto.
+- Quem confirmou vê as notas guardadas e pode abrir a foto.
+- Quem guardou a nota, ou quem organiza, pode tirar a nota.
+- Visitante sem presença não vê as notas.
+- Lista vazia explica que ainda não há nota guardada.
+
 ### RF-14 — Cadastrar tarefas
 
 **Prioridade:** P0  
@@ -200,7 +216,7 @@ A pessoa confirmada pode se colocar como responsável por comprar um item.
 
 - Um toque em “Eu compro” inclui o próprio nome.
 - O nome aparece na lista de quem compra aquele item.
-- A pessoa pode sair dessa responsabilidade depois.
+- A pessoa pode sair dessa responsabilidade enquanto a compra ainda não foi marcada como feita.
 
 ### RF-16 — Organizar fica nas tarefas
 
@@ -225,7 +241,7 @@ A pessoa confirmada pode se colocar como responsável por uma tarefa.
 **Aceite:**
 
 - Um toque em “Eu faço” inclui o próprio nome.
-- A pessoa pode sair da tarefa depois.
+- A pessoa pode sair da tarefa enquanto ela ainda não foi marcada como feita.
 
 ### RF-18 — Vários responsáveis no mesmo item ou tarefa
 
@@ -263,6 +279,7 @@ Responsável ou organizador pode marcar compra ou tarefa como concluída.
 
 - O estado feito fica visível para o grupo.
 - Dá para reabrir se foi marcado por engano.
+- Com o item ou a tarefa feitos, as ações de assumir, largar e tirar responsável somem. Reabrir devolve essas ações.
 
 ### RF-21 — Organizador coloca outra pessoa como responsável
 
@@ -274,9 +291,9 @@ Além do “pegar para si”, o organizador pode colocar outra pessoa confirmada
 **Aceite:**
 
 - O organizador escolhe a pessoa pelo nome na lista de presença.
-- Dá para atribuir compra ou tarefa.
+- Dá para atribuir compra ou tarefa enquanto o item ou a tarefa ainda não estão feitos.
 - A atribuição não remove quem já era responsável.
-- O organizador também pode tirar alguém de uma responsabilidade.
+- O organizador também pode tirar alguém de uma responsabilidade enquanto o item ou a tarefa ainda não estão feitos.
 - Convidado não atribui outra pessoa; só assume ou larga a própria responsabilidade.
 - Telefone da pessoa escolhida não aparece na tela.
 
@@ -639,6 +656,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 14. Assumir ou atribuir um papel não tira os outros responsáveis.
 15. Item ou tarefa sem responsável permanece pendente e visível.
 16. Nome do item é obrigatório. Quantidade é opcional.
+16b. Quem confirmou pode guardar a foto da nota do que foi comprado.
 17. Telefone de outra pessoa nunca entra nas listas.
 18. O churrasco usa a lista de presença para calcular as compras. Adulto, criança, quem não come carne e acompanhante entram com regras diferentes.
 19. Só o organizador ajusta pessoas, porcentagem de cerveja e preços do churrasco.

@@ -35,7 +35,7 @@ Abrir o link do evento
     ├─ sessão válida ──► entrar no evento ──► ver evento
     │                      ├─ presenças
     │                      ├─ churrasco: quantidade, preço e total
-    │                      ├─ compras: eu compro
+    │                      ├─ compras: eu compro e guardar nota
     │                      ├─ tarefas: eu faço
     │                      └─ brincadeiras: colar link e votar
     │
@@ -102,7 +102,7 @@ A página do evento tem cinco blocos, nesta ordem no celular:
 
 1. **Pessoas** — quem vai, o valor por pessoa e quem já pagou. Cada pessoa aparece com avatar e nome. Quem organiza pode adicionar pessoa com nome. O telefone é opcional. Com telefone, dá para marcar Também organiza o evento. Quem foi adicionada com telefone confirma o nick ao entrar. Sem telefone, o nome entra direto e a pessoa conta no churrasco. Com valor definido, o caixa mostra o total, o que já entrou e o que falta. A chave Pix aparece para copiar. O formulário de valor e o de Pix ficam recolhidos depois de definidos. Cada nome mostra pago, falta pagar ou isento. Quem organiza aparece com o selo Organiza. Quem está isento não entra no caixa. Quem ainda não confirmou o nick aparece com “falta confirmar”. Quem organiza marca o pagamento na linha. O ícone de mais abre um dropdown com marcar isento, tornar organizador, tirar da organização e tirar da lista. O dropdown fecha ao tocar fora ou apertar Escape.
 2. **Churrasco** — quanto comprar, preço aproximado e total.
-3. **Compras** — o que precisa ser comprado.
+3. **Compras** — o que precisa ser comprado e as fotos das notas dessas compras.
 4. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou.
 5. **Brincadeiras** — links com origem e votos.
 
@@ -135,15 +135,17 @@ Cada item mostra:
 - quem compra;
 - ação “Eu compro”.
 
-Se a pessoa já assumiu, o botão vira “Não vou comprar”.
+Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar”, e o organizador pode tirar alguém da compra.
 
-Item sem ninguém aparece como “Falta alguém comprar”. Compra feita aparece com o selo correspondente.
+Item sem ninguém aparece como “Falta alguém comprar”. Compra feita aparece com o selo correspondente. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
-Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O que ainda falta sobe primeiro. O próprio nome aparece em lilás, com “Você”.
+Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
 
 O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade e observação no próprio bloco. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
 Organizar ou separar um item não fica neste bloco. Isso entra como tarefa.
+
+Abaixo da lista, o bloco **Notas das compras** guarda a foto do cupom, da nota fiscal ou do comprovante. Qualquer pessoa confirmada toca em **Tirar foto da nota**, abre a câmera e captura a foto. O nome do lugar é opcional. Toque na miniatura abre a foto maior. Quem guardou, ou quem organiza, pode tirar a nota. A lista vazia diz que ainda não há nota guardada.
 
 ### Bloco de tarefas
 
@@ -153,9 +155,9 @@ Tarefa cobre o que precisa ser feito no evento, inclusive organizar ou separar o
 - quem está responsável;
 - ação “Eu faço”.
 
-Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída aparece como “Feita”.
+Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída aparece como “Feita”. Enquanto a tarefa está aberta, quem já assumiu vê “Não vou fazer”. Com a tarefa feita, o bloco mostra quem fez. “Eu faço”, “Não vou fazer”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir.
 
-Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. A tarefa sem responsável sobe primeiro. O próprio nome aparece em lilás, com “Você”.
+Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. A tarefa sem responsável sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
 
 O organizador vê **Opções** na tarefa, com Editar tarefa, Colocar alguém e Remover tarefa. Editar corrige o texto no próprio bloco. A escolha é pelo nome da lista. Também pode tirar um responsável. Remover pede confirmação. O organizador pode marcar a tarefa como feita mesmo sem responsável.
 
@@ -210,6 +212,7 @@ Mostra que o app está abrindo o evento. Evita formulário piscando para quem j�
 - Nenhum item de compra ainda.
 - Nenhuma tarefa ainda.
 - Nenhuma brincadeira ainda.
+- Nenhuma nota guardada ainda.
 
 Lista vazia não some. A frase explica o estado.
 
@@ -286,6 +289,10 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Organizador edita tarefa | Salvar tarefa |
 | Menu do bloco | Opções |
 | Quantidade | Quantidade (opcional) |
+| Guardar foto da nota | Guardar nota |
+| Abrir a câmera da nota | Tirar foto da nota |
+| Capturar a foto da nota | Capturar foto |
+| Lugar da nota | De onde é a nota (opcional) |
 | Trocar telefone | Entrar com outro telefone |
 
 Evitar:

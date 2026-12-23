@@ -16,6 +16,7 @@ import type {
   EventoAberto,
   EventoResumo,
   ItemPublico,
+  NotaCompraPublica,
   PessoaPublica,
   PresencaPublica,
   TarefaPublica,
@@ -446,6 +447,39 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
   }));
 }
 
+function instantePublico(valor: Date | string): string {
+  if (valor instanceof Date) return valor.toISOString();
+  const data = new Date(valor);
+  return Number.isNaN(data.getTime()) ? String(valor) : data.toISOString();
+}
+
+async function listarNotasCompra(eventoId: string): Promise<NotaCompraPublica[]> {
+  const notas = await sql<{
+    id: string;
+    nome: string | null;
+    criado_por: string | null;
+    criado_por_nome: string | null;
+    criado_em: Date | string;
+  }>(
+    `select n.id, n.nome, n.criado_por, p.nome as criado_por_nome, n.criado_em
+     from notas_compra n
+     left join participantes p on p.id = n.criado_por
+     where n.evento_id = $1
+     order by n.criado_em desc, n.id desc`,
+    [eventoId],
+  );
+
+  return notas.map((nota) => ({
+    id: nota.id,
+    nome: nota.nome,
+    criadaPor:
+      nota.criado_por && nota.criado_por_nome
+        ? { id: nota.criado_por, nome: nota.criado_por_nome }
+        : null,
+    criadoEm: instantePublico(nota.criado_em),
+  }));
+}
+
 async function listarBrincadeiras(eventoId: string, euId: string): Promise<BrincadeiraPublica[]> {
   const brincadeiras = await sql<{
     id: string;
@@ -528,9 +562,10 @@ export async function montarEventoAberto(
   evento: EventoLinha,
   participante: ParticipanteLinha,
 ): Promise<EventoAberto> {
-  const [participantes, itens, tarefas, brincadeiras] = await Promise.all([
+  const [participantes, itens, notas, tarefas, brincadeiras] = await Promise.all([
     listarParticipantes(evento.id),
     listarItens(evento.id),
+    listarNotasCompra(evento.id),
     listarTarefas(evento.id),
     listarBrincadeiras(evento.id, participante.id),
   ]);
@@ -543,6 +578,7 @@ export async function montarEventoAberto(
     aviso: avisoDe(evento),
     participantes,
     itens,
+    notas,
     tarefas,
     brincadeiras,
     pagamento: { custoPorPessoa: custoPorPessoaDe(evento), chavePix: chavePixDe(evento) },
@@ -594,16 +630,16 @@ export async function buscarItemPorNome(
 }
 
 export async function buscarItem(eventoId: string, itemId: string) {
-  const linhas = await sql<{ id: string; evento_id: string }>(
-    "select id, evento_id from itens where id = $1 and evento_id = $2",
+  const linhas = await sql<{ id: string; evento_id: string; compra_feita: boolean }>(
+    "select id, evento_id, compra_feita from itens where id = $1 and evento_id = $2",
     [itemId, eventoId],
   );
   return linhas[0] ?? null;
 }
 
 export async function buscarTarefa(eventoId: string, tarefaId: string) {
-  const linhas = await sql<{ id: string; evento_id: string }>(
-    "select id, evento_id from tarefas where id = $1 and evento_id = $2",
+  const linhas = await sql<{ id: string; evento_id: string; feita: boolean }>(
+    "select id, evento_id, feita from tarefas where id = $1 and evento_id = $2",
     [tarefaId, eventoId],
   );
   return linhas[0] ?? null;
@@ -663,6 +699,48 @@ export async function definirResponsavelItem(
 
 export async function marcarItem(itemId: string, feito: boolean): Promise<void> {
   await sql("update itens set compra_feita = $1 where id = $2", [feito, itemId]);
+}
+
+export async function contarNotasCompra(eventoId: string): Promise<number> {
+  const linhas = await sql<{ total: string | number }>(
+    "select count(*) as total from notas_compra where evento_id = $1",
+    [eventoId],
+  );
+  return Number(linhas[0]?.total ?? 0);
+}
+
+export async function criarNotaCompra(
+  eventoId: string,
+  nome: string | null,
+  foto: Buffer,
+  fotoTipo: string,
+  criadoPor: string,
+): Promise<void> {
+  await sql(
+    `insert into notas_compra (id, evento_id, nome, foto, foto_tipo, criado_por)
+     values ($1, $2, $3, $4, $5, $6)`,
+    [novoId(), eventoId, nome, foto, fotoTipo, criadoPor],
+  );
+}
+
+export async function buscarNotaCompra(eventoId: string, notaId: string) {
+  const linhas = await sql<{ id: string; evento_id: string; criado_por: string | null }>(
+    "select id, evento_id, criado_por from notas_compra where id = $1 and evento_id = $2",
+    [notaId, eventoId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function buscarFotoNotaCompra(eventoId: string, notaId: string) {
+  const linhas = await sql<{ foto: unknown; foto_tipo: string | null }>(
+    "select foto, foto_tipo from notas_compra where id = $1 and evento_id = $2",
+    [notaId, eventoId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function removerNotaCompra(notaId: string): Promise<void> {
+  await sql("delete from notas_compra where id = $1", [notaId]);
 }
 
 export async function buscarBrincadeira(eventoId: string, brincadeiraId: string) {

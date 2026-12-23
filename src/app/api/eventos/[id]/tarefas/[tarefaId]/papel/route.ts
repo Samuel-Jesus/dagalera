@@ -8,8 +8,12 @@ type Params = { params: Promise<{ id: string; tarefaId: string }> };
 
 export async function POST(request: Request, contexto: Params) {
   const { id, tarefaId } = await contexto.params;
-  if (!(await buscarTarefa(id, tarefaId))) {
+  const tarefa = await buscarTarefa(id, tarefaId);
+  if (!tarefa) {
     return erro("Tarefa não encontrada.", 404);
+  }
+  if (tarefa.feita) {
+    return erro("Essa tarefa já foi feita. Reabra a tarefa para mudar quem faz.", 400);
   }
 
   const participanteId = textoDoCampo(await lerJson(request), "participanteId");
@@ -33,8 +37,12 @@ export async function POST(request: Request, contexto: Params) {
 
 export async function DELETE(request: Request, contexto: Params) {
   const { id, tarefaId } = await contexto.params;
-  if (!(await buscarTarefa(id, tarefaId))) {
+  const tarefa = await buscarTarefa(id, tarefaId);
+  if (!tarefa) {
     return erro("Tarefa não encontrada.", 404);
+  }
+  if (tarefa.feita) {
+    return erro("Essa tarefa já foi feita. Reabra a tarefa para mudar quem faz.", 400);
   }
 
   const participanteId = textoDoCampo(await lerJson(request), "participanteId");

@@ -36,6 +36,13 @@ export type TarefaPublica = {
   responsaveis: PessoaPublica[];
 };
 
+export type NotaCompraPublica = {
+  id: string;
+  nome: string | null;
+  criadaPor: PessoaPublica | null;
+  criadoEm: string;
+};
+
 export type BrincadeiraPublica = {
   id: string;
   nome: string;
@@ -63,6 +70,7 @@ export type EventoAberto = {
   aviso: string;
   participantes: PresencaPublica[];
   itens: ItemPublico[];
+  notas: NotaCompraPublica[];
   tarefas: TarefaPublica[];
   brincadeiras: BrincadeiraPublica[];
   churrasco: PlanoChurrasco;

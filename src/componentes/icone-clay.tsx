@@ -12,6 +12,7 @@ import { faGear } from "@fortawesome/free-solid-svg-icons/faGear";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
 import { faLink } from "@fortawesome/free-solid-svg-icons/faLink";
 import { faListCheck } from "@fortawesome/free-solid-svg-icons/faListCheck";
+import { faReceipt } from "@fortawesome/free-solid-svg-icons/faReceipt";
 import { faCoins } from "@fortawesome/free-solid-svg-icons/faCoins";
 import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTriangleExclamation";
 import { faShareNodes } from "@fortawesome/free-solid-svg-icons/faShareNodes";
@@ -27,6 +28,7 @@ export type NomeIconeClay =
   | "pessoas"
   | "churrasco"
   | "compras"
+  | "nota"
   | "tarefas"
   | "brincadeiras"
   | "mais"
@@ -51,6 +53,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   pessoas: "blue",
   churrasco: "orange",
   compras: "mint",
+  nota: "yellow",
   tarefas: "yellow",
   brincadeiras: "pink",
   mais: "purple",
@@ -73,6 +76,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   pessoas: faUsers,
   churrasco: faDrumstickBite,
   compras: faBasketShopping,
+  nota: faReceipt,
   tarefas: faListCheck,
   brincadeiras: faGamepad,
   mais: faEllipsis,

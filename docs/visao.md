@@ -12,6 +12,7 @@ Um app web para vários eventos. Cada evento tem:
 - lista de presença;
 - cálculo do churrasco, com quantidade, preço aproximado e total;
 - itens para compra;
+- fotos das notas do que foi comprado;
 - tarefas a fazer;
 - brincadeiras com link do YouTube, Instagram ou outro lugar;
 - valor por pessoa, caixa com a soma e quem já pagou;
@@ -64,6 +65,7 @@ Inclui:
 - Organizador criar, editar e remover itens de compra e tarefas.
 - Item de compra com nome obrigatório e quantidade opcional.
 - Item de compra com responsáveis por comprar.
+- Quem confirmou fotografa a nota da compra com a câmera e guarda no bloco da tela de compras.
 - Tarefa com um ou mais responsáveis. Organizar ou separar o que chegou entra como tarefa.
 - Pessoa confirmada se candidatar a um item ou tarefa.
 - Organizador colocar ou tirar outra pessoa de uma responsabilidade.

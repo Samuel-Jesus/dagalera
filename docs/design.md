@@ -18,16 +18,19 @@ O claymorphism aqui serve para hierarquia: o que é ação, o que é campo e o q
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--papel` | `#f0e9ff` | Fundo da página e campo rebaixado |
-| `--tinta` | `#3a2e5c` | Texto |
-| `--tinta-suave` | `#71609b` | Apoio em superfície branca |
+| `--papel` | `#f7f2fc` | Fundo da página |
+| `--rebaixo` | `#efe8f8` | Campo, item e peça rebaixada dentro do cartão |
+| `--tinta` | `#2f2548` | Texto |
+| `--tinta-suave` | `#5b4e74` | Apoio em superfície clara |
 | `--cartao` | `#ffffff` | Superfície do formulário, da lista e da barra |
-| `--lilas` | `#c9a8ff` | Botão principal e aba ativa |
-| `--rosa` | `#ffb3d1` | Marca, erro e um dos destaques |
-| `--ceu` | `#9ec8ff` | Data, voto e ação compacta |
-| `--menta` | `#a8f0d0` | Sucesso e responsabilidade assumida |
-| `--manteiga` | `#ffe58a` | Botão secundário, vazio e pendência |
-| `--pessego` | `#ffb38a` | Blob do churrasco |
+| `--lilas` | `#c4a3f7` | Botão principal e aba ativa |
+| `--lilas-suave` | `#e6d7fb` | Própria presença |
+| `--rosa` | `#ffb4d0` | Marca, erro e um dos destaques |
+| `--ceu` | `#93c6ff` | Data, voto e ação compacta |
+| `--menta` | `#8ee4c0` | Sucesso, selo feito e marcar feito |
+| `--menta-suave` | `#d7f6ea` | Fundo do item ou da tarefa já feitos |
+| `--manteiga` | `#ffe07a` | Botão secundário, vazio, pendência e Reabrir |
+| `--pessego` | `#ffb68e` | Blob do churrasco |
 | `--raio` | `32px` | Canto do cartão |
 | `--raio-mini` | `20px` | Canto de botão, campo e linha |
 | `--lip` | `10px` | Espessura da almofada do cartão |
@@ -58,8 +61,8 @@ Regras:
 - Espaço interno suficiente para o polegar. O ritmo usa a escala de `0.5rem`, `0.75rem` e `1rem`: o que é do mesmo grupo fica mais perto, e o bloco seguinte ganha folga.
 - A página respeita a área segura do aparelho, e o conteúdo do evento termina acima da barra.
 - Cartão branco, redondo e com lábio clay.
-- Fundo lilás liso, para o cartão branco se destacar.
-- Uma almofada por bloco. Peça dentro de cartão fica rebaixada, sem segunda caixa flutuante.
+- Fundo lilás claro e liso, para o cartão branco se destacar.
+- Uma almofada por bloco. Peça dentro de cartão usa o rebaixo, sem segunda caixa flutuante.
 - Blocos empilhados: presenças, churrasco, compras, tarefas e brincadeiras.
 
 No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece centralizado: o app é de combinados rápidos, não de painel largo.
@@ -80,11 +83,11 @@ Blob pastel com lábio, brilho no alto e o ícone Font Awesome um pouco acima do
 
 ### Cartão
 
-Superfície branca, canto de 32px e sombra de almofada. Guarda o formulário ou a lista. O que mora dentro do cartão usa o fundo lilás rebaixado, sem outra sombra de caixa. A lista de eventos da home fica direto no fundo, cada evento numa almofada só.
+Superfície branca, canto de 32px e sombra de almofada. Guarda o formulário ou a lista. O que mora dentro do cartão usa o rebaixo, sem outra sombra de caixa. A lista de eventos da home fica direto no fundo, cada evento numa almofada só.
 
 ### Campo
 
-Fundo lilás da página, canto de 20px e sombra interna, como almofada rebaixada. Altura mínima de toque. Foco com anel lilás. A opção de marcar, como Isento, usa a mesma almofada: caixa arredondada, lilás quando marcada e um visto escuro.
+Fundo rebaixado, canto de 20px e sombra interna, como almofada. Altura mínima de toque. Foco com anel lilás. A opção de marcar, como Isento, usa a mesma almofada: caixa arredondada, lilás quando marcada e um visto escuro.
 
 ### Botão principal
 
@@ -100,7 +103,7 @@ Cada pessoa aparece com um avatar clay original: rosto redondo, cabelo e roupa e
 
 ### Lista
 
-Na home, cada evento é uma linha branca com lábio. No cartão de pessoas, o título, o caixa e a chave Pix ficam juntos. O valor por pessoa e Alterar valor ficam no caixa. Copiar e alterar a chave ficam no bloco do Pix. Adicionar pessoa fica junto da lista. No caixa, o total fica lilás, o valor que já entrou fica menta e o que falta fica amarelo. Quando não falta nada, o bloco Falta também fica menta. Cada nome é uma linha rebaixada, com o avatar clay da pessoa. A própria presença ganha o fundo lilás. Pago fica menta, falta pagar fica amarelo, isento fica azul e Organiza fica lilás. Na linha, o organizador vê o estado e Marcar pago. O botão de mais é uma almofada só, com o ícone direto no botão. Ele abre um dropdown: Marcar isento, Tornar organizador e Tirar da organização usam o azul das ações compactas e Tirar da lista usa o rosa de perigo. O nome acessível continua “Opções de” e o nome da pessoa.
+Na home, cada evento é uma linha branca com lábio. No cartão de pessoas, o título, o caixa e a chave Pix ficam juntos. O valor por pessoa e Alterar valor ficam no caixa. Copiar e alterar a chave ficam no bloco do Pix. Adicionar pessoa fica junto da lista. No caixa, o total fica lilás, o valor que já entrou fica menta e o que falta fica amarelo. Quando não falta nada, o bloco Falta também fica menta. Cada nome é uma linha rebaixada, com o avatar clay da pessoa. A própria presença ganha o fundo lilás claro. Pago fica menta, falta pagar fica amarelo, isento fica azul e Organiza fica lilás. Na linha, o organizador vê o estado e Marcar pago. O botão de mais é uma almofada só, com o ícone direto no botão. Ele abre um dropdown: Marcar isento, Tornar organizador e Tirar da organização usam o azul das ações compactas e Tirar da lista usa o rosa de perigo. O nome acessível continua “Opções de” e o nome da pessoa.
 
 ### Churrasco
 
@@ -110,7 +113,11 @@ O total aproximado e o valor por pessoa ficam em rosa, no topo do cartão. Em se
 
 Cada item ou tarefa é um bloco rebaixado dentro do cartão do evento. Mostra o nome, quem está responsável e as ações “Eu compro” ou “Eu faço”. No item de compra, o bloco fica compacto: nome e quantidade na mesma linha, pendência logo abaixo e as ações lado a lado. Organizar ou separar o que chegou fica na lista de tarefas.
 
-Pendência usa texto claro, como “Falta alguém comprar” ou “Falta alguém fazer”, em selo amarelo chapado. Tarefa feita ganha o selo menta “Feita”. Compra feita ganha o mesmo selo. Na tarefa, “Eu faço” ocupa a largura do bloco, em lilás. No item, “Eu compro” fica lilás e divide a linha com “Marcar feito”. “Marcar feito”, “Marcar feita” e “Reabrir” ficam em amarelo, como apoio. No topo, o bloco “O que ainda falta” repete essas pendências antes das listas longas. Cada pendência é uma linha amarela rebaixada, com o ícone da lista, o tipo, o que falta, os nomes e o caminho para abrir pessoas, compras ou tarefas. A linha inteira é o toque; não há botão dentro de outro botão. A lista começa pelo que ainda falta. O resumo acima diz quantos itens ou tarefas existem e quantos estão sem responsável. Responsabilidade assumida usa os nomes em destaque. O próprio nome fica lilás, com “Você” ao lado. Ação de organizador, como “Adicionar item” ou “Colocar alguém”, fica visualmente secundária em relação a entrar no evento ou assumir um item. No bloco, o organizador abre **Opções**, com o ícone de mais e o rótulo visível no desktop. No celular o botão fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. O menu traz Editar, Colocar alguém e Remover. Editar abre o formulário no próprio bloco. Remover pede confirmação. Quantidade só aparece quando foi preenchida.
+Pendência usa texto claro, como “Falta alguém comprar” ou “Falta alguém fazer”, em selo amarelo chapado. Tarefa feita ganha o selo menta “Feita”. Compra feita ganha o mesmo selo, e o bloco fica menta claro. Com o item ou a tarefa já feitos, o bloco mostra quem fez. “Eu compro”, “Não vou comprar”, “Eu faço”, “Não vou fazer”, Tirar e Colocar alguém saem. Quem pode desfazer vê só Reabrir, em amarelo. Na tarefa, “Eu faço” ocupa a largura do bloco, em lilás. No item, “Eu compro” fica lilás e divide a linha com “Marcar feito”, em menta. “Não vou comprar” e “Não vou fazer” ficam brancos, como saída. No topo, o bloco “O que ainda falta” repete essas pendências antes das listas longas. Cada pendência é uma linha amarela rebaixada, com o ícone da lista, o tipo, o que falta, os nomes e o caminho para abrir pessoas, compras ou tarefas. A linha inteira é o toque; não há botão dentro de outro botão. A lista começa pelo que ainda falta. O resumo acima diz quantos itens ou tarefas existem e quantos estão sem responsável. Responsabilidade assumida mostra o avatar e o nome, sem fundo. O próprio nome aparece com “Você” ao lado. Ação de organizador, como “Adicionar item” ou “Colocar alguém”, fica visualmente secundária em relação a entrar no evento ou assumir um item. No bloco, o organizador abre **Opções**, com o ícone de mais e o rótulo visível no desktop. No celular o botão fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. O menu traz Editar, Colocar alguém e Remover. Editar abre o formulário no próprio bloco. Remover pede confirmação. Quantidade só aparece quando foi preenchida.
+
+### Notas das compras
+
+Na tela de compras, abaixo da lista de itens, o bloco **Notas das compras** guarda a foto do cupom ou da nota. **Tirar foto da nota** abre a câmera no próprio cartão. A pessoa captura, confere a prévia e guarda. Cada nota salva é um bloco rebaixado com a miniatura, o nome do lugar quando houver e quem guardou. Toque na miniatura abre a foto maior no próprio cartão.
 
 ### Brincadeira
 

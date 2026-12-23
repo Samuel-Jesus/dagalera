@@ -6,7 +6,7 @@ type TamanhoAvatar = "sm" | "md";
 
 const PELES = ["#f8d7c0", "#efc09a", "#d9a06e", "#b8754a", "#8a4e32", "#5c3424"];
 const CABELOS = ["#2a211c", "#4a2f22", "#7a4a28", "#c4a15a", "#d9c7a2", "#8b3a2a", "#1c2430"];
-const FUNDOS = ["#c9a8ff", "#ffb3d1", "#9ec8ff", "#a8f0d0", "#ffe58a", "#ffb38a"];
+const FUNDOS = ["#c4a3f7", "#ffb4d0", "#93c6ff", "#8ee4c0", "#ffe07a", "#ffb68e"];
 const ROUPAS = ["#6d4fbf", "#c45384", "#2f6fad", "#1f8a68", "#b08916", "#c45e28"];
 
 function semente(id: string): number {
@@ -113,15 +113,15 @@ export function AvatarClay({
         <circle cx="57" cy="42" r="5" fill={pele} />
         <circle cx="40" cy="40" r="18" fill={`url(#${uid}-pele)`} />
         <ellipse cx="40" cy="51" rx="11" ry="6" fill="rgba(58, 46, 92, 0.1)" />
-        <ellipse cx="33" cy="40" rx="2.3" ry="2.8" fill="#3a2e5c" />
-        <ellipse cx="47" cy="40" rx="2.3" ry="2.8" fill="#3a2e5c" />
+        <ellipse cx="33" cy="40" rx="2.3" ry="2.8" fill="#2f2548" />
+        <ellipse cx="47" cy="40" rx="2.3" ry="2.8" fill="#2f2548" />
         <circle cx="33.7" cy="39.2" r="0.7" fill="#fff" />
         <circle cx="47.7" cy="39.2" r="0.7" fill="#fff" />
-        <ellipse cx="28" cy="46" rx="3.2" ry="1.8" fill="#ffb3d1" opacity="0.8" />
-        <ellipse cx="52" cy="46" rx="3.2" ry="1.8" fill="#ffb3d1" opacity="0.8" />
-        <path d="M34 49c2.2 2.4 9.8 2.4 12 0" fill="none" stroke="#3a2e5c" strokeWidth="1.6" strokeLinecap="round" />
+        <ellipse cx="28" cy="46" rx="3.2" ry="1.8" fill="#ffb4d0" opacity="0.8" />
+        <ellipse cx="52" cy="46" rx="3.2" ry="1.8" fill="#ffb4d0" opacity="0.8" />
+        <path d="M34 49c2.2 2.4 9.8 2.4 12 0" fill="none" stroke="#2f2548" strokeWidth="1.6" strokeLinecap="round" />
         {oculos ? (
-          <g fill="none" stroke="#3a2e5c" strokeWidth="1.5">
+          <g fill="none" stroke="#2f2548" strokeWidth="1.5">
             <circle cx="33" cy="40" r="5.2" />
             <circle cx="47" cy="40" r="5.2" />
             <path d="M38.2 40h3.6" />

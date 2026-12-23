@@ -1,18 +1,21 @@
 :root {
   color-scheme: light;
   --fonte-titulo: var(--fonte-corpo);
-  --papel: #f0e9ff;
-  --tinta: #3a2e5c;
-  --tinta-suave: #71609b;
+  --papel: #f7f2fc;
+  --rebaixo: #efe8f8;
+  --tinta: #2f2548;
+  --tinta-suave: #5b4e74;
   --cartao: #ffffff;
-  --rosa: #ffb3d1;
-  --lilas: #c9a8ff;
-  --ceu: #9ec8ff;
-  --menta: #a8f0d0;
-  --manteiga: #ffe58a;
-  --pessego: #ffb38a;
-  --erro-fundo: #ffb3d1;
-  --ok-fundo: #a8f0d0;
+  --rosa: #ffb4d0;
+  --lilas: #c4a3f7;
+  --lilas-suave: #e6d7fb;
+  --ceu: #93c6ff;
+  --menta: #8ee4c0;
+  --menta-suave: #d7f6ea;
+  --manteiga: #ffe07a;
+  --pessego: #ffb68e;
+  --erro-fundo: var(--rosa);
+  --ok-fundo: var(--menta);
   --raio: 32px;
   --raio-mini: 20px;
   --raio-blob: 24px;
@@ -25,34 +28,34 @@
   --espaco-5: 1.5rem;
   --toque: 3rem;
   --pouf-card:
-    inset 0 calc(-1 * var(--lip)) 0 rgba(201, 168, 255, 0.35),
+    inset 0 calc(-1 * var(--lip)) 0 color-mix(in srgb, var(--lilas) 38%, transparent),
     inset 0 6px 0 rgba(255, 255, 255, 0.9),
-    0 20px 40px rgba(58, 46, 92, 0.15);
+    0 20px 40px color-mix(in srgb, var(--tinta) 16%, transparent);
   --pouf-control:
-    inset 0 -6px 0 rgba(0, 0, 0, 0.15),
-    inset 0 4px 0 rgba(255, 255, 255, 0.35),
-    0 8px 16px rgba(58, 46, 92, 0.2);
+    inset 0 -6px 0 rgba(0, 0, 0, 0.14),
+    inset 0 4px 0 rgba(255, 255, 255, 0.38),
+    0 8px 16px color-mix(in srgb, var(--tinta) 18%, transparent);
   --pouf-control-active:
-    inset 0 -3px 0 rgba(0, 0, 0, 0.15),
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    0 4px 10px rgba(58, 46, 92, 0.15);
+    inset 0 -3px 0 rgba(0, 0, 0, 0.14),
+    inset 0 2px 0 rgba(255, 255, 255, 0.38),
+    0 4px 10px color-mix(in srgb, var(--tinta) 14%, transparent);
   --pouf-blob:
     inset 0 -8px 0 rgba(0, 0, 0, 0.12),
-    inset 0 4px 0 rgba(255, 255, 255, 0.4),
-    0 10px 20px rgba(58, 46, 92, 0.15);
+    inset 0 4px 0 rgba(255, 255, 255, 0.42),
+    0 10px 20px color-mix(in srgb, var(--tinta) 14%, transparent);
   --pouf-field:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.06),
-    inset 0 4px 0 rgba(255, 255, 255, 0.7),
-    inset 0 0 0 2px rgba(201, 168, 255, 0.2);
+    inset 0 -4px 0 rgba(0, 0, 0, 0.05),
+    inset 0 4px 0 rgba(255, 255, 255, 0.72),
+    inset 0 0 0 2px color-mix(in srgb, var(--lilas) 26%, transparent);
   --pouf-field-focus:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.06),
-    inset 0 4px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.05),
+    inset 0 4px 0 rgba(255, 255, 255, 0.72),
     inset 0 0 0 3px var(--lilas);
   --pouf-row:
-    inset 0 calc(-1 * var(--lip-row)) 0 rgba(201, 168, 255, 0.3),
+    inset 0 calc(-1 * var(--lip-row)) 0 color-mix(in srgb, var(--lilas) 32%, transparent),
     inset 0 4px 0 rgba(255, 255, 255, 0.9),
-    0 8px 18px rgba(58, 46, 92, 0.1);
-  --pouf-quiet: inset 0 0 0 2px rgba(201, 168, 255, 0.55);
+    0 8px 18px color-mix(in srgb, var(--tinta) 11%, transparent);
+  --pouf-quiet: inset 0 0 0 2px color-mix(in srgb, var(--lilas) 55%, transparent);
 }
 
 * {
@@ -428,7 +431,7 @@ textarea {
   padding: 0.7rem 1rem 0.9rem;
   border: 0;
   border-radius: var(--raio-mini);
-  background: var(--papel);
+  background: var(--rebaixo);
   color: var(--tinta);
   font-weight: 800;
   box-shadow: var(--pouf-field);
@@ -580,7 +583,7 @@ textarea:focus {
   padding: 0.95rem 0.95rem calc(0.95rem + 2px);
   border: 0;
   border-radius: var(--raio-mini);
-  background: var(--papel);
+  background: var(--rebaixo);
   box-shadow: var(--pouf-field);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -783,7 +786,7 @@ button.link-evento {
 }
 
 .lista li.eu {
-  background: var(--lilas);
+  background: var(--lilas-suave);
   box-shadow: var(--pouf-control);
 }
 
@@ -1013,7 +1016,7 @@ button.link-evento {
   margin: 0;
   padding: 0.9rem 0.9rem 1rem;
   border-radius: var(--raio-mini);
-  background: var(--papel);
+  background: var(--rebaixo);
   box-shadow: var(--pouf-field);
 }
 
@@ -1062,7 +1065,7 @@ button.link-evento {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 0.55rem;
-  background: var(--papel);
+  background: var(--rebaixo);
 }
 
 .pix-acoes {
@@ -1483,20 +1486,11 @@ button.link-evento {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.5rem 0.6rem calc(0.5rem + 3px);
-  border: 0;
-  border-radius: 16px;
-  background: var(--menta);
-  box-shadow: var(--pouf-control);
   font-weight: 800;
 }
 
 .nomes .pessoa-identidade {
   flex: 1 1 8rem;
-}
-
-.nomes li.eu {
-  background: var(--lilas);
 }
 
 .linha-acoes,
@@ -1548,6 +1542,14 @@ button.link-evento {
 
 .botao-mini.botao-mini-apoio {
   background: var(--manteiga);
+}
+
+.botao-mini.botao-mini-feito {
+  background: var(--menta);
+}
+
+.botao-mini.botao-mini-quiet {
+  background: var(--cartao);
 }
 
 .papel-acoes .botao-assumir {
@@ -1628,9 +1630,12 @@ a.botao-mini {
   background: var(--ceu);
 }
 
-.item-lembrar,
-.item-feito {
+.item-lembrar {
   background: var(--menta);
+}
+
+.item-feito {
+  background: var(--menta-suave);
 }
 
 .item .linha-acoes .botao-mini.perigo {
@@ -1796,7 +1801,7 @@ a.botao {
 
 .opcao input[type="checkbox"]:checked {
   background-color: var(--lilas);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%233a2e5c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.3 6.4 11.4 12.8 4.6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%232f2548' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.3 6.4 11.4 12.8 4.6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: center;
   background-size: 0.9rem;
@@ -1864,7 +1869,6 @@ a.botao {
   .conta-lista li,
   .vazio,
   .pendente,
-  .nomes li,
   .opcao,
   .resumo,
   .resumo-grupo,
@@ -1889,21 +1893,23 @@ a.botao {
   .recolhido,
   .conta-lista li
 ) {
-  background: var(--papel);
+  background: var(--rebaixo);
 }
 
 .cartao .avatar-clay {
   box-shadow: var(--pouf-field);
 }
 
-.cartao .lista li.eu,
-.cartao .nomes li.eu,
+.cartao .lista li.eu {
+  background: var(--lilas-suave);
+}
+
 .cartao .item-lembrar {
-  background: var(--lilas);
+  background: var(--menta);
 }
 
 .cartao .item-feito {
-  background: var(--menta);
+  background: var(--menta-suave);
 }
 
 .cartao .item .pendente,
@@ -1988,7 +1994,7 @@ a.botao {
   min-height: 10rem;
   padding: 0.85rem 1rem 1rem;
   border-radius: var(--raio-mini);
-  background: var(--papel);
+  background: var(--rebaixo);
   box-shadow: var(--pouf-field);
   color: var(--tinta);
   font-weight: 700;
@@ -2248,4 +2254,103 @@ form > .botao + .botao,
     padding: 0.4rem 0.75rem 0.55rem;
     font-size: 0.86rem;
   }
+}
+
+.campo-foto-rotulo {
+  margin: 0 0 0.4rem;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.campo-foto-camera {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.campo-foto-video {
+  display: block;
+  width: 100%;
+  max-height: 22rem;
+  border-radius: var(--raio-mini);
+  background: var(--tinta);
+  object-fit: cover;
+}
+
+.campo-foto-preview {
+  display: grid;
+  gap: var(--espaco-2);
+  margin-bottom: var(--espaco-3);
+}
+
+.campo-foto-preview img,
+.nota-abrir img,
+.nota-ampliada img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+}
+
+.campo-foto-preview img {
+  max-height: 14rem;
+  object-fit: contain;
+}
+
+.grade-notas {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+@media (min-width: 28.01rem) {
+  .grade-notas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.nota-compra {
+  display: grid;
+  gap: var(--espaco-2);
+}
+
+.nota-abrir {
+  display: grid;
+  gap: var(--espaco-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nota-abrir img {
+  max-height: 12rem;
+  object-fit: cover;
+}
+
+.nota-abrir:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+}
+
+.nota-ampliada {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}
+
+.nota-ampliada img {
+  max-height: 32rem;
+  object-fit: contain;
+}
+
+.nota-compra .botao-mini.perigo {
+  justify-self: start;
+  margin-top: 0;
 }

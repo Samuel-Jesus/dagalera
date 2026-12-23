@@ -158,6 +158,7 @@ export default function PaginaEvento() {
   const [telefonePessoa, setTelefonePessoa] = useState("");
   const [nomePessoa, setNomePessoa] = useState("");
   const [isentoPessoa, setIsentoPessoa] = useState(false);
+  const [organizaPessoa, setOrganizaPessoa] = useState(false);
   const [adicionandoPessoa, setAdicionandoPessoa] = useState(false);
   const [tela, setTela] = useState<TelaEvento>("inicio");
   const [modoEntrada, setModoEntrada] = useState<"entrar" | "cadastrar">("entrar");
@@ -759,18 +760,23 @@ export default function PaginaEvento() {
                           telefone: telefonePessoa,
                           nome: nomePessoa,
                           isento: isentoPessoa,
+                          organizador: organizaPessoa && telefonePessoa.trim() !== "",
                         }),
                       );
                       if (ok) {
                         const tinhaTelefone = telefonePessoa.trim() !== "";
+                        const vaiOrganizar = organizaPessoa && tinhaTelefone;
                         setTelefonePessoa("");
                         setNomePessoa("");
                         setIsentoPessoa(false);
+                        setOrganizaPessoa(false);
                         setAdicionandoPessoa(false);
                         setAviso(
-                          tinhaTelefone
-                            ? "Pessoa adicionada. Ela confirma o nick quando entrar."
-                            : "Pessoa adicionada na lista.",
+                          vaiOrganizar
+                            ? "Pessoa adicionada. Ela confirma o nick e já pode organizar o evento."
+                            : tinhaTelefone
+                              ? "Pessoa adicionada. Ela confirma o nick quando entrar."
+                              : "Pessoa adicionada na lista.",
                         );
                       }
                     }}
@@ -791,7 +797,10 @@ export default function PaginaEvento() {
                       id="telefone-pessoa"
                       label="Telefone (opcional)"
                       valor={telefonePessoa}
-                      onChange={setTelefonePessoa}
+                      onChange={(valor) => {
+                        setTelefonePessoa(valor);
+                        if (valor.trim() === "") setOrganizaPessoa(false);
+                      }}
                       obrigatorio={false}
                     />
                     <label className="opcao" htmlFor="pessoa-isenta">
@@ -803,7 +812,21 @@ export default function PaginaEvento() {
                       />
                       Isento
                     </label>
-                    <p className="ajuda">Sem telefone, a pessoa entra na lista e no churrasco. Isento não entra no caixa.</p>
+                    {telefonePessoa.trim() !== "" ? (
+                      <label className="opcao" htmlFor="pessoa-organiza">
+                        <input
+                          id="pessoa-organiza"
+                          type="checkbox"
+                          checked={organizaPessoa}
+                          onChange={(evento) => setOrganizaPessoa(evento.target.checked)}
+                        />
+                        Também organiza o evento
+                      </label>
+                    ) : null}
+                    <p className="ajuda">
+                      Sem telefone, a pessoa entra na lista e no churrasco. Com telefone, ela pode organizar o evento
+                      junto. Isento não entra no caixa.
+                    </p>
                     <button className="botao botao-secundario" type="submit" disabled={enviando}>
                       Adicionar pessoa
                     </button>
@@ -826,6 +849,9 @@ export default function PaginaEvento() {
                     .join(" · ");
                   const podeTirar = dados.organizador && pessoa.id !== dados.eu.id;
                   const podeMarcar = dados.organizador && dados.pagamento.custoPorPessoa != null && !pessoa.isento;
+                  const totalOrganizadores = dados.participantes.filter((item) => item.organizador).length;
+                  const podeTornarOrganizador = dados.organizador && pessoa.temTelefone && !pessoa.organizador;
+                  const podeTirarOrganizacao = dados.organizador && pessoa.organizador && totalOrganizadores > 1;
                   return (
                     <li
                       key={pessoa.id}
@@ -840,6 +866,7 @@ export default function PaginaEvento() {
                           </span>
                         </span>
                         <div className="pessoa-acoes">
+                          {pessoa.organizador ? <span className="selo-organiza">Organiza</span> : null}
                           {pessoa.isento ? (
                             <span className="selo-isento">Isento</span>
                           ) : dados.pagamento.custoPorPessoa != null ? (
@@ -894,6 +921,40 @@ export default function PaginaEvento() {
                                   >
                                     {pessoa.isento ? "Tirar isento" : "Marcar isento"}
                                   </button>
+                                  {podeTornarOrganizador ? (
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      disabled={enviando}
+                                      onClick={() => {
+                                        setOpcoesPessoaId(null);
+                                        void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                          organizador: true,
+                                        }).then((ok) => {
+                                          if (ok) setAviso(`${pessoa.nome} agora organiza o evento.`);
+                                        });
+                                      }}
+                                    >
+                                      Tornar organizador
+                                    </button>
+                                  ) : null}
+                                  {podeTirarOrganizacao ? (
+                                    <button
+                                      type="button"
+                                      role="menuitem"
+                                      disabled={enviando}
+                                      onClick={() => {
+                                        setOpcoesPessoaId(null);
+                                        void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                          organizador: false,
+                                        }).then((ok) => {
+                                          if (ok) setAviso(`${pessoa.nome} não organiza mais o evento.`);
+                                        });
+                                      }}
+                                    >
+                                      Tirar da organização
+                                    </button>
+                                  ) : null}
                                   {podeTirar ? (
                                     <button
                                       className="perigo"
@@ -1358,6 +1419,7 @@ export default function PaginaEvento() {
               <AvatarClay id={dados.eu.id} nome={dados.eu.nome} />
               {dados.eu.nome}
             </p>
+            {dados.organizador ? <p className="ok">Você organiza este evento.</p> : null}
             {dados.eu.isento ? (
               <p className="ok">Você está isento neste evento.</p>
             ) : dados.pagamento.custoPorPessoa != null ? (
@@ -1440,17 +1502,32 @@ export default function PaginaEvento() {
                 </button>
                 {saindoLista ? (
                   <>
-                    <p className="ajuda">Você sai da lista. O que você tinha assumido fica livre de novo.</p>
-                    <button className="botao" type="button" disabled={enviando} onClick={() => void sairDaLista()}>
-                      {enviando ? "Saindo…" : "Sair da lista"}
-                    </button>
-                    <button
-                      className="botao botao-secundario"
-                      type="button"
-                      onClick={() => setSaindoLista(false)}
-                    >
-                      Continuar na lista
-                    </button>
+                    {dados.organizador && dados.participantes.filter((pessoa) => pessoa.organizador).length <= 1 ? (
+                      <>
+                        <p className="ajuda">Antes de sair, coloque outra pessoa para organizar o evento.</p>
+                        <button
+                          className="botao botao-secundario"
+                          type="button"
+                          onClick={() => setSaindoLista(false)}
+                        >
+                          Continuar na lista
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <p className="ajuda">Você sai da lista. O que você tinha assumido fica livre de novo.</p>
+                        <button className="botao" type="button" disabled={enviando} onClick={() => void sairDaLista()}>
+                          {enviando ? "Saindo…" : "Sair da lista"}
+                        </button>
+                        <button
+                          className="botao botao-secundario"
+                          type="button"
+                          onClick={() => setSaindoLista(false)}
+                        >
+                          Continuar na lista
+                        </button>
+                      </>
+                    )}
                   </>
                 ) : (
                   <button className="botao botao-secundario" type="button" onClick={() => setSaindoLista(true)}>

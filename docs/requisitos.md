@@ -14,7 +14,7 @@ Status:
 
 ## Papéis
 
-- **Organizador:** cria o evento, os itens de compra e as tarefas.
+- **Organizador:** cria o evento, os itens de compra e as tarefas. Pode haver mais de uma pessoa organizando o mesmo evento.
 - **Convidado confirmado:** entra com o telefone, vê o evento e pode assumir responsabilidades.
 - **Visitante:** abre o app ou o link e só vê a entrada. Listas internas pedem presença confirmada.
 
@@ -151,16 +151,16 @@ O organizador cria um evento com nome. Data, horário e local são opcionais. Ca
 **Prioridade:** P0  
 **Status:** Feito
 
-Quem cria o evento vira o organizador. A identificação usa o mesmo telefone da entrada, sem senha extra.
+Quem cria o evento vira o organizador. A identificação usa o mesmo telefone da entrada, sem senha extra. Outra pessoa com telefone também pode organizar o mesmo evento.
 
 **Aceite:**
 
 - Depois de entrar, criar evento não pede telefone de novo.
-- Esse telefone fica gravado como organizador daquele evento.
-- Na volta, o mesmo telefone reabre o evento como organizador.
+- Esse telefone fica gravado como quem criou aquele evento.
+- Na volta, o mesmo telefone reabre o evento como organizador, enquanto essa pessoa continuar organizando.
 - Convidado não vê ação de criar item ou tarefa.
-- Tentativa de criar sem ser organizador é recusada.
-- O organizador também pode confirmar presença e assumir itens.
+- Tentativa de criar item sem organizar o evento é recusada.
+- Quem organiza também pode confirmar presença e assumir itens.
 
 ### RF-13 — Cadastrar itens de compra
 
@@ -531,6 +531,24 @@ O organizador cadastra a chave Pix do evento. Quem confirmou vê a chave e pode 
 - Dá para copiar a chave.
 - Visitante sem presença não vê a chave.
 
+### RF-39 — Colocar outra pessoa para organizar o evento
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem organiza pode colocar outra pessoa da lista, com telefone, para organizar o mesmo evento. Essa pessoa passa a ter as mesmas ações de organização.
+
+**Aceite:**
+
+- Só quem organiza vê essa ação.
+- A pessoa escolhida precisa ter telefone, para entrar e administrar o evento.
+- Sem telefone, a pessoa continua na lista e não organiza.
+- Na lista, quem organiza aparece com o selo Organiza.
+- Quem passou a organizar vê as mesmas ações de quem criou o evento.
+- Dá para tirar alguém da organização, se ainda restar pelo menos uma pessoa organizando.
+- A última pessoa que organiza não sai da lista enquanto não colocar outra no lugar.
+- O telefone da pessoa escolhida continua oculto.
+
 ## Requisitos não funcionais
 
 ### RNF-01 — Uso principal no celular
@@ -611,7 +629,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 4. Telefone válido tem DDD brasileiro e 10 ou 11 dígitos no assinante.
 5. Só quem confirmou presença vê presença, compras e tarefas daquele evento.
 6. Quem cria o evento vira o organizador, pelo mesmo telefone da entrada.
-7. Só o organizador cria, edita e remove itens e tarefas.
+7. Só quem organiza cria, edita e remove itens e tarefas.
 8. Item de compra tem dois tipos de responsabilidade: comprar e organizar/separar.
 9. Tarefa tem responsáveis por fazer.
 10. A pessoa confirmada pode assumir uma responsabilidade para si.
@@ -639,6 +657,8 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 32. Com valor definido, o caixa soma o total, o que já entrou e o que falta. Quem está isento fica de fora dessa conta.
 33. O organizador cadastra a chave Pix do evento para o grupo copiar.
 34. O organizador pode marcar uma pessoa como isenta.
+35. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.
+36. O evento precisa de pelo menos uma pessoa organizando.
 
 ## Decisões já tomadas
 
@@ -663,6 +683,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - O caixa mostra a soma dos pagamentos. Quem está isento não entra nessa soma.
 - O organizador cadastra a chave Pix do evento.
 - O organizador pode marcar uma pessoa como isenta.
+- Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.
 
 ## Fora de escopo
 

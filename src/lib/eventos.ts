@@ -64,10 +64,11 @@ type ParticipanteLinha = {
   pago: boolean;
   isento: boolean;
   nome_confirmado: boolean;
+  organizador: boolean;
 };
 
 const COLUNAS_PARTICIPANTE = `id, evento_id, telefone, nome, perfil, come_carne,
-  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, isento, nome_confirmado`;
+  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, isento, nome_confirmado, organizador`;
 
 function perfilDe(valor: string): PerfilPresenca {
   return valor === "crianca" ? "crianca" : "adulto";
@@ -85,7 +86,13 @@ function presencaPublica(linha: ParticipanteLinha): PresencaPublica {
     pago: Boolean(linha.pago),
     isento: Boolean(linha.isento),
     nomeConfirmado: linha.nome_confirmado !== false,
+    organizador: Boolean(linha.organizador),
+    temTelefone: Boolean(linha.telefone),
   };
+}
+
+export function participanteEhOrganizador(participante: { organizador?: boolean }): boolean {
+  return Boolean(participante.organizador);
 }
 
 export function custoPorPessoaDe(evento: EventoLinha): number | null {
@@ -168,11 +175,13 @@ export async function entrarOuAtualizarParticipante(
   }
 
   const id = novoId();
+  const evento = await buscarEvento(eventoId);
+  const organiza = evento?.organizador_telefone === telefone;
   await sql(
     `insert into participantes (
        id, evento_id, telefone, nome, perfil, come_carne,
-       acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne
-     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+       acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, organizador
+     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
     [
       id,
       eventoId,
@@ -183,6 +192,7 @@ export async function entrarOuAtualizarParticipante(
       presenca.acompanhantesAdultos,
       presenca.acompanhantesCriancas,
       presenca.acompanhantesSemCarne,
+      organiza,
     ],
   );
   return {
@@ -200,6 +210,7 @@ export async function entrarOuAtualizarParticipante(
       pago: false,
       isento: false,
       nome_confirmado: true,
+      organizador: organiza,
     },
   };
 }
@@ -209,14 +220,16 @@ export async function adicionarParticipantePendente(
   telefone: string | null,
   nome: string,
   isento = false,
+  organizador = false,
 ): Promise<ParticipanteLinha> {
   const id = novoId();
   const nomeConfirmado = telefone == null;
+  const organiza = Boolean(organizador) && telefone != null;
   await sql(
     `insert into participantes (
        id, evento_id, telefone, nome, perfil, come_carne,
-       acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, isento, nome_confirmado
-     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+       acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, isento, nome_confirmado, organizador
+     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
     [
       id,
       eventoId,
@@ -229,6 +242,7 @@ export async function adicionarParticipantePendente(
       PRESENCA_PADRAO.acompanhantesSemCarne,
       isento,
       nomeConfirmado,
+      organiza,
     ],
   );
   return {
@@ -244,6 +258,7 @@ export async function adicionarParticipantePendente(
     pago: false,
     isento,
     nome_confirmado: nomeConfirmado,
+    organizador: organiza,
   };
 }
 
@@ -313,6 +328,28 @@ export async function atualizarIsentoParticipante(participanteId: string, isento
      where id = $2`,
     [isento, participanteId],
   );
+}
+
+export async function atualizarOrganizadorParticipante(
+  participanteId: string,
+  organizador: boolean,
+): Promise<void> {
+  await sql(
+    `update participantes
+     set organizador = $1, atualizado_em = now()
+     where id = $2`,
+    [organizador, participanteId],
+  );
+}
+
+export async function contarOrganizadores(eventoId: string): Promise<number> {
+  const linhas = await sql<{ total: string | number }>(
+    `select count(*) as total
+     from participantes
+     where evento_id = $1 and organizador = true`,
+    [eventoId],
+  );
+  return Number(linhas[0]?.total ?? 0);
 }
 
 export async function removerParticipante(participanteId: string): Promise<void> {
@@ -506,7 +543,7 @@ export async function montarEventoAberto(
 
   return {
     autenticado: true,
-    organizador: evento.organizador_telefone === participante.telefone,
+    organizador: participanteEhOrganizador(participante),
     eu: presencaPublica(participante),
     evento: eventoPublico(evento),
     aviso: avisoDe(evento),

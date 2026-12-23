@@ -1,10 +1,13 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import {
   atualizarIsentoParticipante,
+  atualizarOrganizadorParticipante,
   atualizarPagamentoParticipante,
   buscarEvento,
   buscarParticipantePorId,
+  contarOrganizadores,
   custoPorPessoaDe,
+  participanteEhOrganizador,
   removerParticipante,
 } from "@/lib/eventos";
 import { erro, json, lerJson } from "@/lib/http";
@@ -26,6 +29,10 @@ export async function DELETE(
   const participante = await buscarParticipantePorId(id, participanteId);
   if (!participante) {
     return erro("Essa pessoa não está na lista.", 404);
+  }
+
+  if (participanteEhOrganizador(participante) && (await contarOrganizadores(id)) <= 1) {
+    return erro("O evento precisa de pelo menos uma pessoa para organizar.", 400);
   }
 
   await removerParticipante(participante.id);
@@ -50,12 +57,16 @@ export async function PATCH(
   }
 
   const corpo = await lerJson(request);
-  const bruto = typeof corpo === "object" && corpo !== null ? (corpo as { pago?: unknown; isento?: unknown }) : {};
+  const bruto =
+    typeof corpo === "object" && corpo !== null
+      ? (corpo as { pago?: unknown; isento?: unknown; organizador?: unknown })
+      : {};
   const temPago = "pago" in bruto;
   const temIsento = "isento" in bruto;
+  const temOrganizador = "organizador" in bruto;
 
-  if (!temPago && !temIsento) {
-    return erro("Diga se a pessoa já pagou ou se está isenta.", 400);
+  if (!temPago && !temIsento && !temOrganizador) {
+    return erro("Diga se a pessoa já pagou, se está isenta ou se organiza o evento.", 400);
   }
   if (temPago && typeof bruto.pago !== "boolean") {
     return erro("Diga se a pessoa já pagou.", 400);
@@ -63,8 +74,22 @@ export async function PATCH(
   if (temIsento && typeof bruto.isento !== "boolean") {
     return erro("Diga se a pessoa está isenta.", 400);
   }
+  if (temOrganizador && typeof bruto.organizador !== "boolean") {
+    return erro("Diga se a pessoa organiza o evento.", 400);
+  }
   if (temPago && temIsento && bruto.pago === true && bruto.isento === true) {
     return erro("Quem está isento não entra como pago.", 400);
+  }
+
+  if (temOrganizador) {
+    const organiza = bruto.organizador === true;
+    if (organiza && !participante.telefone) {
+      return erro("Para organizar o evento, a pessoa precisa de telefone.", 400);
+    }
+    if (!organiza && participanteEhOrganizador(participante) && (await contarOrganizadores(id)) <= 1) {
+      return erro("O evento precisa de pelo menos uma pessoa para organizar.", 400);
+    }
+    await atualizarOrganizadorParticipante(participante.id, organiza);
   }
 
   if (temIsento) {

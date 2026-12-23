@@ -1,5 +1,5 @@
 import { contextoDoEvento, respostaDoEvento } from "@/lib/acesso";
-import { buscarBrincadeira, removerBrincadeira } from "@/lib/eventos";
+import { buscarBrincadeira, participanteEhOrganizador, removerBrincadeira } from "@/lib/eventos";
 import { erro, json } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export async function DELETE(
     return erro("Brincadeira não encontrada.", 404);
   }
 
-  const organizador = acesso.evento.organizador_telefone === acesso.participante.telefone;
+  const organizador = participanteEhOrganizador(acesso.participante);
   const dono = brincadeira.criado_por === acesso.participante.id;
   if (!organizador && !dono) {
     return erro("Só quem colocou o link ou quem organiza pode tirar essa brincadeira.", 403);

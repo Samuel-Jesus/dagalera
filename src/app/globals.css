@@ -905,7 +905,8 @@ button.link-evento {
 
 .selo-pago,
 .selo-falta,
-.selo-isento {
+.selo-isento,
+.selo-organiza {
   display: inline-flex;
   align-items: center;
   min-height: 2rem;
@@ -927,6 +928,10 @@ button.link-evento {
 
 .selo-isento {
   background: var(--ceu);
+}
+
+.selo-organiza {
+  background: var(--lilas);
 }
 
 .pessoas-cabeca {

@@ -13,10 +13,15 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
   const corpo = await lerJson(request);
   const telefoneBruto = textoDoCampo(corpo, "telefone").trim();
   const nome = normalizarNome(textoDoCampo(corpo, "nome"));
-  const isento = typeof corpo === "object" && corpo !== null && (corpo as { isento?: unknown }).isento === true;
+  const bruto = typeof corpo === "object" && corpo !== null ? (corpo as { isento?: unknown; organizador?: unknown }) : {};
+  const isento = bruto.isento === true;
+  const organizador = bruto.organizador === true;
 
   if (!nome) {
     return erro("Informe um nome com até 80 caracteres.", 400);
+  }
+  if (organizador && telefoneBruto === "") {
+    return erro("Para organizar o evento, a pessoa precisa de telefone.", 400);
   }
 
   let telefone: string | null = null;
@@ -34,7 +39,7 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
     }
   }
 
-  await adicionarParticipantePendente(id, telefone, nome, isento);
+  await adicionarParticipantePendente(id, telefone, nome, isento, organizador);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

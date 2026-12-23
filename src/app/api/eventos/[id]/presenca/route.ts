@@ -1,4 +1,10 @@
-import { buscarEvento, eventoPublico, removerParticipante } from "@/lib/eventos";
+import {
+  buscarEvento,
+  contarOrganizadores,
+  eventoPublico,
+  participanteEhOrganizador,
+  removerParticipante,
+} from "@/lib/eventos";
 import { contextoDoParticipante } from "@/lib/acesso";
 import { erro, json } from "@/lib/http";
 import { buscarOuRecuperarPessoa } from "@/lib/pessoas";
@@ -9,6 +15,10 @@ export async function DELETE(_request: Request, contexto: { params: Promise<{ id
   const { id } = await contexto.params;
   const acesso = await contextoDoParticipante(id);
   if ("resposta" in acesso) return acesso.resposta;
+
+  if (participanteEhOrganizador(acesso.participante) && (await contarOrganizadores(id)) <= 1) {
+    return erro("Antes de sair, coloque outra pessoa para organizar o evento.", 400);
+  }
 
   await removerParticipante(acesso.participante.id);
   const evento = await buscarEvento(id);

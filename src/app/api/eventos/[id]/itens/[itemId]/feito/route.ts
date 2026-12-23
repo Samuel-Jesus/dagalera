@@ -1,5 +1,5 @@
 import { contextoDoEvento, respostaDoEvento } from "@/lib/acesso";
-import { buscarItem, marcarItem, participanteEhResponsavelItem } from "@/lib/eventos";
+import { buscarItem, marcarItem, participanteEhOrganizador, participanteEhResponsavelItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
@@ -21,7 +21,7 @@ export async function POST(
     return erro("Escolha comprar ou organizar.", 400);
   }
 
-  const organizador = acesso.evento.organizador_telefone === acesso.participante.telefone;
+  const organizador = participanteEhOrganizador(acesso.participante);
   const responsavel = await participanteEhResponsavelItem(itemId, acesso.participante.id, papel);
   if (!organizador && !responsavel) {
     return erro("Só quem está nessa responsabilidade pode marcar como feito.", 403);

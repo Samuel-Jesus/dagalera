@@ -16,6 +16,8 @@ export type PresencaPublica = PessoaPublica & {
   pago: boolean;
   isento: boolean;
   nomeConfirmado: boolean;
+  organizador: boolean;
+  temTelefone: boolean;
 };
 
 export type ItemPublico = {

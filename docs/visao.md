@@ -18,13 +18,13 @@ Um app web para vários eventos. Cada evento tem:
 - chave Pix do evento para copiar na hora de pagar;
 - resumo para colar no grupo.
 
-Quem cria o evento vira o organizador, pelo mesmo telefone da entrada. O organizador cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item pode ter gente para **comprar** e gente para **organizar/separar**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
+Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item pode ter gente para **comprar** e gente para **organizar/separar**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
 
 A entrada continua simples: o telefone, sem senha e sem SMS. Quem ainda não tem conta se cadastra com telefone e nome. Criar evento vem depois de entrar.
 
 ## Público
 
-- **Organizador:** cria o evento com o próprio telefone, adiciona pessoa pelo nome, com telefone se houver, cadastra itens e tarefas, coloca responsáveis, define o valor por pessoa, marca quem já pagou ou está isento e acompanha o que ainda está sem ninguém.
+- **Organizador:** cria o evento com o próprio telefone, adiciona pessoa pelo nome, com telefone se houver, coloca outra pessoa para organizar, cadastra itens e tarefas, coloca responsáveis, define o valor por pessoa, marca quem já pagou ou está isento e acompanha o que ainda está sem ninguém. Um evento pode ter mais de uma pessoa organizando.
 - **Convidado:** confirma presença, vê o evento, pega para si uma compra, a organização de um item ou uma tarefa, e pode colocar e votar em brincadeiras.
 
 ## Objetivo de uso
@@ -60,6 +60,7 @@ Inclui:
 - Sair da lista quando a pessoa não vai mais.
 - Copiar um resumo do evento para o grupo.
 - Quem cria o evento vira organizador, com o mesmo telefone da entrada.
+- Organizador colocar outra pessoa com telefone para organizar o mesmo evento.
 - Organizador criar, editar e remover itens de compra e tarefas.
 - Item de compra com nome obrigatório e quantidade opcional.
 - Item de compra com responsáveis por comprar e responsáveis por organizar/separar.

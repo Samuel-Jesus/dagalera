@@ -1,5 +1,5 @@
 import { contextoDoEvento, respostaDoEvento } from "@/lib/acesso";
-import { buscarTarefa, marcarTarefa, participanteEhResponsavelTarefa } from "@/lib/eventos";
+import { buscarTarefa, marcarTarefa, participanteEhOrganizador, participanteEhResponsavelTarefa } from "@/lib/eventos";
 import { erro, json, lerJson } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ export async function POST(
     return erro("Tarefa não encontrada.", 404);
   }
 
-  const organizador = acesso.evento.organizador_telefone === acesso.participante.telefone;
+  const organizador = participanteEhOrganizador(acesso.participante);
   const responsavel = await participanteEhResponsavelTarefa(tarefaId, acesso.participante.id);
   if (!organizador && !responsavel) {
     return erro("Só quem está nessa tarefa pode marcar como feita.", 403);

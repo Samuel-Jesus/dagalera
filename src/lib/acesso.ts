@@ -3,6 +3,7 @@ import {
   buscarEvento,
   buscarParticipante,
   montarEventoAberto,
+  participanteEhOrganizador,
 } from "@/lib/eventos";
 import { telefoneDaSessao } from "@/lib/sessao";
 import type { EventoAberto } from "@/lib/tipos";
@@ -38,7 +39,7 @@ export async function contextoDoEvento(eventoId: string) {
 export async function contextoDoOrganizador(eventoId: string) {
   const contexto = await contextoDoEvento(eventoId);
   if ("resposta" in contexto) return contexto;
-  if (contexto.evento.organizador_telefone !== contexto.participante.telefone) {
+  if (!participanteEhOrganizador(contexto.participante)) {
     return { resposta: erro("Só quem organiza o evento pode fazer isso.", 403) };
   }
   return contexto;

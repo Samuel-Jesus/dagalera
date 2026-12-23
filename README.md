@@ -2,11 +2,11 @@
 
 App web para organizar um evento num lugar só: quem vai, quanto comprar para o churrasco, o que falta comprar, quais tarefas estão abertas, quem já pagou e quais brincadeiras o grupo quer lembrar de fazer.
 
-Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com telefone e nome. Depois de entrar, dá para ver os eventos e criar um novo. Quem cria o evento vira o organizador. O link do evento é o que se compartilha com o grupo.
+Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com telefone e nome. Depois de entrar, dá para ver os eventos e criar um novo. Quem cria o evento vira o organizador e pode colocar outras pessoas para organizar também. O link do evento é o que se compartilha com o grupo.
 
 ## O que o app faz
 
-**Presença.** Quem abre o link confirma presença e vê os nomes de quem vai. A pessoa pode corrigir o próprio nome, informar se é criança, se não come carne e quantos acompanhantes vêm, e sair da lista se não for mais. O organizador pode adicionar alguém pelo nome, com telefone se houver, marcar quem está isento e tirar alguém da lista. Quem foi adicionada com telefone confirma o nick ao entrar. As listas mostram nomes; o telefone de outra pessoa fica oculto.
+**Presença.** Quem abre o link confirma presença e vê os nomes de quem vai. A pessoa pode corrigir o próprio nome, informar se é criança, se não come carne e quantos acompanhantes vêm, e sair da lista se não for mais. Quem organiza pode adicionar alguém pelo nome, com telefone se houver, colocar outra pessoa para organizar, marcar quem está isento e tirar alguém da lista. Quem foi adicionada com telefone confirma o nick ao entrar. As listas mostram nomes; o telefone de outra pessoa fica oculto.
 
 **Churrasco.** A conta usa a lista de presença: adulto, criança, quem não come carne e acompanhante. Cada item mostra quantidade para comprar. As bebidas também mostram preço aproximado e total. O bloco mostra o total das bebidas, o total geral e o valor por pessoa. O organizador pode calcular para outro número de pessoas, ajustar a porcentagem de cerveja e os preços da região, e colocar os itens calculados na lista de compras.
 
@@ -22,7 +22,7 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 Abra `/` para entrar com o telefone. Depois de entrar, a home mostra seus eventos e o botão **Criar evento**. O link `/e/[id]` é o que o grupo abre para confirmar presença e ver o evento.
 
-O organizador monta o evento, compartilha o link, acompanha o que ainda falta cobrir e marca pagamentos. O convidado confirma presença, vê o evento e, se quiser, assume uma compra, uma organização ou uma tarefa.
+Quem organiza monta o evento, pode chamar outra pessoa para organizar junto, compartilha o link, acompanha o que ainda falta cobrir e marca pagamentos. O convidado confirma presença, vê o evento e, se quiser, assume uma compra, uma organização ou uma tarefa.
 
 ## Visual
 

@@ -52,6 +52,7 @@ Entrar com telefone
     │
     ├─ criar evento
     ├─ vira organizador daquele evento
+    ├─ colocar outra pessoa para organizar, se precisar
     ├─ informar data, horário e local
     ├─ compartilhar o link
     ├─ copiar o resumo para o grupo
@@ -99,7 +100,7 @@ Se o organizador já colocou aquele telefone, a pessoa entra e confirma o nick a
 
 A página do evento tem cinco blocos, nesta ordem no celular:
 
-1. **Pessoas** — quem vai, o valor por pessoa e quem já pagou. Cada pessoa aparece com avatar e nome. O organizador pode adicionar pessoa com nome. O telefone é opcional. Quem foi adicionada com telefone confirma o nick ao entrar. Sem telefone, o nome entra direto e a pessoa conta no churrasco. Com valor definido, o caixa mostra o total, o que já entrou e o que falta. A chave Pix aparece para copiar. O formulário de valor e o de Pix ficam recolhidos depois de definidos. Cada nome mostra pago, falta pagar ou isento. Quem está isento não entra no caixa. Quem ainda não confirmou o nick aparece com “falta confirmar”. O organizador marca o pagamento na linha. O ícone de mais abre um dropdown com marcar isento e tirar da lista. O dropdown fecha ao tocar fora ou apertar Escape.
+1. **Pessoas** — quem vai, o valor por pessoa e quem já pagou. Cada pessoa aparece com avatar e nome. Quem organiza pode adicionar pessoa com nome. O telefone é opcional. Com telefone, dá para marcar Também organiza o evento. Quem foi adicionada com telefone confirma o nick ao entrar. Sem telefone, o nome entra direto e a pessoa conta no churrasco. Com valor definido, o caixa mostra o total, o que já entrou e o que falta. A chave Pix aparece para copiar. O formulário de valor e o de Pix ficam recolhidos depois de definidos. Cada nome mostra pago, falta pagar ou isento. Quem organiza aparece com o selo Organiza. Quem está isento não entra no caixa. Quem ainda não confirmou o nick aparece com “falta confirmar”. Quem organiza marca o pagamento na linha. O ícone de mais abre um dropdown com marcar isento, tornar organizador, tirar da organização e tirar da lista. O dropdown fecha ao tocar fora ou apertar Escape.
 2. **Churrasco** — quanto comprar, preço aproximado e total.
 3. **Compras** — o que precisa ser comprado e organizado.
 4. **Tarefas** — o que precisa ser feito.
@@ -185,6 +186,8 @@ No mesmo evento, o organizador vê ações extras:
 - Remover qualquer brincadeira
 - Colocar alguém como responsável
 - Adicionar pessoa com nome e, se houver, telefone
+- Colocar outra pessoa para organizar o evento
+- Tirar alguém da organização, se ainda restar outra pessoa
 - Marcar pessoa como isenta
 - Tirar alguém da lista
 - Definir o valor por pessoa
@@ -254,6 +257,10 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Tirar outra pessoa | Tirar da lista |
 | Valor por pessoa | Salvar valor |
 | Organizador adiciona pessoa | Adicionar pessoa |
+| Pessoa também organiza | Também organiza o evento |
+| Tornar organizador | Tornar organizador |
+| Tirar da organização | Tirar da organização |
+| Selo de quem organiza | Organiza |
 | Pessoa confirma o nome da lista | Confirmar nick |
 | Marcar pagamento | Marcar pago |
 | Pagamento feito | Pago |

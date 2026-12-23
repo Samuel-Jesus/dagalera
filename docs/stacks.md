@@ -41,8 +41,8 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos/[id]` | `GET` `PATCH` | Devolve o evento; listas só para quem confirmou. O organizador atualiza nome, data, horário, local e as regras do evento |
 | `/api/eventos/[id]/presenca` | `DELETE` | Tira a pessoa da lista e das responsabilidades |
 | `/api/eventos/[id]/pagamento` | `PATCH` | Organizador define o valor por pessoa e a chave Pix |
-| `/api/eventos/[id]/participantes` | `POST` | Organizador adiciona pessoa pelo nome; telefone e isento são opcionais |
-| `/api/eventos/[id]/participantes/[participanteId]` | `PATCH` `DELETE` | Organizador marca pagamento ou tira outra pessoa da lista |
+| `/api/eventos/[id]/participantes` | `POST` | Organizador adiciona pessoa pelo nome; telefone, isento e organizar o evento são opcionais |
+| `/api/eventos/[id]/participantes/[participanteId]` | `PATCH` `DELETE` | Organizador marca pagamento, isento ou quem organiza, ou tira outra pessoa da lista |
 | `/api/eventos/[id]/entrar` | `POST` | Confirma presença. Com sessão, usa a conta. Sem sessão, entra com telefone ou cadastra com telefone e nome |
 | `/api/eventos/[id]/nome` | `PATCH` | Atualiza o nome da pessoa autenticada |
 | `/api/eventos/[id]/perfil` | `PATCH` | Atualiza criança, carne e acompanhantes da pessoa |
@@ -69,10 +69,10 @@ Regras de apoio:
 - `src/lib/eventos.ts` consulta e grava eventos, itens, tarefas e brincadeiras.
 - `src/lib/brincadeiras.ts` valida o link e reconhece YouTube, Instagram ou outro.
 - `src/lib/churrasco.ts` calcula quantidades, preços aproximados e totais.
-- `src/lib/acesso.ts` exige presença confirmada ou papel de organizador.
+- `src/lib/acesso.ts` exige presença confirmada ou papel de quem organiza.
 - `src/lib/db.ts` escolhe Postgres ou PGlite.
 
-A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem só `id` e nome.
+A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem nome, sem telefone.
 
 ## Banco de dados
 
@@ -120,6 +120,7 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem s�
 | `pago` | Se o organizador marcou que a pessoa já pagou |
 | `isento` | Se a pessoa não entra no caixa |
 | `nome_confirmado` | Falso enquanto a pessoa adicionada ainda não confirmou o nick |
+| `organizador` | Se a pessoa organiza aquele evento |
 | `criado_em` | Ordem de confirmação |
 
 **`itens`**
@@ -183,7 +184,7 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 | `tarefa_id` | Tarefa |
 | `participante_id` | Pessoa confirmada |
 
-A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento.
+A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento.
 
 Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env` e `.env.local`, aplica o que ainda não rodou quando existe `DATABASE_URL` e usa `DATABASE_URL_UNPOOLED` na conexão direta. Sem `DATABASE_URL`, o PGlite aplica as migrações ao abrir o banco.
 

@@ -1,26 +1,32 @@
 # Organiza Eventos
 
-App para organizar eventos com data, local, presença, cálculo de churrasco, itens de compra, tarefas e brincadeiras.
+App web para organizar um evento num lugar só: quem vai, quanto comprar para o churrasco, o que falta comprar, quais tarefas estão abertas, quem já pagou e quais brincadeiras o grupo quer lembrar de fazer.
 
-Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com telefone e nome. Não há senha nem código por SMS. O telefone brasileiro identifica a pessoa. Depois de entrar, dá para ver os eventos e criar um novo. Quem cria o evento vira o organizador.
+Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com telefone e nome. Depois de entrar, dá para ver os eventos e criar um novo. Quem cria o evento vira o organizador. O link do evento é o que se compartilha com o grupo.
 
-Quem confirmou vê os nomes, quanto comprar para o churrasco, o que falta comprar, o que falta organizar, as tarefas abertas e as brincadeiras. O topo mostra o que ainda está sem responsável. A conta do churrasco usa a lista de presença e mostra quantidade, preço aproximado das bebidas e o total. O organizador pode ajustar pessoas e preços, corrigir o nome do evento, tirar alguém da lista, definir o valor por pessoa e marcar quem já pagou. A pessoa pode se colocar como responsável. O organizador também pode colocar outra pessoa. Um item ou uma tarefa pode ter várias pessoas. Quantidade do item é opcional. Quem confirmou pode colar um link de brincadeira do YouTube, Instagram ou outro lugar e votar nas que o grupo quer lembrar de fazer. O resumo do grupo inclui as brincadeiras mais votadas.
+## O que o app faz
 
-Só o organizador cria itens e tarefas. Telefones de outras pessoas não aparecem nas listas.
+**Presença.** Quem abre o link confirma presença e vê os nomes de quem vai. A pessoa pode corrigir o próprio nome, informar se é criança, se não come carne e quantos acompanhantes vêm, e sair da lista se não for mais. O organizador pode adicionar alguém pelo nome, com telefone se houver, marcar quem está isento e tirar alguém da lista. Quem foi adicionada com telefone confirma o nick ao entrar. As listas mostram nomes; o telefone de outra pessoa fica oculto.
 
-O visual do app é claymorphism no estilo 1st-Pouf, com ícones Font Awesome. O uso precisa continuar simples: poucos campos, textos curtos e fluxo rápido no celular.
+**Churrasco.** A conta usa a lista de presença: adulto, criança, quem não come carne e acompanhante. Cada item mostra quantidade para comprar. As bebidas também mostram preço aproximado e total. O bloco mostra o total das bebidas, o total geral e o valor por pessoa. O organizador pode calcular para outro número de pessoas, ajustar a porcentagem de cerveja e os preços da região, e colocar os itens calculados na lista de compras.
 
-Abra `/` para entrar com o telefone. O link `/e/[id]` é o que se compartilha com o grupo.
+**Compras e tarefas.** O organizador cadastra, edita e remove itens e tarefas. Quantidade do item é opcional. Quem confirmou pode se colocar para comprar, organizar/separar ou fazer, com um toque. O organizador também pode colocar ou tirar outra pessoa. Um item ou uma tarefa pode ter várias pessoas. O topo do evento mostra o que ainda está sem responsável.
 
-## Documentação
+**Pagamento.** O organizador define o valor por pessoa, cadastra a chave Pix e marca quem já pagou. Quem confirmou vê o valor, o caixa (total, o que já entrou e o que falta) e pode copiar a chave. Quem está isento fica de fora dessa conta.
 
-Tudo está em Markdown na pasta [`docs/`](./docs/README.md):
+**Brincadeiras.** Quem confirmou cola um link do YouTube, Instagram ou outro lugar e vota nas que o grupo quer lembrar de fazer. A mais votada aparece para lembrar de fazer. Quem colocou o link, ou o organizador, pode removê-la.
 
-- [Visão do produto](./docs/visao.md)
-- [Requisitos](./docs/requisitos.md)
-- [Stacks](./docs/stacks.md)
-- [Design](./docs/design.md)
-- [UX](./docs/ux.md)
+**Regras e resumo.** O organizador escreve as regras do evento num editor rico; quem confirmou lê o aviso no topo. Quem confirmou também pode copiar um resumo para colar no grupo, com pessoas, compras, totais, valor por pessoa e as brincadeiras mais votadas, sem telefone.
+
+## Como usar
+
+Abra `/` para entrar com o telefone. Depois de entrar, a home mostra seus eventos e o botão **Criar evento**. O link `/e/[id]` é o que o grupo abre para confirmar presença e ver o evento.
+
+O organizador monta o evento, compartilha o link, acompanha o que ainda falta cobrir e marca pagamentos. O convidado confirma presença, vê o evento e, se quiser, assume uma compra, uma organização ou uma tarefa.
+
+## Visual
+
+O estilo é claymorphism no estilo 1st-Pouf, com ícones Font Awesome. O uso continua simples: poucos campos, textos curtos e fluxo rápido no celular.
 
 ## Desenvolvimento
 
@@ -29,8 +35,9 @@ npm install
 npm run dev
 ```
 
-O servidor local usa PGlite em `.pglite/`. Em produção, declare o Postgres com `cursor-app.json` e use `DATABASE_URL`.
+O servidor local sobe em `http://127.0.0.1:3000` e usa PGlite em `.pglite/`. Em produção, declare o Postgres com `cursor-app.json` e use `DATABASE_URL`.
 
 ```bash
 npm run build
+npm start
 ```

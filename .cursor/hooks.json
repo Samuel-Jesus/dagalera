@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeMCPExecution": [
+      {
+        "command": "node .cursor/hooks/deny-foreign-mcp.js",
+        "failClosed": true
+      }
+    ]
+  }
+}

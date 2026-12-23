@@ -1,0 +1,20 @@
+---
+description: Escopo de ferramentas, docs e MCPs deste app de eventos
+alwaysApply: true
+---
+
+# Escopo deste projeto
+
+Este repositório é o Organiza Eventos. A fonte do produto está em `docs/`.
+
+## Use
+
+- Código em `src/`
+- Documentação em `docs/`
+- Navegador somente quando o usuário pedir
+
+## Deixe nos outros repositórios
+
+- MCP MapTools
+- Plugin e MCP Postman
+- MCPs de Pocket, MapTools ou de outro produto

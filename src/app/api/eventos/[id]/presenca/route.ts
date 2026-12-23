@@ -1,0 +1,25 @@
+import { buscarEvento, eventoPublico, removerParticipante } from "@/lib/eventos";
+import { contextoDoParticipante } from "@/lib/acesso";
+import { erro, json } from "@/lib/http";
+import { buscarOuRecuperarPessoa } from "@/lib/pessoas";
+
+export const dynamic = "force-dynamic";
+
+export async function DELETE(_request: Request, contexto: { params: Promise<{ id: string }> }) {
+  const { id } = await contexto.params;
+  const acesso = await contextoDoParticipante(id);
+  if ("resposta" in acesso) return acesso.resposta;
+
+  await removerParticipante(acesso.participante.id);
+  const evento = await buscarEvento(id);
+  if (!evento) return erro("Evento não encontrado.", 404);
+
+  const pessoa = acesso.participante.telefone
+    ? await buscarOuRecuperarPessoa(acesso.participante.telefone)
+    : null;
+  return json({
+    autenticado: false,
+    evento: eventoPublico(evento),
+    nome: pessoa?.nome ?? acesso.participante.nome,
+  });
+}

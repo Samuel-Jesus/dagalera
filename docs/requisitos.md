@@ -1,0 +1,673 @@
+# Requisitos
+
+Prioridade:
+
+- **P0:** obrigatório para o uso básico.
+- **P1:** importante para o uso ficar simples e agradável.
+- **P2:** melhoria posterior.
+
+Status:
+
+- **Feito:** já existe no app.
+- **Parcial:** existe, mas ainda não atende o critério de UX ou o novo escopo.
+- **Planejado:** ainda não implementado.
+
+## Papéis
+
+- **Organizador:** cria o evento, os itens de compra e as tarefas.
+- **Convidado confirmado:** entra com o telefone, vê o evento e pode assumir responsabilidades.
+- **Visitante:** abre o app ou o link e só vê a entrada. Listas internas pedem presença confirmada.
+
+## Requisitos funcionais
+
+### RF-01 — Entrar com telefone
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A entrada pede só o telefone. Se o número já tem conta, a pessoa entra. Se ainda não tem, usa Cadastrar, com telefone e nome. A home mostra essa entrada. Criar evento só aparece depois.
+
+**Aceite:**
+
+- Sem sessão, `/` mostra Entrar, sem pedir para criar evento.
+- Na entrada, só o telefone é obrigatório.
+- Cadastrar pede telefone e nome.
+- Número sem conta não entra e pede o cadastro.
+- Depois de entrar ou cadastrar, a pessoa vê seus eventos.
+- No link do evento, quem já entrou confirma presença sem repetir o telefone.
+- O telefone não aparece para os outros.
+
+### RF-02 — Aceitar telefone brasileiro em formatos comuns
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O sistema aceita número com máscara, espaços, `+55` ou `55`, e normaliza para DDD + número.
+
+**Aceite:**
+
+- `(11) 98765-4321`, `11987654321` e `5511987654321` identificam a mesma pessoa.
+- Número incompleto ou inválido mostra erro claro e não entra.
+
+### RF-03 — Manter sessão no aparelho
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Depois de entrar, o mesmo aparelho reabre o evento sem pedir telefone de novo, enquanto a sessão for válida. Com vários eventos, a sessão precisa reconhecer em qual evento a pessoa está.
+
+**Aceite:**
+
+- Ao voltar à home ou ao link do evento, a pessoa autenticada entra direto.
+- A sessão usa cookie `httpOnly`.
+
+### RF-04 — Mostrar quem confirmou presença
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem entrou vê os nomes de quem vai ao evento, na ordem de confirmação.
+
+**Aceite:**
+
+- Só nomes aparecem.
+- Lista vazia tem mensagem própria.
+- A pessoa autenticada reconhece o próprio nome na lista.
+
+### RF-05 — Corrigir o próprio nome
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A pessoa autenticada pode corrigir o nome exibido, sem alterar o telefone.
+
+**Aceite:**
+
+- O nome corrigido aparece na lista.
+- Há confirmação de sucesso.
+- Cancelar volta ao estado anterior.
+
+### RF-06 — Entrar com outro telefone
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A pessoa pode encerrar a sessão atual e informar outro telefone, na home e no evento.
+
+**Aceite:**
+
+- A sessão é encerrada.
+- A tela volta ao formulário de entrada.
+- O texto da ação deixa claro que ela vai trocar de pessoa.
+
+### RF-07 — Confirmar que a presença foi registrada
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Depois de entrar, a tela deixa óbvio que a presença foi confirmada.
+
+**Aceite:**
+
+- Há uma mensagem curta de sucesso.
+- O próprio nome aparece em destaque na lista.
+
+### RF-08 — Reconhecer quem já estava na lista
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Se o telefone já existe naquele evento, a pessoa entra de novo sem alterar o nome. A mensagem diz “Você já está na lista.” Criança, carne e acompanhantes continuam como estavam.
+
+### RF-09 — Atualizar as listas ao reabrir ou voltar ao app
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Presenças, itens, tarefas e brincadeiras são buscados ao abrir e quando a pessoa volta para a aba.
+
+### RF-10 — Contar presenças, pendências e responsáveis
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Cada bloco mostra um total útil: quantas pessoas vão, quantos itens ainda faltam, quantas tarefas estão abertas.
+
+### RF-11 — Criar e abrir vários eventos
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador cria um evento com nome. Data, horário e local são opcionais. Cada evento tem link próprio, presença própria, itens próprios, tarefas próprias e brincadeiras próprias.
+
+**Aceite:**
+
+- Um evento não mistura lista com outro.
+- O link abre direto aquele evento.
+- O organizador consegue voltar aos eventos que criou.
+
+### RF-12 — Identificar o organizador do evento
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem cria o evento vira o organizador. A identificação usa o mesmo telefone da entrada, sem senha extra.
+
+**Aceite:**
+
+- Depois de entrar, criar evento não pede telefone de novo.
+- Esse telefone fica gravado como organizador daquele evento.
+- Na volta, o mesmo telefone reabre o evento como organizador.
+- Convidado não vê ação de criar item ou tarefa.
+- Tentativa de criar sem ser organizador é recusada.
+- O organizador também pode confirmar presença e assumir itens.
+
+### RF-13 — Cadastrar itens de compra
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador adiciona itens que precisam ser comprados para o evento. Cada item tem nome obrigatório. Quantidade e observação são opcionais.
+
+**Aceite:**
+
+- Item novo aparece na lista de compras.
+- Item sem quantidade continua válido.
+- Item sem responsável fica marcado como pendente.
+- Só o organizador cria, edita ou remove item.
+
+### RF-14 — Cadastrar tarefas
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador adiciona tarefas a fazer no evento, como buscar gelo, montar a mesa ou levar caixa de som.
+
+**Aceite:**
+
+- Tarefa nova aparece na lista de tarefas.
+- Tarefa sem responsável fica marcada como pendente.
+- Só o organizador cria, edita ou remove tarefa.
+
+### RF-15 — Assumir compra de um item
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A pessoa confirmada pode se colocar como responsável por comprar um item.
+
+**Aceite:**
+
+- Um toque em “Eu compro” inclui o próprio nome.
+- O nome aparece na lista de quem compra aquele item.
+- A pessoa pode sair dessa responsabilidade depois.
+
+### RF-16 — Assumir organização de um item
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A pessoa confirmada pode se colocar como responsável por organizar ou separar um item, mesmo que outra pessoa vá comprar.
+
+**Aceite:**
+
+- Um toque em “Eu organizo” inclui o próprio nome.
+- Comprar e organizar são papéis separados.
+- A mesma pessoa pode comprar e também organizar, se quiser.
+
+### RF-17 — Assumir uma tarefa
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A pessoa confirmada pode se colocar como responsável por uma tarefa.
+
+**Aceite:**
+
+- Um toque em “Eu faço” inclui o próprio nome.
+- A pessoa pode sair da tarefa depois.
+
+### RF-18 — Vários responsáveis no mesmo item ou tarefa
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Um item pode ter várias pessoas comprando, várias organizando, ou as duas coisas. Uma tarefa pode ter várias pessoas.
+
+**Aceite:**
+
+- A lista mostra todos os nomes responsáveis.
+- Entrar como responsável não remove quem já estava.
+- Item ou tarefa continua visível mesmo depois de alguém assumir.
+
+### RF-19 — Ver o que ainda está sem responsável
+
+**Prioridade:** P1  
+**Status:** Feito
+
+O evento destaca itens sem comprador, itens sem quem organize e tarefas sem ninguém.
+
+**Aceite:**
+
+- Pendência aparece com texto claro, não só com cor.
+- Quem abre o evento entende o que ainda falta cobrir.
+
+### RF-20 — Marcar item ou tarefa como feito
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Responsável ou organizador pode marcar compra, organização ou tarefa como concluída.
+
+**Aceite:**
+
+- O estado feito fica visível para o grupo.
+- Dá para reabrir se foi marcado por engano.
+
+### RF-21 — Organizador coloca outra pessoa como responsável
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Além do “pegar para si”, o organizador pode colocar outra pessoa confirmada como responsável por comprar, organizar ou fazer.
+
+**Aceite:**
+
+- O organizador escolhe a pessoa pelo nome na lista de presença.
+- Dá para atribuir compra, organização ou tarefa.
+- A atribuição não remove quem já era responsável.
+- O organizador também pode tirar alguém de uma responsabilidade.
+- Convidado não atribui outra pessoa; só assume ou larga a própria responsabilidade.
+- Telefone da pessoa escolhida não aparece na tela.
+
+### RF-22 — Calcular compras do churrasco pela lista
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O evento calcula quanto comprar de carne, acompanhamento, bebida, carvão, gelo e sal a partir da lista de presença. Adulto e criança entram com quantidades diferentes. Quem não come carne fica de fora da carne. Acompanhante também entra na conta.
+
+**Aceite:**
+
+- A conta usa a lista de presença, com adulto, criança, quem não come carne e acompanhante.
+- Cada item mostra quantidade para comprar.
+- As bebidas mostram quantidade, preço aproximado e total da linha.
+- O bloco mostra o total das bebidas, o total geral e o valor por pessoa.
+- Sem presença, o cálculo pede confirmação em vez de inventar quantidade.
+- Se a lista de compras foi montada e o cálculo mudou, o evento avisa que as quantidades estão desatualizadas.
+
+### RF-23 — Organizador ajusta pessoas e preços do churrasco
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador pode calcular para outro número de pessoas, informar quantos bebem cerveja e corrigir os preços aproximados da região.
+
+**Aceite:**
+
+- Convidado vê o cálculo e não altera pessoas nem preços.
+- Só o organizador grava o ajuste.
+- Os preços continuam aproximados e podem ser editados.
+- O organizador pode colocar os itens calculados na lista de compras, com a quantidade.
+
+### RF-24 — Mostrar data, horário e local
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O evento pode ter data, horário e local. Quem abre o link vê esses dados antes de confirmar presença.
+
+**Aceite:**
+
+- Data, horário e local são opcionais.
+- O link mostra o que foi preenchido.
+- Só o organizador altera esses dados depois.
+
+### RF-25 — Sair da lista de presença
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem confirmou pode sair da lista se não for mais. A pessoa deixa de contar no churrasco e larga o que tinha assumido.
+
+**Aceite:**
+
+- A ação pede confirmação antes de sair.
+- O nome some da lista.
+- Compras e tarefas dessa pessoa ficam livres de novo.
+- A pessoa pode voltar depois com o mesmo telefone.
+
+### RF-26 — Copiar resumo para o grupo
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Quem confirmou presença pode copiar um texto curto com pessoas, compras, total aproximado, valor por pessoa e as brincadeiras mais votadas.
+
+**Aceite:**
+
+- O texto aparece na tela e cabe numa mensagem de grupo.
+- Inclui data, horário e local quando existirem.
+- Inclui as brincadeiras com origem, votos e link, começando pelas mais votadas.
+- Inclui o link do evento.
+- Não mostra telefone.
+
+### RF-27 — Cadastrar brincadeira com link
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem confirmou presença pode guardar uma brincadeira com nome e link. O app reconhece se o link veio do YouTube, do Instagram ou de outro lugar e mostra o ícone da origem.
+
+**Aceite:**
+
+- Nome e link são obrigatórios.
+- Link sem `https` ainda funciona se o endereço for válido.
+- YouTube e Instagram aparecem com o ícone e o nome da origem.
+- Outro site aparece como outro link, com ícone próprio.
+- O mesmo link não entra duas vezes no mesmo evento.
+- Quem não confirmou presença não cadastra.
+
+### RF-28 — Votar nas brincadeiras
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem confirmou pode votar nas brincadeiras que o grupo quer lembrar de fazer. As mais votadas sobem na lista.
+
+**Aceite:**
+
+- Um toque em “Quero essa” registra o voto.
+- A mesma pessoa vota uma vez em cada brincadeira e pode tirar o voto.
+- A lista mostra a quantidade de votos e os nomes de quem votou.
+- A brincadeira com mais votos fica marcada para lembrar de fazer.
+- Telefone de quem votou não aparece.
+
+### RF-29 — Remover brincadeira
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Quem colocou o link pode tirá-lo. O organizador também pode tirar qualquer brincadeira do evento.
+
+**Aceite:**
+
+- Convidado remove só o link que colocou.
+- Organizador remove qualquer link do evento.
+- A brincadeira some da lista junto com os votos.
+
+### RF-30 — Corrigir o nome do evento
+
+**Prioridade:** P1  
+**Status:** Feito
+
+O organizador pode corrigir o nome do evento depois de criado.
+
+**Aceite:**
+
+- Só o organizador altera o nome.
+- O nome novo aparece no topo e no resumo do grupo.
+- Alterar o nome não apaga data, horário ou local.
+
+### RF-38 — Publicar regras do evento
+
+**Prioridade:** P1  
+**Status:** Feito
+
+O organizador escreve, num editor rico, as regras e como será o evento. Quem confirmou abre esse aviso pelo ícone ao lado do nome do evento.
+
+**Aceite:**
+
+- Só o organizador grava ou apaga as regras.
+- Quem confirmou lê o texto formatado.
+- Sem regras, o convidado não vê o ícone.
+- O organizador vê o ícone mesmo sem texto, para escrever.
+- O editor permite título, negrito, itálico, listas e links `http` ou `https`.
+
+### RF-31 — Tirar alguém da lista
+
+**Prioridade:** P1  
+**Status:** Feito
+
+O organizador pode tirar da lista uma pessoa que não vai mais. A pessoa deixa de contar no churrasco e larga o que tinha assumido.
+
+**Aceite:**
+
+- A ação pede confirmação antes de tirar.
+- Só o organizador vê essa ação.
+- O organizador não tira a si mesmo por esse caminho; para isso usa “Não vou mais”.
+- O nome some da lista.
+- Compras e tarefas dessa pessoa ficam livres de novo.
+- A pessoa pode voltar depois com o mesmo telefone.
+
+### RF-32 — Mostrar no topo o que ainda falta
+
+**Prioridade:** P1  
+**Status:** Feito
+
+No topo do evento, antes das listas longas, a pessoa vê o que ainda está sem responsável.
+
+**Aceite:**
+
+- Lista compras sem comprador, itens sem quem organize e tarefas abertas sem ninguém.
+- Se o valor por pessoa estiver definido, lista também quem ainda não pagou. Quem está isento não entra nessa pendência.
+- Cada pendência leva à lista de compras, de tarefas ou de pessoas.
+- Se tudo estiver coberto, o bloco diz que compras e tarefas estão cobertas. Com valor definido, inclui os pagamentos.
+
+### RF-33 — Definir o valor por pessoa
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O evento pode ter um custo por pessoa confirmada. Só o organizador define ou corrige esse valor.
+
+**Aceite:**
+
+- O organizador informa o valor por pessoa.
+- Quem confirmou vê o valor.
+- Sem valor, a tela pede para o organizador definir.
+- Convidado não altera o valor.
+
+### RF-34 — Marcar quem já pagou
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador marca quem já pagou. A lista mostra pago, falta pagar ou isento.
+
+**Aceite:**
+
+- Só o organizador marca ou desmarca o pagamento.
+- A pessoa vê o próprio estado em Minha participação.
+- Com o valor definido, cada nome da lista mostra se já pagou, se falta pagar ou se está isento.
+- Sem valor definido, ninguém é marcado como pago.
+- Quem está isento não entra no caixa e não aparece como falta pagar.
+- Só o organizador marca ou tira o isento.
+
+### RF-35 — Organizador adiciona pessoa pelo telefone
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador coloca uma pessoa no evento com nome. O telefone é opcional. Com telefone, a pessoa aparece na lista e fica pendente de confirmar o nick. Sem telefone, o nome entra direto e a pessoa conta no churrasco. O organizador também pode marcar a pessoa como isenta.
+
+**Aceite:**
+
+- Só o organizador adiciona pessoa.
+- O nome é obrigatório. O telefone é opcional.
+- O telefone de outra pessoa não aparece na lista.
+- Quem foi adicionado com telefone vê o evento ao entrar com o mesmo número.
+- Antes de ver o evento, a pessoa com telefone confirma ou corrige o nick.
+- Enquanto o nick não foi confirmado, a lista mostra “falta confirmar”.
+- Número já presente no evento não entra de novo.
+- Pessoa sem telefone entra na lista, conta no churrasco e pode receber responsabilidade.
+- Pessoa sem telefone não abre o evento sozinha.
+
+### RF-36 — Mostrar o caixa do evento
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Com o valor por pessoa definido, a tela de pessoas mostra o caixa: total, quanto já entrou e quanto falta.
+
+**Aceite:**
+
+- O total é o valor por pessoa vezes o número de pessoas que não estão isentas.
+- O valor recebido usa só quem está marcado como pago.
+- Sem valor definido, o caixa não aparece.
+
+### RF-37 — Cadastrar chave Pix do evento
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O organizador cadastra a chave Pix do evento. Quem confirmou vê a chave e pode copiar.
+
+**Aceite:**
+
+- Só o organizador cadastra, altera ou tira a chave.
+- A chave aparece na tela de pessoas.
+- Quem ainda não pagou também vê a chave em Minha participação.
+- Dá para copiar a chave.
+- Visitante sem presença não vê a chave.
+
+## Requisitos não funcionais
+
+### RNF-01 — Uso principal no celular
+
+**Prioridade:** P0  
+**Status:** Feito
+
+A interface funciona em tela estreita. Compras e tarefas também precisam caber no celular, com ações grandes.
+
+### RNF-02 — Sem senha e sem SMS
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O acesso do convidado não depende de senha, código ou e-mail. O telefone identifica a pessoa.
+
+### RNF-03 — Privacidade
+
+**Prioridade:** P0  
+**Status:** Feito
+
+As listas mostram nomes. Telefones de outras pessoas não vão para o navegador. Isso vale para presença, compras, tarefas, brincadeiras e pagamento.
+
+### RNF-04 — Persistência
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Os dados ficam em Postgres. No desenvolvimento local, o app usa PGlite. Eventos, participantes, itens, tarefas, responsáveis, brincadeiras, votos e pagamento têm colunas próprias.
+
+### RNF-05 — Idioma
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Interface, erros e documentação em português do Brasil.
+
+### RNF-06 — Acessibilidade básica
+
+**Prioridade:** P0  
+**Status:** Parcial
+
+Campos têm rótulo, erros usam `role="alert"` e o foco é visível. Ações como “Eu compro” também precisam de nome claro para leitor de tela.
+
+### RNF-07 — Feedback imediato
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Ações de envio mostram progresso. Assumir ou largar um item também precisa confirmar na hora.
+
+### RNF-08 — Desempenho percebido
+
+**Prioridade:** P1  
+**Status:** Parcial
+
+A primeira abertura mostra carregamento. A meta é entender o evento rápido, mesmo com presença, compras e tarefas na mesma página.
+
+### RNF-09 — Estilo visual único
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O app usa claymorphism, com ícones Font Awesome. Os blocos de compras, tarefas e brincadeiras seguem o mesmo estilo. Detalhes em [design.md](./design.md).
+
+### RNF-10 — Isolamento entre eventos
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam o evento atual.
+
+## Regras de negócio
+
+1. Um telefone corresponde a uma pessoa dentro de um evento.
+2. Entrar de novo com o mesmo telefone mantém o nome da conta.
+3. Nome válido tem de 1 a 80 caracteres, com espaços extras removidos.
+4. Telefone válido tem DDD brasileiro e 10 ou 11 dígitos no assinante.
+5. Só quem confirmou presença vê presença, compras e tarefas daquele evento.
+6. Quem cria o evento vira o organizador, pelo mesmo telefone da entrada.
+7. Só o organizador cria, edita e remove itens e tarefas.
+8. Item de compra tem dois tipos de responsabilidade: comprar e organizar/separar.
+9. Tarefa tem responsáveis por fazer.
+10. A pessoa confirmada pode assumir uma responsabilidade para si.
+11. O organizador pode colocar outra pessoa confirmada como responsável e também pode tirá-la.
+12. Convidado não atribui responsabilidade a outra pessoa.
+13. O mesmo item ou tarefa pode ter vários responsáveis.
+14. Assumir ou atribuir um papel não tira os outros responsáveis.
+15. Item ou tarefa sem responsável permanece pendente e visível.
+16. Nome do item é obrigatório. Quantidade é opcional.
+17. Telefone de outra pessoa nunca entra nas listas.
+18. O churrasco usa a lista de presença para calcular as compras. Adulto, criança, quem não come carne e acompanhante entram com regras diferentes.
+19. Só o organizador ajusta pessoas, porcentagem de cerveja e preços do churrasco.
+20. Preço do churrasco é aproximado e pode ser corrigido.
+21. Data, horário e local do evento são opcionais e aparecem no link.
+22. Quem sai da lista deixa de contar no churrasco e perde as responsabilidades daquele evento.
+23. O resumo do grupo mostra nomes, compras, totais e brincadeiras, sem telefone.
+24. Quem confirmou pode cadastrar brincadeira e votar.
+25. O link da brincadeira guarda a origem: YouTube, Instagram ou outro.
+26. Cada pessoa vota uma vez em cada brincadeira.
+27. Quem colocou o link ou o organizador pode remover a brincadeira.
+28. O organizador pode corrigir o nome do evento e tirar outra pessoa da lista.
+29. O topo do evento lista o que ainda está sem responsável.
+30. O organizador define o valor por pessoa e marca quem já pagou.
+31. O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
+32. Com valor definido, o caixa soma o total, o que já entrou e o que falta. Quem está isento fica de fora dessa conta.
+33. O organizador cadastra a chave Pix do evento para o grupo copiar.
+34. O organizador pode marcar uma pessoa como isenta.
+
+## Decisões já tomadas
+
+- A entrada do app pede o telefone. Sem conta, pede telefone e nome.
+- O app terá vários eventos.
+- Cada evento tem itens de compra e tarefas.
+- Item pode ser delegado para comprar ou para organizar/separar.
+- Quem cria o evento vira o organizador, pelo mesmo telefone da entrada.
+- Só o organizador cria itens e tarefas.
+- Um item ou tarefa pode ter vários responsáveis.
+- A própria pessoa pode pegar o item ou a tarefa para si.
+- O organizador também pode colocar outra pessoa como responsável.
+- Quantidade do item é opcional.
+- O churrasco calcula compras pela lista de presença, com bebidas, preço aproximado e total.
+- O organizador pode ajustar pessoas e preços do churrasco.
+- O evento pode ter data, horário e local.
+- Quem confirmou pode sair da lista e copiar o resumo para o grupo.
+- Quem confirmou pode cadastrar brincadeira com link e votar nas que o grupo quer fazer.
+- O organizador pode corrigir o nome do evento e tirar outra pessoa da lista.
+- O organizador define o valor por pessoa e marca quem já pagou.
+- O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
+- O caixa mostra a soma dos pagamentos. Quem está isento não entra nessa soma.
+- O organizador cadastra a chave Pix do evento.
+- O organizador pode marcar uma pessoa como isenta.
+
+## Fora de escopo
+
+- Recuperação de telefone perdido.
+- Moderação de nomes ofensivos.
+- Exportar listas.
+- Cobrança automática, Pix ou vaquinha no app.
+- Convidado criar item ou tarefa.

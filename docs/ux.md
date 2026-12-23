@@ -1,0 +1,341 @@
+# UX
+
+O app organiza um evento sem espalhar combinados no grupo. A pessoa confirma presença, vê o que falta e assume uma responsabilidade com pouco esforço.
+
+## Princípios de uso
+
+1. **Abrir e entender.** Em poucos segundos a pessoa sabe qual é o evento e o que pode fazer.
+2. **Um caminho principal por momento.** Primeiro entrar. Depois ver os eventos. No evento, a ação é assumir ou sair.
+3. **Pedir só o necessário.** Telefone identifica. Nome aparece para o grupo.
+4. **Dizer o que aconteceu.** Sucesso, erro, pendência e carregamento sempre visíveis.
+5. **Perdoar o formato.** Telefone com máscara, espaço ou `55` funciona.
+6. **Não expor o grupo.** Listas mostram nomes. Telefone fica privado.
+7. **Facilitar a volta.** Quem já entrou neste aparelho cai direto no evento.
+8. **Deixar a pendência óbvia.** Item sem comprador, item sem quem organize e tarefa sem dono pedem atenção.
+9. **Visual alto, esforço baixo.** Claymorphism organiza a tela; não cria passos extras.
+
+## Jornadas
+
+### Entrada
+
+```text
+Abrir o app
+    │
+    ├─ sessão válida ──► seus eventos ──► criar evento ou abrir um link
+    │
+    └─ sem sessão ──► telefone ──► seus eventos
+                         └─ ainda não tem conta ──► Cadastrar com telefone e nome
+```
+
+### Convidado
+
+```text
+Abrir o link do evento
+    │
+    ├─ sessão válida ──► entrar no evento ──► ver evento
+    │                      ├─ presenças
+    │                      ├─ churrasco: quantidade, preço e total
+    │                      ├─ compras: eu compro / eu organizo
+    │                      ├─ tarefas: eu faço
+    │                      └─ brincadeiras: colar link e votar
+    │
+    └─ sem sessão ──► telefone ──► presença confirmada ──► ver evento
+                         └─ ainda não tem conta ──► Cadastrar com telefone e nome
+```
+
+Meta: confirmar presença e, se quiser, pegar um item sem perguntar no grupo.
+
+### Organizador
+
+```text
+Entrar com telefone
+    │
+    ├─ criar evento
+    ├─ vira organizador daquele evento
+    ├─ informar data, horário e local
+    ├─ compartilhar o link
+    ├─ copiar o resumo para o grupo
+    ├─ corrigir o nome do evento
+    ├─ ajustar pessoas e preços do churrasco
+    ├─ colocar o cálculo na lista de compras
+    ├─ cadastrar itens de compra
+    ├─ cadastrar tarefas
+    ├─ colocar alguém como responsável, se precisar
+    ├─ adicionar pessoa com telefone e nome
+    ├─ tirar alguém da lista, se não for mais
+    └─ acompanhar o que ainda está sem responsável
+```
+
+Meta: montar o evento no celular e ver o que falta cobrir.
+
+## Telas
+
+### Entrada do app
+
+Ordem:
+
+1. Título: Entrar.
+2. Frase curta: entre com o telefone para ver seus eventos. Quem ainda não tem conta usa Cadastrar.
+3. Telefone.
+4. Botão principal: Entrar.
+5. Botão de apoio: Cadastrar, que pede telefone e nome.
+
+Depois de entrar, a home mostra os eventos da pessoa e o botão Criar evento. Criar não pede telefone de novo.
+
+### Entrada do evento
+
+Ordem:
+
+1. Nome do evento.
+2. Data, horário e local, quando existirem.
+3. Frase curta: entre com o telefone para ver o evento. Quem ainda não tem conta usa Cadastrar. Com sessão, a tela diz o nome e pede só Entrar no evento.
+4. Telefone, se ainda não houver sessão.
+5. Botão principal: Entrar no evento.
+6. Botão de apoio: Cadastrar, que pede telefone e nome.
+
+Se o organizador já colocou aquele telefone, a pessoa entra e confirma o nick antes de ver o evento.
+
+### Evento autenticado
+
+A página do evento tem cinco blocos, nesta ordem no celular:
+
+1. **Pessoas** — quem vai, o valor por pessoa e quem já pagou. Cada pessoa aparece com avatar e nome. O organizador pode adicionar pessoa com nome. O telefone é opcional. Quem foi adicionada com telefone confirma o nick ao entrar. Sem telefone, o nome entra direto e a pessoa conta no churrasco. Com valor definido, o caixa mostra o total, o que já entrou e o que falta. A chave Pix aparece para copiar. O formulário de valor e o de Pix ficam recolhidos depois de definidos. Cada nome mostra pago, falta pagar ou isento. Quem está isento não entra no caixa. Quem ainda não confirmou o nick aparece com “falta confirmar”. O organizador marca o pagamento na linha. O ícone de mais abre um dropdown com marcar isento e tirar da lista. O dropdown fecha ao tocar fora ou apertar Escape.
+2. **Churrasco** — quanto comprar, preço aproximado e total.
+3. **Compras** — o que precisa ser comprado e organizado.
+4. **Tarefas** — o que precisa ser feito.
+5. **Brincadeiras** — links com origem e votos.
+
+No topo, a pessoa vê quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras, Organização ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
+
+A correção do próprio nome, a saída da lista e a troca de telefone ficam como ações secundárias. “Não vou mais” pede confirmação antes de tirar a pessoa da lista. O organizador também pode corrigir o nome do evento e tirar outra pessoa da lista, com confirmação.
+
+### Bloco de churrasco
+
+O cálculo parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
+
+O total aparece primeiro. Em seguida vem a conta, com quantidade, preço e total de cada item. O ajuste de pessoas, cerveja e preços fica recolhido em “Ajustar cálculo e preços”. Se a lista de compras ficou para trás, o bloco avisa e o organizador atualiza as quantidades.
+
+O bloco mostra:
+
+- carnes, acompanhamentos, carvão, gelo e sal, cada um com quantidade;
+- bebidas com quantidade, preço aproximado e total da linha;
+- total das bebidas;
+- total aproximado e valor por pessoa.
+
+O organizador pode calcular para outro número de pessoas, dizer quantos bebem cerveja e corrigir os preços da região. Também pode colocar os itens calculados na lista de compras. O convidado só lê o resultado.
+
+### Bloco de compras
+
+Cada item mostra:
+
+- nome do item;
+- quantidade, só se o organizador tiver preenchido;
+- observação, se houver;
+- quem compra;
+- quem organiza/separa;
+- ações “Eu compro” e “Eu organizo”.
+
+Se a pessoa já assumiu, o botão vira “Não vou comprar” ou “Não vou organizar”.
+
+Item sem ninguém aparece como “Falta alguém comprar” ou “Falta alguém organizar”. Compra ou organização feita aparece com o selo correspondente.
+
+Acima da lista, o resumo diz quantos itens existem, quantos estão sem comprador e quantos estão sem organização. O que ainda falta sobe primeiro. O próprio nome aparece em lilás, com “Você”.
+
+O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar, Colocar alguém para organizar e Remover item. Editar abre nome, quantidade e observação no próprio bloco. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar compra ou organização como feita mesmo sem responsável.
+
+### Bloco de tarefas
+
+Cada tarefa mostra:
+
+- o que fazer;
+- quem está responsável;
+- ação “Eu faço”.
+
+Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída aparece como “Feita”.
+
+Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. A tarefa sem responsável sobe primeiro. O próprio nome aparece em lilás, com “Você”.
+
+O organizador vê **Opções** na tarefa, com Editar tarefa, Colocar alguém e Remover tarefa. Editar corrige o texto no próprio bloco. A escolha é pelo nome da lista. Também pode tirar um responsável. Remover pede confirmação. O organizador pode marcar a tarefa como feita mesmo sem responsável.
+
+### Bloco de brincadeiras
+
+Qualquer pessoa confirmada cola o nome e o link. O cartão mostra:
+
+- nome da brincadeira;
+- ícone e nome da origem: YouTube, Instagram ou outro link;
+- quem colocou o link;
+- quantos votos e quem votou;
+- ação “Abrir link”;
+- ação “Quero essa” ou “Tirar meu voto”.
+
+A lista começa pelas mais votadas. A que tiver mais votos aparece como “Mais votada · lembrar de fazer”.
+
+Quem colocou o link pode remover. O organizador também pode remover qualquer brincadeira.
+
+### Área do organizador
+
+No mesmo evento, o organizador vê ações extras:
+
+- Corrigir o nome do evento
+- Informar data, horário e local
+- Ajustar o churrasco
+- Colocar o cálculo na lista de compras
+- Adicionar item
+- Adicionar tarefa
+- Remover qualquer brincadeira
+- Colocar alguém como responsável
+- Adicionar pessoa com nome e, se houver, telefone
+- Marcar pessoa como isenta
+- Tirar alguém da lista
+- Definir o valor por pessoa
+- Cadastrar a chave Pix
+- Marcar quem já pagou
+- Editar ou remover
+
+Essas ações não aparecem para o convidado. No item, o único campo obrigatório é o nome. Quantidade fica opcional e só aparece na lista quando foi preenchida.
+
+## Estados
+
+### Carregando
+
+Mostra que o app está abrindo o evento. Evita formulário piscando para quem já estava autenticado.
+
+### Vazio
+
+- Ninguém confirmou ainda.
+- Nenhum item de compra ainda.
+- Nenhuma tarefa ainda.
+- Nenhuma brincadeira ainda.
+
+Lista vazia não some. A frase explica o estado.
+
+### Pendente
+
+Item ou tarefa sem responsável usa texto, não só cor. No topo, cada pendência diz o tipo, o que falta e para onde ir.
+
+### Sucesso
+
+- Presença confirmada.
+- Você vai comprar gelo.
+- Você vai organizar as cadeiras.
+- Você ficou com a tarefa de buscar o som.
+- Ana vai comprar o gelo.
+- Nome atualizado.
+
+### Erro
+
+Mensagens em português, perto da ação:
+
+- Telefone inválido: pedir DDD e número.
+- Nome vazio: pedir o nome.
+- Falha de rede: pedir para tentar de novo.
+- Sessão expirada: voltar à entrada.
+- Ação de organizador sem permissão: dizer que só quem organiza pode fazer isso.
+
+## Textos
+
+Tom: próximo, curto, de combinado. Sem termo interno.
+
+| Situação | Texto recomendado |
+| --- | --- |
+| Entrada do app | Entrar |
+| Entrada do evento | Entrar no evento |
+| Cadastro | Cadastrar |
+| Apoio na entrada | Entre com o telefone para ver seus eventos. |
+| Apoio no cadastro | Informe o telefone e o nome que deve aparecer na lista. |
+| Já entrou no link | Você entra como Ana. |
+| Ajuda do telefone | Pode digitar com DDD. Não precisa de senha. |
+| Sucesso na primeira vez | Presença confirmada. |
+| Sucesso na volta | Você já está na lista. |
+| Sair da lista | Não vou mais |
+| Confirmar saída | Sair da lista |
+| Resumo | Copiar resumo |
+| Nome do evento | Salvar nome do evento |
+| Tirar outra pessoa | Tirar da lista |
+| Valor por pessoa | Salvar valor |
+| Organizador adiciona pessoa | Adicionar pessoa |
+| Pessoa confirma o nome da lista | Confirmar nick |
+| Marcar pagamento | Marcar pago |
+| Pagamento feito | Pago |
+| Sem cobrança | Isento |
+| Topo de pendências | O que ainda falta |
+| Caminho da pendência de pagamento | Abrir a lista de pessoas |
+| Caminho da pendência de compras | Abrir compras |
+| Caminho da pendência de tarefas | Abrir tarefas |
+| Compras | Eu compro |
+| Organização do item | Eu organizo |
+| Tarefa | Eu faço |
+| Sem comprador | Falta alguém comprar |
+| Sem organização | Falta alguém organizar |
+| Sem tarefa | Falta alguém fazer |
+| Organizador cria item | Adicionar item |
+| Organizador cria tarefa | Adicionar tarefa |
+| Nova brincadeira | Adicionar brincadeira |
+| Votar | Quero essa |
+| Tirar voto | Tirar meu voto |
+| Abrir o vídeo ou post | Abrir link |
+| Mais votada | Mais votada · lembrar de fazer |
+| Organizador atribui | Colocar alguém |
+| Organizador edita item | Salvar item |
+| Organizador edita tarefa | Salvar tarefa |
+| Menu do bloco | Opções |
+| Quantidade | Quantidade (opcional) |
+| Trocar telefone | Entrar com outro telefone |
+
+Evitar:
+
+- “Autenticar”, “assign”, “owner”, “submit”.
+- Explicar normalização técnica do `55` na tela principal.
+- Culpar a pessoa no erro.
+- Dois botões principais competindo no mesmo cartão.
+
+## Microinterações
+
+- Assumir um item é um toque. Não abre formulário.
+- O nome da pessoa entra na lista na hora.
+- Sair de uma responsabilidade também é um toque, com o estado atualizado.
+- “Colocar alguém” abre a lista de nomes já confirmados. O organizador toca no nome e pronto.
+- Botão em envio troca o texto e não aceita segundo toque.
+- Campo com erro mantém o que foi digitado.
+- Não há modal para confirmar presença nem para pegar um item.
+
+## Celular
+
+- Uma coluna.
+- Blocos empilhados: presenças, churrasco, compras, tarefas, brincadeiras.
+- Ações de assumir com área de toque grande.
+- Organizador adiciona item ou tarefa sem sair do evento.
+- Ação rara, como trocar telefone, fica longe do botão principal.
+
+Se a página ficar longa, o topo pode ter atalhos “Presenças”, “Churrasco”, “Compras”, “Tarefas” e “Brincadeiras” para rolar até o bloco. Isso é apoio, não uma navegação complicada.
+
+## Acessibilidade
+
+- `lang="pt-BR"`.
+- Todo campo com `label`.
+- Erro com `role="alert"`.
+- Botão com nome acessível igual ao texto visível.
+- “Eu compro gelo” é melhor para leitor de tela do que só “Eu compro”, quando houver vários itens.
+- Contraste alto, foco visível, toque grande.
+- Pendência escrita em texto.
+
+## Checklist de uma tela nova
+
+1. A pessoa entende a tela sem manual?
+2. Existe uma ação principal clara?
+3. Dá para ver o que ainda está sem responsável?
+4. O erro diz como resolver?
+5. O sucesso confirma o resultado?
+6. Dá para usar só com o polegar?
+7. Telefone de outra pessoa continua oculto?
+8. Convidado não vê ação de organizador?
+9. O visual segue o claymorphism, com ícones Font Awesome rotulados, sem perder leitura?
+
+## Melhorias de UX ainda abertas
+
+1. Mensagem de presença confirmada depois de entrar.
+2. Resumo de pendências no topo do evento.
+3. Atalhos para presenças, compras e tarefas.
+4. Atualizar o evento ao voltar para a aba.
+5. Anunciar sucesso para leitor de tela.
+6. Marcar item ou tarefa como feito, quando esse requisito entrar.

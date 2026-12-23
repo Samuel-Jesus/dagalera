@@ -1,0 +1,159 @@
+# Design — claymorphism
+
+O estilo visual do app é **claymorphism**, na linguagem do [1st-Pouf](https://1st-pouf.worksonmy.dev/components): cada superfície é uma almofada. Fundo lilás, cartão branco, lábio interno, brilho no alto e sombra macia. O visual pode ser alto; o uso precisa continuar simples.
+
+## Direção
+
+- Formas redondas: cartão com 32px, controle com 20px, blob de ícone com canto fofo.
+- Toda peça relevante tem volume: luz interna no topo, lábio interno embaixo e queda na página.
+- Botão afunda no toque. Selo e badge ficam chapados.
+- Cores pastel: lilás, rosa, azul, menta, amarelo e laranja.
+- Texto escuro sobre pastel. Nunca branco sobre pastel.
+- Tipografia Nunito, pesada nos títulos e ações.
+- Ícones Font Awesome em blobs pastel, sempre com o nome da tela ou da origem ao lado.
+
+O claymorphism aqui serve para hierarquia: o que é ação, o que é campo e o que é informação ficam óbvios. Enfeite que atrapalha leitura ou toque sai.
+
+## Tokens
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--papel` | `#f0e9ff` | Fundo da página e campo rebaixado |
+| `--tinta` | `#3a2e5c` | Texto |
+| `--tinta-suave` | `#71609b` | Apoio em superfície branca |
+| `--cartao` | `#ffffff` | Superfície do formulário, da lista e da barra |
+| `--lilas` | `#c9a8ff` | Botão principal e aba ativa |
+| `--rosa` | `#ffb3d1` | Marca, erro e um dos destaques |
+| `--ceu` | `#9ec8ff` | Data, voto e ação compacta |
+| `--menta` | `#a8f0d0` | Sucesso e responsabilidade assumida |
+| `--manteiga` | `#ffe58a` | Botão secundário, vazio e pendência |
+| `--pessego` | `#ffb38a` | Blob do churrasco |
+| `--raio` | `32px` | Canto do cartão |
+| `--raio-mini` | `20px` | Canto de botão, campo e linha |
+| `--lip` | `10px` | Espessura da almofada do cartão |
+
+Arquivo de referência: `src/app/globals.css`. Os ícones Font Awesome ficam em `src/componentes/icone-clay.tsx`. A receita de sombra segue o 1st-Pouf: `--pouf-card`, `--pouf-control`, `--pouf-blob`, `--pouf-field` e `--pouf-row`.
+
+## Tipografia
+
+| Papel | Fonte | Tratamento |
+| --- | --- | --- |
+| Títulos, marca, rótulos e botões | Nunito | Peso 900 |
+| Texto, ajuda, campos e lista | Nunito | Peso 700 ou 800, linha confortável |
+
+Regras:
+
+- Título da página em tamanho grande, sem caixa alta forçada.
+- Rótulo sempre visível acima do campo. Placeholder não substitui rótulo.
+- Texto de ajuda em tamanho de leitura, sem cinza claro demais.
+- Botão com verbo claro: “Entrar na lista”, “Salvar nome”, “Cancelar”.
+
+## Layout
+
+- Uma coluna central. Na entrada, largura máxima próxima de `28rem`. No evento, a coluna pode ir até cerca de `36rem` para caber compras e tarefas sem apertar os botões.
+- Espaço interno suficiente para o polegar.
+- Cartão branco, redondo e com lábio clay.
+- Fundo lilás liso, para o cartão branco se destacar.
+- Uma almofada por bloco. Peça dentro de cartão fica rebaixada, sem segunda caixa flutuante.
+- Blocos empilhados: presenças, churrasco, compras, tarefas e brincadeiras.
+
+No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece centralizado: o app é de combinados rápidos, não de painel largo.
+
+## Componentes
+
+### Marca
+
+Selo rosa em cápsula, com o blob clay da festa e o nome curto do evento. Identifica a festa sem competir com o título.
+
+No evento, o nome fica no topo. Ao lado do nome, o ícone amarelo de aviso abre as regras. **Meus eventos** fica no topo e volta à lista, sem tirar a pessoa da festa. Nas telas internas, **Voltar** fica na mesma linha. Data, horário e local ficam numa faixa azul, com o calendário ao lado do texto.
+
+No celular, o cartão, o bloco da tarefa e a barra de baixo usam menos espaço. O botão de opções do item fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. A ação “Eu faço”, “Eu compro” ou “Eu organizo” ocupa a largura útil do polegar.
+
+### Ícone clay
+
+Blob pastel com lábio, brilho no alto e o ícone Font Awesome um pouco acima do centro óptico. Aparece na marca, na barra, na grade de telas, nos títulos e na origem da brincadeira. O ícone nunca fica sozinho: o texto continua visível.
+
+### Cartão
+
+Superfície branca, canto de 32px e sombra de almofada. Guarda o formulário ou a lista. O que mora dentro do cartão usa o fundo lilás rebaixado, sem outra sombra de caixa. A lista de eventos da home fica direto no fundo, cada evento numa almofada só.
+
+### Campo
+
+Fundo lilás da página, canto de 20px e sombra interna, como almofada rebaixada. Altura mínima de toque. Foco com anel lilás. A opção de marcar, como Isento, usa a mesma almofada: caixa arredondada, lilás quando marcada e um visto escuro.
+
+### Botão principal
+
+Fundo lilás, texto escuro, peso 900. Toque afunda 2px e reduz o lábio. Desabilitado perde o volume e mostra progresso.
+
+### Botão secundário
+
+Mesma estrutura, fundo amarelo. Usado em ações de apoio: corrigir nome, cancelar, trocar telefone.
+
+### Avatar
+
+Cada pessoa aparece com um avatar clay original: rosto redondo, cabelo e roupa em tons pastel. O desenho sai do identificador da pessoa, então o mesmo nome mantém o mesmo avatar. O nome continua escrito ao lado. O avatar não substitui o texto.
+
+### Lista
+
+Na home, cada evento é uma linha branca com lábio. No cartão de pessoas, o título, o caixa e a chave Pix ficam juntos. O valor por pessoa e Alterar valor ficam no caixa. Copiar e alterar a chave ficam no bloco do Pix. Adicionar pessoa fica junto da lista. No caixa, o total fica lilás, o valor que já entrou fica menta e o que falta fica amarelo. Quando não falta nada, o bloco Falta também fica menta. Cada nome é uma linha rebaixada, com o avatar clay da pessoa. A própria presença ganha o fundo lilás. Pago fica menta, falta pagar fica amarelo e isento fica azul. Na linha, o organizador vê o estado e Marcar pago. O botão de mais é uma almofada só, com o ícone direto no botão. Ele abre um dropdown: Marcar isento usa o azul das ações compactas e Tirar da lista usa o rosa de perigo. O nome acessível continua “Opções de” e o nome da pessoa.
+
+### Churrasco
+
+O total aproximado e o valor por pessoa ficam em rosa, no topo do cartão. Em seguida, a conta mostra cada item num bloco com nome, quantidade, preço aproximado e total. O total das bebidas fica em menta. Amarelo fica para pendência, como lista de compras desatualizada. O resumo de pessoas aparece como texto de apoio. O organizador ajusta cálculo e preços num bloco recolhido. Os campos de preço usam o mesmo tratamento dos outros campos.
+
+### Item de compra e tarefa
+
+Cada item ou tarefa é um bloco rebaixado dentro do cartão do evento. Mostra o nome, quem está responsável e as ações “Eu compro”, “Eu organizo” ou “Eu faço”.
+
+Pendência usa texto claro, como “Falta alguém comprar” ou “Falta alguém fazer”, em bloco amarelo. Tarefa feita ganha o selo menta “Feita”. Compra ou organização feita ganha o mesmo selo. No topo, o bloco “O que ainda falta” repete essas pendências antes das listas longas. Cada pendência é uma linha amarela rebaixada, com o ícone da lista, o tipo, o que falta, os nomes e o caminho para abrir pessoas, compras ou tarefas. A linha inteira é o toque; não há botão dentro de outro botão. A lista começa pelo que ainda falta. O resumo acima diz quantos itens ou tarefas existem e quantos estão sem responsável. Responsabilidade assumida usa os nomes em destaque. O próprio nome fica lilás, com “Você” ao lado. Ação de organizador, como “Adicionar item” ou “Colocar alguém”, fica visualmente secundária em relação a entrar no evento ou assumir um item. No bloco, o organizador abre **Opções**, com o ícone de mais e o rótulo visível no desktop. No celular o botão fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. O menu traz Editar, Colocar alguém e Remover. Editar abre o formulário no próprio bloco. Remover pede confirmação. Quantidade só aparece quando foi preenchida.
+
+### Brincadeira
+
+Cada brincadeira é um cartão com o nome, o blob Font Awesome da origem e o voto. YouTube usa rosa, Instagram usa lilás e outro link usa amarelo. O selo da origem fica chapado, sem lábio. O ícone sempre vem com o nome da origem, para não depender só do desenho. A mais votada ganha o bloco menta “Mais votada · lembrar de fazer”.
+
+### Barra e grade
+
+A barra inferior é uma almofada branca flutuante. A aba ativa fica lilás e afunda. A grade “Abrir” usa o blob clay da tela junto do rótulo. Os atalhos da grade ficam com espaço entre si, e o conteúdo do evento termina acima da barra.
+
+### Mensagens
+
+- Erro: bloco rosa com texto direto.
+- Sucesso: bloco menta.
+- Vazio: bloco amarelo.
+- Carregando: selo branco com “Carregando…”.
+
+## Movimento
+
+O movimento é curto e físico:
+
+- Botão e linha afundam 2px no toque.
+- Sem fade longo, bounce ou parallax.
+
+Se a pessoa preferir menos movimento, o app ainda precisa funcionar só com cor, volume e texto.
+
+## Acessibilidade visual
+
+- Texto escuro sobre fundo claro ou pastel.
+- Foco visível em campo e botão.
+- Área de toque mínima próxima de 48px.
+- Cor nunca é o único sinal: erro e sucesso também têm texto.
+- Ícone nunca substitui o rótulo.
+
+## O que evitar
+
+- Borda preta grossa, sombra dura ou grade chapada.
+- Texto branco sobre pastel.
+- Cinza claro em texto importante.
+- Ícone sem rótulo.
+- Mais de uma ação principal na mesma tela.
+- Animação que atrase o toque.
+- Vidro, neon ou degradê que apague o volume da argila.
+- Caixa dentro de caixa: cartão branco envolvendo outra almofada branca.
+
+## Relação com UX
+
+O estilo chama atenção; o fluxo continua quieto. Qualquer peça nova precisa passar neste teste:
+
+1. Dá para entender o que fazer sem explicação extra?
+2. O botão principal é o mais óbvio da tela?
+3. O texto continua legível no celular, sob luz forte?

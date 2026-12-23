@@ -1,0 +1,25 @@
+import { contextoDoParticipante } from "@/lib/acesso";
+import { atualizarNomeParticipante, montarEventoAberto } from "@/lib/eventos";
+import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { atualizarNomePessoa, cadastrarPessoaSeFaltar } from "@/lib/pessoas";
+import { normalizarNome } from "@/lib/telefone";
+
+export const dynamic = "force-dynamic";
+
+export async function PATCH(request: Request, contexto: { params: Promise<{ id: string }> }) {
+  const { id } = await contexto.params;
+  const acesso = await contextoDoParticipante(id);
+  if ("resposta" in acesso) return acesso.resposta;
+
+  const nome = normalizarNome(textoDoCampo(await lerJson(request), "nome"));
+  if (!nome) {
+    return erro("Informe um nome com até 80 caracteres.", 400);
+  }
+
+  await atualizarNomeParticipante(acesso.participante.id, nome);
+  if (acesso.participante.telefone) {
+    await cadastrarPessoaSeFaltar(acesso.participante.telefone, nome);
+    await atualizarNomePessoa(acesso.participante.telefone, nome);
+  }
+  return json(await montarEventoAberto(acesso.evento, { ...acesso.participante, nome }));
+}

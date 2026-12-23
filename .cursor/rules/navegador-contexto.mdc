@@ -1,0 +1,35 @@
+---
+description: Usar o navegador com snapshots e cliques enxutos para não inflar o contexto
+alwaysApply: true
+---
+
+# Navegador com pouco contexto
+
+Cada snapshot completo devolve a página inteira e custa milhares de tokens. Verifique a tela com o menor recorte possível.
+
+## Quando abrir o navegador
+
+- Abra o navegador somente quando o usuário solicitar isso.
+- Sem esse pedido, altere o código e encerre.
+
+## Como inspecionar
+
+- Use `browser_snapshot` com `compact: true` e `interactive: true`.
+- Restrinja com `selector` à região alterada, por exemplo `.barra-app` ou `#compras`.
+- Depois da primeira leitura, use `includeDiff: true` para ver só o que mudou.
+- Confira texto, valor de campo, URL ou classe com `browser_cdp` e `Runtime.evaluate`.
+- Tire screenshot só quando a mudança for visual: layout, estilo ou overflow.
+- Confira o fluxo pedido. Deixe as outras abas e estados para um pedido específico.
+
+## Como agir
+
+- Prefira `browser_fill` e um envio único, no lugar de digitar caractere a caractere.
+- Evite a sequência snapshot → clique → snapshot → digitação → snapshot.
+- Se quatro tentativas falharem, pare e descreva o bloqueio.
+- Ao terminar, desbloqueie a aba.
+
+## Exemplo
+
+Ruim: snapshot completo, clique, snapshot completo, type, snapshot completo.
+
+Bom: snapshot compacto da região, fill no campo, evaluate do texto de sucesso, screenshot só se o layout mudou.

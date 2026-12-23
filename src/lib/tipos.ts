@@ -1,0 +1,79 @@
+import type { OrigemBrincadeira } from "@/lib/brincadeiras";
+import type { PlanoChurrasco } from "@/lib/churrasco";
+import type { PerfilPresenca } from "@/lib/presenca";
+
+export type PessoaPublica = {
+  id: string;
+  nome: string;
+};
+
+export type PresencaPublica = PessoaPublica & {
+  perfil: PerfilPresenca;
+  comeCarne: boolean;
+  acompanhantesAdultos: number;
+  acompanhantesCriancas: number;
+  acompanhantesSemCarne: number;
+  pago: boolean;
+  isento: boolean;
+  nomeConfirmado: boolean;
+};
+
+export type ItemPublico = {
+  id: string;
+  nome: string;
+  quantidade: string | null;
+  observacao: string | null;
+  compraFeita: boolean;
+  organizacaoFeita: boolean;
+  compradores: PessoaPublica[];
+  organizadores: PessoaPublica[];
+};
+
+export type TarefaPublica = {
+  id: string;
+  titulo: string;
+  feita: boolean;
+  responsaveis: PessoaPublica[];
+};
+
+export type BrincadeiraPublica = {
+  id: string;
+  nome: string;
+  url: string;
+  origem: OrigemBrincadeira;
+  criadaPor: PessoaPublica | null;
+  votos: number;
+  euVotei: boolean;
+  votantes: PessoaPublica[];
+};
+
+export type EventoResumo = {
+  id: string;
+  nome: string;
+  data: string | null;
+  hora: string | null;
+  local: string | null;
+};
+
+export type EventoAberto = {
+  autenticado: true;
+  organizador: boolean;
+  eu: PresencaPublica;
+  evento: EventoResumo;
+  aviso: string;
+  participantes: PresencaPublica[];
+  itens: ItemPublico[];
+  tarefas: TarefaPublica[];
+  brincadeiras: BrincadeiraPublica[];
+  churrasco: PlanoChurrasco;
+  pagamento: {
+    custoPorPessoa: number | null;
+    chavePix: string | null;
+  };
+};
+
+export type EventoFechado = {
+  autenticado: false;
+  evento: EventoResumo;
+  nome: string | null;
+};

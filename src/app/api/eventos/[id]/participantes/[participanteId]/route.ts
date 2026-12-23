@@ -1,0 +1,86 @@
+import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
+import {
+  atualizarIsentoParticipante,
+  atualizarPagamentoParticipante,
+  buscarEvento,
+  buscarParticipantePorId,
+  custoPorPessoaDe,
+  removerParticipante,
+} from "@/lib/eventos";
+import { erro, json, lerJson } from "@/lib/http";
+
+export const dynamic = "force-dynamic";
+
+export async function DELETE(
+  _request: Request,
+  contexto: { params: Promise<{ id: string; participanteId: string }> },
+) {
+  const { id, participanteId } = await contexto.params;
+  const acesso = await contextoDoOrganizador(id);
+  if ("resposta" in acesso) return acesso.resposta;
+
+  if (participanteId === acesso.participante.id) {
+    return erro("Para sair você mesmo, use Não vou mais.", 400);
+  }
+
+  const participante = await buscarParticipantePorId(id, participanteId);
+  if (!participante) {
+    return erro("Essa pessoa não está na lista.", 404);
+  }
+
+  await removerParticipante(participante.id);
+  const evento = await respostaDoEvento(id);
+  return evento instanceof Response ? evento : json(evento);
+}
+
+export async function PATCH(
+  request: Request,
+  contexto: { params: Promise<{ id: string; participanteId: string }> },
+) {
+  const { id, participanteId } = await contexto.params;
+  const acesso = await contextoDoOrganizador(id);
+  if ("resposta" in acesso) return acesso.resposta;
+
+  const eventoAtual = await buscarEvento(id);
+  if (!eventoAtual) return erro("Evento não encontrado.", 404);
+
+  const participante = await buscarParticipantePorId(id, participanteId);
+  if (!participante) {
+    return erro("Essa pessoa não está na lista.", 404);
+  }
+
+  const corpo = await lerJson(request);
+  const bruto = typeof corpo === "object" && corpo !== null ? (corpo as { pago?: unknown; isento?: unknown }) : {};
+  const temPago = "pago" in bruto;
+  const temIsento = "isento" in bruto;
+
+  if (!temPago && !temIsento) {
+    return erro("Diga se a pessoa já pagou ou se está isenta.", 400);
+  }
+  if (temPago && typeof bruto.pago !== "boolean") {
+    return erro("Diga se a pessoa já pagou.", 400);
+  }
+  if (temIsento && typeof bruto.isento !== "boolean") {
+    return erro("Diga se a pessoa está isenta.", 400);
+  }
+  if (temPago && temIsento && bruto.pago === true && bruto.isento === true) {
+    return erro("Quem está isento não entra como pago.", 400);
+  }
+
+  if (temIsento) {
+    await atualizarIsentoParticipante(participante.id, bruto.isento === true);
+  }
+
+  if (temPago) {
+    if (custoPorPessoaDe(eventoAtual) == null) {
+      return erro("Defina o valor por pessoa antes de marcar quem pagou.", 400);
+    }
+    if (bruto.pago === true && participante.isento && !(temIsento && bruto.isento === false)) {
+      return erro("Tire o isento antes de marcar o pagamento.", 400);
+    }
+    await atualizarPagamentoParticipante(participante.id, bruto.pago === true);
+  }
+
+  const evento = await respostaDoEvento(id);
+  return evento instanceof Response ? evento : json(evento);
+}

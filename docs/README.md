@@ -1,0 +1,26 @@
+# Documentação
+
+App para organizar eventos. Cada evento reúne presença, cálculo do churrasco, itens de compra, tarefas e brincadeiras. O uso precisa ser simples no celular: confirmar presença, ver o que falta comprar, assumir uma responsabilidade e votar nas brincadeiras sem esforço.
+
+## Índice
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Visão do produto](./visao.md) | Problema, público, escopo e princípios |
+| [Requisitos](./requisitos.md) | Requisitos funcionais, não funcionais e critérios de aceite |
+| [Stacks](./stacks.md) | Tecnologias, dados, APIs e ambiente |
+| [Design](./design.md) | Claymorphism no estilo 1st-Pouf, ícones Font Awesome, cores, tipografia e componentes |
+| [UX](./ux.md) | Fluxos, textos, estados da tela e regras de uso agradável |
+
+## Como ler
+
+1. Comece pela [visão](./visao.md) para entender o produto.
+2. Use [UX](./ux.md) como referência de qualquer tela nova ou ajuste visual.
+3. Confira [requisitos](./requisitos.md) antes de implementar.
+4. Siga [design](./design.md) e [stacks](./stacks.md) na hora de construir.
+
+## Estado atual
+
+O app já entra com telefone, cria vários eventos com data, horário e local, confirma presença, calcula o churrasco pela lista, cadastra, edita e remove compras e tarefas, permite assumir responsabilidades e deixa o organizador colocar outra pessoa. Quem confirmou pode sair da lista, copiar o resumo para o grupo, colar links de brincadeira e votar. O topo mostra o que ainda falta cobrir. O organizador pode corrigir o nome do evento, escrever as regras num editor rico, adicionar pessoa com nome e telefone opcional, marcar quem está isento, tirar alguém da lista, definir o valor por pessoa, ver o caixa, cadastrar a chave Pix e marcar quem já pagou. Quem foi adicionada com telefone confirma o nick ao entrar. Quantidade do item é opcional. O churrasco mostra bebidas com preço aproximado e total. Sem conta, a pessoa cadastra telefone e nome. Criar evento vem depois de entrar.
+
+Pendências menores de UX continuam marcadas como parciais em [requisitos.md](./requisitos.md).

@@ -1,0 +1,763 @@
+import { origemValida, type OrigemBrincadeira } from "@/lib/brincadeiras";
+import {
+  assinaturaDoPlano,
+  calcularChurrasco,
+  composicaoDaLista,
+  lerPrecosSalvos,
+  totalDaComposicao,
+  type PrecosChurrasco,
+} from "@/lib/churrasco";
+import { sql } from "@/lib/db";
+import { novoId } from "@/lib/ids";
+import { PRESENCA_PADRAO, type DadosPresenca, type PerfilPresenca } from "@/lib/presenca";
+import type { DadosQuando } from "@/lib/quando";
+import type {
+  BrincadeiraPublica,
+  EventoAberto,
+  EventoResumo,
+  ItemPublico,
+  PessoaPublica,
+  PresencaPublica,
+  TarefaPublica,
+} from "@/lib/tipos";
+
+type EventoLinha = {
+  id: string;
+  nome: string;
+  organizador_telefone: string;
+  quando_data: string | null;
+  quando_hora: string | null;
+  local_evento: string | null;
+  churrasco_pessoas: number | null;
+  churrasco_bebem_cerveja: number | null;
+  churrasco_precos: string | null;
+  churrasco_lista_assinatura: string | null;
+  custo_por_pessoa: string | number | null;
+  chave_pix: string | null;
+  aviso: string | null;
+};
+
+const COLUNAS_EVENTO = `id, nome, organizador_telefone, quando_data, quando_hora, local_evento,
+  churrasco_pessoas, churrasco_bebem_cerveja, churrasco_precos, churrasco_lista_assinatura,
+  custo_por_pessoa, chave_pix, aviso`;
+
+export function eventoPublico(evento: EventoLinha): EventoResumo {
+  return {
+    id: evento.id,
+    nome: evento.nome,
+    data: evento.quando_data,
+    hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
+    local: evento.local_evento,
+  };
+}
+
+type ParticipanteLinha = {
+  id: string;
+  evento_id: string;
+  telefone: string | null;
+  nome: string;
+  perfil: string;
+  come_carne: boolean;
+  acompanhantes_adultos: number;
+  acompanhantes_criancas: number;
+  acompanhantes_sem_carne: number;
+  pago: boolean;
+  isento: boolean;
+  nome_confirmado: boolean;
+};
+
+const COLUNAS_PARTICIPANTE = `id, evento_id, telefone, nome, perfil, come_carne,
+  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, isento, nome_confirmado`;
+
+function perfilDe(valor: string): PerfilPresenca {
+  return valor === "crianca" ? "crianca" : "adulto";
+}
+
+function presencaPublica(linha: ParticipanteLinha): PresencaPublica {
+  return {
+    id: linha.id,
+    nome: linha.nome,
+    perfil: perfilDe(linha.perfil),
+    comeCarne: Boolean(linha.come_carne),
+    acompanhantesAdultos: Number(linha.acompanhantes_adultos ?? 0),
+    acompanhantesCriancas: Number(linha.acompanhantes_criancas ?? 0),
+    acompanhantesSemCarne: Number(linha.acompanhantes_sem_carne ?? 0),
+    pago: Boolean(linha.pago),
+    isento: Boolean(linha.isento),
+    nomeConfirmado: linha.nome_confirmado !== false,
+  };
+}
+
+export function custoPorPessoaDe(evento: EventoLinha): number | null {
+  if (evento.custo_por_pessoa == null || evento.custo_por_pessoa === "") return null;
+  const valor = Number(evento.custo_por_pessoa);
+  return Number.isFinite(valor) ? valor : null;
+}
+
+export async function buscarEvento(eventoId: string): Promise<EventoLinha | null> {
+  const linhas = await sql<EventoLinha>(
+    `select ${COLUNAS_EVENTO}
+     from eventos where id = $1`,
+    [eventoId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function listarEventosDaPessoa(telefone: string): Promise<EventoResumo[]> {
+  return sql<EventoResumo>(
+    `select e.id, e.nome, e.quando_data as data, e.quando_hora as hora, e.local_evento as local
+     from eventos e
+     inner join participantes p on p.evento_id = e.id
+     where p.telefone = $1
+     order by e.criado_em desc`,
+    [telefone],
+  );
+}
+
+export async function buscarParticipante(
+  eventoId: string,
+  telefone: string,
+): Promise<ParticipanteLinha | null> {
+  const linhas = await sql<ParticipanteLinha>(
+    `select ${COLUNAS_PARTICIPANTE}
+     from participantes
+     where evento_id = $1 and telefone = $2`,
+    [eventoId, telefone],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function buscarParticipantePorId(
+  eventoId: string,
+  participanteId: string,
+): Promise<ParticipanteLinha | null> {
+  const linhas = await sql<ParticipanteLinha>(
+    `select ${COLUNAS_PARTICIPANTE}
+     from participantes
+     where evento_id = $1 and id = $2`,
+    [eventoId, participanteId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function entrarParticipanteExistente(
+  eventoId: string,
+  telefone: string,
+): Promise<ParticipanteLinha | null> {
+  return buscarParticipante(eventoId, telefone);
+}
+
+export async function entrarOuAtualizarParticipante(
+  eventoId: string,
+  telefone: string,
+  nome: string,
+  presenca: DadosPresenca = PRESENCA_PADRAO,
+): Promise<{ participante: ParticipanteLinha; primeiraVez: boolean }> {
+  const existente = await buscarParticipante(eventoId, telefone);
+  if (existente) {
+    await sql(
+      `update participantes
+       set nome = $1, atualizado_em = now()
+       where id = $2`,
+      [nome, existente.id],
+    );
+    return {
+      primeiraVez: false,
+      participante: { ...existente, nome },
+    };
+  }
+
+  const id = novoId();
+  await sql(
+    `insert into participantes (
+       id, evento_id, telefone, nome, perfil, come_carne,
+       acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne
+     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+    [
+      id,
+      eventoId,
+      telefone,
+      nome,
+      presenca.perfil,
+      presenca.comeCarne,
+      presenca.acompanhantesAdultos,
+      presenca.acompanhantesCriancas,
+      presenca.acompanhantesSemCarne,
+    ],
+  );
+  return {
+    primeiraVez: true,
+    participante: {
+      id,
+      evento_id: eventoId,
+      telefone,
+      nome,
+      perfil: presenca.perfil,
+      come_carne: presenca.comeCarne,
+      acompanhantes_adultos: presenca.acompanhantesAdultos,
+      acompanhantes_criancas: presenca.acompanhantesCriancas,
+      acompanhantes_sem_carne: presenca.acompanhantesSemCarne,
+      pago: false,
+      isento: false,
+      nome_confirmado: true,
+    },
+  };
+}
+
+export async function adicionarParticipantePendente(
+  eventoId: string,
+  telefone: string | null,
+  nome: string,
+  isento = false,
+): Promise<ParticipanteLinha> {
+  const id = novoId();
+  const nomeConfirmado = telefone == null;
+  await sql(
+    `insert into participantes (
+       id, evento_id, telefone, nome, perfil, come_carne,
+       acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, isento, nome_confirmado
+     ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+    [
+      id,
+      eventoId,
+      telefone,
+      nome,
+      PRESENCA_PADRAO.perfil,
+      PRESENCA_PADRAO.comeCarne,
+      PRESENCA_PADRAO.acompanhantesAdultos,
+      PRESENCA_PADRAO.acompanhantesCriancas,
+      PRESENCA_PADRAO.acompanhantesSemCarne,
+      isento,
+      nomeConfirmado,
+    ],
+  );
+  return {
+    id,
+    evento_id: eventoId,
+    telefone,
+    nome,
+    perfil: PRESENCA_PADRAO.perfil,
+    come_carne: PRESENCA_PADRAO.comeCarne,
+    acompanhantes_adultos: PRESENCA_PADRAO.acompanhantesAdultos,
+    acompanhantes_criancas: PRESENCA_PADRAO.acompanhantesCriancas,
+    acompanhantes_sem_carne: PRESENCA_PADRAO.acompanhantesSemCarne,
+    pago: false,
+    isento,
+    nome_confirmado: nomeConfirmado,
+  };
+}
+
+export async function criarEvento(
+  nomeEvento: string,
+  telefone: string,
+  nomePessoa: string,
+  quando: DadosQuando = { data: null, hora: null, local: null },
+): Promise<EventoResumo> {
+  const id = novoId();
+  await sql(
+    `insert into eventos (id, nome, organizador_telefone, quando_data, quando_hora, local_evento)
+     values ($1, $2, $3, $4, $5, $6)`,
+    [id, nomeEvento, telefone, quando.data, quando.hora, quando.local],
+  );
+  await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
+  return { id, nome: nomeEvento, data: quando.data, hora: quando.hora, local: quando.local };
+}
+
+export async function atualizarQuandoEvento(eventoId: string, quando: DadosQuando): Promise<void> {
+  await sql(
+    `update eventos
+     set quando_data = $1, quando_hora = $2, local_evento = $3
+     where id = $4`,
+    [quando.data, quando.hora, quando.local, eventoId],
+  );
+}
+
+export async function atualizarNomeEvento(eventoId: string, nome: string): Promise<void> {
+  await sql("update eventos set nome = $1 where id = $2", [nome, eventoId]);
+}
+
+export function avisoDe(evento: EventoLinha): string {
+  return evento.aviso?.trim() ?? "";
+}
+
+export async function atualizarAvisoEvento(eventoId: string, aviso: string | null): Promise<void> {
+  await sql("update eventos set aviso = $1 where id = $2", [aviso, eventoId]);
+}
+
+export async function atualizarCustoPorPessoa(eventoId: string, custo: number | null): Promise<void> {
+  await sql("update eventos set custo_por_pessoa = $1 where id = $2", [custo, eventoId]);
+}
+
+export async function atualizarChavePix(eventoId: string, chavePix: string | null): Promise<void> {
+  await sql("update eventos set chave_pix = $1 where id = $2", [chavePix, eventoId]);
+}
+
+export function chavePixDe(evento: EventoLinha): string | null {
+  const chave = evento.chave_pix?.trim() ?? "";
+  return chave === "" ? null : chave;
+}
+
+export async function atualizarPagamentoParticipante(participanteId: string, pago: boolean): Promise<void> {
+  await sql(
+    `update participantes
+     set pago = $1, isento = case when $1 then false else isento end, atualizado_em = now()
+     where id = $2`,
+    [pago, participanteId],
+  );
+}
+
+export async function atualizarIsentoParticipante(participanteId: string, isento: boolean): Promise<void> {
+  await sql(
+    `update participantes
+     set isento = $1, pago = case when $1 then false else pago end, atualizado_em = now()
+     where id = $2`,
+    [isento, participanteId],
+  );
+}
+
+export async function removerParticipante(participanteId: string): Promise<void> {
+  await sql("delete from participantes where id = $1", [participanteId]);
+}
+
+export async function atualizarNomeParticipante(participanteId: string, nome: string): Promise<void> {
+  await sql(
+    `update participantes
+     set nome = $1, nome_confirmado = true, atualizado_em = now()
+     where id = $2`,
+    [nome, participanteId],
+  );
+}
+
+export async function atualizarPresencaParticipante(
+  participanteId: string,
+  presenca: DadosPresenca,
+): Promise<void> {
+  await sql(
+    `update participantes
+     set perfil = $1,
+         come_carne = $2,
+         acompanhantes_adultos = $3,
+         acompanhantes_criancas = $4,
+         acompanhantes_sem_carne = $5,
+         atualizado_em = now()
+     where id = $6`,
+    [
+      presenca.perfil,
+      presenca.comeCarne,
+      presenca.acompanhantesAdultos,
+      presenca.acompanhantesCriancas,
+      presenca.acompanhantesSemCarne,
+      participanteId,
+    ],
+  );
+}
+
+export async function contarPessoasDoChurrasco(eventoId: string): Promise<number> {
+  const participantes = await listarParticipantes(eventoId);
+  return totalDaComposicao(composicaoDaLista(participantes));
+}
+
+async function listarParticipantes(eventoId: string): Promise<PresencaPublica[]> {
+  const linhas = await sql<ParticipanteLinha>(
+    `select ${COLUNAS_PARTICIPANTE}
+     from participantes
+     where evento_id = $1
+     order by criado_em asc, nome asc`,
+    [eventoId],
+  );
+  return linhas.map(presencaPublica);
+}
+
+async function listarItens(eventoId: string): Promise<ItemPublico[]> {
+  const itens = await sql<{
+    id: string;
+    nome: string;
+    quantidade: string | null;
+    observacao: string | null;
+    compra_feita: boolean;
+    organizacao_feita: boolean;
+  }>(
+    `select id, nome, quantidade, observacao, compra_feita, organizacao_feita
+     from itens
+     where evento_id = $1
+     order by criado_em asc, nome asc`,
+    [eventoId],
+  );
+
+  const responsaveis = await sql<{
+    item_id: string;
+    papel: "comprar" | "organizar";
+    id: string;
+    nome: string;
+  }>(
+    `select r.item_id, r.papel, p.id, p.nome
+     from item_responsaveis r
+     inner join participantes p on p.id = r.participante_id
+     inner join itens i on i.id = r.item_id
+     where i.evento_id = $1
+     order by p.nome asc`,
+    [eventoId],
+  );
+
+  return itens.map((item) => ({
+    id: item.id,
+    nome: item.nome,
+    quantidade: item.quantidade,
+    observacao: item.observacao,
+    compraFeita: item.compra_feita,
+    organizacaoFeita: item.organizacao_feita,
+    compradores: responsaveis
+      .filter((linha) => linha.item_id === item.id && linha.papel === "comprar")
+      .map((linha) => ({ id: linha.id, nome: linha.nome })),
+    organizadores: responsaveis
+      .filter((linha) => linha.item_id === item.id && linha.papel === "organizar")
+      .map((linha) => ({ id: linha.id, nome: linha.nome })),
+  }));
+}
+
+async function listarBrincadeiras(eventoId: string, euId: string): Promise<BrincadeiraPublica[]> {
+  const brincadeiras = await sql<{
+    id: string;
+    nome: string;
+    url: string;
+    origem: string;
+    criado_por: string | null;
+    criado_por_nome: string | null;
+  }>(
+    `select b.id, b.nome, b.url, b.origem, b.criado_por, p.nome as criado_por_nome
+     from brincadeiras b
+     left join participantes p on p.id = b.criado_por
+     where b.evento_id = $1
+     order by b.criado_em desc, b.nome asc`,
+    [eventoId],
+  );
+
+  const votos = await sql<{ brincadeira_id: string; id: string; nome: string }>(
+    `select v.brincadeira_id, p.id, p.nome
+     from brincadeira_votos v
+     inner join participantes p on p.id = v.participante_id
+     inner join brincadeiras b on b.id = v.brincadeira_id
+     where b.evento_id = $1
+     order by p.nome asc`,
+    [eventoId],
+  );
+
+  return brincadeiras
+    .map((brincadeira) => {
+      const votantes = votos
+        .filter((linha) => linha.brincadeira_id === brincadeira.id)
+        .map((linha) => ({ id: linha.id, nome: linha.nome }));
+      return {
+        id: brincadeira.id,
+        nome: brincadeira.nome,
+        url: brincadeira.url,
+        origem: origemValida(brincadeira.origem),
+        criadaPor:
+          brincadeira.criado_por && brincadeira.criado_por_nome
+            ? { id: brincadeira.criado_por, nome: brincadeira.criado_por_nome }
+            : null,
+        votos: votantes.length,
+        euVotei: votantes.some((pessoa) => pessoa.id === euId),
+        votantes,
+      };
+    })
+    .sort((a, b) => b.votos - a.votos || a.nome.localeCompare(b.nome, "pt-BR"));
+}
+
+async function listarTarefas(eventoId: string): Promise<TarefaPublica[]> {
+  const tarefas = await sql<{ id: string; titulo: string; feita: boolean }>(
+    `select id, titulo, feita
+     from tarefas
+     where evento_id = $1
+     order by criado_em asc, titulo asc`,
+    [eventoId],
+  );
+
+  const responsaveis = await sql<{ tarefa_id: string; id: string; nome: string }>(
+    `select r.tarefa_id, p.id, p.nome
+     from tarefa_responsaveis r
+     inner join participantes p on p.id = r.participante_id
+     inner join tarefas t on t.id = r.tarefa_id
+     where t.evento_id = $1
+     order by p.nome asc`,
+    [eventoId],
+  );
+
+  return tarefas.map((tarefa) => ({
+    id: tarefa.id,
+    titulo: tarefa.titulo,
+    feita: tarefa.feita,
+    responsaveis: responsaveis
+      .filter((linha) => linha.tarefa_id === tarefa.id)
+      .map((linha) => ({ id: linha.id, nome: linha.nome })),
+  }));
+}
+
+export async function montarEventoAberto(
+  evento: EventoLinha,
+  participante: ParticipanteLinha,
+): Promise<EventoAberto> {
+  const [participantes, itens, tarefas, brincadeiras] = await Promise.all([
+    listarParticipantes(evento.id),
+    listarItens(evento.id),
+    listarTarefas(evento.id),
+    listarBrincadeiras(evento.id, participante.id),
+  ]);
+
+  return {
+    autenticado: true,
+    organizador: evento.organizador_telefone === participante.telefone,
+    eu: presencaPublica(participante),
+    evento: eventoPublico(evento),
+    aviso: avisoDe(evento),
+    participantes,
+    itens,
+    tarefas,
+    brincadeiras,
+    pagamento: { custoPorPessoa: custoPorPessoaDe(evento), chavePix: chavePixDe(evento) },
+    churrasco: (() => {
+      const plano = calcularChurrasco({
+        composicao: composicaoDaLista(participantes),
+        pessoas: evento.churrasco_pessoas == null ? null : Number(evento.churrasco_pessoas),
+        bebemCerveja: evento.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja),
+        precos: lerPrecosSalvos(evento.churrasco_precos),
+      });
+      const assinatura = evento.churrasco_lista_assinatura;
+      return {
+        ...plano,
+        listaDesatualizada: Boolean(assinatura) && assinatura !== assinaturaDoPlano(plano),
+      };
+    })(),
+  };
+}
+
+export async function salvarAssinaturaLista(eventoId: string, assinatura: string): Promise<void> {
+  await sql("update eventos set churrasco_lista_assinatura = $1 where id = $2", [assinatura, eventoId]);
+}
+
+export async function salvarChurrasco(
+  eventoId: string,
+  pessoas: number | null,
+  bebemCerveja: number,
+  precos: PrecosChurrasco,
+): Promise<void> {
+  await sql(
+    `update eventos
+     set churrasco_pessoas = $1,
+         churrasco_bebem_cerveja = $2,
+         churrasco_precos = $3
+     where id = $4`,
+    [pessoas, bebemCerveja, JSON.stringify(precos), eventoId],
+  );
+}
+
+export async function buscarItemPorNome(
+  eventoId: string,
+  nome: string,
+): Promise<{ id: string; observacao: string | null } | null> {
+  const linhas = await sql<{ id: string; observacao: string | null }>(
+    "select id, observacao from itens where evento_id = $1 and lower(nome) = lower($2)",
+    [eventoId, nome],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function buscarItem(eventoId: string, itemId: string) {
+  const linhas = await sql<{ id: string; evento_id: string }>(
+    "select id, evento_id from itens where id = $1 and evento_id = $2",
+    [itemId, eventoId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function buscarTarefa(eventoId: string, tarefaId: string) {
+  const linhas = await sql<{ id: string; evento_id: string }>(
+    "select id, evento_id from tarefas where id = $1 and evento_id = $2",
+    [tarefaId, eventoId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function criarItem(
+  eventoId: string,
+  nome: string,
+  quantidade: string | null,
+  observacao: string | null,
+): Promise<void> {
+  await sql(
+    `insert into itens (id, evento_id, nome, quantidade, observacao)
+     values ($1, $2, $3, $4, $5)`,
+    [novoId(), eventoId, nome, quantidade, observacao],
+  );
+}
+
+export async function atualizarItem(
+  itemId: string,
+  nome: string,
+  quantidade: string | null,
+  observacao: string | null,
+): Promise<void> {
+  await sql(
+    `update itens
+     set nome = $1, quantidade = $2, observacao = $3
+     where id = $4`,
+    [nome, quantidade, observacao, itemId],
+  );
+}
+
+export async function removerItem(itemId: string): Promise<void> {
+  await sql("delete from itens where id = $1", [itemId]);
+}
+
+export async function definirResponsavelItem(
+  itemId: string,
+  participanteId: string,
+  papel: "comprar" | "organizar",
+  ativo: boolean,
+): Promise<void> {
+  if (ativo) {
+    await sql(
+      `insert into item_responsaveis (item_id, participante_id, papel)
+       values ($1, $2, $3)
+       on conflict do nothing`,
+      [itemId, participanteId, papel],
+    );
+    return;
+  }
+  await sql(
+    `delete from item_responsaveis
+     where item_id = $1 and participante_id = $2 and papel = $3`,
+    [itemId, participanteId, papel],
+  );
+}
+
+export async function marcarItem(
+  itemId: string,
+  campo: "compra_feita" | "organizacao_feita",
+  feito: boolean,
+): Promise<void> {
+  await sql(`update itens set ${campo} = $1 where id = $2`, [feito, itemId]);
+}
+
+export async function buscarBrincadeira(eventoId: string, brincadeiraId: string) {
+  const linhas = await sql<{ id: string; evento_id: string; criado_por: string | null }>(
+    "select id, evento_id, criado_por from brincadeiras where id = $1 and evento_id = $2",
+    [brincadeiraId, eventoId],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function buscarBrincadeiraPorUrl(eventoId: string, url: string) {
+  const linhas = await sql<{ id: string }>(
+    "select id from brincadeiras where evento_id = $1 and lower(url) = lower($2)",
+    [eventoId, url],
+  );
+  return linhas[0] ?? null;
+}
+
+export async function criarBrincadeira(
+  eventoId: string,
+  nome: string,
+  url: string,
+  origem: OrigemBrincadeira,
+  criadoPor: string,
+): Promise<void> {
+  await sql(
+    `insert into brincadeiras (id, evento_id, nome, url, origem, criado_por)
+     values ($1, $2, $3, $4, $5, $6)`,
+    [novoId(), eventoId, nome, url, origem, criadoPor],
+  );
+}
+
+export async function removerBrincadeira(brincadeiraId: string): Promise<void> {
+  await sql("delete from brincadeiras where id = $1", [brincadeiraId]);
+}
+
+export async function definirVotoBrincadeira(
+  brincadeiraId: string,
+  participanteId: string,
+  ativo: boolean,
+): Promise<void> {
+  if (ativo) {
+    await sql(
+      `insert into brincadeira_votos (brincadeira_id, participante_id)
+       values ($1, $2)
+       on conflict do nothing`,
+      [brincadeiraId, participanteId],
+    );
+    return;
+  }
+  await sql(
+    `delete from brincadeira_votos
+     where brincadeira_id = $1 and participante_id = $2`,
+    [brincadeiraId, participanteId],
+  );
+}
+
+export async function criarTarefa(eventoId: string, titulo: string): Promise<void> {
+  await sql(`insert into tarefas (id, evento_id, titulo) values ($1, $2, $3)`, [
+    novoId(),
+    eventoId,
+    titulo,
+  ]);
+}
+
+export async function atualizarTarefa(tarefaId: string, titulo: string): Promise<void> {
+  await sql("update tarefas set titulo = $1 where id = $2", [titulo, tarefaId]);
+}
+
+export async function removerTarefa(tarefaId: string): Promise<void> {
+  await sql("delete from tarefas where id = $1", [tarefaId]);
+}
+
+export async function definirResponsavelTarefa(
+  tarefaId: string,
+  participanteId: string,
+  ativo: boolean,
+): Promise<void> {
+  if (ativo) {
+    await sql(
+      `insert into tarefa_responsaveis (tarefa_id, participante_id)
+       values ($1, $2)
+       on conflict do nothing`,
+      [tarefaId, participanteId],
+    );
+    return;
+  }
+  await sql(
+    `delete from tarefa_responsaveis
+     where tarefa_id = $1 and participante_id = $2`,
+    [tarefaId, participanteId],
+  );
+}
+
+export async function marcarTarefa(tarefaId: string, feita: boolean): Promise<void> {
+  await sql("update tarefas set feita = $1 where id = $2", [feita, tarefaId]);
+}
+
+export async function participanteEhResponsavelItem(
+  itemId: string,
+  participanteId: string,
+  papel: "comprar" | "organizar",
+): Promise<boolean> {
+  const linhas = await sql<{ ok: number }>(
+    `select 1 as ok
+     from item_responsaveis
+     where item_id = $1 and participante_id = $2 and papel = $3`,
+    [itemId, participanteId, papel],
+  );
+  return linhas.length > 0;
+}
+
+export async function participanteEhResponsavelTarefa(
+  tarefaId: string,
+  participanteId: string,
+): Promise<boolean> {
+  const linhas = await sql<{ ok: number }>(
+    `select 1 as ok
+     from tarefa_responsaveis
+     where tarefa_id = $1 and participante_id = $2`,
+    [tarefaId, participanteId],
+  );
+  return linhas.length > 0;
+}

@@ -1,0 +1,218 @@
+# Stacks
+
+A stack continua enxuta: Next.js, React, TypeScript e Postgres. O produto cresce em dados e telas, sem trocar de base.
+
+## Visão geral
+
+| Camada | Tecnologia | Uso |
+| --- | --- | --- |
+| Interface | Next.js 15, React 19, TypeScript | Eventos, presença, churrasco, compras, tarefas e brincadeiras |
+| Estilo | CSS global + `next/font` + Font Awesome | Claymorphism 1st-Pouf, ícones Font Awesome, sem biblioteca de UI |
+| Dados | PostgreSQL | Eventos, pessoas, itens, tarefas, responsáveis, brincadeiras e votos |
+| Local | PGlite | Postgres embutido em `.pglite/` |
+| Driver | `pg` | Produção com `DATABASE_URL` |
+| Sessão | Cookie `httpOnly` | Telefone normalizado no aparelho |
+
+## Frontend
+
+- **Next.js App Router** em `src/app`.
+- **React 19**.
+- **TypeScript** estrito.
+- **CSS próprio** em `src/app/globals.css`. Sem Tailwind, shadcn ou outra lib visual nesta versão.
+- **Fontes:** Nunito nos títulos e no texto, via `next/font/google`.
+- **Ícones:** Font Awesome Free, sólidos e de marca, dentro dos blobs clay.
+
+A navegação atual é:
+
+| Rota | Quem usa | Função |
+| --- | --- | --- |
+| `/` | Qualquer pessoa | Entrar com telefone; depois ver e criar eventos |
+| `/e/[id]` | Convidado e organizador | Entrar e ver presença, churrasco, compras, tarefas e brincadeiras |
+
+A página do evento é o centro. Evitamos um painel largo e várias etapas.
+
+## Backend
+
+| Rota | Método | Função |
+| --- | --- | --- |
+| `/api/eu` | `GET` | Diz se há sessão, o nome da conta e os eventos da pessoa |
+| `/api/entrar` | `POST` | Entra com telefone se já tem conta. Com telefone e nome, cadastra e abre sessão |
+| `/api/eventos` | `POST` | Cria evento com a sessão. Data, horário e local são opcionais |
+| `/api/eventos/[id]` | `GET` `PATCH` | Devolve o evento; listas só para quem confirmou. O organizador atualiza nome, data, horário, local e as regras do evento |
+| `/api/eventos/[id]/presenca` | `DELETE` | Tira a pessoa da lista e das responsabilidades |
+| `/api/eventos/[id]/pagamento` | `PATCH` | Organizador define o valor por pessoa e a chave Pix |
+| `/api/eventos/[id]/participantes` | `POST` | Organizador adiciona pessoa pelo nome; telefone e isento são opcionais |
+| `/api/eventos/[id]/participantes/[participanteId]` | `PATCH` `DELETE` | Organizador marca pagamento ou tira outra pessoa da lista |
+| `/api/eventos/[id]/entrar` | `POST` | Confirma presença. Com sessão, usa a conta. Sem sessão, entra com telefone ou cadastra com telefone e nome |
+| `/api/eventos/[id]/nome` | `PATCH` | Atualiza o nome da pessoa autenticada |
+| `/api/eventos/[id]/perfil` | `PATCH` | Atualiza criança, carne e acompanhantes da pessoa |
+| `/api/eventos/[id]/churrasco` | `PATCH` | Organizador ajusta pessoas, cerveja e preços |
+| `/api/eventos/[id]/churrasco/lista` | `POST` | Organizador coloca o cálculo na lista de compras |
+| `/api/eventos/[id]/itens` | `POST` | Organizador cria item; quantidade opcional |
+| `/api/eventos/[id]/itens/[itemId]` | `PATCH` `DELETE` | Organizador edita ou remove item |
+| `/api/eventos/[id]/itens/[itemId]/papel` | `POST` `DELETE` | Assume, larga ou, se organizador, atribui compra/organização |
+| `/api/eventos/[id]/itens/[itemId]/feito` | `POST` | Marca compra ou organização como feita |
+| `/api/eventos/[id]/tarefas` | `POST` | Organizador cria tarefa |
+| `/api/eventos/[id]/tarefas/[tarefaId]` | `PATCH` `DELETE` | Organizador edita ou remove tarefa |
+| `/api/eventos/[id]/tarefas/[tarefaId]/papel` | `POST` `DELETE` | Assume, larga ou, se organizador, atribui a tarefa |
+| `/api/eventos/[id]/tarefas/[tarefaId]/feito` | `POST` | Marca a tarefa como feita |
+| `/api/eventos/[id]/brincadeiras` | `POST` | Quem confirmou cadastra brincadeira com nome e link |
+| `/api/eventos/[id]/brincadeiras/[brincadeiraId]` | `DELETE` | Quem colocou o link ou o organizador remove a brincadeira |
+| `/api/eventos/[id]/brincadeiras/[brincadeiraId]/voto` | `POST` `DELETE` | Registra ou tira o voto da pessoa autenticada |
+| `/api/sair` | `POST` | Encerra a sessão |
+
+Regras de apoio:
+
+- `src/lib/telefone.ts` normaliza telefone, nome e textos opcionais.
+- `src/lib/sessao.ts` lê e grava o cookie `reveillon_telefone`.
+- `src/lib/pessoas.ts` grava a conta da pessoa pelo telefone.
+- `src/lib/eventos.ts` consulta e grava eventos, itens, tarefas e brincadeiras.
+- `src/lib/brincadeiras.ts` valida o link e reconhece YouTube, Instagram ou outro.
+- `src/lib/churrasco.ts` calcula quantidades, preços aproximados e totais.
+- `src/lib/acesso.ts` exige presença confirmada ou papel de organizador.
+- `src/lib/db.ts` escolhe Postgres ou PGlite.
+
+A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem só `id` e nome.
+
+## Banco de dados
+
+**`pessoas`**
+
+| Coluna | Papel |
+| --- | --- |
+| `telefone` | Identifica a conta |
+| `nome` | Nome da pessoa |
+| `criado_em` | Data de criação |
+| `atualizado_em` | Última correção do nome |
+
+**`eventos`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Identificador do evento e do link |
+| `nome` | Nome exibido |
+| `quando_data` | Data do evento, opcional |
+| `quando_hora` | Horário do evento, opcional |
+| `local_evento` | Local do evento, opcional |
+| `organizador_telefone` | Telefone de quem criou o evento; é o mesmo da entrada |
+| `churrasco_pessoas` | Pessoas do cálculo; vazio usa o tamanho da lista |
+| `churrasco_bebem_cerveja` | Porcentagem que bebe cerveja; padrão 70 |
+| `churrasco_precos` | Preços aproximados em JSON |
+| `churrasco_lista_assinatura` | Assinatura do cálculo já colocado na lista de compras |
+| `custo_por_pessoa` | Valor que cada pessoa confirmada paga; vazio enquanto não foi definido |
+| `chave_pix` | Chave Pix do evento para o grupo copiar; vazia enquanto não foi cadastrada |
+| `aviso` | Regras e combinados do evento; vazio enquanto o organizador não escreveu |
+| `criado_em` | Data de criação |
+
+**`participantes`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Identificador público da pessoa no evento |
+| `evento_id` | Evento |
+| `telefone` | Pessoa, única dentro do evento; vazio quando a pessoa entra sem telefone |
+| `nome` | Nome na lista |
+| `perfil` | `adulto` ou `crianca` |
+| `come_carne` | Se a pessoa come carne |
+| `acompanhantes_adultos` | Adultos que vêm com a pessoa |
+| `acompanhantes_criancas` | Crianças que vêm com a pessoa |
+| `acompanhantes_sem_carne` | Acompanhantes que não comem carne |
+| `pago` | Se o organizador marcou que a pessoa já pagou |
+| `isento` | Se a pessoa não entra no caixa |
+| `nome_confirmado` | Falso enquanto a pessoa adicionada ainda não confirmou o nick |
+| `criado_em` | Ordem de confirmação |
+
+**`itens`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Item de compra |
+| `evento_id` | Evento |
+| `nome` | O que comprar |
+| `quantidade` | Opcional; o item vale mesmo sem ela |
+| `observacao` | Opcional |
+| `compra_feita` | Compra concluída |
+| `organizacao_feita` | Organização concluída |
+| `criado_em` | Ordem |
+
+**`item_responsaveis`**
+
+| Coluna | Papel |
+| --- | --- |
+| `item_id` | Item |
+| `participante_id` | Pessoa confirmada |
+| `papel` | `comprar` ou `organizar` |
+
+A chave evita a mesma pessoa repetir o mesmo papel no mesmo item. Pessoas diferentes podem compartilhar o papel.
+
+**`brincadeiras`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Brincadeira |
+| `evento_id` | Evento |
+| `nome` | Nome da brincadeira |
+| `url` | Link, único dentro do evento |
+| `origem` | `youtube`, `instagram` ou `outro` |
+| `criado_por` | Quem colocou o link; fica vazio se a pessoa sair da lista |
+| `criado_em` | Ordem |
+
+**`brincadeira_votos`**
+
+| Coluna | Papel |
+| --- | --- |
+| `brincadeira_id` | Brincadeira |
+| `participante_id` | Pessoa confirmada |
+
+A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
+
+**`tarefas`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Tarefa |
+| `evento_id` | Evento |
+| `titulo` | O que fazer |
+| `feita` | Tarefa concluída |
+| `criado_em` | Ordem |
+
+**`tarefa_responsaveis`**
+
+| Coluna | Papel |
+| --- | --- |
+| `tarefa_id` | Tarefa |
+| `participante_id` | Pessoa confirmada |
+
+A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento.
+
+Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` aplica o que ainda não rodou quando existe `DATABASE_URL`. No desenvolvimento local, o PGlite aplica as migrações ao abrir o banco.
+
+## Ambiente
+
+| Situação | Banco | Como sobe |
+| --- | --- | --- |
+| Desenvolvimento | PGlite em `.pglite/` | `npm run dev` |
+| Produção | Postgres via `DATABASE_URL` | `npm run build` e `npm start` |
+
+`cursor-app.json` declara `"database": "postgres"`.
+
+```bash
+npm install
+npm run dev
+npm run build
+npm start
+```
+
+O `dev` padrão usa a porta `3000` em `127.0.0.1`.
+
+## O que não entra na stack agora
+
+- Biblioteca de componentes.
+- Gerenciador global de estado.
+- Autenticação com senha, OAuth ou SMS.
+- ORM.
+- App mobile nativo.
+- Fila, cache externo ou microserviços.
+- Gateway de pagamento.
+
+A base permanece Next.js + Postgres. O crescimento previsto é de tabelas, rotas e blocos na página do evento.

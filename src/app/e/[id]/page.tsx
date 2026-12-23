@@ -91,10 +91,8 @@ function pesoTarefa(tarefa: TarefaPublica): number {
 }
 
 function pesoItem(item: ItemPublico): number {
-  const faltaCompra = !item.compraFeita && item.compradores.length === 0;
-  const faltaOrganiza = !item.organizacaoFeita && item.organizadores.length === 0;
-  if (faltaCompra || faltaOrganiza) return 0;
-  if (item.compraFeita && item.organizacaoFeita) return 2;
+  if (!item.compraFeita && item.compradores.length === 0) return 0;
+  if (item.compraFeita) return 2;
   return 1;
 }
 
@@ -321,11 +319,10 @@ export default function PaginaEvento() {
   }, [dados, linkEvento]);
   const faltando = useMemo(() => {
     if (!dados) {
-      return { compras: [] as ItemPublico[], organizacao: [] as ItemPublico[], tarefas: [] as TarefaPublica[] };
+      return { compras: [] as ItemPublico[], tarefas: [] as TarefaPublica[] };
     }
     return {
       compras: dados.itens.filter((item) => item.compradores.length === 0),
-      organizacao: dados.itens.filter((item) => item.organizadores.length === 0),
       tarefas: dados.tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0),
     };
   }, [dados]);
@@ -1107,7 +1104,6 @@ export default function PaginaEvento() {
               <p className="lista-resumo">
                 {textoContagem(dados.itens.length, "item", "itens")}
                 {` · ${dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length} sem comprador`}
-                {` · ${dados.itens.filter((item) => !item.organizacaoFeita && item.organizadores.length === 0).length} sem organização`}
               </p>
               <div className="pilha">
                 {[...dados.itens].sort((a, b) => pesoItem(a) - pesoItem(b)).map((item, indice, lista) => (
@@ -1123,11 +1119,11 @@ export default function PaginaEvento() {
                     setMenuAberto={(aberto) => setMenuAberto(aberto ? `item-${item.id}` : null)}
                     acima={indice === lista.length - 1}
                     enviando={enviando}
-                    onPapel={async (papel, ativo, participanteId) => {
+                    onPapel={async (ativo, participanteId) => {
                       const ok = Boolean(await enviar(
                         `/api/eventos/${eventoId}/itens/${item.id}/papel`,
                         ativo ? "POST" : "DELETE",
-                        participanteId ? { papel, participanteId } : { papel },
+                        participanteId ? { participanteId } : {},
                       ));
                       if (ok) {
                         setEscolha(null);
@@ -1136,28 +1132,21 @@ export default function PaginaEvento() {
                           : null;
                         if (!ativo && participanteId) {
                           setAviso(pessoa ? `${pessoa.nome} saiu de ${item.nome}.` : "Responsável removido.");
-                        } else if (!ativo && papel === "comprar") {
-                          setAviso(`Você não vai mais comprar ${item.nome}.`);
                         } else if (!ativo) {
-                          setAviso(`Você não vai mais organizar ${item.nome}.`);
-                        } else if (pessoa && papel === "comprar") {
-                          setAviso(`${pessoa.nome} vai comprar ${item.nome}.`);
+                          setAviso(`Você não vai mais comprar ${item.nome}.`);
                         } else if (pessoa) {
-                          setAviso(`${pessoa.nome} vai organizar ${item.nome}.`);
-                        } else if (papel === "comprar") {
-                          setAviso(`Você vai comprar ${item.nome}.`);
+                          setAviso(`${pessoa.nome} vai comprar ${item.nome}.`);
                         } else {
-                          setAviso(`Você vai organizar ${item.nome}.`);
+                          setAviso(`Você vai comprar ${item.nome}.`);
                         }
                       }
                     }}
-                    onFeito={async (papel, feito) => {
+                    onFeito={async (feito) => {
                       const ok = Boolean(
-                        await enviar(`/api/eventos/${eventoId}/itens/${item.id}/feito`, "POST", { papel, feito }),
+                        await enviar(`/api/eventos/${eventoId}/itens/${item.id}/feito`, "POST", { feito }),
                       );
                       if (ok) {
-                        const parte = papel === "comprar" ? "Compra" : "Organização";
-                        setAviso(feito ? `${parte} de ${item.nome} marcada como feita.` : `${parte} de ${item.nome} reaberta.`);
+                        setAviso(feito ? `Compra de ${item.nome} marcada como feita.` : `Compra de ${item.nome} reaberta.`);
                       }
                     }}
                     onSalvar={async (nome, quantidade, observacao) => {
@@ -1591,20 +1580,18 @@ function CartaoItem({
   setMenuAberto: (aberto: boolean) => void;
   acima: boolean;
   enviando: boolean;
-  onPapel: (papel: "comprar" | "organizar", ativo: boolean, participanteId?: string) => Promise<void>;
-  onFeito: (papel: "comprar" | "organizar", feito: boolean) => Promise<void>;
+  onPapel: (ativo: boolean, participanteId?: string) => Promise<void>;
+  onFeito: (feito: boolean) => Promise<void>;
   onSalvar: (nome: string, quantidade: string, observacao: string) => Promise<boolean>;
   onRemover: () => Promise<void>;
 }) {
   const euCompro = item.compradores.some((pessoa) => pessoa.id === eu.id);
-  const euOrganizo = item.organizadores.some((pessoa) => pessoa.id === eu.id);
   const [removendo, setRemovendo] = useState(false);
   const [editando, setEditando] = useState(false);
   const [nome, setNome] = useState(item.nome);
   const [quantidade, setQuantidade] = useState(item.quantidade ?? "");
   const [observacao, setObservacao] = useState(item.observacao ?? "");
   const escolhaCompra = `comprar-${item.id}`;
-  const escolhaOrganiza = `organizar-${item.id}`;
 
   useEffect(() => {
     if (editando) return;
@@ -1615,7 +1602,7 @@ function CartaoItem({
 
   if (editando) {
     return (
-      <article className="item">
+      <article className="item item-compra">
         <form
           className="item-edicao"
           onSubmit={async (evento) => {
@@ -1678,15 +1665,22 @@ function CartaoItem({
   }
 
   return (
-    <article className={`item${menuAberto ? " menu-aberto" : ""}`}>
+    <article className={`item item-compra${item.compraFeita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
-          <h3>
-            {item.nome}
-            {item.quantidade ? ` · ${item.quantidade}` : ""}
-          </h3>
+          <div className="item-linha-nome">
+            <h3>{item.nome}</h3>
+            {item.quantidade ? <p className="item-qtd">{item.quantidade}</p> : null}
+          </div>
           {item.observacao && item.observacao !== "Sugerido pelo cálculo do churrasco" ? (
             <p className="item-nota">{item.observacao}</p>
+          ) : null}
+          {item.compraFeita || item.compradores.length === 0 ? (
+            item.compraFeita ? (
+              <p className="item-estado">Compra feita</p>
+            ) : (
+              <p className="pendente">Falta alguém comprar</p>
+            )
           ) : null}
         </div>
         {organizador ? (
@@ -1723,17 +1717,6 @@ function CartaoItem({
               Colocar alguém para comprar
             </button>
             <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuAberto(false);
-                setRemovendo(false);
-                setEscolha(escolha === escolhaOrganiza ? null : escolhaOrganiza);
-              }}
-            >
-              Colocar alguém para organizar
-            </button>
-            <button
               className="perigo"
               type="button"
               role="menuitem"
@@ -1749,40 +1732,50 @@ function CartaoItem({
           </MenuMais>
         ) : null}
       </div>
-
-      <PapelItem
-        titulo="Compra"
-        feitoRotulo="Compra feita"
-        vazio="Falta alguém comprar"
-        pessoas={item.compradores}
-        feito={item.compraFeita}
-        acao={euCompro ? "Não vou comprar" : "Eu compro"}
-        nomeItem={item.nome}
-        eu={eu}
-        organizador={organizador}
-        enviando={enviando}
-        onEu={() => onPapel("comprar", !euCompro)}
-        onTirar={(participanteId) => onPapel("comprar", false, participanteId)}
-        onFeito={() => onFeito("comprar", !item.compraFeita)}
-        podeMarcar={organizador || euCompro}
-      />
-
-      <PapelItem
-        titulo="Organiza"
-        feitoRotulo="Organização feita"
-        vazio="Falta alguém organizar"
-        pessoas={item.organizadores}
-        feito={item.organizacaoFeita}
-        acao={euOrganizo ? "Não vou organizar" : "Eu organizo"}
-        nomeItem={item.nome}
-        eu={eu}
-        organizador={organizador}
-        enviando={enviando}
-        onEu={() => onPapel("organizar", !euOrganizo)}
-        onTirar={(participanteId) => onPapel("organizar", false, participanteId)}
-        onFeito={() => onFeito("organizar", !item.organizacaoFeita)}
-        podeMarcar={organizador || euOrganizo}
-      />
+      {item.compradores.length > 0 ? (
+        <ul className="nomes">
+          {item.compradores.map((pessoa) => (
+            <li key={pessoa.id} className={pessoa.id === eu.id ? "eu" : undefined}>
+              <span className="pessoa-identidade">
+                <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
+                {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
+              </span>
+              {organizador ? (
+                <button
+                  className="botao-mini"
+                  type="button"
+                  onClick={() => void onPapel(false, pessoa.id)}
+                  disabled={enviando}
+                  aria-label={`Tirar ${pessoa.nome} da compra de ${item.nome}`}
+                >
+                  Tirar
+                </button>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <div className="linha-acoes item-acoes-compactas">
+        <button
+          className={`botao-mini${euCompro ? "" : " botao-assumir"}`}
+          type="button"
+          onClick={() => void onPapel(!euCompro)}
+          disabled={enviando}
+          aria-label={`${euCompro ? "Não vou comprar" : "Eu compro"} ${item.nome}`}
+        >
+          {euCompro ? "Não vou comprar" : "Eu compro"}
+        </button>
+        {organizador || euCompro ? (
+          <button
+            className="botao-mini botao-mini-apoio"
+            type="button"
+            onClick={() => void onFeito(!item.compraFeita)}
+            disabled={enviando}
+          >
+            {item.compraFeita ? "Reabrir" : "Marcar feito"}
+          </button>
+        ) : null}
+      </div>
 
       {escolha === escolhaCompra ? (
         <div className="item-escolha">
@@ -1791,22 +1784,7 @@ function CartaoItem({
             participantes={participantes}
             ocupados={item.compradores}
             enviando={enviando}
-            onEscolher={(participanteId) => onPapel("comprar", true, participanteId)}
-          />
-          <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
-            Fechar
-          </button>
-        </div>
-      ) : null}
-
-      {escolha === escolhaOrganiza ? (
-        <div className="item-escolha">
-          <p className="ajuda">Toque no nome de quem vai organizar.</p>
-          <EscolhaPessoas
-            participantes={participantes}
-            ocupados={item.organizadores}
-            enviando={enviando}
-            onEscolher={(participanteId) => onPapel("organizar", true, participanteId)}
+            onEscolher={(participanteId) => onPapel(true, participanteId)}
           />
           <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
             Fechar
@@ -1828,85 +1806,6 @@ function CartaoItem({
         </div>
       ) : null}
     </article>
-  );
-}
-
-function PapelItem({
-  titulo,
-  feitoRotulo,
-  vazio,
-  pessoas,
-  feito,
-  acao,
-  nomeItem,
-  eu,
-  organizador,
-  enviando,
-  onEu,
-  onTirar,
-  onFeito,
-  podeMarcar,
-}: {
-  titulo: string;
-  feitoRotulo: string;
-  vazio: string;
-  pessoas: PessoaPublica[];
-  feito: boolean;
-  acao: string;
-  nomeItem: string;
-  eu: PessoaPublica;
-  organizador: boolean;
-  enviando: boolean;
-  onEu: () => Promise<void>;
-  onTirar: (participanteId: string) => Promise<void>;
-  onFeito: () => Promise<void>;
-  podeMarcar: boolean;
-}) {
-  return (
-    <div className="papel">
-      <p className="papel-titulo">{titulo}</p>
-      {feito ? <p className="item-estado">{feitoRotulo}</p> : null}
-      {pessoas.length === 0 && !feito ? <p className="pendente">{vazio}</p> : null}
-      {pessoas.length > 0 ? (
-        <ul className="nomes">
-          {pessoas.map((pessoa) => (
-            <li key={pessoa.id} className={pessoa.id === eu.id ? "eu" : undefined}>
-              <span className="pessoa-identidade">
-                <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
-                {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
-              </span>
-              {organizador ? (
-                <button
-                  className="botao-mini"
-                  type="button"
-                  onClick={() => void onTirar(pessoa.id)}
-                  disabled={enviando}
-                  aria-label={`Tirar ${pessoa.nome} de ${titulo.toLowerCase()} ${nomeItem}`}
-                >
-                  Tirar
-                </button>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <div className="linha-acoes">
-        <button
-          className="botao-mini"
-          type="button"
-          onClick={() => void onEu()}
-          disabled={enviando}
-          aria-label={`${acao} ${nomeItem}`}
-        >
-          {acao}
-        </button>
-        {podeMarcar && (pessoas.length > 0 || organizador) ? (
-          <button className="botao-mini" type="button" onClick={() => void onFeito()} disabled={enviando}>
-            {feito ? "Reabrir" : "Marcar feito"}
-          </button>
-        ) : null}
-      </div>
-    </div>
   );
 }
 
@@ -2075,8 +1974,11 @@ function CartaoTarefa({
           </MenuMais>
         ) : null}
       </div>
-      {tarefa.feita ? <p className="item-estado">Feita</p> : null}
-      {tarefa.responsaveis.length === 0 && !tarefa.feita ? <p className="pendente">Falta alguém fazer</p> : null}
+      {tarefa.feita || tarefa.responsaveis.length === 0 ? (
+        <div className="papel-cabeca tarefa-cabeca">
+          {tarefa.feita ? <p className="item-estado">Feita</p> : <p className="pendente">Falta alguém fazer</p>}
+        </div>
+      ) : null}
       {tarefa.responsaveis.length > 0 ? (
         <ul className="nomes">
           {tarefa.responsaveis.map((pessoa) => (
@@ -2100,9 +2002,9 @@ function CartaoTarefa({
           ))}
         </ul>
       ) : null}
-      <div className="linha-acoes">
+      <div className="linha-acoes papel-acoes">
         <button
-          className="botao-mini"
+          className={`botao-mini${euFaco ? "" : " botao-assumir"}`}
           type="button"
           disabled={enviando}
           aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
@@ -2111,7 +2013,12 @@ function CartaoTarefa({
           {euFaco ? "Não vou fazer" : "Eu faço"}
         </button>
         {organizador || (euFaco && tarefa.responsaveis.length > 0) ? (
-          <button className="botao-mini" type="button" disabled={enviando} onClick={() => void onFeito(!tarefa.feita)}>
+          <button
+            className="botao-mini botao-mini-apoio"
+            type="button"
+            disabled={enviando}
+            onClick={() => void onFeito(!tarefa.feita)}
+          >
             {tarefa.feita ? "Reabrir" : "Marcar feita"}
           </button>
         ) : null}
@@ -2188,13 +2095,10 @@ function TelaInicio({
   onIr,
 }: {
   dados: EventoAberto;
-  faltando: { compras: ItemPublico[]; organizacao: ItemPublico[]; tarefas: TarefaPublica[] };
+  faltando: { compras: ItemPublico[]; tarefas: TarefaPublica[] };
   onIr: (tela: TelaEvento) => void;
 }) {
   const minhasCompras = dados.itens.filter((item) => item.compradores.some((pessoa) => pessoa.id === dados.eu.id));
-  const minhasOrganizacoes = dados.itens.filter((item) =>
-    item.organizadores.some((pessoa) => pessoa.id === dados.eu.id),
-  );
   const minhasTarefas = dados.tarefas.filter((tarefa) =>
     tarefa.responsaveis.some((pessoa) => pessoa.id === dados.eu.id),
   );
@@ -2282,8 +2186,8 @@ function TelaInicio({
         <h2 className="titulo-secao">
           <TituloComIcone icone="eu">O que é seu</TituloComIcone>
         </h2>
-        {minhasCompras.length === 0 && minhasOrganizacoes.length === 0 && minhasTarefas.length === 0 ? (
-          <p className="vazio">Você ainda não assumiu compra, organização ou tarefa.</p>
+        {minhasCompras.length === 0 && minhasTarefas.length === 0 ? (
+          <p className="vazio">Você ainda não assumiu compra ou tarefa.</p>
         ) : (
           <ul className="lista">
             {minhasCompras.map((item) => (
@@ -2291,14 +2195,6 @@ function TelaInicio({
                 <button className="link-evento" type="button" onClick={() => onIr("compras")}>
                   <IconeClay nome="compras" tamanho="sm" />
                   Comprar {item.nome}
-                </button>
-              </li>
-            ))}
-            {minhasOrganizacoes.map((item) => (
-              <li key={`organiza-${item.id}`}>
-                <button className="link-evento" type="button" onClick={() => onIr("compras")}>
-                  <IconeClay nome="compras" tamanho="sm" />
-                  Organizar {item.nome}
                 </button>
               </li>
             ))}
@@ -2545,14 +2441,13 @@ function BlocoFaltando({
   pagamentoDefinido,
   onIr,
 }: {
-  faltando: { compras: ItemPublico[]; organizacao: ItemPublico[]; tarefas: TarefaPublica[] };
+  faltando: { compras: ItemPublico[]; tarefas: TarefaPublica[] };
   faltaPagar: number;
   pagamentoDefinido: boolean;
   onIr: (tela: TelaEvento) => void;
 }) {
   const vazio =
     faltando.compras.length === 0 &&
-    faltando.organizacao.length === 0 &&
     faltando.tarefas.length === 0 &&
     faltaPagar === 0;
   if (vazio) {
@@ -2578,51 +2473,20 @@ function BlocoFaltando({
             onAbrir={() => onIr("pessoas")}
           />
         ) : null}
-        {mesmosItens(faltando.compras, faltando.organizacao) ? (
+        {faltando.compras.length > 0 ? (
           <LinhaFaltando
             icone="compras"
             tipo="Compras"
             falta={
               faltando.compras.length === 1
-                ? "1 item sem comprador e sem quem organize"
-                : `${faltando.compras.length} itens sem comprador e sem quem organize`
+                ? "1 item sem comprador"
+                : `${faltando.compras.length} itens sem comprador`
             }
             nomes={nomesDosItens(faltando.compras)}
             caminho="Abrir compras"
             onAbrir={() => onIr("compras")}
           />
-        ) : (
-          <>
-            {faltando.compras.length > 0 ? (
-              <LinhaFaltando
-                icone="compras"
-                tipo="Compras"
-                falta={
-                  faltando.compras.length === 1
-                    ? "1 item sem comprador"
-                    : `${faltando.compras.length} itens sem comprador`
-                }
-                nomes={nomesDosItens(faltando.compras)}
-                caminho="Abrir compras"
-                onAbrir={() => onIr("compras")}
-              />
-            ) : null}
-            {faltando.organizacao.length > 0 ? (
-              <LinhaFaltando
-                icone="compras"
-                tipo="Organização"
-                falta={
-                  faltando.organizacao.length === 1
-                    ? "1 item sem quem organize"
-                    : `${faltando.organizacao.length} itens sem quem organize`
-                }
-                nomes={nomesDosItens(faltando.organizacao)}
-                caminho="Abrir compras"
-                onAbrir={() => onIr("compras")}
-              />
-            ) : null}
-          </>
-        )}
+        ) : null}
         {faltando.tarefas.length > 0 ? (
           <LinhaFaltando
             icone="tarefas"
@@ -2638,12 +2502,6 @@ function BlocoFaltando({
       </div>
     </section>
   );
-}
-
-function mesmosItens(a: ItemPublico[], b: ItemPublico[]): boolean {
-  if (a.length === 0 || a.length !== b.length) return false;
-  const ids = new Set(a.map((item) => item.id));
-  return b.every((item) => ids.has(item.id));
 }
 
 function nomesDosItens(itens: ItemPublico[]): string[] {

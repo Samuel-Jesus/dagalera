@@ -412,9 +412,8 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     quantidade: string | null;
     observacao: string | null;
     compra_feita: boolean;
-    organizacao_feita: boolean;
   }>(
-    `select id, nome, quantidade, observacao, compra_feita, organizacao_feita
+    `select id, nome, quantidade, observacao, compra_feita
      from itens
      where evento_id = $1
      order by criado_em asc, nome asc`,
@@ -423,15 +422,14 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
 
   const responsaveis = await sql<{
     item_id: string;
-    papel: "comprar" | "organizar";
     id: string;
     nome: string;
   }>(
-    `select r.item_id, r.papel, p.id, p.nome
+    `select r.item_id, p.id, p.nome
      from item_responsaveis r
      inner join participantes p on p.id = r.participante_id
      inner join itens i on i.id = r.item_id
-     where i.evento_id = $1
+     where i.evento_id = $1 and r.papel = 'comprar'
      order by p.nome asc`,
     [eventoId],
   );
@@ -442,12 +440,8 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     quantidade: item.quantidade,
     observacao: item.observacao,
     compraFeita: item.compra_feita,
-    organizacaoFeita: item.organizacao_feita,
     compradores: responsaveis
-      .filter((linha) => linha.item_id === item.id && linha.papel === "comprar")
-      .map((linha) => ({ id: linha.id, nome: linha.nome })),
-    organizadores: responsaveis
-      .filter((linha) => linha.item_id === item.id && linha.papel === "organizar")
+      .filter((linha) => linha.item_id === item.id)
       .map((linha) => ({ id: linha.id, nome: linha.nome })),
   }));
 }
@@ -649,31 +643,26 @@ export async function removerItem(itemId: string): Promise<void> {
 export async function definirResponsavelItem(
   itemId: string,
   participanteId: string,
-  papel: "comprar" | "organizar",
   ativo: boolean,
 ): Promise<void> {
   if (ativo) {
     await sql(
       `insert into item_responsaveis (item_id, participante_id, papel)
-       values ($1, $2, $3)
+       values ($1, $2, 'comprar')
        on conflict do nothing`,
-      [itemId, participanteId, papel],
+      [itemId, participanteId],
     );
     return;
   }
   await sql(
     `delete from item_responsaveis
-     where item_id = $1 and participante_id = $2 and papel = $3`,
-    [itemId, participanteId, papel],
+     where item_id = $1 and participante_id = $2 and papel = 'comprar'`,
+    [itemId, participanteId],
   );
 }
 
-export async function marcarItem(
-  itemId: string,
-  campo: "compra_feita" | "organizacao_feita",
-  feito: boolean,
-): Promise<void> {
-  await sql(`update itens set ${campo} = $1 where id = $2`, [feito, itemId]);
+export async function marcarItem(itemId: string, feito: boolean): Promise<void> {
+  await sql("update itens set compra_feita = $1 where id = $2", [feito, itemId]);
 }
 
 export async function buscarBrincadeira(eventoId: string, brincadeiraId: string) {
@@ -775,13 +764,12 @@ export async function marcarTarefa(tarefaId: string, feita: boolean): Promise<vo
 export async function participanteEhResponsavelItem(
   itemId: string,
   participanteId: string,
-  papel: "comprar" | "organizar",
 ): Promise<boolean> {
   const linhas = await sql<{ ok: number }>(
     `select 1 as ok
      from item_responsaveis
-     where item_id = $1 and participante_id = $2 and papel = $3`,
-    [itemId, participanteId, papel],
+     where item_id = $1 and participante_id = $2 and papel = 'comprar'`,
+    [itemId, participanteId],
   );
   return linhas.length > 0;
 }

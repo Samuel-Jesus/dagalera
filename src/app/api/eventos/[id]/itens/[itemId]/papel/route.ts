@@ -6,22 +6,13 @@ export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ id: string; itemId: string }> };
 
-function papelValido(valor: string): valor is "comprar" | "organizar" {
-  return valor === "comprar" || valor === "organizar";
-}
-
 export async function POST(request: Request, contexto: Params) {
   const { id, itemId } = await contexto.params;
-  const corpo = await lerJson(request);
-  const papel = textoDoCampo(corpo, "papel");
-  if (!papelValido(papel)) {
-    return erro("Escolha comprar ou organizar.", 400);
-  }
   if (!(await buscarItem(id, itemId))) {
     return erro("Item não encontrado.", 404);
   }
 
-  const participanteId = textoDoCampo(corpo, "participanteId");
+  const participanteId = textoDoCampo(await lerJson(request), "participanteId");
   if (participanteId) {
     const acesso = await contextoDoOrganizador(id);
     if ("resposta" in acesso) return acesso.resposta;
@@ -29,11 +20,11 @@ export async function POST(request: Request, contexto: Params) {
     if (!pessoa) {
       return erro("Essa pessoa ainda não confirmou presença.", 400);
     }
-    await definirResponsavelItem(itemId, pessoa.id, papel, true);
+    await definirResponsavelItem(itemId, pessoa.id, true);
   } else {
     const acesso = await contextoDoEvento(id);
     if ("resposta" in acesso) return acesso.resposta;
-    await definirResponsavelItem(itemId, acesso.participante.id, papel, true);
+    await definirResponsavelItem(itemId, acesso.participante.id, true);
   }
 
   const evento = await respostaDoEvento(id);
@@ -42,24 +33,19 @@ export async function POST(request: Request, contexto: Params) {
 
 export async function DELETE(request: Request, contexto: Params) {
   const { id, itemId } = await contexto.params;
-  const corpo = await lerJson(request);
-  const papel = textoDoCampo(corpo, "papel");
-  if (!papelValido(papel)) {
-    return erro("Escolha comprar ou organizar.", 400);
-  }
   if (!(await buscarItem(id, itemId))) {
     return erro("Item não encontrado.", 404);
   }
 
-  const participanteId = textoDoCampo(corpo, "participanteId");
+  const participanteId = textoDoCampo(await lerJson(request), "participanteId");
   if (participanteId) {
     const acesso = await contextoDoOrganizador(id);
     if ("resposta" in acesso) return acesso.resposta;
-    await definirResponsavelItem(itemId, participanteId, papel, false);
+    await definirResponsavelItem(itemId, participanteId, false);
   } else {
     const acesso = await contextoDoEvento(id);
     if ("resposta" in acesso) return acesso.resposta;
-    await definirResponsavelItem(itemId, acesso.participante.id, papel, false);
+    await definirResponsavelItem(itemId, acesso.participante.id, false);
   }
 
   const evento = await respostaDoEvento(id);

@@ -18,14 +18,14 @@ Um app web para vários eventos. Cada evento tem:
 - chave Pix do evento para copiar na hora de pagar;
 - resumo para colar no grupo.
 
-Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item pode ter gente para **comprar** e gente para **organizar/separar**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
+Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
 
 A entrada continua simples: o telefone, sem senha e sem SMS. Quem ainda não tem conta se cadastra com telefone e nome. Criar evento vem depois de entrar.
 
 ## Público
 
 - **Organizador:** cria o evento com o próprio telefone, adiciona pessoa pelo nome, com telefone se houver, coloca outra pessoa para organizar, cadastra itens e tarefas, coloca responsáveis, define o valor por pessoa, marca quem já pagou ou está isento e acompanha o que ainda está sem ninguém. Um evento pode ter mais de uma pessoa organizando.
-- **Convidado:** confirma presença, vê o evento, pega para si uma compra, a organização de um item ou uma tarefa, e pode colocar e votar em brincadeiras.
+- **Convidado:** confirma presença, vê o evento, pega para si uma compra ou uma tarefa, e pode colocar e votar em brincadeiras.
 
 ## Objetivo de uso
 
@@ -33,7 +33,7 @@ No celular, a pessoa deve conseguir:
 
 1. Abrir o app ou o link do evento.
 2. Entrar com o telefone. Quem ainda não tem conta se cadastra com telefone e nome.
-3. Ver quem vai, quanto comprar para o churrasco, o que falta comprar, o que falta organizar, quais tarefas estão abertas e quais brincadeiras o grupo quer fazer.
+3. Ver quem vai, quanto comprar para o churrasco, o que falta comprar, quais tarefas estão abertas e quais brincadeiras o grupo quer fazer.
 4. Assumir um item ou uma tarefa com um toque.
 5. Colar um link de brincadeira e votar nas favoritas.
 
@@ -63,8 +63,8 @@ Inclui:
 - Organizador colocar outra pessoa com telefone para organizar o mesmo evento.
 - Organizador criar, editar e remover itens de compra e tarefas.
 - Item de compra com nome obrigatório e quantidade opcional.
-- Item de compra com responsáveis por comprar e responsáveis por organizar/separar.
-- Tarefa com um ou mais responsáveis.
+- Item de compra com responsáveis por comprar.
+- Tarefa com um ou mais responsáveis. Organizar ou separar o que chegou entra como tarefa.
 - Pessoa confirmada se candidatar a um item ou tarefa.
 - Organizador colocar ou tirar outra pessoa de uma responsabilidade.
 - Várias pessoas no mesmo item ou na mesma tarefa.
@@ -88,4 +88,4 @@ Fica de fora, por enquanto:
 
 ## Sucesso
 
-O produto está bom quando o convidado confirma presença sem ajuda, entende o que ainda falta no evento e consegue assumir uma compra, uma organização ou uma tarefa sem perguntar no grupo. O organizador consegue ver o que ainda está descoberto e quanto comprar para o churrasco, com o total aproximado. O grupo também consegue guardar links de brincadeira e ver quais tiveram mais votos.
+O produto está bom quando o convidado confirma presença sem ajuda, entende o que ainda falta no evento e consegue assumir uma compra ou uma tarefa sem perguntar no grupo. O organizador consegue ver o que ainda está descoberto e quanto comprar para o churrasco, com o total aproximado. O grupo também consegue guardar links de brincadeira e ver quais tiveram mais votos.

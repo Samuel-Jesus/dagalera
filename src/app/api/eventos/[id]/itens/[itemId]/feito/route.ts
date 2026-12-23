@@ -1,6 +1,6 @@
 import { contextoDoEvento, respostaDoEvento } from "@/lib/acesso";
 import { buscarItem, marcarItem, participanteEhOrganizador, participanteEhResponsavelItem } from "@/lib/eventos";
-import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { erro, json, lerJson } from "@/lib/http";
 
 export const dynamic = "force-dynamic";
 
@@ -15,20 +15,15 @@ export async function POST(
     return erro("Item não encontrado.", 404);
   }
 
-  const corpo = await lerJson(request);
-  const papel = textoDoCampo(corpo, "papel");
-  if (papel !== "comprar" && papel !== "organizar") {
-    return erro("Escolha comprar ou organizar.", 400);
-  }
-
   const organizador = participanteEhOrganizador(acesso.participante);
-  const responsavel = await participanteEhResponsavelItem(itemId, acesso.participante.id, papel);
+  const responsavel = await participanteEhResponsavelItem(itemId, acesso.participante.id);
   if (!organizador && !responsavel) {
-    return erro("Só quem está nessa responsabilidade pode marcar como feito.", 403);
+    return erro("Só quem vai comprar ou quem organiza pode marcar como feito.", 403);
   }
 
+  const corpo = await lerJson(request);
   const feito = typeof corpo === "object" && corpo !== null && (corpo as { feito?: unknown }).feito === true;
-  await marcarItem(itemId, papel === "comprar" ? "compra_feita" : "organizacao_feita", feito);
+  await marcarItem(itemId, feito);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

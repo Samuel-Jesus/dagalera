@@ -26,9 +26,7 @@ export type ItemPublico = {
   quantidade: string | null;
   observacao: string | null;
   compraFeita: boolean;
-  organizacaoFeita: boolean;
   compradores: PessoaPublica[];
-  organizadores: PessoaPublica[];
 };
 
 export type TarefaPublica = {

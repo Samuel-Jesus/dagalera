@@ -11,7 +11,7 @@ O app organiza um evento sem espalhar combinados no grupo. A pessoa confirma pre
 5. **Perdoar o formato.** Telefone com máscara, espaço ou `55` funciona.
 6. **Não expor o grupo.** Listas mostram nomes. Telefone fica privado.
 7. **Facilitar a volta.** Quem já entrou neste aparelho cai direto no evento.
-8. **Deixar a pendência óbvia.** Item sem comprador, item sem quem organize e tarefa sem dono pedem atenção.
+8. **Deixar a pendência óbvia.** Item sem comprador e tarefa sem dono pedem atenção.
 9. **Visual alto, esforço baixo.** Claymorphism organiza a tela; não cria passos extras.
 
 ## Jornadas
@@ -35,7 +35,7 @@ Abrir o link do evento
     ├─ sessão válida ──► entrar no evento ──► ver evento
     │                      ├─ presenças
     │                      ├─ churrasco: quantidade, preço e total
-    │                      ├─ compras: eu compro / eu organizo
+    │                      ├─ compras: eu compro
     │                      ├─ tarefas: eu faço
     │                      └─ brincadeiras: colar link e votar
     │
@@ -102,11 +102,11 @@ A página do evento tem cinco blocos, nesta ordem no celular:
 
 1. **Pessoas** — quem vai, o valor por pessoa e quem já pagou. Cada pessoa aparece com avatar e nome. Quem organiza pode adicionar pessoa com nome. O telefone é opcional. Com telefone, dá para marcar Também organiza o evento. Quem foi adicionada com telefone confirma o nick ao entrar. Sem telefone, o nome entra direto e a pessoa conta no churrasco. Com valor definido, o caixa mostra o total, o que já entrou e o que falta. A chave Pix aparece para copiar. O formulário de valor e o de Pix ficam recolhidos depois de definidos. Cada nome mostra pago, falta pagar ou isento. Quem organiza aparece com o selo Organiza. Quem está isento não entra no caixa. Quem ainda não confirmou o nick aparece com “falta confirmar”. Quem organiza marca o pagamento na linha. O ícone de mais abre um dropdown com marcar isento, tornar organizador, tirar da organização e tirar da lista. O dropdown fecha ao tocar fora ou apertar Escape.
 2. **Churrasco** — quanto comprar, preço aproximado e total.
-3. **Compras** — o que precisa ser comprado e organizado.
-4. **Tarefas** — o que precisa ser feito.
+3. **Compras** — o que precisa ser comprado.
+4. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou.
 5. **Brincadeiras** — links com origem e votos.
 
-No topo, a pessoa vê quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras, Organização ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
+No topo, a pessoa vê quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
 
 A correção do próprio nome, a saída da lista e a troca de telefone ficam como ações secundárias. “Não vou mais” pede confirmação antes de tirar a pessoa da lista. O organizador também pode corrigir o nome do evento e tirar outra pessoa da lista, com confirmação.
 
@@ -133,20 +133,21 @@ Cada item mostra:
 - quantidade, só se o organizador tiver preenchido;
 - observação, se houver;
 - quem compra;
-- quem organiza/separa;
-- ações “Eu compro” e “Eu organizo”.
+- ação “Eu compro”.
 
-Se a pessoa já assumiu, o botão vira “Não vou comprar” ou “Não vou organizar”.
+Se a pessoa já assumiu, o botão vira “Não vou comprar”.
 
-Item sem ninguém aparece como “Falta alguém comprar” ou “Falta alguém organizar”. Compra ou organização feita aparece com o selo correspondente.
+Item sem ninguém aparece como “Falta alguém comprar”. Compra feita aparece com o selo correspondente.
 
-Acima da lista, o resumo diz quantos itens existem, quantos estão sem comprador e quantos estão sem organização. O que ainda falta sobe primeiro. O próprio nome aparece em lilás, com “Você”.
+Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O que ainda falta sobe primeiro. O próprio nome aparece em lilás, com “Você”.
 
-O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar, Colocar alguém para organizar e Remover item. Editar abre nome, quantidade e observação no próprio bloco. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar compra ou organização como feita mesmo sem responsável.
+O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade e observação no próprio bloco. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
+
+Organizar ou separar um item não fica neste bloco. Isso entra como tarefa.
 
 ### Bloco de tarefas
 
-Cada tarefa mostra:
+Tarefa cobre o que precisa ser feito no evento, inclusive organizar ou separar o que chegou. Cada tarefa mostra:
 
 - o que fazer;
 - quem está responsável;
@@ -220,8 +221,8 @@ Item ou tarefa sem responsável usa texto, não só cor. No topo, cada pendênci
 
 - Presença confirmada.
 - Você vai comprar gelo.
-- Você vai organizar as cadeiras.
 - Você ficou com a tarefa de buscar o som.
+- Você ficou com a tarefa de separar as cadeiras.
 - Ana vai comprar o gelo.
 - Nome atualizado.
 
@@ -270,10 +271,8 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Caminho da pendência de compras | Abrir compras |
 | Caminho da pendência de tarefas | Abrir tarefas |
 | Compras | Eu compro |
-| Organização do item | Eu organizo |
 | Tarefa | Eu faço |
 | Sem comprador | Falta alguém comprar |
-| Sem organização | Falta alguém organizar |
 | Sem tarefa | Falta alguém fazer |
 | Organizador cria item | Adicionar item |
 | Organizador cria tarefa | Adicionar tarefa |
@@ -310,7 +309,7 @@ Evitar:
 
 - Uma coluna.
 - Blocos empilhados: presenças, churrasco, compras, tarefas, brincadeiras.
-- Ações de assumir com área de toque grande.
+- Ações de assumir com área de toque de pelo menos 48px. O texto de ajuda fica perto do campo, e o botão ganha folga depois da ajuda.
 - Organizador adiciona item ou tarefa sem sair do evento.
 - Ação rara, como trocar telefone, fica longe do botão principal.
 

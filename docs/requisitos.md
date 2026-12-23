@@ -181,7 +181,7 @@ O organizador adiciona itens que precisam ser comprados para o evento. Cada item
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador adiciona tarefas a fazer no evento, como buscar gelo, montar a mesa ou levar caixa de som.
+O organizador adiciona tarefas a fazer no evento, como buscar gelo, montar a mesa, separar o que chegou ou levar caixa de som. Organizar ou separar um item de compra entra como tarefa.
 
 **Aceite:**
 
@@ -202,18 +202,18 @@ A pessoa confirmada pode se colocar como responsável por comprar um item.
 - O nome aparece na lista de quem compra aquele item.
 - A pessoa pode sair dessa responsabilidade depois.
 
-### RF-16 — Assumir organização de um item
+### RF-16 — Organizar fica nas tarefas
 
 **Prioridade:** P0  
 **Status:** Feito
 
-A pessoa confirmada pode se colocar como responsável por organizar ou separar um item, mesmo que outra pessoa vá comprar.
+Organizar ou separar o que chegou não é papel do item de compra. Quem organiza cadastra isso como tarefa, e a pessoa confirmada assume com “Eu faço”.
 
 **Aceite:**
 
-- Um toque em “Eu organizo” inclui o próprio nome.
-- Comprar e organizar são papéis separados.
-- A mesma pessoa pode comprar e também organizar, se quiser.
+- O item de compra mostra só quem compra.
+- Organizar ou separar aparece na lista de tarefas, quando o organizador cadastrou essa tarefa.
+- A mesma pessoa pode comprar um item e também assumir a tarefa de separar.
 
 ### RF-17 — Assumir uma tarefa
 
@@ -232,7 +232,7 @@ A pessoa confirmada pode se colocar como responsável por uma tarefa.
 **Prioridade:** P0  
 **Status:** Feito
 
-Um item pode ter várias pessoas comprando, várias organizando, ou as duas coisas. Uma tarefa pode ter várias pessoas.
+Um item pode ter várias pessoas comprando. Uma tarefa pode ter várias pessoas.
 
 **Aceite:**
 
@@ -245,7 +245,7 @@ Um item pode ter várias pessoas comprando, várias organizando, ou as duas cois
 **Prioridade:** P1  
 **Status:** Feito
 
-O evento destaca itens sem comprador, itens sem quem organize e tarefas sem ninguém.
+O evento destaca itens sem comprador e tarefas sem ninguém.
 
 **Aceite:**
 
@@ -257,7 +257,7 @@ O evento destaca itens sem comprador, itens sem quem organize e tarefas sem ning
 **Prioridade:** P1  
 **Status:** Feito
 
-Responsável ou organizador pode marcar compra, organização ou tarefa como concluída.
+Responsável ou organizador pode marcar compra ou tarefa como concluída.
 
 **Aceite:**
 
@@ -269,12 +269,12 @@ Responsável ou organizador pode marcar compra, organização ou tarefa como con
 **Prioridade:** P0  
 **Status:** Feito
 
-Além do “pegar para si”, o organizador pode colocar outra pessoa confirmada como responsável por comprar, organizar ou fazer.
+Além do “pegar para si”, o organizador pode colocar outra pessoa confirmada como responsável por comprar ou fazer.
 
 **Aceite:**
 
 - O organizador escolhe a pessoa pelo nome na lista de presença.
-- Dá para atribuir compra, organização ou tarefa.
+- Dá para atribuir compra ou tarefa.
 - A atribuição não remove quem já era responsável.
 - O organizador também pode tirar alguém de uma responsabilidade.
 - Convidado não atribui outra pessoa; só assume ou larga a própria responsabilidade.
@@ -449,7 +449,7 @@ No topo do evento, antes das listas longas, a pessoa vê o que ainda está sem r
 
 **Aceite:**
 
-- Lista compras sem comprador, itens sem quem organize e tarefas abertas sem ninguém.
+- Lista compras sem comprador e tarefas abertas sem ninguém.
 - Se o valor por pessoa estiver definido, lista também quem ainda não pagou. Quem está isento não entra nessa pendência.
 - Cada pendência leva à lista de compras, de tarefas ou de pessoas.
 - Se tudo estiver coberto, o bloco diz que compras e tarefas estão cobertas. Com valor definido, inclui os pagamentos.
@@ -630,8 +630,8 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 5. Só quem confirmou presença vê presença, compras e tarefas daquele evento.
 6. Quem cria o evento vira o organizador, pelo mesmo telefone da entrada.
 7. Só quem organiza cria, edita e remove itens e tarefas.
-8. Item de compra tem dois tipos de responsabilidade: comprar e organizar/separar.
-9. Tarefa tem responsáveis por fazer.
+8. Item de compra tem responsável por comprar.
+9. Tarefa tem responsáveis por fazer. Organizar ou separar o que chegou entra como tarefa.
 10. A pessoa confirmada pode assumir uma responsabilidade para si.
 11. O organizador pode colocar outra pessoa confirmada como responsável e também pode tirá-la.
 12. Convidado não atribui responsabilidade a outra pessoa.
@@ -665,7 +665,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - A entrada do app pede o telefone. Sem conta, pede telefone e nome.
 - O app terá vários eventos.
 - Cada evento tem itens de compra e tarefas.
-- Item pode ser delegado para comprar ou para organizar/separar.
+- Item de compra é delegado para comprar. Organizar ou separar fica nas tarefas.
 - Quem cria o evento vira o organizador, pelo mesmo telefone da entrada.
 - Só o organizador cria itens e tarefas.
 - Um item ou tarefa pode ter vários responsáveis.

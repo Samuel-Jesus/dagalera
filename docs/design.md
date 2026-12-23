@@ -31,6 +31,10 @@ O claymorphism aqui serve para hierarquia: o que é ação, o que é campo e o q
 | `--raio` | `32px` | Canto do cartão |
 | `--raio-mini` | `20px` | Canto de botão, campo e linha |
 | `--lip` | `10px` | Espessura da almofada do cartão |
+| `--espaco-2` | `0.5rem` | Folga curta entre peças do mesmo grupo |
+| `--espaco-3` | `0.75rem` | Folga padrão entre texto, lista e ação |
+| `--espaco-4` | `1rem` | Folga entre campos e entre blocos |
+| `--toque` | `3rem` | Altura mínima de botão, resumo e aba |
 
 Arquivo de referência: `src/app/globals.css`. Os ícones Font Awesome ficam em `src/componentes/icone-clay.tsx`. A receita de sombra segue o 1st-Pouf: `--pouf-card`, `--pouf-control`, `--pouf-blob`, `--pouf-field` e `--pouf-row`.
 
@@ -51,7 +55,8 @@ Regras:
 ## Layout
 
 - Uma coluna central. Na entrada, largura máxima próxima de `28rem`. No evento, a coluna pode ir até cerca de `36rem` para caber compras e tarefas sem apertar os botões.
-- Espaço interno suficiente para o polegar.
+- Espaço interno suficiente para o polegar. O ritmo usa a escala de `0.5rem`, `0.75rem` e `1rem`: o que é do mesmo grupo fica mais perto, e o bloco seguinte ganha folga.
+- A página respeita a área segura do aparelho, e o conteúdo do evento termina acima da barra.
 - Cartão branco, redondo e com lábio clay.
 - Fundo lilás liso, para o cartão branco se destacar.
 - Uma almofada por bloco. Peça dentro de cartão fica rebaixada, sem segunda caixa flutuante.
@@ -67,7 +72,7 @@ Selo rosa em cápsula, com o blob clay da festa e o nome curto do evento. Identi
 
 No evento, o nome fica no topo. Ao lado do nome, o ícone amarelo de aviso abre as regras. **Meus eventos** fica no topo e volta à lista, sem tirar a pessoa da festa. Nas telas internas, **Voltar** fica na mesma linha. Data, horário e local ficam numa faixa azul, com o calendário ao lado do texto.
 
-No celular, o cartão, o bloco da tarefa e a barra de baixo usam menos espaço. O botão de opções do item fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. A ação “Eu faço”, “Eu compro” ou “Eu organizo” ocupa a largura útil do polegar.
+No celular, o cartão, o bloco da tarefa e a barra de baixo usam menos espaço. O botão de opções do item fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. A ação “Eu faço” ocupa a largura útil do polegar. No item de compra, “Eu compro” divide a linha com “Marcar feito” para o bloco ficar mais baixo.
 
 ### Ícone clay
 
@@ -103,9 +108,9 @@ O total aproximado e o valor por pessoa ficam em rosa, no topo do cartão. Em se
 
 ### Item de compra e tarefa
 
-Cada item ou tarefa é um bloco rebaixado dentro do cartão do evento. Mostra o nome, quem está responsável e as ações “Eu compro”, “Eu organizo” ou “Eu faço”.
+Cada item ou tarefa é um bloco rebaixado dentro do cartão do evento. Mostra o nome, quem está responsável e as ações “Eu compro” ou “Eu faço”. No item de compra, o bloco fica compacto: nome e quantidade na mesma linha, pendência logo abaixo e as ações lado a lado. Organizar ou separar o que chegou fica na lista de tarefas.
 
-Pendência usa texto claro, como “Falta alguém comprar” ou “Falta alguém fazer”, em bloco amarelo. Tarefa feita ganha o selo menta “Feita”. Compra ou organização feita ganha o mesmo selo. No topo, o bloco “O que ainda falta” repete essas pendências antes das listas longas. Cada pendência é uma linha amarela rebaixada, com o ícone da lista, o tipo, o que falta, os nomes e o caminho para abrir pessoas, compras ou tarefas. A linha inteira é o toque; não há botão dentro de outro botão. A lista começa pelo que ainda falta. O resumo acima diz quantos itens ou tarefas existem e quantos estão sem responsável. Responsabilidade assumida usa os nomes em destaque. O próprio nome fica lilás, com “Você” ao lado. Ação de organizador, como “Adicionar item” ou “Colocar alguém”, fica visualmente secundária em relação a entrar no evento ou assumir um item. No bloco, o organizador abre **Opções**, com o ícone de mais e o rótulo visível no desktop. No celular o botão fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. O menu traz Editar, Colocar alguém e Remover. Editar abre o formulário no próprio bloco. Remover pede confirmação. Quantidade só aparece quando foi preenchida.
+Pendência usa texto claro, como “Falta alguém comprar” ou “Falta alguém fazer”, em selo amarelo chapado. Tarefa feita ganha o selo menta “Feita”. Compra feita ganha o mesmo selo. Na tarefa, “Eu faço” ocupa a largura do bloco, em lilás. No item, “Eu compro” fica lilás e divide a linha com “Marcar feito”. “Marcar feito”, “Marcar feita” e “Reabrir” ficam em amarelo, como apoio. No topo, o bloco “O que ainda falta” repete essas pendências antes das listas longas. Cada pendência é uma linha amarela rebaixada, com o ícone da lista, o tipo, o que falta, os nomes e o caminho para abrir pessoas, compras ou tarefas. A linha inteira é o toque; não há botão dentro de outro botão. A lista começa pelo que ainda falta. O resumo acima diz quantos itens ou tarefas existem e quantos estão sem responsável. Responsabilidade assumida usa os nomes em destaque. O próprio nome fica lilás, com “Você” ao lado. Ação de organizador, como “Adicionar item” ou “Colocar alguém”, fica visualmente secundária em relação a entrar no evento ou assumir um item. No bloco, o organizador abre **Opções**, com o ícone de mais e o rótulo visível no desktop. No celular o botão fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. O menu traz Editar, Colocar alguém e Remover. Editar abre o formulário no próprio bloco. Remover pede confirmação. Quantidade só aparece quando foi preenchida.
 
 ### Brincadeira
 

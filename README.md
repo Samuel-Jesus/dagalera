@@ -10,7 +10,7 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 **Churrasco.** A conta usa a lista de presença: adulto, criança, quem não come carne e acompanhante. Cada item mostra quantidade para comprar. As bebidas também mostram preço aproximado e total. O bloco mostra o total das bebidas, o total geral e o valor por pessoa. O organizador pode calcular para outro número de pessoas, ajustar a porcentagem de cerveja e os preços da região, e colocar os itens calculados na lista de compras.
 
-**Compras e tarefas.** O organizador cadastra, edita e remove itens e tarefas. Quantidade do item é opcional. Quem confirmou pode se colocar para comprar, organizar/separar ou fazer, com um toque. O organizador também pode colocar ou tirar outra pessoa. Um item ou uma tarefa pode ter várias pessoas. O topo do evento mostra o que ainda está sem responsável.
+**Compras e tarefas.** O organizador cadastra, edita e remove itens e tarefas. Quantidade do item é opcional. Quem confirmou pode se colocar para comprar ou fazer, com um toque. Organizar ou separar o que chegou entra como tarefa. O organizador também pode colocar ou tirar outra pessoa. Um item ou uma tarefa pode ter várias pessoas. O topo do evento mostra o que ainda está sem responsável.
 
 **Pagamento.** O organizador define o valor por pessoa, cadastra a chave Pix e marca quem já pagou. Quem confirmou vê o valor, o caixa (total, o que já entrou e o que falta) e pode copiar a chave. Quem está isento fica de fora dessa conta.
 
@@ -22,7 +22,7 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 Abra `/` para entrar com o telefone. Depois de entrar, a home mostra seus eventos e o botão **Criar evento**. O link `/e/[id]` é o que o grupo abre para confirmar presença e ver o evento.
 
-Quem organiza monta o evento, pode chamar outra pessoa para organizar junto, compartilha o link, acompanha o que ainda falta cobrir e marca pagamentos. O convidado confirma presença, vê o evento e, se quiser, assume uma compra, uma organização ou uma tarefa.
+Quem organiza monta o evento, pode chamar outra pessoa para organizar junto, compartilha o link, acompanha o que ainda falta cobrir e marca pagamentos. O convidado confirma presença, vê o evento e, se quiser, assume uma compra ou uma tarefa.
 
 ## Visual
 

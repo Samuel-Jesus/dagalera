@@ -35,7 +35,7 @@ npm install
 npm run dev
 ```
 
-O servidor local sobe em `http://127.0.0.1:3000` e usa PGlite em `.pglite/`. Em produção, declare o Postgres com `cursor-app.json` e use `DATABASE_URL`.
+O servidor local sobe em `http://127.0.0.1:3000`. Sem `DATABASE_URL`, usa PGlite em `.pglite/`. Com `.env` preenchido a partir de `.env.example`, o app e as migrações usam o Postgres do Neon.
 
 ```bash
 npm run build

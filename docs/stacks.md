@@ -9,8 +9,8 @@ A stack continua enxuta: Next.js, React, TypeScript e Postgres. O produto cresce
 | Interface | Next.js 15, React 19, TypeScript | Eventos, presença, churrasco, compras, tarefas e brincadeiras |
 | Estilo | CSS global + `next/font` + Font Awesome | Claymorphism 1st-Pouf, ícones Font Awesome, sem biblioteca de UI |
 | Dados | PostgreSQL | Eventos, pessoas, itens, tarefas, responsáveis, brincadeiras e votos |
-| Local | PGlite | Postgres embutido em `.pglite/` |
-| Driver | `pg` | Produção com `DATABASE_URL` |
+| Local | PGlite | Postgres embutido em `.pglite/` quando `DATABASE_URL` está vazio |
+| Driver | `pg` | Neon/Postgres com `DATABASE_URL` pooled |
 | Sessão | Cookie `httpOnly` | Telefone normalizado no aparelho |
 
 ## Frontend
@@ -185,14 +185,16 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 
 A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento.
 
-Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` aplica o que ainda não rodou quando existe `DATABASE_URL`. No desenvolvimento local, o PGlite aplica as migrações ao abrir o banco.
+Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env` e `.env.local`, aplica o que ainda não rodou quando existe `DATABASE_URL` e usa `DATABASE_URL_UNPOOLED` na conexão direta. Sem `DATABASE_URL`, o PGlite aplica as migrações ao abrir o banco.
 
 ## Ambiente
 
 | Situação | Banco | Como sobe |
 | --- | --- | --- |
-| Desenvolvimento | PGlite em `.pglite/` | `npm run dev` |
-| Produção | Postgres via `DATABASE_URL` | `npm run build` e `npm start` |
+| Desenvolvimento sem `DATABASE_URL` | PGlite em `.pglite/` | `npm run dev` |
+| Com `DATABASE_URL` | Neon Postgres pooled | `npm run build` e `npm start` |
+
+Copie `.env.example` para `.env`. `DATABASE_URL` é a conexão pooled do app. `DATABASE_URL_UNPOOLED` é a conexão direta das migrações.
 
 `cursor-app.json` declara `"database": "postgres"`.
 

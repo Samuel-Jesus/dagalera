@@ -1,6 +1,7 @@
 import { contextoDoEvento, contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { buscarItem, buscarParticipantePorId, definirResponsavelItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { notificarOrganizadores, notificarPessoa } from "@/lib/notificacoes";
 
 export const dynamic = "force-dynamic";
 
@@ -25,10 +26,29 @@ export async function POST(request: Request, contexto: Params) {
       return erro("Essa pessoa ainda não confirmou presença.", 400);
     }
     await definirResponsavelItem(itemId, pessoa.id, true);
+    await notificarPessoa(
+      id,
+      pessoa.id,
+      `Você ficou com a compra de ${item.nome}.`,
+      "compras",
+      acesso.participante.id,
+    );
+    await notificarOrganizadores(
+      id,
+      `${pessoa.nome} vai comprar ${item.nome}.`,
+      "compras",
+      [acesso.participante.id, pessoa.id],
+    );
   } else {
     const acesso = await contextoDoEvento(id);
     if ("resposta" in acesso) return acesso.resposta;
     await definirResponsavelItem(itemId, acesso.participante.id, true);
+    await notificarOrganizadores(
+      id,
+      `${acesso.participante.nome} vai comprar ${item.nome}.`,
+      "compras",
+      acesso.participante.id,
+    );
   }
 
   const evento = await respostaDoEvento(id);
@@ -49,11 +69,27 @@ export async function DELETE(request: Request, contexto: Params) {
   if (participanteId) {
     const acesso = await contextoDoOrganizador(id);
     if ("resposta" in acesso) return acesso.resposta;
+    const pessoa = await buscarParticipantePorId(id, participanteId);
     await definirResponsavelItem(itemId, participanteId, false);
+    if (pessoa) {
+      await notificarPessoa(
+        id,
+        pessoa.id,
+        `Você saiu da compra de ${item.nome}.`,
+        "compras",
+        acesso.participante.id,
+      );
+    }
   } else {
     const acesso = await contextoDoEvento(id);
     if ("resposta" in acesso) return acesso.resposta;
     await definirResponsavelItem(itemId, acesso.participante.id, false);
+    await notificarOrganizadores(
+      id,
+      `${acesso.participante.nome} não vai mais comprar ${item.nome}.`,
+      "compras",
+      acesso.participante.id,
+    );
   }
 
   const evento = await respostaDoEvento(id);

@@ -21,6 +21,7 @@ import type {
   PresencaPublica,
   TarefaPublica,
 } from "@/lib/tipos";
+import { listarNotificacoes } from "@/lib/notificacoes";
 
 type EventoLinha = {
   id: string;
@@ -49,6 +50,7 @@ export function eventoPublico(evento: EventoLinha): EventoResumo {
     data: evento.quando_data,
     hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
     local: evento.local_evento,
+    naoLidas: 0,
   };
 }
 
@@ -112,14 +114,34 @@ export async function buscarEvento(eventoId: string): Promise<EventoLinha | null
 }
 
 export async function listarEventosDaPessoa(telefone: string): Promise<EventoResumo[]> {
-  return sql<EventoResumo>(
-    `select e.id, e.nome, e.quando_data as data, e.quando_hora as hora, e.local_evento as local
+  const linhas = await sql<{
+    id: string;
+    nome: string;
+    data: string | null;
+    hora: string | null;
+    local: string | null;
+    nao_lidas: string | number;
+  }>(
+    `select e.id, e.nome, e.quando_data as data, e.quando_hora as hora, e.local_evento as local,
+            (
+              select count(*)
+              from notificacoes n
+              where n.participante_id = p.id and n.lida = false
+            ) as nao_lidas
      from eventos e
      inner join participantes p on p.evento_id = e.id
      where p.telefone = $1
      order by e.criado_em desc`,
     [telefone],
   );
+  return linhas.map((linha) => ({
+    id: linha.id,
+    nome: linha.nome,
+    data: linha.data,
+    hora: linha.hora ? linha.hora.slice(0, 5) : linha.hora,
+    local: linha.local,
+    naoLidas: Number(linha.nao_lidas) || 0,
+  }));
 }
 
 export async function buscarParticipante(
@@ -276,7 +298,7 @@ export async function criarEvento(
     [id, nomeEvento, telefone, quando.data, quando.hora, quando.local],
   );
   await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
-  return { id, nome: nomeEvento, data: quando.data, hora: quando.hora, local: quando.local };
+  return { id, nome: nomeEvento, data: quando.data, hora: quando.hora, local: quando.local, naoLidas: 0 };
 }
 
 export async function atualizarQuandoEvento(eventoId: string, quando: DadosQuando): Promise<void> {
@@ -562,12 +584,13 @@ export async function montarEventoAberto(
   evento: EventoLinha,
   participante: ParticipanteLinha,
 ): Promise<EventoAberto> {
-  const [participantes, itens, notas, tarefas, brincadeiras] = await Promise.all([
+  const [participantes, itens, notas, tarefas, brincadeiras, notificacoes] = await Promise.all([
     listarParticipantes(evento.id),
     listarItens(evento.id),
     listarNotasCompra(evento.id),
     listarTarefas(evento.id),
     listarBrincadeiras(evento.id, participante.id),
+    listarNotificacoes(participante.id),
   ]);
 
   return {
@@ -576,6 +599,7 @@ export async function montarEventoAberto(
     eu: presencaPublica(participante),
     evento: eventoPublico(evento),
     aviso: avisoDe(evento),
+    notificacoes,
     participantes,
     itens,
     notas,
@@ -630,16 +654,16 @@ export async function buscarItemPorNome(
 }
 
 export async function buscarItem(eventoId: string, itemId: string) {
-  const linhas = await sql<{ id: string; evento_id: string; compra_feita: boolean }>(
-    "select id, evento_id, compra_feita from itens where id = $1 and evento_id = $2",
+  const linhas = await sql<{ id: string; evento_id: string; nome: string; compra_feita: boolean }>(
+    "select id, evento_id, nome, compra_feita from itens where id = $1 and evento_id = $2",
     [itemId, eventoId],
   );
   return linhas[0] ?? null;
 }
 
 export async function buscarTarefa(eventoId: string, tarefaId: string) {
-  const linhas = await sql<{ id: string; evento_id: string; feita: boolean }>(
-    "select id, evento_id, feita from tarefas where id = $1 and evento_id = $2",
+  const linhas = await sql<{ id: string; evento_id: string; titulo: string; feita: boolean }>(
+    "select id, evento_id, titulo, feita from tarefas where id = $1 and evento_id = $2",
     [tarefaId, eventoId],
   );
   return linhas[0] ?? null;
@@ -837,6 +861,22 @@ export async function definirResponsavelTarefa(
 
 export async function marcarTarefa(tarefaId: string, feita: boolean): Promise<void> {
   await sql("update tarefas set feita = $1 where id = $2", [feita, tarefaId]);
+}
+
+export async function idsResponsaveisItem(itemId: string): Promise<string[]> {
+  const linhas = await sql<{ participante_id: string }>(
+    "select participante_id from item_responsaveis where item_id = $1 and papel = 'comprar'",
+    [itemId],
+  );
+  return linhas.map((linha) => linha.participante_id);
+}
+
+export async function idsResponsaveisTarefa(tarefaId: string): Promise<string[]> {
+  const linhas = await sql<{ participante_id: string }>(
+    "select participante_id from tarefa_responsaveis where tarefa_id = $1",
+    [tarefaId],
+  );
+  return linhas.map((linha) => linha.participante_id);
 }
 
 export async function participanteEhResponsavelItem(

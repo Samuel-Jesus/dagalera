@@ -566,6 +566,24 @@ Quem organiza pode colocar outra pessoa da lista, com telefone, para organizar o
 - A última pessoa que organiza não sai da lista enquanto não colocar outra no lugar.
 - O telefone da pessoa escolhida continua oculto.
 
+### RF-40 — Ver notificações do evento
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A notificação leva à tela correspondente. Sem SMS e sem aviso fora do app.
+
+**Aceite:**
+
+- O sino mostra quantas notificações ainda não foram lidas.
+- Abrir o sino marca as notificações como lidas.
+- Toque numa notificação abre pessoas, compras, tarefas ou o início do evento.
+- A pessoa recebe aviso quando entra numa compra ou tarefa, quando o pagamento muda, quando o valor ou o Pix mudam e quando as regras, a data ou o local mudam.
+- Quem organiza também vê quando alguém entra na lista, assume algo ou marca como feito.
+- A home mostra quantas notificações novas cada evento tem.
+- Telefone de outra pessoa não aparece na notificação.
+- Lista vazia diz que ainda não há notificação.
+
 ## Requisitos não funcionais
 
 ### RNF-01 — Uso principal no celular

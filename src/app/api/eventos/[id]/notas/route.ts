@@ -1,5 +1,6 @@
 import { contextoDoEvento, respostaDoEvento } from "@/lib/acesso";
 import { contarNotasCompra, criarNotaCompra } from "@/lib/eventos";
+import { notificarOrganizadores } from "@/lib/notificacoes";
 import { fotoNotaValida, MAX_NOTAS_EVENTO } from "@/lib/foto-nota";
 import { erro, json } from "@/lib/http";
 import { normalizarTextoOpcional } from "@/lib/telefone";
@@ -42,6 +43,12 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
   }
 
   await criarNotaCompra(id, nome, foto.bytes, foto.tipo, acesso.participante.id);
+  await notificarOrganizadores(
+    id,
+    nome ? `${acesso.participante.nome} guardou a nota de ${nome}.` : `${acesso.participante.nome} guardou a nota das compras.`,
+    "compras",
+    acesso.participante.id,
+  );
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

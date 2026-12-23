@@ -106,7 +106,7 @@ A página do evento tem cinco blocos, nesta ordem no celular:
 4. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou.
 5. **Brincadeiras** — links com origem e votos.
 
-No topo, a pessoa vê quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
+No topo, a pessoa vê quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras e o sino abre as notificações. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
 
 A correção do próprio nome, a saída da lista e a troca de telefone ficam como ações secundárias. “Não vou mais” pede confirmação antes de tirar a pessoa da lista. O organizador também pode corrigir o nome do evento e tirar outra pessoa da lista, com confirmação.
 
@@ -294,6 +294,8 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Capturar a foto da nota | Capturar foto |
 | Lugar da nota | De onde é a nota (opcional) |
 | Trocar telefone | Entrar com outro telefone |
+| Notificações | Notificações |
+| Sem notificação | Nenhuma notificação ainda. |
 
 Evitar:
 

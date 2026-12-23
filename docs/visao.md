@@ -17,7 +17,8 @@ Um app web para vários eventos. Cada evento tem:
 - brincadeiras com link do YouTube, Instagram ou outro lugar;
 - valor por pessoa, caixa com a soma e quem já pagou;
 - chave Pix do evento para copiar na hora de pagar;
-- resumo para colar no grupo.
+- resumo para colar no grupo;
+- notificações do que mudou no evento.
 
 Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
 
@@ -79,6 +80,7 @@ Inclui:
 - Organizador adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
 - Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou e marcar quem está isento.
 - Quem confirmou cadastrar brincadeira com link, ver se veio do YouTube, Instagram ou outro lugar, e votar para lembrar de fazer.
+- Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados.
 
 Fica de fora, por enquanto:
 

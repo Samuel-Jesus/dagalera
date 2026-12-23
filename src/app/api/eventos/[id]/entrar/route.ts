@@ -7,6 +7,7 @@ import {
 } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { buscarOuRecuperarPessoa, cadastrarPessoaSeFaltar } from "@/lib/pessoas";
+import { notificarOrganizadores } from "@/lib/notificacoes";
 import { PRESENCA_PADRAO } from "@/lib/presenca";
 import { abrirSessao, telefoneDaSessao } from "@/lib/sessao";
 import { normalizarNome, normalizarTelefoneBrasileiro } from "@/lib/telefone";
@@ -51,6 +52,9 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
       pessoa.nome,
       PRESENCA_PADRAO,
     );
+    if (primeiraVez) {
+      await notificarOrganizadores(id, `${participante.nome} entrou na lista.`, "pessoas", participante.id);
+    }
     await abrirSessao(telefone);
     return json({ ...(await montarEventoAberto(evento, participante)), primeiraVez });
   }
@@ -69,6 +73,9 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
 
   const pessoa = (await buscarOuRecuperarPessoa(telefone)) ?? (await cadastrarPessoaSeFaltar(telefone, nome));
   const { participante, primeiraVez } = await entrarOuAtualizarParticipante(id, telefone, pessoa.nome, PRESENCA_PADRAO);
+  if (primeiraVez) {
+    await notificarOrganizadores(id, `${participante.nome} entrou na lista.`, "pessoas", participante.id);
+  }
   await abrirSessao(telefone);
   return json({ ...(await montarEventoAberto(evento, participante)), primeiraVez });
 }

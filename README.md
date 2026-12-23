@@ -18,6 +18,8 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 **Regras e resumo.** O organizador escreve as regras do evento num editor rico; quem confirmou lê o aviso no topo. Quem confirmou também pode copiar um resumo para colar no grupo, com pessoas, compras, totais, valor por pessoa e as brincadeiras mais votadas, sem telefone.
 
+**Notificações.** O sino do evento mostra o que mudou: compra, tarefa, pagamento, presença e combinados. A home também mostra quantas notificações novas cada evento tem.
+
 ## Como usar
 
 Abra `/` para entrar com o telefone. Depois de entrar, a home mostra seus eventos e o botão **Criar evento**. O link `/e/[id]` é o que o grupo abre para confirmar presença e ver o evento.

@@ -54,12 +54,30 @@ export type BrincadeiraPublica = {
   votantes: PessoaPublica[];
 };
 
+export type DestinoNotificacao =
+  | "inicio"
+  | "pessoas"
+  | "compras"
+  | "tarefas"
+  | "eu"
+  | "brincadeiras"
+  | "ajustes";
+
+export type NotificacaoPublica = {
+  id: string;
+  texto: string;
+  destino: DestinoNotificacao;
+  lida: boolean;
+  criadoEm: string;
+};
+
 export type EventoResumo = {
   id: string;
   nome: string;
   data: string | null;
   hora: string | null;
   local: string | null;
+  naoLidas: number;
 };
 
 export type EventoAberto = {
@@ -68,6 +86,7 @@ export type EventoAberto = {
   eu: PresencaPublica;
   evento: EventoResumo;
   aviso: string;
+  notificacoes: NotificacaoPublica[];
   participantes: PresencaPublica[];
   itens: ItemPublico[];
   notas: NotaCompraPublica[];

@@ -8,6 +8,7 @@ import {
   salvarAssinaturaLista,
 } from "@/lib/eventos";
 import { json } from "@/lib/http";
+import { notificarConfirmados } from "@/lib/notificacoes";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,12 @@ export async function POST(_request: Request, contexto: { params: Promise<{ id: 
   }
 
   await salvarAssinaturaLista(id, assinaturaDoPlano(eventoAtual.churrasco));
+  await notificarConfirmados(
+    id,
+    "A lista de compras do churrasco foi atualizada.",
+    "compras",
+    acesso.participante.id,
+  );
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

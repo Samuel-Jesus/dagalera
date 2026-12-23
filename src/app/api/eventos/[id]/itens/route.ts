@@ -1,6 +1,7 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { criarItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { notificarConfirmados } from "@/lib/notificacoes";
 import { normalizarNome, normalizarTextoOpcional } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +29,7 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
   }
 
   await criarItem(id, nome, quantidade, observacao);
+  await notificarConfirmados(id, `Novo item para comprar: ${nome}.`, "compras", acesso.participante.id);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

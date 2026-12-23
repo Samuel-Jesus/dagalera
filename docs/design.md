@@ -73,7 +73,7 @@ No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece ce
 
 Selo rosa em cápsula, com o blob clay da festa e o nome curto do evento. Identifica a festa sem competir com o título.
 
-No evento, o nome fica no topo. Ao lado do nome, o ícone amarelo de aviso abre as regras. **Meus eventos** fica no topo e volta à lista, sem tirar a pessoa da festa. Nas telas internas, **Voltar** fica na mesma linha. Data, horário e local ficam numa faixa azul, com o calendário ao lado do texto.
+No evento, o nome fica no topo. Ao lado do nome, o ícone amarelo de aviso abre as regras e o sino azul abre as notificações. O selo rosa no sino mostra quantas ainda não foram lidas. A notificação nova fica lilás clara. **Meus eventos** fica no topo e volta à lista, sem tirar a pessoa da festa. Nas telas internas, **Voltar** fica na mesma linha. Data, horário e local ficam numa faixa azul, com o calendário ao lado do texto.
 
 No celular, o cartão, o bloco da tarefa e a barra de baixo usam menos espaço. O botão de opções do item fica só com o ícone, e o nome acessível continua “Opções de” mais o nome. A ação “Eu faço” ocupa a largura útil do polegar. No item de compra, “Eu compro” divide a linha com “Marcar feito” para o bloco ficar mais baixo.
 

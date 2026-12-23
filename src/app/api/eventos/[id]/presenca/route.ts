@@ -7,6 +7,7 @@ import {
 } from "@/lib/eventos";
 import { contextoDoParticipante } from "@/lib/acesso";
 import { erro, json } from "@/lib/http";
+import { notificarOrganizadores } from "@/lib/notificacoes";
 import { buscarOuRecuperarPessoa } from "@/lib/pessoas";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,12 @@ export async function DELETE(_request: Request, contexto: { params: Promise<{ id
     return erro("Antes de sair, coloque outra pessoa para organizar o evento.", 400);
   }
 
+  await notificarOrganizadores(
+    id,
+    `${acesso.participante.nome} saiu da lista.`,
+    "pessoas",
+    acesso.participante.id,
+  );
   await removerParticipante(acesso.participante.id);
   const evento = await buscarEvento(id);
   if (!evento) return erro("Evento não encontrado.", 404);

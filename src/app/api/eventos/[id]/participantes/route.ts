@@ -1,6 +1,7 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { adicionarParticipantePendente, buscarParticipante } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { notificarOrganizadores, notificarPessoa } from "@/lib/notificacoes";
 import { normalizarNome, normalizarTelefoneBrasileiro } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,15 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
     }
   }
 
-  await adicionarParticipantePendente(id, telefone, nome, isento, organizador);
+  const pessoa = await adicionarParticipantePendente(id, telefone, nome, isento, organizador);
+  await notificarPessoa(id, pessoa.id, "Você entrou na lista do evento.", "inicio", acesso.participante.id);
+  if (pessoa.organizador) {
+    await notificarPessoa(id, pessoa.id, "Você agora organiza o evento.", "inicio", acesso.participante.id);
+  }
+  await notificarOrganizadores(id, `${pessoa.nome} entrou na lista.`, "pessoas", [
+    acesso.participante.id,
+    pessoa.id,
+  ]);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

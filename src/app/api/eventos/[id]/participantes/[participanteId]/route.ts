@@ -11,6 +11,7 @@ import {
   removerParticipante,
 } from "@/lib/eventos";
 import { erro, json, lerJson } from "@/lib/http";
+import { notificarOrganizadores, notificarPessoa } from "@/lib/notificacoes";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +37,7 @@ export async function DELETE(
   }
 
   await removerParticipante(participante.id);
+  await notificarOrganizadores(id, `${participante.nome} saiu da lista.`, "pessoas", acesso.participante.id);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }
@@ -90,10 +92,29 @@ export async function PATCH(
       return erro("O evento precisa de pelo menos uma pessoa para organizar.", 400);
     }
     await atualizarOrganizadorParticipante(participante.id, organiza);
+    if (organiza !== participanteEhOrganizador(participante)) {
+      await notificarPessoa(
+        id,
+        participante.id,
+        organiza ? "Você agora organiza o evento." : "Você não organiza mais o evento.",
+        "inicio",
+        acesso.participante.id,
+      );
+    }
   }
 
   if (temIsento) {
-    await atualizarIsentoParticipante(participante.id, bruto.isento === true);
+    const isento = bruto.isento === true;
+    await atualizarIsentoParticipante(participante.id, isento);
+    if (isento !== Boolean(participante.isento)) {
+      await notificarPessoa(
+        id,
+        participante.id,
+        isento ? "Você ficou isento do valor." : "O isento foi tirado.",
+        "eu",
+        acesso.participante.id,
+      );
+    }
   }
 
   if (temPago) {
@@ -103,7 +124,17 @@ export async function PATCH(
     if (bruto.pago === true && participante.isento && !(temIsento && bruto.isento === false)) {
       return erro("Tire o isento antes de marcar o pagamento.", 400);
     }
-    await atualizarPagamentoParticipante(participante.id, bruto.pago === true);
+    const pago = bruto.pago === true;
+    await atualizarPagamentoParticipante(participante.id, pago);
+    if (pago !== Boolean(participante.pago)) {
+      await notificarPessoa(
+        id,
+        participante.id,
+        pago ? "Seu pagamento foi marcado." : "Seu pagamento foi desmarcado.",
+        "eu",
+        acesso.participante.id,
+      );
+    }
   }
 
   const evento = await respostaDoEvento(id);

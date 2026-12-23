@@ -182,6 +182,41 @@ input {
   outline-offset: 3px;
 }
 
+.botao-notificacoes {
+  position: relative;
+  background: var(--ceu);
+}
+
+.selo-notificacao {
+  position: absolute;
+  top: -0.2rem;
+  right: -0.2rem;
+  min-width: 1.15rem;
+  padding: 0.05rem 0.28rem;
+  border-radius: 999px;
+  background: var(--rosa);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.lista-notificacoes .notificacao-quando {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.lista-notificacoes li:has(.link-evento),
+.cartao .lista-notificacoes li:has(.link-evento) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
 .topo-app h1 {
   margin-bottom: 0;
   font-size: clamp(1.55rem, 6vw, 2.05rem);
@@ -1922,6 +1957,18 @@ a.botao {
   padding: 0;
   background: transparent;
   box-shadow: none;
+}
+
+.cartao .lista-notificacoes li.nova,
+.cartao .lista-notificacoes li.nova:has(.link-evento) {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.lista-notificacoes li.nova .link-evento,
+.cartao .lista-notificacoes li.nova .link-evento {
+  background: var(--lilas-suave);
 }
 
 .cartao :is(.grade-telas button, .lista-mais button, .link-evento, .linha-faltando):active {

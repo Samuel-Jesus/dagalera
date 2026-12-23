@@ -1,6 +1,14 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
-import { atualizarChavePix, atualizarCustoPorPessoa } from "@/lib/eventos";
+import {
+  atualizarChavePix,
+  atualizarCustoPorPessoa,
+  buscarEvento,
+  chavePixDe,
+  custoPorPessoaDe,
+} from "@/lib/eventos";
+import { formatarDinheiro } from "@/lib/churrasco";
 import { erro, json, lerJson } from "@/lib/http";
+import { notificarConfirmados } from "@/lib/notificacoes";
 import { normalizarChavePix } from "@/lib/pix";
 
 export const dynamic = "force-dynamic";
@@ -9,6 +17,11 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
   const { id } = await contexto.params;
   const acesso = await contextoDoOrganizador(id);
   if ("resposta" in acesso) return acesso.resposta;
+
+  const eventoAtual = await buscarEvento(id);
+  if (!eventoAtual) return erro("Evento não encontrado.", 404);
+  const custoAnterior = custoPorPessoaDe(eventoAtual);
+  const pixAnterior = chavePixDe(eventoAtual);
 
   const corpo = await lerJson(request);
   const bruto = typeof corpo === "object" && corpo !== null ? (corpo as Record<string, unknown>) : {};
@@ -22,6 +35,9 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
     const custoBruto = bruto.custoPorPessoa;
     if (custoBruto === null || custoBruto === "") {
       await atualizarCustoPorPessoa(id, null);
+      if (custoAnterior != null) {
+        await notificarConfirmados(id, "O valor por pessoa foi tirado.", "pessoas", acesso.participante.id);
+      }
     } else {
       const valor =
         typeof custoBruto === "number"
@@ -32,7 +48,16 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
       if (!Number.isFinite(valor) || valor <= 0 || valor > 100000) {
         return erro("Informe o valor por pessoa, maior que zero.", 400);
       }
-      await atualizarCustoPorPessoa(id, Math.round(valor * 100) / 100);
+      const custo = Math.round(valor * 100) / 100;
+      await atualizarCustoPorPessoa(id, custo);
+      if (custoAnterior !== custo) {
+        await notificarConfirmados(
+          id,
+          `O valor por pessoa agora é ${formatarDinheiro(custo)}.`,
+          "pessoas",
+          acesso.participante.id,
+        );
+      }
     }
   }
 
@@ -40,6 +65,9 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
     const pixBruto = bruto.chavePix;
     if (pixBruto === null || pixBruto === "") {
       await atualizarChavePix(id, null);
+      if (pixAnterior) {
+        await notificarConfirmados(id, "A chave Pix do evento foi tirada.", "pessoas", acesso.participante.id);
+      }
     } else if (typeof pixBruto !== "string") {
       return erro("Informe a chave Pix.", 400);
     } else {
@@ -48,6 +76,9 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
         return erro("Informe a chave Pix, com até 140 caracteres.", 400);
       }
       await atualizarChavePix(id, chave);
+      if (pixAnterior !== chave) {
+        await notificarConfirmados(id, "A chave Pix do evento foi atualizada.", "pessoas", acesso.participante.id);
+      }
     }
   }
 

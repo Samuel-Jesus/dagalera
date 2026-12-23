@@ -178,6 +178,9 @@ export default function PaginaInicial() {
                       <span>
                         {evento.nome}
                         {textoQuandoLocal(evento) ? ` · ${textoQuandoLocal(evento)}` : ""}
+                        {evento.naoLidas > 0
+                          ? ` · ${evento.naoLidas} ${evento.naoLidas === 1 ? "nova" : "novas"}`
+                          : ""}
                       </span>
                     </Link>
                   </li>

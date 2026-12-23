@@ -1,6 +1,13 @@
 import { contextoDoEvento, respostaDoEvento } from "@/lib/acesso";
-import { buscarTarefa, marcarTarefa, participanteEhOrganizador, participanteEhResponsavelTarefa } from "@/lib/eventos";
+import {
+  buscarTarefa,
+  idsResponsaveisTarefa,
+  marcarTarefa,
+  participanteEhOrganizador,
+  participanteEhResponsavelTarefa,
+} from "@/lib/eventos";
 import { erro, json, lerJson } from "@/lib/http";
+import { notificarOrganizadores, notificarPessoas } from "@/lib/notificacoes";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +18,8 @@ export async function POST(
   const { id, tarefaId } = await contexto.params;
   const acesso = await contextoDoEvento(id);
   if ("resposta" in acesso) return acesso.resposta;
-  if (!(await buscarTarefa(id, tarefaId))) {
+  const tarefa = await buscarTarefa(id, tarefaId);
+  if (!tarefa) {
     return erro("Tarefa não encontrada.", 404);
   }
 
@@ -24,6 +32,12 @@ export async function POST(
   const corpo = await lerJson(request);
   const feita = typeof corpo === "object" && corpo !== null && (corpo as { feita?: unknown }).feita === true;
   await marcarTarefa(tarefaId, feita);
+  const texto = feita ? `A tarefa ${tarefa.titulo} foi marcada como feita.` : `A tarefa ${tarefa.titulo} foi reaberta.`;
+  await notificarPessoas(id, await idsResponsaveisTarefa(tarefaId), texto, "tarefas", acesso.participante.id);
+  await notificarOrganizadores(id, texto, "tarefas", [
+    acesso.participante.id,
+    ...(await idsResponsaveisTarefa(tarefaId)),
+  ]);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

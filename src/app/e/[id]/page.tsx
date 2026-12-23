@@ -3,7 +3,15 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useParams } from "next/navigation";
-import type { EventoAberto, EventoFechado, EventoResumo, ItemPublico, PessoaPublica, TarefaPublica } from "@/lib/tipos";
+import type {
+  DestinoNotificacao,
+  EventoAberto,
+  EventoFechado,
+  EventoResumo,
+  ItemPublico,
+  PessoaPublica,
+  TarefaPublica,
+} from "@/lib/tipos";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { BlocoBrincadeiras } from "@/componentes/bloco-brincadeiras";
 import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
@@ -101,6 +109,18 @@ function textoContagem(total: number, singular: string, plural: string): string 
   return `${total} ${total === 1 ? singular : plural}`;
 }
 
+function textoQuandoNotificacao(iso: string): string {
+  const data = new Date(iso);
+  if (Number.isNaN(data.getTime())) return "";
+  const minutos = Math.max(0, Math.round((Date.now() - data.getTime()) / 60000));
+  if (minutos < 1) return "agora";
+  if (minutos < 60) return `há ${minutos} min`;
+  const horas = Math.round(minutos / 60);
+  if (horas < 24) return `há ${horas} h`;
+  if (horas < 48) return "ontem";
+  return data.toLocaleDateString("pt-BR");
+}
+
 async function copiarTexto(texto: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(texto);
@@ -148,6 +168,8 @@ export default function PaginaEvento() {
   const [nomeEvento, setNomeEvento] = useState("");
   const [avisoTexto, setAvisoTexto] = useState("");
   const [avisoAberto, setAvisoAberto] = useState(false);
+  const [notificacoesAberto, setNotificacoesAberto] = useState(false);
+  const [notificacoesNovas, setNotificacoesNovas] = useState<string[]>([]);
   const [editandoAviso, setEditandoAviso] = useState(false);
   const [saindoLista, setSaindoLista] = useState(false);
   const [tirandoId, setTirandoId] = useState<string | null>(null);
@@ -205,7 +227,7 @@ export default function PaginaEvento() {
       setErro("Não foi possível carregar o evento. Tente de novo.");
       setEstado({
         fase: "entrada",
-        evento: { id: eventoId, nome: "Evento", data: null, hora: null, local: null },
+        evento: { id: eventoId, nome: "Evento", data: null, hora: null, local: null, naoLidas: 0 },
         nome: null,
       });
     }
@@ -428,7 +450,33 @@ export default function PaginaEvento() {
     setTela(proxima);
     setEscolha(null);
     setMenuAberto(null);
+    setNotificacoesAberto(false);
+    setNotificacoesNovas([]);
     window.scrollTo(0, 0);
+  }
+
+  async function abrirNotificacoes() {
+    setAvisoAberto(false);
+    setEditandoAviso(false);
+    if (notificacoesAberto) {
+      setNotificacoesAberto(false);
+      setNotificacoesNovas([]);
+      return;
+    }
+    setNotificacoesAberto(true);
+    setNotificacoesNovas(dados?.notificacoes.filter((item) => !item.lida).map((item) => item.id) ?? []);
+    if (!dados?.notificacoes.some((item) => !item.lida)) return;
+    try {
+      const resposta = await fetch(`/api/eventos/${eventoId}/notificacoes`, { method: "POST" });
+      const atualizado = (await resposta.json()) as EventoAberto & { erro?: string };
+      if (resposta.ok && atualizado.autenticado) aplicar(atualizado, "silencioso");
+    } catch {
+      setErro("Não foi possível atualizar as notificações. Tente de novo.");
+    }
+  }
+
+  function abrirNotificacao(destino: DestinoNotificacao) {
+    irPara(destino);
   }
 
   function voltar() {
@@ -571,6 +619,8 @@ export default function PaginaEvento() {
                     aria-expanded={avisoAberto}
                     aria-label="Regras do evento"
                     onClick={() => {
+                      setNotificacoesAberto(false);
+                      setNotificacoesNovas([]);
                       setAvisoAberto((atual) => !atual);
                       setEditandoAviso(false);
                       setAvisoTexto(dados.aviso);
@@ -579,6 +629,26 @@ export default function PaginaEvento() {
                     <IconeClay nome="aviso" tamanho="sm" />
                   </button>
                 ) : null}
+                <button
+                  className={`botao-aviso botao-notificacoes${notificacoesAberto ? " aberto" : ""}`}
+                  type="button"
+                  aria-expanded={notificacoesAberto}
+                  aria-label={
+                    (dados.notificacoes ?? []).some((item) => !item.lida)
+                      ? `Notificações, ${(dados.notificacoes ?? []).filter((item) => !item.lida).length} novas`
+                      : "Notificações"
+                  }
+                  onClick={() => void abrirNotificacoes()}
+                >
+                  <IconeClay nome="notificacao" tamanho="sm" />
+                  {(dados.notificacoes ?? []).some((item) => !item.lida) ? (
+                    <span className="selo-notificacao">
+                      {(dados.notificacoes ?? []).filter((item) => !item.lida).length > 9
+                        ? "9+"
+                        : (dados.notificacoes ?? []).filter((item) => !item.lida).length}
+                    </span>
+                  ) : null}
+                </button>
               </div>
               <div className="topo-acoes">
                 {telaComVoltar(tela) ? (
@@ -606,6 +676,46 @@ export default function PaginaEvento() {
               </p>
             ) : null}
           </header>
+          {notificacoesAberto ? (
+            <section className="cartao bloco aviso-evento">
+              <div className="aviso-evento-topo">
+                <h2 className="titulo-secao">
+                  <TituloComIcone icone="notificacao">Notificações</TituloComIcone>
+                </h2>
+                <button
+                  className="botao-mini botao-fechar-aviso"
+                  type="button"
+                  aria-label="Fechar notificações"
+                  onClick={() => {
+                    setNotificacoesAberto(false);
+                    setNotificacoesNovas([]);
+                  }}
+                >
+                  <IconeClay nome="fechar" tamanho="sm" />
+                </button>
+              </div>
+              {(dados.notificacoes ?? []).length === 0 ? (
+                <p className="vazio">Nenhuma notificação ainda.</p>
+              ) : (
+                <ul className="lista lista-notificacoes">
+                  {(dados.notificacoes ?? []).map((item) => (
+                    <li key={item.id} className={notificacoesNovas.includes(item.id) ? "nova" : undefined}>
+                      <button
+                        className="link-evento"
+                        type="button"
+                        onClick={() => abrirNotificacao(item.destino)}
+                      >
+                        <span>
+                          {item.texto}
+                          <span className="notificacao-quando">{textoQuandoNotificacao(item.criadoEm)}</span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ) : null}
           {avisoAberto ? (
             <section className="cartao bloco aviso-evento">
               <div className="aviso-evento-topo">

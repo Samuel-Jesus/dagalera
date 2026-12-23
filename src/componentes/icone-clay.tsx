@@ -9,6 +9,7 @@ import { faDrumstickBite } from "@fortawesome/free-solid-svg-icons/faDrumstickBi
 import { faEllipsis } from "@fortawesome/free-solid-svg-icons/faEllipsis";
 import { faGamepad } from "@fortawesome/free-solid-svg-icons/faGamepad";
 import { faGear } from "@fortawesome/free-solid-svg-icons/faGear";
+import { faBell } from "@fortawesome/free-solid-svg-icons/faBell";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
 import { faLink } from "@fortawesome/free-solid-svg-icons/faLink";
 import { faListCheck } from "@fortawesome/free-solid-svg-icons/faListCheck";
@@ -42,6 +43,7 @@ export type NomeIconeClay =
   | "link"
   | "pagamento"
   | "aviso"
+  | "notificacao"
   | "fechar";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
@@ -67,6 +69,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   link: "yellow",
   pagamento: "mint",
   aviso: "yellow",
+  notificacao: "blue",
   fechar: "blue",
 };
 
@@ -90,6 +93,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   link: faLink,
   pagamento: faCoins,
   aviso: faTriangleExclamation,
+  notificacao: faBell,
   fechar: faXmark,
 };
 

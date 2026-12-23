@@ -9,6 +9,7 @@ import {
   montarEventoAberto,
 } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { notificarConfirmados } from "@/lib/notificacoes";
 import { lerDadosQuando } from "@/lib/quando";
 import { buscarOuRecuperarPessoa } from "@/lib/pessoas";
 import { telefoneDaSessao } from "@/lib/sessao";
@@ -59,7 +60,19 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
   if (atualizaQuando) {
     const quando = lerDadosQuando(corpo);
     if (!quando.ok) return erro(quando.erro, 400);
+    const mudouQuando =
+      (acesso.evento.quando_data ?? null) !== quando.dados.data ||
+      (acesso.evento.quando_hora ? acesso.evento.quando_hora.slice(0, 5) : null) !== quando.dados.hora ||
+      (acesso.evento.local_evento ?? null) !== quando.dados.local;
     await atualizarQuandoEvento(id, quando.dados);
+    if (mudouQuando) {
+      await notificarConfirmados(
+        id,
+        "A data, o horário ou o local do evento mudou.",
+        "inicio",
+        acesso.participante.id,
+      );
+    }
   }
 
   if (atualizaAviso) {
@@ -70,7 +83,11 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
     if (aviso.length > 4000) {
       return erro("As regras precisam ter até 4000 caracteres.", 400);
     }
+    const avisoAnterior = acesso.evento.aviso?.trim() ?? "";
     await atualizarAvisoEvento(id, aviso === "" ? null : aviso);
+    if (aviso !== avisoAnterior) {
+      await notificarConfirmados(id, "As regras do evento foram atualizadas.", "inicio", acesso.participante.id);
+    }
   }
 
   const evento = await buscarEvento(id);

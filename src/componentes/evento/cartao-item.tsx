@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
-import { TextoComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import type { ItemPublico, PessoaPublica } from "@/lib/tipos";
 
 export function CartaoItem({
@@ -123,19 +123,38 @@ export function CartaoItem({
     <article className={`item item-compra${item.compraFeita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
-          <div className="item-linha-nome">
-            <h3>{item.nome}</h3>
-            {item.quantidade ? <p className="item-qtd">{item.quantidade}</p> : null}
-          </div>
+          <h3>{item.nome}</h3>
+          {item.quantidade ? <p className="item-qtd">{item.quantidade}</p> : null}
+          {item.compraFeita ? (
+            <p className="item-estado">
+              <IconeClay nome="feito" tamanho="sm" />
+              Compra feita
+            </p>
+          ) : item.compradores.length === 0 ? (
+            <p className="pendente">
+              <IconeClay nome="aviso" tamanho="sm" />
+              Quem vai?
+            </p>
+          ) : null}
+          {item.compradores.map((pessoa) => (
+            <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
+              <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
+              <span>{pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}</span>
+              {organizador && !item.compraFeita ? (
+                <button
+                  className="item-quem-tirar"
+                  type="button"
+                  onClick={() => void onPapel(false, pessoa.id)}
+                  disabled={enviando}
+                  aria-label={`Tirar ${pessoa.nome} da compra de ${item.nome}`}
+                >
+                  Tirar
+                </button>
+              ) : null}
+            </span>
+          ))}
           {item.observacao && item.observacao !== "Sugerido pelo cálculo do churrasco" ? (
             <p className="item-nota">{item.observacao}</p>
-          ) : null}
-          {item.compraFeita || item.compradores.length === 0 ? (
-            item.compraFeita ? (
-              <p className="item-estado">Compra feita</p>
-            ) : (
-              <p className="pendente">Falta alguém comprar</p>
-            )
           ) : null}
         </div>
         {organizador ? (
@@ -189,29 +208,6 @@ export function CartaoItem({
           </MenuMais>
         ) : null}
       </div>
-      {item.compradores.length > 0 ? (
-        <ul className="nomes">
-          {item.compradores.map((pessoa) => (
-            <li key={pessoa.id} className={pessoa.id === eu.id ? "eu" : undefined}>
-              <span className="pessoa-identidade">
-                <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
-                {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
-              </span>
-              {organizador && !item.compraFeita ? (
-                <button
-                  className="botao-mini"
-                  type="button"
-                  onClick={() => void onPapel(false, pessoa.id)}
-                  disabled={enviando}
-                  aria-label={`Tirar ${pessoa.nome} da compra de ${item.nome}`}
-                >
-                  Tirar
-                </button>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
       {!encerrado && (!item.compraFeita || organizador || euCompro) ? (
         <div className="linha-acoes item-acoes-compactas">
           {item.compraFeita ? null : (
@@ -235,7 +231,7 @@ export function CartaoItem({
               disabled={enviando}
             >
               <TextoComIcone icone={item.compraFeita ? "reabrir" : "feito"}>
-                {item.compraFeita ? "Reabrir" : "Marcar feito"}
+                {item.compraFeita ? "Reabrir" : "Feito"}
               </TextoComIcone>
             </button>
           ) : null}

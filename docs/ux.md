@@ -133,16 +133,16 @@ O organizador pode calcular para outro número de pessoas, dizer quantos bebem c
 Cada item mostra:
 
 - nome do item;
-- quantidade, só se o organizador tiver preenchido;
+- quantidade e pendência na mesma linha do nome;
 - observação, se houver;
-- quem compra;
+- quem compra, no lugar de “Quem vai?” quando alguém assume;
 - ação “Eu compro”.
 
 Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar”, e o organizador pode tirar alguém da compra.
 
-Item sem ninguém aparece como “Falta alguém comprar”. Compra feita aparece com o selo correspondente. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
+Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo correspondente. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
-Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
+Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
 
 O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade e observação no próprio bloco. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
@@ -283,7 +283,7 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Caminho da pendência de tarefas | Abrir tarefas |
 | Compras | Eu compro |
 | Tarefa | Eu faço |
-| Sem comprador | Falta alguém comprar |
+| Sem comprador | Quem vai? |
 | Sem tarefa | Falta alguém fazer |
 | Organizador cria item | Adicionar item |
 | Organizador cria tarefa | Adicionar tarefa |

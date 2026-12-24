@@ -19,6 +19,7 @@ import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTrian
 import { faShareNodes } from "@fortawesome/free-solid-svg-icons/faShareNodes";
 import { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
 import { faUsers } from "@fortawesome/free-solid-svg-icons/faUsers";
+import { faPlus } from "@fortawesome/free-solid-svg-icons/faPlus";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { ReactNode } from "react";
@@ -44,7 +45,8 @@ export type NomeIconeClay =
   | "pagamento"
   | "aviso"
   | "notificacao"
-  | "fechar";
+  | "fechar"
+  | "adicionar";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
@@ -71,6 +73,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   aviso: "yellow",
   notificacao: "blue",
   fechar: "blue",
+  adicionar: "mint",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -95,6 +98,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   aviso: faTriangleExclamation,
   notificacao: faBell,
   fechar: faXmark,
+  adicionar: faPlus,
 };
 
 export function IconeClay({

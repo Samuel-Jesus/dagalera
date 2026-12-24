@@ -462,7 +462,7 @@ O organizador pode corrigir o nome do evento depois de criado.
 **Prioridade:** P1  
 **Status:** Feito
 
-O organizador escreve, num editor rico, as regras e como será o evento. Quem confirmou abre esse aviso pelo ícone ao lado do nome do evento.
+O organizador escreve, num editor rico, as regras e como será o evento. Quem confirmou abre esse aviso pelo ícone no topo do evento. As regras aparecem numa gaveta abaixo do ícone.
 
 **Aceite:**
 

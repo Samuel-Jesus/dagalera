@@ -60,11 +60,21 @@ export function lerDadosQuando(corpo: unknown): { ok: true; dados: DadosQuando }
   };
 }
 
+const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
 export function textoData(data: string | null): string {
   if (!data) return "";
   const [ano, mes, dia] = data.split("-");
   if (!ano || !mes || !dia) return data;
   return `${dia}/${mes}/${ano}`;
+}
+
+export function partesData(data: string | null): { dia: string; mes: string; ano: string } | null {
+  if (!data) return null;
+  const [ano, mes, dia] = data.split("-");
+  const indice = Number(mes) - 1;
+  if (!ano || !dia || !MESES_CURTOS[indice]) return null;
+  return { dia, mes: MESES_CURTOS[indice], ano };
 }
 
 export function textoQuandoLocal(dados: DadosQuando): string {

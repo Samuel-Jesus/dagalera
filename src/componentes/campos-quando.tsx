@@ -24,7 +24,7 @@ export function CamposQuando({
   return (
     <div className="campos-quando">
       <div className="campo">
-        <label htmlFor={`${idPrefixo}-data`}>Data (opcional)</label>
+        <label htmlFor={`${idPrefixo}-data`}>Data</label>
         <input
           id={`${idPrefixo}-data`}
           type="date"
@@ -33,7 +33,7 @@ export function CamposQuando({
         />
       </div>
       <div className="campo">
-        <label htmlFor={`${idPrefixo}-hora`}>Horário (opcional)</label>
+        <label htmlFor={`${idPrefixo}-hora`}>Horário</label>
         <input
           id={`${idPrefixo}-hora`}
           type="time"
@@ -42,7 +42,7 @@ export function CamposQuando({
         />
       </div>
       <div className="campo">
-        <label htmlFor={`${idPrefixo}-local`}>Local (opcional)</label>
+        <label htmlFor={`${idPrefixo}-local`}>Local</label>
         <input
           id={`${idPrefixo}-local`}
           type="text"

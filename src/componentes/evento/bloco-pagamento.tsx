@@ -1,0 +1,191 @@
+"use client";
+
+import { useState } from "react";
+import { formatarDinheiro } from "@/lib/churrasco";
+import { mascaraDinheiro } from "@/lib/dinheiro";
+import type { EventoAberto } from "@/lib/tipos";
+
+export function BlocoPagamento({
+  dados,
+  somenteLeitura,
+  custoTexto,
+  chavePixTexto,
+  enviando,
+  onCustoTexto,
+  onChavePixTexto,
+  onSalvarCusto,
+  onSalvarPix,
+  onCopiarPix,
+}: {
+  dados: EventoAberto;
+  somenteLeitura: boolean;
+  custoTexto: string;
+  chavePixTexto: string;
+  enviando: boolean;
+  onCustoTexto: (valor: string) => void;
+  onChavePixTexto: (valor: string) => void;
+  onSalvarCusto: () => Promise<boolean>;
+  onSalvarPix: () => Promise<boolean>;
+  onCopiarPix: () => Promise<void>;
+}) {
+  const custo = dados.pagamento.custoPorPessoa;
+  const chavePix = dados.pagamento.chavePix;
+  const [editando, setEditando] = useState(false);
+  const [editandoPix, setEditandoPix] = useState(false);
+  const podeEditar = dados.organizador && !somenteLeitura;
+  const mostrarFormulario = podeEditar && (custo == null || editando);
+  const pagantes = dados.participantes.filter((pessoa) => !pessoa.isento);
+  const pagos = pagantes.filter((pessoa) => pessoa.pago).length;
+  const pessoas = pagantes.length;
+  const total = custo == null ? 0 : custo * pessoas;
+  const recebido = custo == null ? 0 : custo * pagos;
+  const falta = total - recebido;
+
+  function valorAtual() {
+    return custo == null ? "" : mascaraDinheiro(custo);
+  }
+
+  return (
+    <div className="pagamento-resumo">
+      {custo == null && !podeEditar ? (
+        <p className="pagamento-valor">O organizador ainda não definiu o valor por pessoa.</p>
+      ) : null}
+      {custo != null && !editando ? (
+        <div className="caixa-evento">
+          <div className="caixa-topo">
+            <p className="caixa-linha">{formatarDinheiro(custo)} por pessoa</p>
+            {podeEditar ? (
+              <button
+                className="botao-mini"
+                type="button"
+                onClick={() => {
+                  onCustoTexto(valorAtual());
+                  setEditando(true);
+                }}
+              >
+                Alterar valor
+              </button>
+            ) : null}
+          </div>
+          <div className="caixa-grade">
+            <div className="caixa-bloco caixa-total-bloco">
+              <p className="caixa-rotulo">Caixa</p>
+              <p className="caixa-total">{formatarDinheiro(total)}</p>
+            </div>
+            <div className="caixa-bloco caixa-entrou">
+              <p className="caixa-rotulo">Já entrou</p>
+              <p className="caixa-valor">{formatarDinheiro(recebido)}</p>
+            </div>
+            <div className={falta > 0 ? "caixa-bloco caixa-falta" : "caixa-bloco caixa-entrou"}>
+              <p className="caixa-rotulo">Falta</p>
+              <p className="caixa-valor">{formatarDinheiro(falta)}</p>
+            </div>
+          </div>
+        </div>
+      ) : null}
+      {!editandoPix && (chavePix || podeEditar) ? (
+        <div className="pix-chave">
+          <div>
+            <p className="pagamento-valor">Pix para pagar</p>
+            <p className="pix-valor">{chavePix ?? "Nenhuma chave cadastrada."}</p>
+          </div>
+          <div className="pix-acoes">
+            {chavePix ? (
+              <button className="botao-mini" type="button" onClick={() => void onCopiarPix()}>
+                Copiar chave
+              </button>
+            ) : null}
+            {podeEditar ? (
+              <button
+                className="botao-mini"
+                type="button"
+                onClick={() => {
+                  onChavePixTexto(chavePix ?? "");
+                  setEditandoPix(true);
+                }}
+              >
+                {chavePix ? "Alterar Pix" : "Cadastrar Pix"}
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {mostrarFormulario ? (
+        <form
+          className="mini-form pessoas-form"
+          onSubmit={async (evento) => {
+            evento.preventDefault();
+            const ok = await onSalvarCusto();
+            if (ok) setEditando(false);
+          }}
+        >
+          <div className="campo">
+            <label htmlFor="custo-pessoa">Valor por pessoa</label>
+            <input
+              id="custo-pessoa"
+              type="text"
+              inputMode="decimal"
+              placeholder="0,00"
+              value={custoTexto}
+              onChange={(evento) => onCustoTexto(mascaraDinheiro(evento.target.value))}
+            />
+          </div>
+          <div className="acoes">
+            <button className="botao botao-secundario" type="submit" disabled={enviando}>
+              Salvar valor
+            </button>
+            {custo != null ? (
+              <button
+                className="botao botao-secundario"
+                type="button"
+                onClick={() => {
+                  onCustoTexto(valorAtual());
+                  setEditando(false);
+                }}
+              >
+                Cancelar
+              </button>
+            ) : null}
+          </div>
+        </form>
+      ) : null}
+      {podeEditar && editandoPix ? (
+        <form
+          className="mini-form pessoas-form"
+          onSubmit={async (evento) => {
+            evento.preventDefault();
+            const ok = await onSalvarPix();
+            if (ok) setEditandoPix(false);
+          }}
+        >
+          <div className="campo">
+            <label htmlFor="chave-pix">Chave Pix</label>
+            <input
+              id="chave-pix"
+              type="text"
+              value={chavePixTexto}
+              onChange={(evento) => onChavePixTexto(evento.target.value)}
+              maxLength={140}
+              placeholder="CPF, e-mail, telefone ou chave aleatória"
+            />
+          </div>
+          <div className="acoes">
+            <button className="botao botao-secundario" type="submit" disabled={enviando}>
+              Salvar chave
+            </button>
+            <button
+              className="botao botao-secundario"
+              type="button"
+              onClick={() => {
+                onChavePixTexto(chavePix ?? "");
+                setEditandoPix(false);
+              }}
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      ) : null}
+    </div>
+  );
+}

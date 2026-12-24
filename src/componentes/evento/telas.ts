@@ -1,0 +1,81 @@
+import type { NomeIconeClay } from "@/componentes/icone-clay";
+import type { ItemPublico, TarefaPublica } from "@/lib/tipos";
+
+export type TelaEvento =
+  | "inicio"
+  | "pessoas"
+  | "churrasco"
+  | "compras"
+  | "tarefas"
+  | "brincadeiras"
+  | "mais"
+  | "compartilhar"
+  | "ajustes"
+  | "eu";
+
+export type AcaoGestao = "encerrar" | "cancelar" | "deletar" | "reabrir" | null;
+
+export const TELAS_EVENTO: TelaEvento[] = [
+  "inicio",
+  "pessoas",
+  "churrasco",
+  "compras",
+  "tarefas",
+  "brincadeiras",
+  "mais",
+  "compartilhar",
+  "ajustes",
+  "eu",
+];
+
+export const ABAS_APP: { id: TelaEvento; rotulo: string; icone: NomeIconeClay }[] = [
+  { id: "inicio", rotulo: "Início", icone: "inicio" },
+  { id: "pessoas", rotulo: "Pessoas", icone: "pessoas" },
+  { id: "compras", rotulo: "Compras", icone: "compras" },
+  { id: "tarefas", rotulo: "Tarefas", icone: "tarefas" },
+  { id: "mais", rotulo: "Mais", icone: "mais" },
+];
+
+export function telaDoHash(hash: string): TelaEvento {
+  const valor = hash.replace(/^#/, "") as TelaEvento;
+  return TELAS_EVENTO.includes(valor) ? valor : "inicio";
+}
+
+export function abaDaTela(tela: TelaEvento): TelaEvento {
+  if (tela === "churrasco" || tela === "brincadeiras" || tela === "compartilhar" || tela === "ajustes" || tela === "eu") {
+    return "mais";
+  }
+  return tela;
+}
+
+export function telaComVoltar(tela: TelaEvento): boolean {
+  return abaDaTela(tela) === "mais" && tela !== "mais";
+}
+
+export function pesoTarefa(tarefa: TarefaPublica): number {
+  if (!tarefa.feita && tarefa.responsaveis.length === 0) return 0;
+  if (tarefa.feita) return 2;
+  return 1;
+}
+
+export function pesoItem(item: ItemPublico): number {
+  if (!item.compraFeita && item.compradores.length === 0) return 0;
+  if (item.compraFeita) return 2;
+  return 1;
+}
+
+export function textoContagem(total: number, singular: string, plural: string): string {
+  return `${total} ${total === 1 ? singular : plural}`;
+}
+
+export function textoQuandoNotificacao(iso: string): string {
+  const data = new Date(iso);
+  if (Number.isNaN(data.getTime())) return "";
+  const minutos = Math.max(0, Math.round((Date.now() - data.getTime()) / 60000));
+  if (minutos < 1) return "agora";
+  if (minutos < 60) return `há ${minutos} min`;
+  const horas = Math.round(minutos / 60);
+  if (horas < 24) return `há ${horas} h`;
+  if (horas < 48) return "ontem";
+  return data.toLocaleDateString("pt-BR");
+}

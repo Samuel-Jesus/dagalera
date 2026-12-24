@@ -1,0 +1,373 @@
+"use client";
+
+import { AvatarClay } from "@/componentes/avatar-clay";
+import type { EnviarAcao } from "@/componentes/evento/acoes";
+import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
+import { CampoTelefone } from "@/componentes/campo-telefone";
+import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { copiarTexto } from "@/lib/copiar-texto";
+import { dinheiroDaMascara } from "@/lib/dinheiro";
+import { textoDaPresenca } from "@/lib/presenca";
+import type { EventoAberto } from "@/lib/tipos";
+
+export function TelaPessoas({
+  dados,
+  eventoId,
+  eventoAberto,
+  podeOrganizar,
+  enviando,
+  custoTexto,
+  chavePixTexto,
+  adicionandoPessoa,
+  telefonePessoa,
+  nomePessoa,
+  isentoPessoa,
+  organizaPessoa,
+  tirandoId,
+  opcoesPessoaId,
+  onCustoTexto,
+  onChavePixTexto,
+  onAdicionandoPessoa,
+  onTelefonePessoa,
+  onNomePessoa,
+  onIsentoPessoa,
+  onOrganizaPessoa,
+  onTirandoId,
+  onOpcoesPessoaId,
+  enviar,
+  setErro,
+  setAviso,
+}: {
+  dados: EventoAberto;
+  eventoId: string;
+  eventoAberto: boolean;
+  podeOrganizar: boolean;
+  enviando: boolean;
+  custoTexto: string;
+  chavePixTexto: string;
+  adicionandoPessoa: boolean;
+  telefonePessoa: string;
+  nomePessoa: string;
+  isentoPessoa: boolean;
+  organizaPessoa: boolean;
+  tirandoId: string | null;
+  opcoesPessoaId: string | null;
+  onCustoTexto: (valor: string) => void;
+  onChavePixTexto: (valor: string) => void;
+  onAdicionandoPessoa: (valor: boolean | ((atual: boolean) => boolean)) => void;
+  onTelefonePessoa: (valor: string) => void;
+  onNomePessoa: (valor: string) => void;
+  onIsentoPessoa: (valor: boolean) => void;
+  onOrganizaPessoa: (valor: boolean) => void;
+  onTirandoId: (valor: string | null) => void;
+  onOpcoesPessoaId: (valor: string | null | ((atual: string | null) => string | null)) => void;
+  enviar: EnviarAcao;
+  setErro: (valor: string) => void;
+  setAviso: (valor: string) => void;
+}) {
+  return (
+    <section className="cartao bloco" id="presencas">
+      <div className="pessoas-cabeca">
+        <h2 className="titulo-secao">
+          <TituloComIcone icone="pessoas">
+            {`Pessoas · ${dados.participantes.length}${dados.churrasco.pessoasLista !== dados.participantes.length
+              ? ` · ${dados.churrasco.pessoasLista} no churrasco`
+              : ""
+              }`}
+          </TituloComIcone>
+        </h2>
+        <BlocoPagamento
+          dados={dados}
+          somenteLeitura={!eventoAberto}
+          custoTexto={custoTexto}
+          chavePixTexto={chavePixTexto}
+          enviando={enviando}
+          onCustoTexto={onCustoTexto}
+          onChavePixTexto={onChavePixTexto}
+          onSalvarCusto={async () => {
+            const valor = custoTexto.trim() === "" ? null : dinheiroDaMascara(custoTexto);
+            if ((valor == null && dados.pagamento.custoPorPessoa == null) || (valor != null && valor <= 0)) {
+              setErro("Informe o valor por pessoa, maior que zero.");
+              return false;
+            }
+            const ok = Boolean(await enviar(`/api/eventos/${eventoId}/pagamento`, "PATCH", { custoPorPessoa: valor }));
+            if (ok) setAviso(valor == null ? "Valor por pessoa removido." : "Valor salvo.");
+            return ok;
+          }}
+          onSalvarPix={async () => {
+            const chave = chavePixTexto.trim();
+            const ok = Boolean(
+              await enviar(`/api/eventos/${eventoId}/pagamento`, "PATCH", {
+                chavePix: chave === "" ? null : chave,
+              }),
+            );
+            if (ok) setAviso(chave === "" ? "Chave Pix removida." : "Chave Pix salva.");
+            return ok;
+          }}
+          onCopiarPix={async () => {
+            if (!dados.pagamento.chavePix) return;
+            const ok = await copiarTexto(dados.pagamento.chavePix);
+            if (ok) setAviso("Chave Pix copiada.");
+            else setErro("Não foi possível copiar a chave Pix. Tente de novo.");
+          }}
+        />
+      </div>
+      {podeOrganizar ? (
+        <div className="pessoas-lista-topo">
+          <button className="botao-mini" type="button" onClick={() => onAdicionandoPessoa((atual) => !atual)}>
+            {adicionandoPessoa ? "Fechar" : "Adicionar pessoa"}
+          </button>
+          {adicionandoPessoa ? (
+            <form
+              className="mini-form pessoas-form"
+              onSubmit={async (evento) => {
+                evento.preventDefault();
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/participantes`, "POST", {
+                    telefone: telefonePessoa,
+                    nome: nomePessoa,
+                    isento: isentoPessoa,
+                    organizador: organizaPessoa && telefonePessoa.trim() !== "",
+                  }),
+                );
+                if (ok) {
+                  const tinhaTelefone = telefonePessoa.trim() !== "";
+                  const vaiOrganizar = organizaPessoa && tinhaTelefone;
+                  onTelefonePessoa("");
+                  onNomePessoa("");
+                  onIsentoPessoa(false);
+                  onOrganizaPessoa(false);
+                  onAdicionandoPessoa(false);
+                  setAviso(
+                    vaiOrganizar
+                      ? "Pessoa adicionada. Ela confirma o nick e já pode organizar o evento."
+                      : tinhaTelefone
+                        ? "Pessoa adicionada. Ela confirma o nick quando entrar."
+                        : "Pessoa adicionada na lista.",
+                  );
+                }
+              }}
+            >
+              <div className="campo">
+                <label htmlFor="nome-pessoa">Nome</label>
+                <input
+                  id="nome-pessoa"
+                  type="text"
+                  value={nomePessoa}
+                  onChange={(evento) => onNomePessoa(evento.target.value)}
+                  required
+                  maxLength={80}
+                  placeholder="Como aparece na lista"
+                />
+              </div>
+              <CampoTelefone
+                id="telefone-pessoa"
+                label="Telefone"
+                valor={telefonePessoa}
+                onChange={(valor) => {
+                  onTelefonePessoa(valor);
+                  if (valor.trim() === "") onOrganizaPessoa(false);
+                }}
+                obrigatorio={false}
+              />
+              <label className="opcao" htmlFor="pessoa-isenta">
+                <input
+                  id="pessoa-isenta"
+                  type="checkbox"
+                  checked={isentoPessoa}
+                  onChange={(evento) => onIsentoPessoa(evento.target.checked)}
+                />
+                Isento
+              </label>
+              {telefonePessoa.trim() !== "" ? (
+                <label className="opcao" htmlFor="pessoa-organiza">
+                  <input
+                    id="pessoa-organiza"
+                    type="checkbox"
+                    checked={organizaPessoa}
+                    onChange={(evento) => onOrganizaPessoa(evento.target.checked)}
+                  />
+                  Também organiza o evento
+                </label>
+              ) : null}
+              <p className="ajuda">
+                Sem telefone, a pessoa entra na lista e no churrasco. Com telefone, ela pode organizar o evento junto.
+                Isento não entra no caixa.
+              </p>
+              <button className="botao botao-secundario" type="submit" disabled={enviando}>
+                Adicionar pessoa
+              </button>
+            </form>
+          ) : null}
+        </div>
+      ) : null}
+      {dados.participantes.length === 0 ? (
+        <p className="vazio">Ninguém confirmou ainda.</p>
+      ) : (
+        <ul className="lista">
+          {dados.participantes.map((pessoa, indice) => {
+            const detalhe = textoDaPresenca(pessoa);
+            const apoio = [
+              pessoa.id === dados.eu.id ? "você" : "",
+              pessoa.nomeConfirmado ? "" : "falta confirmar",
+              detalhe,
+            ]
+              .filter(Boolean)
+              .join(" · ");
+            const podeTirar = podeOrganizar && pessoa.id !== dados.eu.id;
+            const podeMarcar = podeOrganizar && dados.pagamento.custoPorPessoa != null && !pessoa.isento;
+            const totalOrganizadores = dados.participantes.filter((item) => item.organizador).length;
+            const podeTornarOrganizador = podeOrganizar && pessoa.temTelefone && !pessoa.organizador;
+            const podeTirarOrganizacao = podeOrganizar && pessoa.organizador && totalOrganizadores > 1;
+            return (
+              <li
+                key={pessoa.id}
+                className={`${pessoa.id === dados.eu.id ? "eu" : ""}${opcoesPessoaId === pessoa.id ? " menu-aberto" : ""}`.trim() || undefined}
+              >
+                <div className="pessoa-linha">
+                  <span className="pessoa-identidade">
+                    <AvatarClay id={pessoa.id} nome={pessoa.nome} />
+                    <span className="pessoa-nome">
+                      <span>{pessoa.nome}</span>
+                      {apoio ? <span className="pessoa-apoio">{apoio}</span> : null}
+                    </span>
+                  </span>
+                  <div className="pessoa-acoes">
+                    {pessoa.organizador ? <span className="selo-organiza">Organiza</span> : null}
+                    {pessoa.isento ? (
+                      <span className="selo-isento">Isento</span>
+                    ) : dados.pagamento.custoPorPessoa != null ? (
+                      <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
+                        {pessoa.pago ? "Pago" : "Falta pagar"}
+                      </span>
+                    ) : null}
+                    {podeMarcar ? (
+                      <button
+                        className="botao-mini"
+                        type="button"
+                        disabled={enviando}
+                        aria-label={
+                          pessoa.pago ? `Desfazer pagamento de ${pessoa.nome}` : `Marcar ${pessoa.nome} como pago`
+                        }
+                        onClick={() =>
+                          void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                            pago: !pessoa.pago,
+                          })
+                        }
+                      >
+                        {pessoa.pago ? "Desfazer" : "Marcar pago"}
+                      </button>
+                    ) : null}
+                    {podeOrganizar ? (
+                      <div className="pessoa-menu">
+                        <button
+                          className={`botao-mini botao-opcoes${opcoesPessoaId === pessoa.id ? " aberta" : ""}`}
+                          type="button"
+                          aria-expanded={opcoesPessoaId === pessoa.id}
+                          aria-haspopup="menu"
+                          aria-label={`Opções de ${pessoa.nome}`}
+                          onClick={() => onOpcoesPessoaId((atual) => (atual === pessoa.id ? null : pessoa.id))}
+                        >
+                          <IconeClay nome="mais" tamanho="sm" />
+                        </button>
+                        {opcoesPessoaId === pessoa.id ? (
+                          <div
+                            className={`pessoa-dropdown${indice === dados.participantes.length - 1 ? " acima" : ""}`}
+                            role="menu"
+                          >
+                            <button
+                              type="button"
+                              role="menuitem"
+                              disabled={enviando}
+                              onClick={() => {
+                                onOpcoesPessoaId(null);
+                                void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                  isento: !pessoa.isento,
+                                });
+                              }}
+                            >
+                              {pessoa.isento ? "Tirar isento" : "Marcar isento"}
+                            </button>
+                            {podeTornarOrganizador ? (
+                              <button
+                                type="button"
+                                role="menuitem"
+                                disabled={enviando}
+                                onClick={() => {
+                                  onOpcoesPessoaId(null);
+                                  void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                    organizador: true,
+                                  }).then((ok) => {
+                                    if (ok) setAviso(`${pessoa.nome} agora organiza o evento.`);
+                                  });
+                                }}
+                              >
+                                Tornar organizador
+                              </button>
+                            ) : null}
+                            {podeTirarOrganizacao ? (
+                              <button
+                                type="button"
+                                role="menuitem"
+                                disabled={enviando}
+                                onClick={() => {
+                                  onOpcoesPessoaId(null);
+                                  void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                    organizador: false,
+                                  }).then((ok) => {
+                                    if (ok) setAviso(`${pessoa.nome} não organiza mais o evento.`);
+                                  });
+                                }}
+                              >
+                                Tirar da organização
+                              </button>
+                            ) : null}
+                            {podeTirar ? (
+                              <button
+                                className="perigo"
+                                type="button"
+                                role="menuitem"
+                                disabled={enviando}
+                                onClick={() => {
+                                  onOpcoesPessoaId(null);
+                                  onTirandoId(pessoa.id);
+                                }}
+                              >
+                                Tirar da lista
+                              </button>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+                {tirandoId === pessoa.id ? (
+                  <div className="acoes">
+                    <p className="ajuda">
+                      {pessoa.nome} sai da lista. O que essa pessoa tinha assumido fica livre de novo.
+                    </p>
+                    <button
+                      className="botao"
+                      type="button"
+                      disabled={enviando}
+                      onClick={async () => {
+                        const ok = Boolean(await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "DELETE"));
+                        if (ok) setAviso(`${pessoa.nome} saiu da lista.`);
+                      }}
+                    >
+                      {enviando ? "Tirando…" : "Tirar da lista"}
+                    </button>
+                    <button className="botao botao-secundario" type="button" onClick={() => onTirandoId(null)}>
+                      Manter na lista
+                    </button>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}

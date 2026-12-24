@@ -1,0 +1,229 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AvatarClay } from "@/componentes/avatar-clay";
+import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
+import { MenuMais } from "@/componentes/evento/menu-mais";
+import type { PessoaPublica, TarefaPublica } from "@/lib/tipos";
+
+export function CartaoTarefa({
+  tarefa,
+  eu,
+  organizador,
+  encerrado,
+  participantes,
+  escolha,
+  setEscolha,
+  menuAberto,
+  setMenuAberto,
+  acima,
+  enviando,
+  onPapel,
+  onFeito,
+  onSalvar,
+  onRemover,
+}: {
+  tarefa: TarefaPublica;
+  eu: PessoaPublica;
+  organizador: boolean;
+  encerrado: boolean;
+  participantes: PessoaPublica[];
+  escolha: string | null;
+  setEscolha: (valor: string | null) => void;
+  menuAberto: boolean;
+  setMenuAberto: (aberto: boolean) => void;
+  acima: boolean;
+  enviando: boolean;
+  onPapel: (ativo: boolean, participanteId?: string) => Promise<void>;
+  onFeito: (feita: boolean) => Promise<void>;
+  onSalvar: (titulo: string) => Promise<boolean>;
+  onRemover: () => Promise<void>;
+}) {
+  const euFaco = tarefa.responsaveis.some((pessoa) => pessoa.id === eu.id);
+  const [removendo, setRemovendo] = useState(false);
+  const [editando, setEditando] = useState(false);
+  const [titulo, setTitulo] = useState(tarefa.titulo);
+  const escolhaId = `tarefa-${tarefa.id}`;
+
+  useEffect(() => {
+    if (!editando) setTitulo(tarefa.titulo);
+  }, [editando, tarefa.titulo]);
+
+  if (editando) {
+    return (
+      <article className="item">
+        <form
+          className="item-edicao"
+          onSubmit={async (evento) => {
+            evento.preventDefault();
+            const ok = await onSalvar(titulo);
+            if (ok) setEditando(false);
+          }}
+        >
+          <div className="campo">
+            <label htmlFor={`editar-tarefa-${tarefa.id}`}>O que fazer</label>
+            <input
+              id={`editar-tarefa-${tarefa.id}`}
+              type="text"
+              value={titulo}
+              onChange={(evento) => setTitulo(evento.target.value)}
+              required
+              maxLength={80}
+            />
+          </div>
+          <div className="acoes">
+            <button className="botao botao-secundario" type="submit" disabled={enviando}>
+              {enviando ? "Salvando…" : "Salvar tarefa"}
+            </button>
+            <button
+              className="botao botao-secundario"
+              type="button"
+              onClick={() => {
+                setEditando(false);
+                setTitulo(tarefa.titulo);
+              }}
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </article>
+    );
+  }
+
+  return (
+    <article className={`item${tarefa.feita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
+      <div className="item-cabeca">
+        <h3>{tarefa.titulo}</h3>
+        {organizador ? (
+          <MenuMais
+            aberto={menuAberto}
+            acima={acima}
+            rotulo={`Opções de ${tarefa.titulo}`}
+            onToggle={() => setMenuAberto(!menuAberto)}
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setMenuAberto(false);
+                setEscolha(null);
+                setRemovendo(false);
+                setTitulo(tarefa.titulo);
+                setEditando(true);
+              }}
+            >
+              Editar tarefa
+            </button>
+            {tarefa.feita ? null : (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuAberto(false);
+                  setRemovendo(false);
+                  setEscolha(escolha === escolhaId ? null : escolhaId);
+                }}
+              >
+                Colocar alguém
+              </button>
+            )}
+            <button
+              className="perigo"
+              type="button"
+              role="menuitem"
+              disabled={enviando}
+              onClick={() => {
+                setMenuAberto(false);
+                setEscolha(null);
+                setRemovendo(true);
+              }}
+            >
+              Remover tarefa
+            </button>
+          </MenuMais>
+        ) : null}
+      </div>
+      {tarefa.feita || tarefa.responsaveis.length === 0 ? (
+        <div className="papel-cabeca tarefa-cabeca">
+          {tarefa.feita ? <p className="item-estado">Feita</p> : <p className="pendente">Falta alguém fazer</p>}
+        </div>
+      ) : null}
+      {tarefa.responsaveis.length > 0 ? (
+        <ul className="nomes">
+          {tarefa.responsaveis.map((pessoa) => (
+            <li key={pessoa.id} className={pessoa.id === eu.id ? "eu" : undefined}>
+              <span className="pessoa-identidade">
+                <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
+                {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
+              </span>
+              {organizador && !tarefa.feita ? (
+                <button
+                  className="botao-mini"
+                  type="button"
+                  disabled={enviando}
+                  aria-label={`Tirar ${pessoa.nome} da tarefa ${tarefa.titulo}`}
+                  onClick={() => void onPapel(false, pessoa.id)}
+                >
+                  Tirar
+                </button>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {!encerrado && (!tarefa.feita || organizador || euFaco) ? (
+        <div className="linha-acoes papel-acoes">
+          {tarefa.feita ? null : (
+            <button
+              className={`botao-mini${euFaco ? " botao-mini-quiet" : " botao-assumir"}`}
+              type="button"
+              disabled={enviando}
+              aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
+              onClick={() => void onPapel(!euFaco)}
+            >
+              {euFaco ? "Não vou fazer" : "Eu faço"}
+            </button>
+          )}
+          {organizador || (euFaco && tarefa.responsaveis.length > 0) ? (
+            <button
+              className={`botao-mini ${tarefa.feita ? "botao-mini-apoio" : "botao-mini-feito"}`}
+              type="button"
+              disabled={enviando}
+              onClick={() => void onFeito(!tarefa.feita)}
+            >
+              {tarefa.feita ? "Reabrir" : "Marcar feita"}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+      {escolha === escolhaId && !tarefa.feita ? (
+        <div className="item-escolha">
+          <p className="ajuda">Toque no nome de quem vai fazer.</p>
+          <EscolhaPessoas
+            participantes={participantes}
+            ocupados={tarefa.responsaveis}
+            enviando={enviando}
+            onEscolher={(participanteId) => onPapel(true, participanteId)}
+          />
+          <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
+            Fechar
+          </button>
+        </div>
+      ) : null}
+      {removendo ? (
+        <div className="item-confirma">
+          <p className="ajuda">Essa tarefa sai da lista.</p>
+          <div className="linha-acoes">
+            <button className="botao-mini perigo" type="button" disabled={enviando} onClick={() => void onRemover()}>
+              {enviando ? "Removendo…" : "Remover tarefa"}
+            </button>
+            <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
+              Manter tarefa
+            </button>
+          </div>
+        </div>
+      ) : null}
+    </article>
+  );
+}

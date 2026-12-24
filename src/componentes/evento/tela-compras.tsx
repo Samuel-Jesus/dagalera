@@ -1,0 +1,245 @@
+"use client";
+
+import { useState } from "react";
+import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
+import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
+import { CartaoItem } from "@/componentes/evento/cartao-item";
+import { pesoItem, textoContagem } from "@/componentes/evento/telas";
+import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import type { EventoAberto } from "@/lib/tipos";
+
+export function TelaCompras({
+  dados,
+  eventoId,
+  eventoAberto,
+  podeOrganizar,
+  enviando,
+  nomeItem,
+  quantidadeItem,
+  observacaoItem,
+  escolha,
+  menuAberto,
+  onNomeItem,
+  onQuantidadeItem,
+  onObservacaoItem,
+  onEscolha,
+  onMenuAberto,
+  enviar,
+  enviarFormulario,
+  setAviso,
+}: {
+  dados: EventoAberto;
+  eventoId: string;
+  eventoAberto: boolean;
+  podeOrganizar: boolean;
+  enviando: boolean;
+  nomeItem: string;
+  quantidadeItem: string;
+  observacaoItem: string;
+  escolha: string | null;
+  menuAberto: string | null;
+  onNomeItem: (valor: string) => void;
+  onQuantidadeItem: (valor: string) => void;
+  onObservacaoItem: (valor: string) => void;
+  onEscolha: (valor: string | null) => void;
+  onMenuAberto: (valor: string | null) => void;
+  enviar: EnviarAcao;
+  enviarFormulario: EnviarFormulario;
+  setAviso: (valor: string) => void;
+}) {
+  const [adicionandoItem, setAdicionandoItem] = useState(false);
+  const [observacaoAberta, setObservacaoAberta] = useState(false);
+  const mostrarObservacao = observacaoAberta || observacaoItem.trim() !== "";
+
+  return (
+    <>
+      <section className="cartao bloco" id="compras">
+        <div className="compras-cabeca">
+          <h2 className="titulo-secao">
+            <TituloComIcone icone="compras">Compras</TituloComIcone>
+          </h2>
+          {podeOrganizar ? (
+            <button
+              className="botao-mini botao-assumir"
+              type="button"
+              aria-expanded={adicionandoItem}
+              aria-controls="form-item-compra"
+              onClick={() => setAdicionandoItem((atual) => !atual)}
+            >
+              <IconeClay nome={adicionandoItem ? "fechar" : "adicionar"} tamanho="sm" />
+              <span>{adicionandoItem ? "Fechar" : "Adicionar item"}</span>
+            </button>
+          ) : null}
+        </div>
+        {podeOrganizar && adicionandoItem ? (
+          <form
+            id="form-item-compra"
+            className="mini-form form-item"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              const ok = Boolean(
+                await enviar(`/api/eventos/${eventoId}/itens`, "POST", {
+                  nome: nomeItem,
+                  quantidade: quantidadeItem,
+                  observacao: observacaoItem,
+                }),
+              );
+              if (ok) {
+                onNomeItem("");
+                onQuantidadeItem("");
+                onObservacaoItem("");
+                setObservacaoAberta(false);
+                setAviso("Item adicionado.");
+              }
+            }}
+          >
+            <div className="form-item-principal">
+              <div className="campo">
+                <label htmlFor="nome-item">Nome do item</label>
+                <input
+                  id="nome-item"
+                  type="text"
+                  value={nomeItem}
+                  onChange={(evento) => onNomeItem(evento.target.value)}
+                  required
+                  maxLength={80}
+                  placeholder="Gelo"
+                />
+              </div>
+              <div className="campo">
+                <label htmlFor="quantidade-item">Quantidade</label>
+                <input
+                  id="quantidade-item"
+                  type="text"
+                  value={quantidadeItem}
+                  onChange={(evento) => onQuantidadeItem(evento.target.value)}
+                  maxLength={40}
+                  placeholder="2 kg"
+                />
+              </div>
+            </div>
+            {mostrarObservacao ? (
+              <div className="campo">
+                <label htmlFor="observacao-item">Observação</label>
+                <input
+                  id="observacao-item"
+                  type="text"
+                  value={observacaoItem}
+                  onChange={(evento) => onObservacaoItem(evento.target.value)}
+                  maxLength={140}
+                  placeholder="Marca, sabor ou recado"
+                  autoFocus={observacaoAberta}
+                />
+              </div>
+            ) : (
+              <button
+                className="form-item-observacao"
+                type="button"
+                onClick={() => setObservacaoAberta(true)}
+              >
+                Adicionar observação
+              </button>
+            )}
+            <button className="botao botao-secundario" type="submit" disabled={enviando}>
+              {enviando ? "Adicionando…" : "Adicionar item"}
+            </button>
+          </form>
+        ) : null}
+
+        {dados.itens.length === 0 ? (
+          <p className="vazio">Nenhum item de compra ainda.</p>
+        ) : (
+          <>
+            <p className="lista-resumo">
+              {textoContagem(dados.itens.length, "item", "itens")}
+              {` · ${dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length} sem comprador`}
+            </p>
+            <div className="pilha">
+              {[...dados.itens].sort((a, b) => pesoItem(a) - pesoItem(b)).map((item, indice, lista) => (
+                <CartaoItem
+                  key={item.id}
+                  item={item}
+                  eu={dados.eu}
+                  organizador={podeOrganizar}
+                  encerrado={!eventoAberto}
+                  participantes={dados.participantes}
+                  escolha={escolha}
+                  setEscolha={onEscolha}
+                  menuAberto={menuAberto === `item-${item.id}`}
+                  setMenuAberto={(aberto) => onMenuAberto(aberto ? `item-${item.id}` : null)}
+                  acima={indice === lista.length - 1}
+                  enviando={enviando}
+                  onPapel={async (ativo, participanteId) => {
+                    const ok = Boolean(
+                      await enviar(
+                        `/api/eventos/${eventoId}/itens/${item.id}/papel`,
+                        ativo ? "POST" : "DELETE",
+                        participanteId ? { participanteId } : {},
+                      ),
+                    );
+                    if (ok) {
+                      onEscolha(null);
+                      const pessoa = participanteId
+                        ? dados.participantes.find((atual) => atual.id === participanteId)
+                        : null;
+                      if (!ativo && participanteId) {
+                        setAviso(pessoa ? `${pessoa.nome} saiu de ${item.nome}.` : "Responsável removido.");
+                      } else if (!ativo) {
+                        setAviso(`Você não vai mais comprar ${item.nome}.`);
+                      } else if (pessoa) {
+                        setAviso(`${pessoa.nome} vai comprar ${item.nome}.`);
+                      } else {
+                        setAviso(`Você vai comprar ${item.nome}.`);
+                      }
+                    }
+                  }}
+                  onFeito={async (feito) => {
+                    const ok = Boolean(await enviar(`/api/eventos/${eventoId}/itens/${item.id}/feito`, "POST", { feito }));
+                    if (ok) {
+                      setAviso(feito ? `Compra de ${item.nome} marcada como feita.` : `Compra de ${item.nome} reaberta.`);
+                    }
+                  }}
+                  onSalvar={async (nome, quantidade, observacao) => {
+                    const ok = Boolean(
+                      await enviar(`/api/eventos/${eventoId}/itens/${item.id}`, "PATCH", {
+                        nome,
+                        quantidade,
+                        observacao,
+                      }),
+                    );
+                    if (ok) setAviso("Item atualizado.");
+                    return ok;
+                  }}
+                  onRemover={async () => {
+                    const ok = Boolean(await enviar(`/api/eventos/${eventoId}/itens/${item.id}`, "DELETE"));
+                    if (ok) setAviso("Item removido.");
+                  }}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+      <BlocoNotasCompra
+        eventoId={eventoId}
+        notas={dados.notas ?? []}
+        eu={dados.eu}
+        organizador={podeOrganizar}
+        somenteLeitura={!eventoAberto}
+        enviando={enviando}
+        onGuardar={async (nomeNota, fotoNota) => {
+          const corpo = new FormData();
+          corpo.set("nome", nomeNota);
+          corpo.set("foto", fotoNota, "nota.jpg");
+          const ok = Boolean(await enviarFormulario(`/api/eventos/${eventoId}/notas`, corpo));
+          if (ok) setAviso("Nota guardada.");
+          return ok;
+        }}
+        onRemover={async (notaId) => {
+          const ok = Boolean(await enviar(`/api/eventos/${eventoId}/notas/${notaId}`, "DELETE"));
+          if (ok) setAviso("Nota tirada.");
+        }}
+      />
+    </>
+  );
+}

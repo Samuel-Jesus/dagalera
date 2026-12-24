@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TextoComIcone } from "@/componentes/icone-clay";
 
 export function EventoAusente() {
   return (
@@ -6,7 +7,7 @@ export function EventoAusente() {
       <h1>Evento não encontrado</h1>
       <p className="ajuda">Confira o link ou peça um novo para quem organiza.</p>
       <Link className="botao" href="/">
-        Ir para o início
+        <TextoComIcone icone="inicio">Ir para o início</TextoComIcone>
       </Link>
     </section>
   );

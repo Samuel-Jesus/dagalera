@@ -2,24 +2,42 @@ import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons/faInstagram";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons/faYoutube";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
+import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons/faArrowUpRightFromSquare";
 import { faBasketShopping } from "@fortawesome/free-solid-svg-icons/faBasketShopping";
+import { faBell } from "@fortawesome/free-solid-svg-icons/faBell";
+import { faBold } from "@fortawesome/free-solid-svg-icons/faBold";
 import { faCalendarDays } from "@fortawesome/free-solid-svg-icons/faCalendarDays";
+import { faCamera } from "@fortawesome/free-solid-svg-icons/faCamera";
 import { faChampagneGlasses } from "@fortawesome/free-solid-svg-icons/faChampagneGlasses";
+import { faCheck } from "@fortawesome/free-solid-svg-icons/faCheck";
+import { faCoins } from "@fortawesome/free-solid-svg-icons/faCoins";
+import { faCopy } from "@fortawesome/free-solid-svg-icons/faCopy";
 import { faDrumstickBite } from "@fortawesome/free-solid-svg-icons/faDrumstickBite";
 import { faEllipsis } from "@fortawesome/free-solid-svg-icons/faEllipsis";
+import { faFlagCheckered } from "@fortawesome/free-solid-svg-icons/faFlagCheckered";
 import { faGamepad } from "@fortawesome/free-solid-svg-icons/faGamepad";
 import { faGear } from "@fortawesome/free-solid-svg-icons/faGear";
-import { faBell } from "@fortawesome/free-solid-svg-icons/faBell";
+import { faHeading } from "@fortawesome/free-solid-svg-icons/faHeading";
+import { faHeart } from "@fortawesome/free-solid-svg-icons/faHeart";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
+import { faItalic } from "@fortawesome/free-solid-svg-icons/faItalic";
+import { faKey } from "@fortawesome/free-solid-svg-icons/faKey";
 import { faLink } from "@fortawesome/free-solid-svg-icons/faLink";
 import { faListCheck } from "@fortawesome/free-solid-svg-icons/faListCheck";
-import { faReceipt } from "@fortawesome/free-solid-svg-icons/faReceipt";
-import { faCoins } from "@fortawesome/free-solid-svg-icons/faCoins";
-import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTriangleExclamation";
-import { faShareNodes } from "@fortawesome/free-solid-svg-icons/faShareNodes";
-import { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
-import { faUsers } from "@fortawesome/free-solid-svg-icons/faUsers";
+import { faListOl } from "@fortawesome/free-solid-svg-icons/faListOl";
+import { faListUl } from "@fortawesome/free-solid-svg-icons/faListUl";
+import { faPen } from "@fortawesome/free-solid-svg-icons/faPen";
 import { faPlus } from "@fortawesome/free-solid-svg-icons/faPlus";
+import { faReceipt } from "@fortawesome/free-solid-svg-icons/faReceipt";
+import { faRightFromBracket } from "@fortawesome/free-solid-svg-icons/faRightFromBracket";
+import { faRightToBracket } from "@fortawesome/free-solid-svg-icons/faRightToBracket";
+import { faRotateLeft } from "@fortawesome/free-solid-svg-icons/faRotateLeft";
+import { faShareNodes } from "@fortawesome/free-solid-svg-icons/faShareNodes";
+import { faTrash } from "@fortawesome/free-solid-svg-icons/faTrash";
+import { faTriangleExclamation } from "@fortawesome/free-solid-svg-icons/faTriangleExclamation";
+import { faUser } from "@fortawesome/free-solid-svg-icons/faUser";
+import { faUserPlus } from "@fortawesome/free-solid-svg-icons/faUserPlus";
+import { faUsers } from "@fortawesome/free-solid-svg-icons/faUsers";
 import { faXmark } from "@fortawesome/free-solid-svg-icons/faXmark";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { ReactNode } from "react";
@@ -46,7 +64,26 @@ export type NomeIconeClay =
   | "aviso"
   | "notificacao"
   | "fechar"
-  | "adicionar";
+  | "adicionar"
+  | "copiar"
+  | "camera"
+  | "salvar"
+  | "editar"
+  | "remover"
+  | "feito"
+  | "reabrir"
+  | "entrar"
+  | "cadastrar"
+  | "sair"
+  | "voto"
+  | "abrirLink"
+  | "chave"
+  | "encerrar"
+  | "titulo"
+  | "negrito"
+  | "italico"
+  | "lista"
+  | "numeros";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
@@ -74,6 +111,25 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   notificacao: "blue",
   fechar: "blue",
   adicionar: "mint",
+  copiar: "blue",
+  camera: "yellow",
+  salvar: "mint",
+  editar: "blue",
+  remover: "pink",
+  feito: "mint",
+  reabrir: "yellow",
+  entrar: "purple",
+  cadastrar: "blue",
+  sair: "yellow",
+  voto: "pink",
+  abrirLink: "blue",
+  chave: "mint",
+  encerrar: "mint",
+  titulo: "purple",
+  negrito: "purple",
+  italico: "purple",
+  lista: "blue",
+  numeros: "blue",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -99,6 +155,25 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   notificacao: faBell,
   fechar: faXmark,
   adicionar: faPlus,
+  copiar: faCopy,
+  camera: faCamera,
+  salvar: faCheck,
+  editar: faPen,
+  remover: faTrash,
+  feito: faCheck,
+  reabrir: faRotateLeft,
+  entrar: faRightToBracket,
+  cadastrar: faUserPlus,
+  sair: faRightFromBracket,
+  voto: faHeart,
+  abrirLink: faArrowUpRightFromSquare,
+  chave: faKey,
+  encerrar: faFlagCheckered,
+  titulo: faHeading,
+  negrito: faBold,
+  italico: faItalic,
+  lista: faListUl,
+  numeros: faListOl,
 };
 
 export function IconeClay({
@@ -112,6 +187,21 @@ export function IconeClay({
     <span className={`icone-clay icone-clay-${tamanho} tom-${TOM_DO_ICONE[nome]}`} aria-hidden="true">
       <FontAwesomeIcon icon={ICONE_FA[nome]} />
     </span>
+  );
+}
+
+export function TextoComIcone({
+  icone,
+  children,
+}: {
+  icone: NomeIconeClay;
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <IconeClay nome={icone} tamanho="sm" />
+      <span>{children}</span>
+    </>
   );
 }
 

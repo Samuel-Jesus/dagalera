@@ -464,6 +464,19 @@ h2,
   transform: translateY(-2px);
 }
 
+:is(.botao, .botao-mini, .menu-dropdown button, .pessoa-dropdown button) .icone-clay {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.95em;
+}
+
+:is(.botao, .botao-mini, .menu-dropdown button, .pessoa-dropdown button) .icone-clay svg {
+  transform: none;
+}
+
 .icone-clay-sm {
   width: 2.15rem;
   height: 2.15rem;
@@ -558,6 +571,7 @@ textarea:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
   width: 100%;
   min-height: var(--toque);
   padding: 0.85rem 1rem 1.05rem;
@@ -863,11 +877,11 @@ textarea:focus {
 
 .bloco .titulo-secao,
 .cartao > .titulo-secao,
-.compras-cabeca .titulo-secao {
+.secao-cabeca .titulo-secao {
   margin-top: 0;
 }
 
-.compras-cabeca {
+.secao-cabeca {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -876,29 +890,15 @@ textarea:focus {
   margin: 0 0 var(--espaco-3);
 }
 
-.compras-cabeca .titulo-secao {
+.secao-cabeca .titulo-secao {
   margin-bottom: 0;
   min-width: 0;
 }
 
-.compras-cabeca .botao-mini {
+.secao-cabeca .botao-mini {
   flex: 0 0 auto;
   margin-left: auto;
-  gap: 0.35rem;
   padding: 0.4rem 0.75rem 0.55rem;
-}
-
-.compras-cabeca .botao-mini .icone-clay {
-  width: auto;
-  height: auto;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 0.95rem;
-}
-
-.compras-cabeca .botao-mini .icone-clay svg {
-  transform: none;
 }
 
 .resumo-grupo {
@@ -1240,11 +1240,12 @@ button.link-evento {
   gap: var(--espaco-2);
 }
 
-.botao-opcoes {
-  width: var(--toque);
-  min-width: var(--toque);
-  min-height: var(--toque);
-  padding: 0.35rem 0.35rem 0.5rem;
+.botao-mini.botao-opcoes {
+  width: 2.15rem;
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+  padding: 0.2rem 0.2rem 0.3rem;
+  border-radius: 12px;
 }
 
 .botao-opcoes .icone-clay {
@@ -1253,7 +1254,7 @@ button.link-evento {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 1.05rem;
+  font-size: 0.88rem;
 }
 
 .botao-opcoes .icone-clay svg {
@@ -1267,9 +1268,12 @@ button.link-evento {
   transform: translateY(2px);
 }
 
-.botao-opcoes-rotulo {
-  gap: 0.35rem;
-  padding: 0.4rem 0.75rem 0.55rem;
+.botao-mini.botao-opcoes-rotulo {
+  gap: 0.28rem;
+  min-height: 2.15rem;
+  padding: 0.22rem 0.55rem 0.32rem;
+  border-radius: 12px;
+  font-size: 0.78rem;
 }
 
 .botao-opcoes-rotulo .icone-clay {
@@ -1278,7 +1282,7 @@ button.link-evento {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 0.95rem;
+  font-size: 0.82rem;
 }
 
 .botao-opcoes-rotulo .icone-clay svg {
@@ -1322,6 +1326,9 @@ button.link-evento {
 
 .pessoa-dropdown button,
 .menu-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   width: 100%;
   min-height: var(--toque);
   padding: 0.55rem 0.85rem 0.7rem;
@@ -2010,6 +2017,7 @@ button.link-evento {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.35rem;
   min-height: var(--toque);
   padding: 0.45rem 0.85rem 0.6rem;
   border: 0;
@@ -2703,7 +2711,7 @@ form > .botao + .botao,
 }
 
 .botao-opcoes-rotulo {
-  min-height: var(--toque);
+  min-height: 2.15rem;
 }
 
 @media (max-width: 28rem) {
@@ -2800,11 +2808,11 @@ form > .botao + .botao,
     min-height: var(--toque);
   }
 
-  .botao-opcoes-rotulo {
-    width: var(--toque);
-    min-width: var(--toque);
-    min-height: var(--toque);
-    padding: 0.35rem 0.35rem 0.5rem;
+  .botao-mini.botao-opcoes-rotulo {
+    width: 2.15rem;
+    min-width: 2.15rem;
+    min-height: 2.15rem;
+    padding: 0.2rem 0.2rem 0.3rem;
   }
 
   .botao-opcoes-texto {

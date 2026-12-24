@@ -3,7 +3,7 @@
 import { FormEvent } from "react";
 import Link from "next/link";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
-import { IconeClay } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { textoQuandoLocal } from "@/lib/quando";
 import { eventoAceitaMudanca, textoEventoFechado } from "@/lib/status-evento";
@@ -62,10 +62,10 @@ export function TelaEntrada({
       {!eventoAceitaMudanca(evento.status) ? (
         <div className="acoes">
           <Link className="botao" href="/">
-            Meus eventos
+            <TextoComIcone icone="inicio">Meus eventos</TextoComIcone>
           </Link>
           <button className="botao botao-secundario" type="button" onClick={onSair}>
-            Entrar com outro telefone
+            <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
           </button>
         </div>
       ) : nomeSalvo ? (
@@ -77,10 +77,10 @@ export function TelaEntrada({
           ) : null}
           <div className="acoes">
             <button className="botao" type="submit" disabled={enviando}>
-              {enviando ? "Entrando…" : "Entrar no evento"}
+              <TextoComIcone icone="entrar">{enviando ? "Entrando…" : "Entrar no evento"}</TextoComIcone>
             </button>
             <button className="botao botao-secundario" type="button" onClick={onSair}>
-              Entrar com outro telefone
+              <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
             </button>
           </div>
         </form>

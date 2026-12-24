@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { IconeOrigem } from "@/componentes/icone-origem";
 import type { BrincadeiraPublica, PessoaPublica } from "@/lib/tipos";
@@ -27,6 +27,7 @@ export function BlocoBrincadeiras({
 }) {
   const [nome, setNome] = useState("");
   const [url, setUrl] = useState("");
+  const [adicionando, setAdicionando] = useState(false);
   const [removendoId, setRemovendoId] = useState<string | null>(null);
   const maisVotos = useMemo(
     () => brincadeiras.reduce((maior, item) => Math.max(maior, item.votos), 0),
@@ -44,18 +45,31 @@ export function BlocoBrincadeiras({
 
   return (
     <section className="cartao bloco" id="brincadeiras">
-      <h2 className="titulo-secao">
-        <TituloComIcone icone="brincadeiras">Brincadeiras</TituloComIcone>
-      </h2>
+      <div className="secao-cabeca">
+        <h2 className="titulo-secao">
+          <TituloComIcone icone="brincadeiras">Brincadeiras</TituloComIcone>
+        </h2>
+        {somenteLeitura ? null : (
+          <button
+            className="botao-mini botao-assumir"
+            type="button"
+            aria-expanded={adicionando}
+            aria-controls="form-brincadeira"
+            onClick={() => setAdicionando((atual) => !atual)}
+          >
+            <TextoComIcone icone={adicionando ? "fechar" : "adicionar"}>
+              {adicionando ? "Fechar" : "Adicionar brincadeira"}
+            </TextoComIcone>
+          </button>
+        )}
+      </div>
       <p className="ajuda">
         {somenteLeitura
           ? "As brincadeiras deste evento ficam só para consulta."
           : "Cole um link e vote nas que o grupo quer lembrar de fazer."}
       </p>
-      {somenteLeitura ? null : (
-      <details className="recolhido">
-        <summary>Adicionar brincadeira</summary>
-        <form className="mini-form" onSubmit={adicionar}>
+      {somenteLeitura || !adicionando ? null : (
+        <form id="form-brincadeira" className="mini-form" onSubmit={adicionar}>
           <div className="campo">
             <label htmlFor="nome-brincadeira">Nome da brincadeira</label>
             <input
@@ -82,10 +96,9 @@ export function BlocoBrincadeiras({
             />
           </div>
           <button className="botao botao-secundario" type="submit" disabled={enviando}>
-            Adicionar brincadeira
+            <TextoComIcone icone="adicionar">Adicionar brincadeira</TextoComIcone>
           </button>
         </form>
-      </details>
       )}
 
       {brincadeiras.length === 0 ? (
@@ -129,7 +142,7 @@ export function BlocoBrincadeiras({
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Abrir link
+                    <TextoComIcone icone="abrirLink">Abrir link</TextoComIcone>
                   </a>
                   {somenteLeitura ? null : (
                   <button
@@ -138,7 +151,9 @@ export function BlocoBrincadeiras({
                     disabled={enviando}
                     onClick={() => void onVotar(brincadeira.id, !brincadeira.euVotei)}
                   >
-                    {brincadeira.euVotei ? "Tirar meu voto" : "Quero essa"}
+                    <TextoComIcone icone={brincadeira.euVotei ? "sair" : "voto"}>
+                      {brincadeira.euVotei ? "Tirar meu voto" : "Quero essa"}
+                    </TextoComIcone>
                   </button>
                   )}
                   {podeRemover ? (
@@ -148,7 +163,7 @@ export function BlocoBrincadeiras({
                       disabled={enviando}
                       onClick={() => setRemovendoId(brincadeira.id)}
                     >
-                      Remover
+                      <TextoComIcone icone="remover">Remover</TextoComIcone>
                     </button>
                   ) : null}
                 </div>
@@ -164,7 +179,7 @@ export function BlocoBrincadeiras({
                         setRemovendoId(null);
                       }}
                     >
-                      {enviando ? "Removendo…" : "Remover brincadeira"}
+                      <TextoComIcone icone="remover">{enviando ? "Removendo…" : "Remover brincadeira"}</TextoComIcone>
                     </button>
                     <button
                       className="botao botao-secundario"

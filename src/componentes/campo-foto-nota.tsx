@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TextoComIcone } from "@/componentes/icone-clay";
 
 const MAX_LADO = 1280;
 const MAX_BYTES = 600_000;
@@ -127,7 +128,7 @@ export function CampoFotoNota({
         <div className="campo-foto-preview">
           <img src={previa} alt="Prévia da foto da nota" />
           <button className="botao-mini" type="button" onClick={() => onChange(null)}>
-            Tirar de novo
+            <TextoComIcone icone="camera">Tirar de novo</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -142,10 +143,10 @@ export function CampoFotoNota({
             aria-labelledby={`${id}-rotulo`}
           />
           <button className="botao" type="button" onClick={() => void capturar()}>
-            Capturar foto
+            <TextoComIcone icone="camera">Capturar foto</TextoComIcone>
           </button>
           <button className="botao botao-secundario" type="button" onClick={pararCamera}>
-            Fechar câmera
+            <TextoComIcone icone="fechar">Fechar câmera</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -157,12 +158,12 @@ export function CampoFotoNota({
           aria-labelledby={`${id}-rotulo`}
           onClick={() => void abrirCamera()}
         >
-          {abrindo ? "Abrindo câmera…" : "Tirar foto da nota"}
+          <TextoComIcone icone="camera">{abrindo ? "Abrindo câmera…" : "Tirar foto da nota"}</TextoComIcone>
         </button>
       ) : null}
       {valor && !cameraAberta ? (
         <button className="botao botao-secundario" type="button" disabled={abrindo} onClick={() => void abrirCamera()}>
-          {abrindo ? "Abrindo câmera…" : "Tirar outra foto"}
+          <TextoComIcone icone="camera">{abrindo ? "Abrindo câmera…" : "Tirar outra foto"}</TextoComIcone>
         </button>
       ) : null}
       {erro ? (

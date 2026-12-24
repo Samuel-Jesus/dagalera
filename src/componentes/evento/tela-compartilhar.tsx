@@ -1,6 +1,6 @@
 "use client";
 
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { copiarTexto } from "@/lib/copiar-texto";
 
 export function TelaCompartilhar({
@@ -30,7 +30,7 @@ export function TelaCompartilhar({
           else setErro("Não foi possível copiar o link. Tente de novo.");
         }}
       >
-        Copiar link
+        <TextoComIcone icone="copiar">Copiar link</TextoComIcone>
       </button>
       <pre className="resumo-grupo">{textoResumo}</pre>
       <button
@@ -42,7 +42,7 @@ export function TelaCompartilhar({
           else setErro("Não foi possível copiar o resumo. Tente de novo.");
         }}
       >
-        Copiar resumo
+        <TextoComIcone icone="copiar">Copiar resumo</TextoComIcone>
       </button>
     </section>
   );

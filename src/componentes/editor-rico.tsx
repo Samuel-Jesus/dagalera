@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
+import { TextoComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
 import { htmlParaMarkdown, markdownParaHtml } from "@/lib/markdown";
 
-const ACOES: { rotulo: string; comando: string; valor?: string }[] = [
-  { rotulo: "Título", comando: "formatBlock", valor: "h3" },
-  { rotulo: "Negrito", comando: "bold" },
-  { rotulo: "Itálico", comando: "italic" },
-  { rotulo: "Lista", comando: "insertUnorderedList" },
-  { rotulo: "Números", comando: "insertOrderedList" },
+const ACOES: { rotulo: string; comando: string; valor?: string; icone: NomeIconeClay }[] = [
+  { rotulo: "Título", comando: "formatBlock", valor: "h3", icone: "titulo" },
+  { rotulo: "Negrito", comando: "bold", icone: "negrito" },
+  { rotulo: "Itálico", comando: "italic", icone: "italico" },
+  { rotulo: "Lista", comando: "insertUnorderedList", icone: "lista" },
+  { rotulo: "Números", comando: "insertOrderedList", icone: "numeros" },
 ];
 
 function headingDoNo(no: Node | null, limite: HTMLElement): HTMLElement | null {
@@ -126,7 +127,7 @@ export function EditorRico({
             onMouseDown={(evento) => evento.preventDefault()}
             onClick={() => aplicar(acao.comando, acao.valor)}
           >
-            {acao.rotulo}
+            <TextoComIcone icone={acao.icone}>{acao.rotulo}</TextoComIcone>
           </button>
         ))}
         <button
@@ -135,7 +136,7 @@ export function EditorRico({
           onMouseDown={(evento) => evento.preventDefault()}
           onClick={colocarLink}
         >
-          Link
+          <TextoComIcone icone="link">Link</TextoComIcone>
         </button>
       </div>
       <div

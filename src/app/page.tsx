@@ -9,7 +9,7 @@ import {
 } from "@/componentes/campos-quando";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
-import { IconeClay } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
@@ -220,10 +220,10 @@ export default function PaginaInicial() {
           {!criando ? (
             <div className="acoes acoes-home">
               <button className="botao" type="button" onClick={() => setCriando(true)}>
-                Criar evento
+                <TextoComIcone icone="adicionar">Criar evento</TextoComIcone>
               </button>
               <button className="botao botao-secundario" type="button" onClick={() => void sair()}>
-                Entrar com outro telefone
+                <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
               </button>
             </div>
           ) : (
@@ -252,7 +252,7 @@ export default function PaginaInicial() {
               <CamposQuando idPrefixo="criar" valor={quando} onChange={setQuando} />
               <p className="ajuda">Quem cria o evento vira o organizador.</p>
               <button className="botao" type="submit" disabled={enviando}>
-                {enviando ? "Criando…" : "Criar evento"}
+                <TextoComIcone icone="adicionar">{enviando ? "Criando…" : "Criar evento"}</TextoComIcone>
               </button>
               <button className="botao botao-secundario" type="button" onClick={() => setCriando(false)}>
                 Cancelar

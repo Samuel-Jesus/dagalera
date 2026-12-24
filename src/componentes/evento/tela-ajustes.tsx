@@ -4,7 +4,7 @@ import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { type AcaoGestao } from "@/componentes/evento/telas";
 import { CamposQuando, type CamposQuandoValor } from "@/componentes/campos-quando";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { textoEventoFechado, type StatusEvento } from "@/lib/status-evento";
 import type { EventoAberto } from "@/lib/tipos";
 
@@ -69,7 +69,7 @@ export function TelaAjustes({
               />
             </div>
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Salvar nome do evento
+              <TextoComIcone icone="salvar">Salvar nome do evento</TextoComIcone>
             </button>
           </form>
           <form
@@ -82,7 +82,7 @@ export function TelaAjustes({
           >
             <CamposQuando idPrefixo="evento" valor={quandoEvento} onChange={onQuandoEvento} />
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Salvar quando e onde
+              <TextoComIcone icone="salvar">Salvar quando e onde</TextoComIcone>
             </button>
           </form>
           <div className="acoes-status">
@@ -94,7 +94,7 @@ export function TelaAjustes({
                 disabled={enviando}
                 onClick={() => onMudarStatus("planejando", "O evento voltou para planejamento.")}
               >
-                Marcar como planejando
+                <TextoComIcone icone="reabrir">Marcar como planejando</TextoComIcone>
               </button>
             ) : null}
             {dados.evento.status !== "acontecendo" ? (
@@ -104,7 +104,7 @@ export function TelaAjustes({
                 disabled={enviando}
                 onClick={() => onMudarStatus("acontecendo", "O evento está acontecendo.")}
               >
-                Marcar como acontecendo
+                <TextoComIcone icone="feito">Marcar como acontecendo</TextoComIcone>
               </button>
             ) : null}
             {acaoGestao === "encerrar" ? (
@@ -116,7 +116,7 @@ export function TelaAjustes({
                   disabled={enviando}
                   onClick={() => onMudarStatus("finalizado", "O evento foi encerrado.")}
                 >
-                  {enviando ? "Encerrando…" : "Confirmar encerramento"}
+                  <TextoComIcone icone="encerrar">{enviando ? "Encerrando…" : "Confirmar encerramento"}</TextoComIcone>
                 </button>
                 <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
                   Manter o evento aberto
@@ -124,7 +124,7 @@ export function TelaAjustes({
               </>
             ) : (
               <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao("encerrar")}>
-                Encerrar evento
+                <TextoComIcone icone="encerrar">Encerrar evento</TextoComIcone>
               </button>
             )}
             {acaoGestao === "cancelar" ? (
@@ -136,7 +136,7 @@ export function TelaAjustes({
                   disabled={enviando}
                   onClick={() => onMudarStatus("cancelado", "O evento foi cancelado.")}
                 >
-                  {enviando ? "Cancelando…" : "Confirmar cancelamento"}
+                  <TextoComIcone icone="fechar">{enviando ? "Cancelando…" : "Confirmar cancelamento"}</TextoComIcone>
                 </button>
                 <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
                   Manter o evento
@@ -144,7 +144,7 @@ export function TelaAjustes({
               </>
             ) : (
               <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao("cancelar")}>
-                Cancelar evento
+                <TextoComIcone icone="fechar">Cancelar evento</TextoComIcone>
               </button>
             )}
           </div>
@@ -160,7 +160,7 @@ export function TelaAjustes({
                 disabled={enviando}
                 onClick={() => onMudarStatus("planejando", "O evento voltou para planejamento.")}
               >
-                {enviando ? "Reabrindo…" : "Confirmar reabertura"}
+                <TextoComIcone icone="reabrir">{enviando ? "Reabrindo…" : "Confirmar reabertura"}</TextoComIcone>
               </button>
               <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
                 Manter encerrado
@@ -168,7 +168,7 @@ export function TelaAjustes({
             </>
           ) : (
             <button className="botao" type="button" onClick={() => onAcaoGestao("reabrir")}>
-              Reabrir evento
+              <TextoComIcone icone="reabrir">Reabrir evento</TextoComIcone>
             </button>
           )}
         </div>
@@ -178,7 +178,7 @@ export function TelaAjustes({
           <>
             <p className="ajuda">O evento some da lista de todo mundo. Isso não tem volta.</p>
             <button className="botao botao-perigo" type="button" disabled={enviando} onClick={onDeletar}>
-              {enviando ? "Deletando…" : "Confirmar exclusão"}
+              <TextoComIcone icone="remover">{enviando ? "Deletando…" : "Confirmar exclusão"}</TextoComIcone>
             </button>
             <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
               Manter o evento
@@ -186,7 +186,7 @@ export function TelaAjustes({
           </>
         ) : (
           <button className="botao botao-perigo" type="button" onClick={() => onAcaoGestao("deletar")}>
-            Deletar evento
+            <TextoComIcone icone="remover">Deletar evento</TextoComIcone>
           </button>
         )}
       </div>

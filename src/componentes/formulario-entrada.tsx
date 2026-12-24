@@ -2,6 +2,7 @@
 
 import { FormEvent } from "react";
 import { CampoTelefone } from "@/componentes/campo-telefone";
+import { TextoComIcone } from "@/componentes/icone-clay";
 
 export function FormularioEntrada({
   modo,
@@ -54,7 +55,9 @@ export function FormularioEntrada({
       <p className="ajuda">Pode digitar com DDD. Não precisa de senha.</p>
       <div className="acoes">
         <button className="botao" type="submit" disabled={enviando}>
-          {enviando ? (modo === "cadastrar" ? "Cadastrando…" : "Entrando…") : modo === "cadastrar" ? "Cadastrar" : textoEntrar}
+          <TextoComIcone icone={modo === "cadastrar" ? "cadastrar" : "entrar"}>
+            {enviando ? (modo === "cadastrar" ? "Cadastrando…" : "Entrando…") : modo === "cadastrar" ? "Cadastrar" : textoEntrar}
+          </TextoComIcone>
         </button>
         {modo === "entrar" ? (
           <button
@@ -62,11 +65,11 @@ export function FormularioEntrada({
             type="button"
             onClick={() => onModo("cadastrar")}
           >
-            Cadastrar
+            <TextoComIcone icone="cadastrar">Cadastrar</TextoComIcone>
           </button>
         ) : (
           <button className="botao botao-secundario" type="button" onClick={() => onModo("entrar")}>
-            Já tenho conta
+            <TextoComIcone icone="entrar">Já tenho conta</TextoComIcone>
           </button>
         )}
       </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
+import { TextoComIcone } from "@/componentes/icone-clay";
 import type { PessoaPublica, TarefaPublica } from "@/lib/tipos";
 
 export function CartaoTarefa({
@@ -73,7 +74,7 @@ export function CartaoTarefa({
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              {enviando ? "Salvando…" : "Salvar tarefa"}
+              <TextoComIcone icone="salvar">{enviando ? "Salvando…" : "Salvar tarefa"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -113,7 +114,7 @@ export function CartaoTarefa({
                 setEditando(true);
               }}
             >
-              Editar tarefa
+              <TextoComIcone icone="editar">Editar tarefa</TextoComIcone>
             </button>
             {tarefa.feita ? null : (
               <button
@@ -125,7 +126,7 @@ export function CartaoTarefa({
                   setEscolha(escolha === escolhaId ? null : escolhaId);
                 }}
               >
-                Colocar alguém
+                <TextoComIcone icone="cadastrar">Colocar alguém</TextoComIcone>
               </button>
             )}
             <button
@@ -139,7 +140,7 @@ export function CartaoTarefa({
                 setRemovendo(true);
               }}
             >
-              Remover tarefa
+              <TextoComIcone icone="remover">Remover tarefa</TextoComIcone>
             </button>
           </MenuMais>
         ) : null}
@@ -182,7 +183,9 @@ export function CartaoTarefa({
               aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
               onClick={() => void onPapel(!euFaco)}
             >
-              {euFaco ? "Não vou fazer" : "Eu faço"}
+              <TextoComIcone icone={euFaco ? "sair" : "tarefas"}>
+                {euFaco ? "Não vou fazer" : "Eu faço"}
+              </TextoComIcone>
             </button>
           )}
           {organizador || (euFaco && tarefa.responsaveis.length > 0) ? (
@@ -192,7 +195,9 @@ export function CartaoTarefa({
               disabled={enviando}
               onClick={() => void onFeito(!tarefa.feita)}
             >
-              {tarefa.feita ? "Reabrir" : "Marcar feita"}
+              <TextoComIcone icone={tarefa.feita ? "reabrir" : "feito"}>
+                {tarefa.feita ? "Reabrir" : "Marcar feita"}
+              </TextoComIcone>
             </button>
           ) : null}
         </div>
@@ -207,7 +212,7 @@ export function CartaoTarefa({
             onEscolher={(participanteId) => onPapel(true, participanteId)}
           />
           <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
-            Fechar
+            <TextoComIcone icone="fechar">Fechar</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -216,7 +221,7 @@ export function CartaoTarefa({
           <p className="ajuda">Essa tarefa sai da lista.</p>
           <div className="linha-acoes">
             <button className="botao-mini perigo" type="button" disabled={enviando} onClick={() => void onRemover()}>
-              {enviando ? "Removendo…" : "Remover tarefa"}
+              <TextoComIcone icone="remover">{enviando ? "Removendo…" : "Remover tarefa"}</TextoComIcone>
             </button>
             <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
               Manter tarefa

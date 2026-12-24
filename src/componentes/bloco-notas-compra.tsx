@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CampoFotoNota } from "@/componentes/campo-foto-nota";
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import type { NotaCompraPublica, PessoaPublica } from "@/lib/tipos";
 
 export function BlocoNotasCompra({
@@ -27,6 +27,7 @@ export function BlocoNotasCompra({
 }) {
   const [nome, setNome] = useState("");
   const [foto, setFoto] = useState<Blob | null>(null);
+  const [guardando, setGuardando] = useState(false);
   const [abertaId, setAbertaId] = useState<string | null>(null);
   const [removendoId, setRemovendoId] = useState<string | null>(null);
   const notaAberta = notas.find((nota) => nota.id === abertaId) ?? null;
@@ -38,23 +39,37 @@ export function BlocoNotasCompra({
     if (ok) {
       setNome("");
       setFoto(null);
+      setGuardando(false);
     }
   }
 
   return (
     <section className="cartao bloco" id="notas-compras">
-      <h2 className="titulo-secao">
-        <TituloComIcone icone="nota">Notas das compras</TituloComIcone>
-      </h2>
+      <div className="secao-cabeca">
+        <h2 className="titulo-secao">
+          <TituloComIcone icone="nota">Notas das compras</TituloComIcone>
+        </h2>
+        {somenteLeitura ? null : (
+          <button
+            className="botao-mini botao-assumir"
+            type="button"
+            aria-expanded={guardando}
+            aria-controls="form-nota"
+            onClick={() => setGuardando((atual) => !atual)}
+          >
+            <TextoComIcone icone={guardando ? "fechar" : "camera"}>
+              {guardando ? "Fechar" : "Guardar nota"}
+            </TextoComIcone>
+          </button>
+        )}
+      </div>
       <p className="ajuda">
         {somenteLeitura
           ? "As notas deste evento ficam só para consulta."
           : "Guarde aqui a foto da nota do que foi comprado. Quem confirmou presença pode ver."}
       </p>
-      {somenteLeitura ? null : (
-      <details className="recolhido">
-        <summary>Guardar nota</summary>
-        <form className="mini-form" onSubmit={guardar}>
+      {somenteLeitura || !guardando ? null : (
+        <form id="form-nota" className="mini-form" onSubmit={guardar}>
           <div className="campo">
             <label htmlFor="nome-nota">De onde é a nota (opcional)</label>
             <input
@@ -68,10 +83,9 @@ export function BlocoNotasCompra({
           </div>
           <CampoFotoNota id="foto-nota" valor={foto} onChange={setFoto} />
           <button className="botao botao-secundario" type="submit" disabled={enviando || !foto}>
-            Guardar nota
+            <TextoComIcone icone="camera">Guardar nota</TextoComIcone>
           </button>
         </form>
-      </details>
       )}
 
       {notas.length === 0 ? (
@@ -118,7 +132,7 @@ export function BlocoNotasCompra({
                           if (abertaId === nota.id) setAbertaId(null);
                         }}
                       >
-                        {enviando ? "Tirando…" : "Tirar nota"}
+                        <TextoComIcone icone="remover">{enviando ? "Tirando…" : "Tirar nota"}</TextoComIcone>
                       </button>
                       <button
                         className="botao botao-secundario"
@@ -135,7 +149,7 @@ export function BlocoNotasCompra({
                       disabled={enviando}
                       onClick={() => setRemovendoId(nota.id)}
                     >
-                      Tirar nota
+                      <TextoComIcone icone="remover">Tirar nota</TextoComIcone>
                     </button>
                   )
                 ) : null}
@@ -152,7 +166,7 @@ export function BlocoNotasCompra({
             alt={`Foto ampliada da ${notaAberta.nome ?? "nota da compra"}`}
           />
           <button className="botao botao-secundario" type="button" onClick={() => setAbertaId(null)}>
-            Fechar foto
+            <TextoComIcone icone="fechar">Fechar foto</TextoComIcone>
           </button>
         </div>
       ) : null}

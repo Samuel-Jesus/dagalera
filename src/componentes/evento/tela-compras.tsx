@@ -5,7 +5,7 @@ import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
 import { CartaoItem } from "@/componentes/evento/cartao-item";
 import { pesoItem, textoContagem } from "@/componentes/evento/telas";
-import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaCompras({
@@ -54,7 +54,7 @@ export function TelaCompras({
   return (
     <>
       <section className="cartao bloco" id="compras">
-        <div className="compras-cabeca">
+        <div className="secao-cabeca">
           <h2 className="titulo-secao">
             <TituloComIcone icone="compras">Compras</TituloComIcone>
           </h2>
@@ -66,8 +66,9 @@ export function TelaCompras({
               aria-controls="form-item-compra"
               onClick={() => setAdicionandoItem((atual) => !atual)}
             >
-              <IconeClay nome={adicionandoItem ? "fechar" : "adicionar"} tamanho="sm" />
-              <span>{adicionandoItem ? "Fechar" : "Adicionar item"}</span>
+              <TextoComIcone icone={adicionandoItem ? "fechar" : "adicionar"}>
+                {adicionandoItem ? "Fechar" : "Adicionar item"}
+              </TextoComIcone>
             </button>
           ) : null}
         </div>
@@ -137,11 +138,11 @@ export function TelaCompras({
                 type="button"
                 onClick={() => setObservacaoAberta(true)}
               >
-                Adicionar observação
+                  Adicionar observação
               </button>
             )}
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              {enviando ? "Adicionando…" : "Adicionar item"}
+              <TextoComIcone icone="adicionar">{enviando ? "Adicionando…" : "Adicionar item"}</TextoComIcone>
             </button>
           </form>
         ) : null}

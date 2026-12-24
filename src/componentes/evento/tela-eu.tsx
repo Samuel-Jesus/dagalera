@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
 import type { EventoAberto } from "@/lib/tipos";
@@ -83,7 +83,7 @@ export function TelaEu({
               else setErro("Não foi possível copiar a chave Pix. Tente de novo.");
             }}
           >
-            Copiar chave
+            <TextoComIcone icone="copiar">Copiar chave</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -100,7 +100,7 @@ export function TelaEu({
           >
             <CamposPresenca idPrefixo="eu" valor={presencaEu} onChange={onPresencaEu} />
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Salvar meus dados
+              <TextoComIcone icone="salvar">Salvar meus dados</TextoComIcone>
             </button>
           </form>
         </details>
@@ -120,7 +120,7 @@ export function TelaEu({
           </div>
           <div className="acoes">
             <button className="botao" type="submit" disabled={enviando}>
-              {enviando ? "Salvando…" : "Salvar nome"}
+              <TextoComIcone icone="salvar">{enviando ? "Salvando…" : "Salvar nome"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -138,7 +138,7 @@ export function TelaEu({
         <div className="acoes">
           {eventoAberto ? (
             <button className="botao botao-secundario" type="button" onClick={() => onEditandoNome(true)}>
-              Corrigir meu nome
+              <TextoComIcone icone="editar">Corrigir meu nome</TextoComIcone>
             </button>
           ) : null}
           {saindoLista ? (
@@ -154,7 +154,7 @@ export function TelaEu({
                 <>
                   <p className="ajuda">Você sai da lista. O que você tinha assumido fica livre de novo.</p>
                   <button className="botao" type="button" disabled={enviando} onClick={onSairDaLista}>
-                    {enviando ? "Saindo…" : "Sair da lista"}
+                    <TextoComIcone icone="sair">{enviando ? "Saindo…" : "Sair da lista"}</TextoComIcone>
                   </button>
                   <button className="botao botao-secundario" type="button" onClick={() => onSaindoLista(false)}>
                     Continuar na lista
@@ -164,14 +164,14 @@ export function TelaEu({
             </>
           ) : (
             <button className="botao botao-secundario" type="button" onClick={() => onSaindoLista(true)}>
-              Não vou mais
+              <TextoComIcone icone="sair">Não vou mais</TextoComIcone>
             </button>
           )}
           <button className="botao botao-secundario" type="button" onClick={onSair}>
-            Entrar com outro telefone
+            <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
           </button>
           <Link className="botao botao-secundario" href="/">
-            Meus eventos
+            <TextoComIcone icone="inicio">Meus eventos</TextoComIcone>
           </Link>
         </div>
       )}

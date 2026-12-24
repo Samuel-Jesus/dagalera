@@ -2,7 +2,7 @@
 
 import { GavetaEvento } from "@/componentes/evento/gaveta-evento";
 import { EditorRico } from "@/componentes/editor-rico";
-import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { TextoMarkdown } from "@/componentes/texto-markdown";
 
 export function PainelRegras({
@@ -57,7 +57,7 @@ export function PainelRegras({
           />
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Salvar regras
+              <TextoComIcone icone="salvar">Salvar regras</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -83,7 +83,7 @@ export function PainelRegras({
                 onEditandoAviso(true);
               }}
             >
-              Editar regras
+              <TextoComIcone icone="editar">Editar regras</TextoComIcone>
             </button>
           ) : null}
         </>
@@ -99,7 +99,7 @@ export function PainelRegras({
                 onEditandoAviso(true);
               }}
             >
-              Escrever regras
+              <TextoComIcone icone="editar">Escrever regras</TextoComIcone>
             </button>
           ) : null}
         </>

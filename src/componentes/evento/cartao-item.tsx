@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
+import { TextoComIcone } from "@/componentes/icone-clay";
 import type { ItemPublico, PessoaPublica } from "@/lib/tipos";
 
 export function CartaoItem({
@@ -98,7 +99,7 @@ export function CartaoItem({
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              {enviando ? "Salvando…" : "Salvar item"}
+              <TextoComIcone icone="salvar">{enviando ? "Salvando…" : "Salvar item"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -157,7 +158,7 @@ export function CartaoItem({
                 setEditando(true);
               }}
             >
-              Editar item
+              <TextoComIcone icone="editar">Editar item</TextoComIcone>
             </button>
             {item.compraFeita ? null : (
               <button
@@ -169,7 +170,7 @@ export function CartaoItem({
                   setEscolha(escolha === escolhaCompra ? null : escolhaCompra);
                 }}
               >
-                Colocar alguém para comprar
+                <TextoComIcone icone="cadastrar">Colocar alguém para comprar</TextoComIcone>
               </button>
             )}
             <button
@@ -183,7 +184,7 @@ export function CartaoItem({
                 setRemovendo(true);
               }}
             >
-              Remover item
+              <TextoComIcone icone="remover">Remover item</TextoComIcone>
             </button>
           </MenuMais>
         ) : null}
@@ -221,7 +222,9 @@ export function CartaoItem({
               disabled={enviando}
               aria-label={`${euCompro ? "Não vou comprar" : "Eu compro"} ${item.nome}`}
             >
-              {euCompro ? "Não vou comprar" : "Eu compro"}
+              <TextoComIcone icone={euCompro ? "sair" : "compras"}>
+                {euCompro ? "Não vou comprar" : "Eu compro"}
+              </TextoComIcone>
             </button>
           )}
           {organizador || euCompro ? (
@@ -231,7 +234,9 @@ export function CartaoItem({
               onClick={() => void onFeito(!item.compraFeita)}
               disabled={enviando}
             >
-              {item.compraFeita ? "Reabrir" : "Marcar feito"}
+              <TextoComIcone icone={item.compraFeita ? "reabrir" : "feito"}>
+                {item.compraFeita ? "Reabrir" : "Marcar feito"}
+              </TextoComIcone>
             </button>
           ) : null}
         </div>
@@ -247,7 +252,7 @@ export function CartaoItem({
             onEscolher={(participanteId) => onPapel(true, participanteId)}
           />
           <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
-            Fechar
+            <TextoComIcone icone="fechar">Fechar</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -257,7 +262,7 @@ export function CartaoItem({
           <p className="ajuda">Esse item sai da lista de compras.</p>
           <div className="linha-acoes">
             <button className="botao-mini perigo" type="button" disabled={enviando} onClick={() => void onRemover()}>
-              {enviando ? "Removendo…" : "Remover item"}
+              <TextoComIcone icone="remover">{enviando ? "Removendo…" : "Remover item"}</TextoComIcone>
             </button>
             <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
               Manter item

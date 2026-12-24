@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { TextoComIcone } from "@/componentes/icone-clay";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
 import type { EventoAberto } from "@/lib/tipos";
@@ -63,7 +64,7 @@ export function BlocoPagamento({
                   setEditando(true);
                 }}
               >
-                Alterar valor
+                <TextoComIcone icone="editar">Alterar valor</TextoComIcone>
               </button>
             ) : null}
           </div>
@@ -92,7 +93,7 @@ export function BlocoPagamento({
           <div className="pix-acoes">
             {chavePix ? (
               <button className="botao-mini" type="button" onClick={() => void onCopiarPix()}>
-                Copiar chave
+                <TextoComIcone icone="copiar">Copiar chave</TextoComIcone>
               </button>
             ) : null}
             {podeEditar ? (
@@ -104,7 +105,9 @@ export function BlocoPagamento({
                   setEditandoPix(true);
                 }}
               >
-                {chavePix ? "Alterar Pix" : "Cadastrar Pix"}
+                <TextoComIcone icone={chavePix ? "editar" : "chave"}>
+                  {chavePix ? "Alterar Pix" : "Cadastrar Pix"}
+                </TextoComIcone>
               </button>
             ) : null}
           </div>
@@ -132,7 +135,7 @@ export function BlocoPagamento({
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Salvar valor
+              <TextoComIcone icone="salvar">Salvar valor</TextoComIcone>
             </button>
             {custo != null ? (
               <button
@@ -171,7 +174,7 @@ export function BlocoPagamento({
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Salvar chave
+              <TextoComIcone icone="salvar">Salvar chave</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"

@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { CartaoTarefa } from "@/componentes/evento/cartao-tarefa";
 import { pesoTarefa, textoContagem } from "@/componentes/evento/telas";
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaTarefas({
@@ -35,42 +36,57 @@ export function TelaTarefas({
   enviar: EnviarAcao;
   setAviso: (valor: string) => void;
 }) {
+  const [adicionandoTarefa, setAdicionandoTarefa] = useState(false);
+
   return (
     <section className="cartao bloco" id="tarefas">
-      <h2 className="titulo-secao">
-        <TituloComIcone icone="tarefas">Tarefas</TituloComIcone>
-      </h2>
-      {podeOrganizar ? (
-        <details className="recolhido">
-          <summary>Adicionar tarefa</summary>
-          <form
-            className="mini-form"
-            onSubmit={async (evento) => {
-              evento.preventDefault();
-              const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa }));
-              if (ok) {
-                onTituloTarefa("");
-                setAviso("Tarefa adicionada.");
-              }
-            }}
+      <div className="secao-cabeca">
+        <h2 className="titulo-secao">
+          <TituloComIcone icone="tarefas">Tarefas</TituloComIcone>
+        </h2>
+        {podeOrganizar ? (
+          <button
+            className="botao-mini botao-assumir"
+            type="button"
+            aria-expanded={adicionandoTarefa}
+            aria-controls="form-tarefa"
+            onClick={() => setAdicionandoTarefa((atual) => !atual)}
           >
-            <div className="campo">
-              <label htmlFor="titulo-tarefa">Nova tarefa</label>
-              <input
-                id="titulo-tarefa"
-                type="text"
-                value={tituloTarefa}
-                onChange={(evento) => onTituloTarefa(evento.target.value)}
-                required
-                maxLength={80}
-                placeholder="Buscar o som"
-              />
-            </div>
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Adicionar tarefa
-            </button>
-          </form>
-        </details>
+            <TextoComIcone icone={adicionandoTarefa ? "fechar" : "adicionar"}>
+              {adicionandoTarefa ? "Fechar" : "Adicionar tarefa"}
+            </TextoComIcone>
+          </button>
+        ) : null}
+      </div>
+      {podeOrganizar && adicionandoTarefa ? (
+        <form
+          id="form-tarefa"
+          className="mini-form"
+          onSubmit={async (evento) => {
+            evento.preventDefault();
+            const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa }));
+            if (ok) {
+              onTituloTarefa("");
+              setAviso("Tarefa adicionada.");
+            }
+          }}
+        >
+          <div className="campo">
+            <label htmlFor="titulo-tarefa">Nova tarefa</label>
+            <input
+              id="titulo-tarefa"
+              type="text"
+              value={tituloTarefa}
+              onChange={(evento) => onTituloTarefa(evento.target.value)}
+              required
+              maxLength={80}
+              placeholder="Buscar o som"
+            />
+          </div>
+          <button className="botao botao-secundario" type="submit" disabled={enviando}>
+            <TextoComIcone icone="adicionar">Adicionar tarefa</TextoComIcone>
+          </button>
+        </form>
       ) : null}
 
       {dados.tarefas.length === 0 ? (

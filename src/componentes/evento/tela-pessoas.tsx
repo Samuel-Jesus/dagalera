@@ -4,7 +4,7 @@ import { AvatarClay } from "@/componentes/avatar-clay";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
 import { CampoTelefone } from "@/componentes/campo-telefone";
-import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { copiarTexto } from "@/lib/copiar-texto";
 import { dinheiroDaMascara } from "@/lib/dinheiro";
 import { textoDaPresenca } from "@/lib/presenca";
@@ -115,7 +115,9 @@ export function TelaPessoas({
       {podeOrganizar ? (
         <div className="pessoas-lista-topo">
           <button className="botao-mini" type="button" onClick={() => onAdicionandoPessoa((atual) => !atual)}>
-            {adicionandoPessoa ? "Fechar" : "Adicionar pessoa"}
+            <TextoComIcone icone={adicionandoPessoa ? "fechar" : "adicionar"}>
+              {adicionandoPessoa ? "Fechar" : "Adicionar pessoa"}
+            </TextoComIcone>
           </button>
           {adicionandoPessoa ? (
             <form
@@ -195,7 +197,7 @@ export function TelaPessoas({
                 Isento não entra no caixa.
               </p>
               <button className="botao botao-secundario" type="submit" disabled={enviando}>
-                Adicionar pessoa
+                <TextoComIcone icone="adicionar">Adicionar pessoa</TextoComIcone>
               </button>
             </form>
           ) : null}
@@ -255,7 +257,9 @@ export function TelaPessoas({
                           })
                         }
                       >
-                        {pessoa.pago ? "Desfazer" : "Marcar pago"}
+                        <TextoComIcone icone={pessoa.pago ? "reabrir" : "feito"}>
+                          {pessoa.pago ? "Desfazer" : "Marcar pago"}
+                        </TextoComIcone>
                       </button>
                     ) : null}
                     {podeOrganizar ? (
@@ -286,7 +290,9 @@ export function TelaPessoas({
                                 });
                               }}
                             >
-                              {pessoa.isento ? "Tirar isento" : "Marcar isento"}
+                              <TextoComIcone icone={pessoa.isento ? "reabrir" : "feito"}>
+                                {pessoa.isento ? "Tirar isento" : "Marcar isento"}
+                              </TextoComIcone>
                             </button>
                             {podeTornarOrganizador ? (
                               <button
@@ -302,7 +308,7 @@ export function TelaPessoas({
                                   });
                                 }}
                               >
-                                Tornar organizador
+                                <TextoComIcone icone="ajustes">Tornar organizador</TextoComIcone>
                               </button>
                             ) : null}
                             {podeTirarOrganizacao ? (
@@ -319,7 +325,7 @@ export function TelaPessoas({
                                   });
                                 }}
                               >
-                                Tirar da organização
+                                <TextoComIcone icone="sair">Tirar da organização</TextoComIcone>
                               </button>
                             ) : null}
                             {podeTirar ? (
@@ -333,7 +339,7 @@ export function TelaPessoas({
                                   onTirandoId(pessoa.id);
                                 }}
                               >
-                                Tirar da lista
+                                <TextoComIcone icone="remover">Tirar da lista</TextoComIcone>
                               </button>
                             ) : null}
                           </div>
@@ -356,7 +362,7 @@ export function TelaPessoas({
                         if (ok) setAviso(`${pessoa.nome} saiu da lista.`);
                       }}
                     >
-                      {enviando ? "Tirando…" : "Tirar da lista"}
+                      <TextoComIcone icone="remover">{enviando ? "Tirando…" : "Tirar da lista"}</TextoComIcone>
                     </button>
                     <button className="botao botao-secundario" type="button" onClick={() => onTirandoId(null)}>
                       Manter na lista

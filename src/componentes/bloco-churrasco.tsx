@@ -10,7 +10,7 @@ import {
   type PrecosChurrasco,
 } from "@/lib/churrasco";
 import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
-import { TituloComIcone } from "@/componentes/icone-clay";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 
 function textoDosPrecos(precos: PrecosChurrasco): Record<keyof PrecosChurrasco, string> {
   return Object.fromEntries(
@@ -139,7 +139,9 @@ export function BlocoChurrasco({
               disabled={enviando}
               onClick={() => void onLevarParaLista()}
             >
-              {plano.listaDesatualizada ? "Atualizar lista de compras" : "Colocar na lista de compras"}
+              <TextoComIcone icone="compras">
+                {plano.listaDesatualizada ? "Atualizar lista de compras" : "Colocar na lista de compras"}
+              </TextoComIcone>
             </button>
           ) : null}
         </>
@@ -204,7 +206,7 @@ export function BlocoChurrasco({
               </div>
             </div>
             <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              Atualizar cálculo
+              <TextoComIcone icone="salvar">Atualizar cálculo</TextoComIcone>
             </button>
           </form>
         </details>

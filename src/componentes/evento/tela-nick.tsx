@@ -2,7 +2,7 @@
 
 import { FormEvent } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
-import { IconeClay } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { textoQuandoLocal } from "@/lib/quando";
 import type { EventoAberto } from "@/lib/tipos";
@@ -63,10 +63,10 @@ export function TelaNick({
           </div>
           <div className="acoes">
             <button className="botao" type="submit" disabled={enviando}>
-              {enviando ? "Confirmando…" : "Confirmar nick"}
+              <TextoComIcone icone="salvar">{enviando ? "Confirmando…" : "Confirmar nick"}</TextoComIcone>
             </button>
             <button className="botao botao-secundario" type="button" onClick={onSair}>
-              Entrar com outro telefone
+              <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
             </button>
           </div>
         </form>

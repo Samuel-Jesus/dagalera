@@ -11,6 +11,7 @@ import { sql } from "@/lib/db";
 import { novoId } from "@/lib/ids";
 import { PRESENCA_PADRAO, type DadosPresenca, type PerfilPresenca } from "@/lib/presenca";
 import type { DadosQuando } from "@/lib/quando";
+import { statusEventoDe, type StatusEvento } from "@/lib/status-evento";
 import type {
   BrincadeiraPublica,
   EventoAberto,
@@ -37,11 +38,12 @@ type EventoLinha = {
   custo_por_pessoa: string | number | null;
   chave_pix: string | null;
   aviso: string | null;
+  status: string | null;
 };
 
 const COLUNAS_EVENTO = `id, nome, organizador_telefone, quando_data, quando_hora, local_evento,
   churrasco_pessoas, churrasco_bebem_cerveja, churrasco_precos, churrasco_lista_assinatura,
-  custo_por_pessoa, chave_pix, aviso`;
+  custo_por_pessoa, chave_pix, aviso, status`;
 
 export function eventoPublico(evento: EventoLinha): EventoResumo {
   return {
@@ -50,6 +52,7 @@ export function eventoPublico(evento: EventoLinha): EventoResumo {
     data: evento.quando_data,
     hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
     local: evento.local_evento,
+    status: statusEventoDe(evento.status),
     naoLidas: 0,
   };
 }
@@ -120,9 +123,11 @@ export async function listarEventosDaPessoa(telefone: string): Promise<EventoRes
     data: string | null;
     hora: string | null;
     local: string | null;
+    status: string | null;
     nao_lidas: string | number;
   }>(
     `select e.id, e.nome, e.quando_data as data, e.quando_hora as hora, e.local_evento as local,
+            e.status,
             (
               select count(*)
               from notificacoes n
@@ -131,7 +136,14 @@ export async function listarEventosDaPessoa(telefone: string): Promise<EventoRes
      from eventos e
      inner join participantes p on p.evento_id = e.id
      where p.telefone = $1
-     order by e.criado_em desc`,
+     order by
+       case e.status
+         when 'acontecendo' then 0
+         when 'planejando' then 1
+         when 'finalizado' then 2
+         else 3
+       end,
+       e.criado_em desc`,
     [telefone],
   );
   return linhas.map((linha) => ({
@@ -140,6 +152,7 @@ export async function listarEventosDaPessoa(telefone: string): Promise<EventoRes
     data: linha.data,
     hora: linha.hora ? linha.hora.slice(0, 5) : linha.hora,
     local: linha.local,
+    status: statusEventoDe(linha.status),
     naoLidas: Number(linha.nao_lidas) || 0,
   }));
 }
@@ -293,12 +306,20 @@ export async function criarEvento(
 ): Promise<EventoResumo> {
   const id = novoId();
   await sql(
-    `insert into eventos (id, nome, organizador_telefone, quando_data, quando_hora, local_evento)
-     values ($1, $2, $3, $4, $5, $6)`,
+    `insert into eventos (id, nome, organizador_telefone, quando_data, quando_hora, local_evento, status)
+     values ($1, $2, $3, $4, $5, $6, 'planejando')`,
     [id, nomeEvento, telefone, quando.data, quando.hora, quando.local],
   );
   await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
-  return { id, nome: nomeEvento, data: quando.data, hora: quando.hora, local: quando.local, naoLidas: 0 };
+  return {
+    id,
+    nome: nomeEvento,
+    data: quando.data,
+    hora: quando.hora,
+    local: quando.local,
+    status: "planejando",
+    naoLidas: 0,
+  };
 }
 
 export async function atualizarQuandoEvento(eventoId: string, quando: DadosQuando): Promise<void> {
@@ -312,6 +333,14 @@ export async function atualizarQuandoEvento(eventoId: string, quando: DadosQuand
 
 export async function atualizarNomeEvento(eventoId: string, nome: string): Promise<void> {
   await sql("update eventos set nome = $1 where id = $2", [nome, eventoId]);
+}
+
+export async function atualizarStatusEvento(eventoId: string, status: StatusEvento): Promise<void> {
+  await sql("update eventos set status = $1 where id = $2", [status, eventoId]);
+}
+
+export async function apagarEvento(eventoId: string): Promise<void> {
+  await sql("delete from eventos where id = $1", [eventoId]);
 }
 
 export function avisoDe(evento: EventoLinha): string {

@@ -1,5 +1,6 @@
-import { contextoDoOrganizador } from "@/lib/acesso";
+import { contextoDoOrganizador, contextoDoOrganizadorGestao } from "@/lib/acesso";
 import {
+  apagarEvento,
   atualizarAvisoEvento,
   atualizarNomeEvento,
   atualizarQuandoEvento,
@@ -93,4 +94,13 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
   const evento = await buscarEvento(id);
   if (!evento) return erro("Evento não encontrado.", 404);
   return json(await montarEventoAberto(evento, acesso.participante));
+}
+
+export async function DELETE(_request: Request, contexto: { params: Promise<{ id: string }> }) {
+  const { id } = await contexto.params;
+  const acesso = await contextoDoOrganizadorGestao(id);
+  if ("resposta" in acesso) return acesso.resposta;
+
+  await apagarEvento(id);
+  return json({ ok: true });
 }

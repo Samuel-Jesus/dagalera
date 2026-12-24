@@ -146,6 +146,37 @@ O organizador cria um evento com nome. Data, horário e local são opcionais. Ca
 - O link abre direto aquele evento.
 - O organizador consegue voltar aos eventos que criou.
 
+### RF-41 — Mostrar e mudar o status do evento
+
+**Prioridade:** P0  
+**Status:** Feito
+
+O evento tem status: Planejando, Acontecendo, Finalizado ou Cancelado. O evento novo começa em Planejando. Quem organiza muda o status. A home e o topo do evento mostram o status.
+
+**Aceite:**
+
+- Evento novo aparece como Planejando.
+- Só quem organiza muda o status.
+- Planejando e Acontecendo deixam o grupo combinar presença, compras, tarefas e brincadeiras.
+- Encerrar marca o evento como Finalizado. Cancelar marca como Cancelado.
+- Finalizado e Cancelado ficam só para consulta. Quem já estava na lista ainda abre o evento.
+- Quem organiza pode reabrir o evento.
+- A mudança de status avisa quem confirmou presença.
+
+### RF-42 — Deletar o evento
+
+**Prioridade:** P0  
+**Status:** Feito
+
+Quem organiza pode deletar o evento. A ação pede confirmação e apaga o evento com as listas daquele grupo.
+
+**Aceite:**
+
+- Só quem organiza vê Deletar evento.
+- A ação pede confirmação.
+- Depois de deletar, o evento some da home e o link deixa de abrir.
+- Convidado não deleta o evento.
+
 ### RF-12 — Identificar o organizador do evento
 
 **Prioridade:** P0  
@@ -695,6 +726,9 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 34. O organizador pode marcar uma pessoa como isenta.
 35. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.
 36. O evento precisa de pelo menos uma pessoa organizando.
+37. O evento começa em Planejando. Quem organiza pode marcar Acontecendo, Finalizado ou Cancelado.
+38. Evento Finalizado ou Cancelado fica só para consulta, até quem organiza reabrir.
+39. Quem organiza pode deletar o evento, com confirmação.
 
 ## Decisões já tomadas
 
@@ -720,6 +754,8 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - O organizador cadastra a chave Pix do evento.
 - O organizador pode marcar uma pessoa como isenta.
 - Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.
+- O evento tem status: Planejando, Acontecendo, Finalizado ou Cancelado.
+- Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento.
 
 ## Fora de escopo
 

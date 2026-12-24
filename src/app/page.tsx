@@ -10,7 +10,8 @@ import {
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
 import { IconeClay } from "@/componentes/icone-clay";
-import { textoDataHora } from "@/lib/quando";
+import { SeloStatusEvento } from "@/componentes/selo-status-evento";
+import { textoData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
 
 type Sessao = {
@@ -179,26 +180,31 @@ export default function PaginaInicial() {
           {eventos.length > 0 ? (
             <section className="bloco lista-home">
               <ul className="lista lista-eventos">
-                {eventos.map((evento) => {
-                  const dataHora = textoDataHora(evento);
-                  return (
-                    <li key={evento.id}>
-                      <Link className="cartao-evento" href={`/e/${evento.id}`}>
-                        <IconeClay nome="calendario" tamanho="md" />
-                        <span className="cartao-evento-texto">
-                          <span className="cartao-evento-topo">
-                            <span className="cartao-evento-nome">{evento.nome}</span>
+                {eventos.map((evento) => (
+                  <li key={evento.id}>
+                    <Link className="cartao-evento" href={`/e/${evento.id}`}>
+                      <IconeClay nome="calendario" tamanho="md" />
+                      <span className="cartao-evento-texto">
+                        <span className="cartao-evento-topo">
+                          <span className="cartao-evento-nome">{evento.nome}</span>
+                          <span className="cartao-evento-selos">
+                            <SeloStatusEvento status={evento.status} />
                             {evento.naoLidas > 0 ? (
                               <span className="selo-novas">{textoNovas(evento.naoLidas)}</span>
                             ) : null}
                           </span>
-                          {dataHora ? <span className="cartao-evento-quando">{dataHora}</span> : null}
-                          {evento.local ? <span className="cartao-evento-local">{evento.local}</span> : null}
                         </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                        {evento.data || evento.hora ? (
+                          <span className="cartao-evento-quando">
+                            {evento.data ? <span className="chip-quando">{textoData(evento.data)}</span> : null}
+                            {evento.hora ? <span className="chip-quando">{evento.hora}</span> : null}
+                          </span>
+                        ) : null}
+                        {evento.local ? <span className="cartao-evento-local">{evento.local}</span> : null}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </section>
           ) : (

@@ -11,6 +11,7 @@ export function BlocoNotasCompra({
   notas,
   eu,
   organizador,
+  somenteLeitura = false,
   enviando,
   onGuardar,
   onRemover,
@@ -19,6 +20,7 @@ export function BlocoNotasCompra({
   notas: NotaCompraPublica[];
   eu: PessoaPublica;
   organizador: boolean;
+  somenteLeitura?: boolean;
   enviando: boolean;
   onGuardar: (nome: string, foto: Blob) => Promise<boolean>;
   onRemover: (notaId: string) => Promise<void>;
@@ -44,7 +46,12 @@ export function BlocoNotasCompra({
       <h2 className="titulo-secao">
         <TituloComIcone icone="nota">Notas das compras</TituloComIcone>
       </h2>
-      <p className="ajuda">Guarde aqui a foto da nota do que foi comprado. Quem confirmou presença pode ver.</p>
+      <p className="ajuda">
+        {somenteLeitura
+          ? "As notas deste evento ficam só para consulta."
+          : "Guarde aqui a foto da nota do que foi comprado. Quem confirmou presença pode ver."}
+      </p>
+      {somenteLeitura ? null : (
       <details className="recolhido">
         <summary>Guardar nota</summary>
         <form className="mini-form" onSubmit={guardar}>
@@ -65,6 +72,7 @@ export function BlocoNotasCompra({
           </button>
         </form>
       </details>
+      )}
 
       {notas.length === 0 ? (
         <p className="vazio">Nenhuma nota guardada ainda.</p>
@@ -72,7 +80,7 @@ export function BlocoNotasCompra({
         <div className="grade-notas">
           {notas.map((nota) => {
             const titulo = nota.nome ?? "Nota da compra";
-            const podeRemover = organizador || nota.criadaPor?.id === eu.id;
+            const podeRemover = !somenteLeitura && (organizador || nota.criadaPor?.id === eu.id);
             return (
               <article key={nota.id} className="item nota-compra">
                 <button

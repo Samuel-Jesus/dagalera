@@ -9,6 +9,7 @@ import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { buscarOuRecuperarPessoa, cadastrarPessoaSeFaltar } from "@/lib/pessoas";
 import { notificarOrganizadores } from "@/lib/notificacoes";
 import { PRESENCA_PADRAO } from "@/lib/presenca";
+import { eventoAceitaMudanca, statusEventoDe, textoEventoFechado } from "@/lib/status-evento";
 import { abrirSessao, telefoneDaSessao } from "@/lib/sessao";
 import { normalizarNome, normalizarTelefoneBrasileiro } from "@/lib/telefone";
 
@@ -20,6 +21,9 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
   if (!evento) {
     return erro("Evento não encontrado.", 404);
   }
+
+  const status = statusEventoDe(evento.status);
+  const eventoAberto = eventoAceitaMudanca(status);
 
   const corpo = await lerJson(request);
   const telefoneBruto = textoDoCampo(corpo, "telefone");
@@ -39,6 +43,9 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
       await cadastrarPessoaSeFaltar(telefone, existente.nome);
       await abrirSessao(telefone);
       return json({ ...(await montarEventoAberto(evento, existente)), primeiraVez: false });
+    }
+    if (!eventoAberto) {
+      return erro(textoEventoFechado(status), 409);
     }
 
     const pessoa = await buscarOuRecuperarPessoa(telefone);
@@ -69,6 +76,9 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
     await cadastrarPessoaSeFaltar(telefone, jaEstava.nome);
     await abrirSessao(telefone);
     return json({ ...(await montarEventoAberto(evento, jaEstava)), primeiraVez: false });
+  }
+  if (!eventoAberto) {
+    return erro(textoEventoFechado(status), 409);
   }
 
   const pessoa = (await buscarOuRecuperarPessoa(telefone)) ?? (await cadastrarPessoaSeFaltar(telefone, nome));

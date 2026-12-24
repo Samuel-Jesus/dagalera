@@ -1,4 +1,4 @@
-import { contextoDoEvento } from "@/lib/acesso";
+import { contextoDoEventoLeitura } from "@/lib/acesso";
 import { buscarFotoNotaCompra } from "@/lib/eventos";
 import { bytesDaFoto } from "@/lib/foto-nota";
 import { erro } from "@/lib/http";
@@ -10,7 +10,7 @@ export async function GET(
   contexto: { params: Promise<{ id: string; notaId: string }> },
 ) {
   const { id, notaId } = await contexto.params;
-  const acesso = await contextoDoEvento(id);
+  const acesso = await contextoDoEventoLeitura(id);
   if ("resposta" in acesso) return acesso.resposta;
 
   const foto = await buscarFotoNotaCompra(id, notaId);

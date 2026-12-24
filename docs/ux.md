@@ -81,18 +81,21 @@ Ordem:
 4. Botão principal: Entrar.
 5. Botão de apoio: Cadastrar, que pede telefone e nome.
 
-Depois de entrar, a home mostra o nome da pessoa, os eventos — cada um com nome, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. Trocar telefone fica abaixo, como ação de apoio.
+Depois de entrar, a home mostra o nome da pessoa, os eventos — cada um com nome, status, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. Trocar telefone fica abaixo, como ação de apoio. Eventos em Acontecendo sobem primeiro; Cancelado fica por último.
 
 ### Entrada do evento
 
 Ordem:
 
 1. Nome do evento.
-2. Data, horário e local, quando existirem.
-3. Frase curta: entre com o telefone para ver o evento. Quem ainda não tem conta usa Cadastrar. Com sessão, a tela diz o nome e pede só Entrar no evento.
-4. Telefone, se ainda não houver sessão.
-5. Botão principal: Entrar no evento.
-6. Botão de apoio: Cadastrar, que pede telefone e nome.
+2. Status do evento.
+3. Data, horário e local, quando existirem.
+4. Frase curta: entre com o telefone para ver o evento. Quem ainda não tem conta usa Cadastrar. Com sessão, a tela diz o nome e pede só Entrar no evento.
+5. Telefone, se ainda não houver sessão.
+6. Botão principal: Entrar no evento.
+7. Botão de apoio: Cadastrar, que pede telefone e nome.
+
+Se o evento estiver Finalizado ou Cancelado, quem ainda não está na lista vê o status e não entra. Quem já estava na lista abre o evento só para consulta.
 
 Se o organizador já colocou aquele telefone, a pessoa entra e confirma o nick antes de ver o evento.
 
@@ -106,7 +109,7 @@ A página do evento tem cinco blocos, nesta ordem no celular:
 4. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou.
 5. **Brincadeiras** — links com origem e votos.
 
-No topo, a pessoa vê quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras e o sino abre as notificações. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
+No topo, a pessoa vê o status, quando e onde é o evento, o próprio nome, **Meus eventos** e o bloco “O que ainda falta”, com as compras e tarefas sem responsável. Em Ajustes, quem organiza muda o status, encerra, cancela, reabre ou deleta o evento. Encerrar, cancelar e deletar pedem confirmação. **Meus eventos** volta à lista sem tirar a pessoa da festa. Ao lado do nome do evento, o ícone de aviso abre as regras e o sino abre as notificações. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
 
 A correção do próprio nome, a saída da lista e a troca de telefone ficam como ações secundárias. “Não vou mais” pede confirmação antes de tirar a pessoa da lista. O organizador também pode corrigir o nome do evento e tirar outra pessoa da lista, com confirmação.
 
@@ -182,6 +185,11 @@ No mesmo evento, o organizador vê ações extras:
 
 - Corrigir o nome do evento
 - Informar data, horário e local
+- Mudar o status: Planejando, Acontecendo, Finalizado ou Cancelado
+- Encerrar o evento
+- Cancelar o evento
+- Reabrir o evento
+- Deletar o evento
 - Ajustar o churrasco
 - Colocar o cálculo na lista de compras
 - Adicionar item
@@ -296,6 +304,17 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Trocar telefone | Entrar com outro telefone |
 | Notificações | Notificações |
 | Sem notificação | Nenhuma notificação ainda. |
+| Status inicial | Planejando |
+| Evento no dia | Acontecendo |
+| Encerrar | Encerrar evento |
+| Confirmar encerramento | Confirmar encerramento |
+| Cancelar o evento | Cancelar evento |
+| Confirmar cancelamento | Confirmar cancelamento |
+| Reabrir | Reabrir evento |
+| Deletar | Deletar evento |
+| Confirmar exclusão | Confirmar exclusão |
+| Evento encerrado | Este evento foi encerrado. |
+| Evento cancelado | Este evento foi cancelado. |
 
 Evitar:
 

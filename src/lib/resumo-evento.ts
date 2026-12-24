@@ -1,10 +1,12 @@
 import { textoDaOrigem } from "@/lib/brincadeiras";
 import { formatarDinheiro, type PlanoChurrasco } from "@/lib/churrasco";
 import { textoQuandoLocal, type DadosQuando } from "@/lib/quando";
+import { textoStatusEvento, type StatusEvento } from "@/lib/status-evento";
 import type { BrincadeiraPublica, ItemPublico, PresencaPublica } from "@/lib/tipos";
 
 export function montarResumoGrupo(entrada: {
   nome: string;
+  status?: StatusEvento;
   quando: DadosQuando;
   pessoas: number;
   participantes: PresencaPublica[];
@@ -14,6 +16,7 @@ export function montarResumoGrupo(entrada: {
   link: string;
 }): string {
   const linhas = [entrada.nome];
+  if (entrada.status) linhas.push(textoStatusEvento(entrada.status));
   const quando = textoQuandoLocal(entrada.quando);
   if (quando) linhas.push(quando);
 

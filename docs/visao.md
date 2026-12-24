@@ -9,6 +9,7 @@ Organizar um evento costuma se espalhar em conversas: quem vai, o que falta comp
 Um app web para vários eventos. Cada evento tem:
 
 - data, horário e local;
+- status: Planejando, Acontecendo, Finalizado ou Cancelado;
 - lista de presença;
 - cálculo do churrasco, com quantidade, preço aproximado e total;
 - itens para compra;
@@ -20,7 +21,7 @@ Um app web para vários eventos. Cada evento tem:
 - resumo para colar no grupo;
 - notificações do que mudou no evento.
 
-Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
+Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
 
 A entrada continua simples: o telefone, sem senha e sem SMS. Quem ainda não tem conta se cadastra com telefone e nome. Criar evento vem depois de entrar.
 

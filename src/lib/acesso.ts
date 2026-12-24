@@ -6,6 +6,7 @@ import {
   participanteEhOrganizador,
 } from "@/lib/eventos";
 import { telefoneDaSessao } from "@/lib/sessao";
+import { eventoAceitaMudanca, statusEventoDe, textoEventoFechado } from "@/lib/status-evento";
 import type { EventoAberto } from "@/lib/tipos";
 
 export async function contextoDoParticipante(eventoId: string) {
@@ -27,11 +28,21 @@ export async function contextoDoParticipante(eventoId: string) {
   return { evento, participante };
 }
 
-export async function contextoDoEvento(eventoId: string) {
+export async function contextoDoEventoLeitura(eventoId: string) {
   const contexto = await contextoDoParticipante(eventoId);
   if ("resposta" in contexto) return contexto;
   if (contexto.participante.nome_confirmado === false) {
     return { resposta: erro("Confirme seu nick para continuar.", 403) };
+  }
+  return contexto;
+}
+
+export async function contextoDoEvento(eventoId: string) {
+  const contexto = await contextoDoEventoLeitura(eventoId);
+  if ("resposta" in contexto) return contexto;
+  const status = statusEventoDe(contexto.evento.status);
+  if (!eventoAceitaMudanca(status)) {
+    return { resposta: erro(textoEventoFechado(status), 409) };
   }
   return contexto;
 }
@@ -45,8 +56,17 @@ export async function contextoDoOrganizador(eventoId: string) {
   return contexto;
 }
 
+export async function contextoDoOrganizadorGestao(eventoId: string) {
+  const contexto = await contextoDoEventoLeitura(eventoId);
+  if ("resposta" in contexto) return contexto;
+  if (!participanteEhOrganizador(contexto.participante)) {
+    return { resposta: erro("Só quem organiza o evento pode fazer isso.", 403) };
+  }
+  return contexto;
+}
+
 export async function respostaDoEvento(eventoId: string): Promise<EventoAberto | Response> {
-  const contexto = await contextoDoEvento(eventoId);
+  const contexto = await contextoDoEventoLeitura(eventoId);
   if ("resposta" in contexto && contexto.resposta) return contexto.resposta;
   if (!("evento" in contexto) || !contexto.evento || !contexto.participante) {
     return erro("Não foi possível abrir o evento.", 500);

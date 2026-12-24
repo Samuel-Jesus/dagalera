@@ -10,6 +10,7 @@ export function BlocoBrincadeiras({
   brincadeiras,
   eu,
   organizador,
+  somenteLeitura = false,
   enviando,
   onAdicionar,
   onVotar,
@@ -18,6 +19,7 @@ export function BlocoBrincadeiras({
   brincadeiras: BrincadeiraPublica[];
   eu: PessoaPublica;
   organizador: boolean;
+  somenteLeitura?: boolean;
   enviando: boolean;
   onAdicionar: (nome: string, url: string) => Promise<boolean>;
   onVotar: (brincadeiraId: string, ativo: boolean) => Promise<void>;
@@ -45,7 +47,12 @@ export function BlocoBrincadeiras({
       <h2 className="titulo-secao">
         <TituloComIcone icone="brincadeiras">Brincadeiras</TituloComIcone>
       </h2>
-      <p className="ajuda">Cole um link e vote nas que o grupo quer lembrar de fazer.</p>
+      <p className="ajuda">
+        {somenteLeitura
+          ? "As brincadeiras deste evento ficam só para consulta."
+          : "Cole um link e vote nas que o grupo quer lembrar de fazer."}
+      </p>
+      {somenteLeitura ? null : (
       <details className="recolhido">
         <summary>Adicionar brincadeira</summary>
         <form className="mini-form" onSubmit={adicionar}>
@@ -79,6 +86,7 @@ export function BlocoBrincadeiras({
           </button>
         </form>
       </details>
+      )}
 
       {brincadeiras.length === 0 ? (
         <p className="vazio">Nenhuma brincadeira ainda.</p>
@@ -86,7 +94,7 @@ export function BlocoBrincadeiras({
         <div className="pilha">
           {brincadeiras.map((brincadeira) => {
             const lembrar = maisVotos > 0 && brincadeira.votos === maisVotos;
-            const podeRemover = organizador || brincadeira.criadaPor?.id === eu.id;
+            const podeRemover = !somenteLeitura && (organizador || brincadeira.criadaPor?.id === eu.id);
             const votosTexto =
               brincadeira.votos === 0
                 ? "Nenhum voto ainda"
@@ -123,6 +131,7 @@ export function BlocoBrincadeiras({
                   >
                     Abrir link
                   </a>
+                  {somenteLeitura ? null : (
                   <button
                     className="botao-mini"
                     type="button"
@@ -131,6 +140,7 @@ export function BlocoBrincadeiras({
                   >
                     {brincadeira.euVotei ? "Tirar meu voto" : "Quero essa"}
                   </button>
+                  )}
                   {podeRemover ? (
                     <button
                       className="botao-mini perigo"

@@ -1,6 +1,7 @@
 import type { OrigemBrincadeira } from "@/lib/brincadeiras";
 import type { PlanoChurrasco } from "@/lib/churrasco";
 import type { PerfilPresenca } from "@/lib/presenca";
+import type { StatusEvento } from "@/lib/status-evento";
 
 export type PessoaPublica = {
   id: string;
@@ -77,6 +78,7 @@ export type EventoResumo = {
   data: string | null;
   hora: string | null;
   local: string | null;
+  status: StatusEvento;
   naoLidas: number;
 };
 

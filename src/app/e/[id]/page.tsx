@@ -20,6 +20,7 @@ import { CampoTelefone } from "@/componentes/campo-telefone";
 import { EditorRico } from "@/componentes/editor-rico";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
 import { IconeClay, TituloComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
+import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { TextoMarkdown } from "@/componentes/texto-markdown";
 import {
   CAMPOS_PRESENCA_VAZIOS,
@@ -37,6 +38,7 @@ import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
 import { textoDaPresenca } from "@/lib/presenca";
 import { textoQuandoLocal } from "@/lib/quando";
 import { montarResumoGrupo } from "@/lib/resumo-evento";
+import { eventoAceitaMudanca, textoEventoFechado, type StatusEvento } from "@/lib/status-evento";
 
 type Estado =
   | { fase: "carregando" }
@@ -181,6 +183,7 @@ export default function PaginaEvento() {
   const [isentoPessoa, setIsentoPessoa] = useState(false);
   const [organizaPessoa, setOrganizaPessoa] = useState(false);
   const [adicionandoPessoa, setAdicionandoPessoa] = useState(false);
+  const [acaoGestao, setAcaoGestao] = useState<"encerrar" | "cancelar" | "deletar" | "reabrir" | null>(null);
   const [tela, setTela] = useState<TelaEvento>("inicio");
   const [modoEntrada, setModoEntrada] = useState<"entrar" | "cadastrar">("entrar");
   const noEvento = useRef(false);
@@ -227,7 +230,15 @@ export default function PaginaEvento() {
       setErro("Não foi possível carregar o evento. Tente de novo.");
       setEstado({
         fase: "entrada",
-        evento: { id: eventoId, nome: "Evento", data: null, hora: null, local: null, naoLidas: 0 },
+        evento: {
+          id: eventoId,
+          nome: "Evento",
+          data: null,
+          hora: null,
+          local: null,
+          status: "planejando",
+          naoLidas: 0,
+        },
         nome: null,
       });
     }
@@ -329,6 +340,32 @@ export default function PaginaEvento() {
     await carregar();
   }
 
+  async function mudarStatus(status: StatusEvento, mensagem: string) {
+    const ok = Boolean(await enviar(`/api/eventos/${eventoId}/status`, "PATCH", { status }));
+    if (ok) {
+      setAcaoGestao(null);
+      setAviso(mensagem);
+    }
+  }
+
+  async function deletarEvento() {
+    setErro("");
+    setEnviando(true);
+    try {
+      const resposta = await fetch(`/api/eventos/${eventoId}`, { method: "DELETE" });
+      const dadosExclusao = (await resposta.json()) as { ok?: boolean; erro?: string };
+      if (!resposta.ok || !dadosExclusao.ok) {
+        setErro(dadosExclusao.erro ?? "Não foi possível deletar o evento. Tente de novo.");
+        return;
+      }
+      window.location.href = "/";
+    } catch {
+      setErro("Não foi possível deletar o evento. Tente de novo.");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
   async function sairDaLista() {
     setErro("");
     setEnviando(true);
@@ -350,10 +387,13 @@ export default function PaginaEvento() {
   }
 
   const dados = estado.fase === "evento" ? estado.dados : null;
+  const eventoAberto = Boolean(dados && eventoAceitaMudanca(dados.evento.status));
+  const podeOrganizar = Boolean(dados?.organizador && eventoAberto);
   const textoResumo = useMemo(() => {
     if (!dados) return "";
     return montarResumoGrupo({
       nome: dados.evento.nome,
+      status: dados.evento.status,
       quando: dados.evento,
       pessoas: dados.churrasco.pessoasLista,
       participantes: dados.participantes,
@@ -509,12 +549,18 @@ export default function PaginaEvento() {
       {estado.fase === "entrada" ? (
         <>
           <h1>{estado.evento.nome}</h1>
+          <p className="status-evento-linha">
+            <SeloStatusEvento status={estado.evento.status} />
+          </p>
           {textoQuandoLocal(estado.evento) ? (
             <p className="quando">
               <IconeClay nome="calendario" tamanho="sm" />
               {textoQuandoLocal(estado.evento)}
             </p>
           ) : null}
+          {!eventoAceitaMudanca(estado.evento.status) ? (
+            <p className="lead">{textoEventoFechado(estado.evento.status)} Quem já estava na lista ainda consegue ver.</p>
+          ) : (
           <p className="lead">
             {estado.nome
               ? `Você entra como ${estado.nome}.`
@@ -522,7 +568,17 @@ export default function PaginaEvento() {
                 ? "Informe o telefone e o nome que deve aparecer na lista."
                 : "Entre com o telefone para ver quem vai, o churrasco, as compras, as tarefas e as brincadeiras."}
           </p>
-          {estado.nome ? (
+          )}
+          {!eventoAceitaMudanca(estado.evento.status) ? (
+            <div className="acoes">
+              <Link className="botao" href="/">
+                Meus eventos
+              </Link>
+              <button className="botao botao-secundario" type="button" onClick={() => void sair()}>
+                Entrar com outro telefone
+              </button>
+            </div>
+          ) : estado.nome ? (
             <form className="cartao" onSubmit={entrar}>
               {erro ? (
                 <p className="erro" role="alert">
@@ -563,6 +619,9 @@ export default function PaginaEvento() {
         <>
           <header className="topo-app">
             <h1>{dados.evento.nome}</h1>
+            <p className="status-evento-linha">
+              <SeloStatusEvento status={dados.evento.status} />
+            </p>
             {textoQuandoLocal(dados.evento) ? (
               <p className="quando">
                 <IconeClay nome="calendario" tamanho="sm" />
@@ -669,6 +728,9 @@ export default function PaginaEvento() {
                 Você · {dados.eu.nome}
               </p>
             ) : null}
+            <p className="status-evento-linha">
+              <SeloStatusEvento status={dados.evento.status} />
+            </p>
             {textoQuandoLocal(dados.evento) ? (
               <p className="quando">
                 <IconeClay nome="calendario" tamanho="sm" />
@@ -735,7 +797,7 @@ export default function PaginaEvento() {
                   <IconeClay nome="fechar" tamanho="sm" />
                 </button>
               </div>
-              {editandoAviso && dados.organizador ? (
+              {editandoAviso && podeOrganizar ? (
                 <form
                   className="mini-form"
                   onSubmit={async (evento) => {
@@ -776,7 +838,7 @@ export default function PaginaEvento() {
               ) : dados.aviso ? (
                 <>
                   <TextoMarkdown texto={dados.aviso} />
-                  {dados.organizador ? (
+                  {podeOrganizar ? (
                     <button
                       className="botao botao-secundario"
                       type="button"
@@ -792,7 +854,7 @@ export default function PaginaEvento() {
               ) : (
                 <>
                   <p className="vazio">Ainda não há regras. Escreva como será o evento.</p>
-                  {dados.organizador ? (
+                  {podeOrganizar ? (
                     <button
                       className="botao botao-secundario"
                       type="button"
@@ -818,9 +880,15 @@ export default function PaginaEvento() {
               {aviso}
             </p>
           ) : null}
+          {!eventoAberto ? (
+            <p className={dados.evento.status === "cancelado" ? "erro aviso-status-evento" : "ok aviso-status-evento"} role="status">
+              {textoEventoFechado(dados.evento.status)} As listas ficam só para consulta.
+              {dados.organizador ? " Em Ajustes você pode reabrir ou deletar." : ""}
+            </p>
+          ) : null}
 
           {tela === "inicio" ? (
-            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} />
+            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
           ) : null}
 
           {tela === "pessoas" ? (
@@ -837,6 +905,7 @@ export default function PaginaEvento() {
               </h2>
               <BlocoPagamento
                 dados={dados}
+                somenteLeitura={!eventoAberto}
                 custoTexto={custoTexto}
                 chavePixTexto={chavePixTexto}
                 enviando={enviando}
@@ -872,7 +941,7 @@ export default function PaginaEvento() {
                 }}
               />
             </div>
-            {dados.organizador ? (
+            {podeOrganizar ? (
               <div className="pessoas-lista-topo">
                 <button
                   className="botao-mini"
@@ -978,11 +1047,11 @@ export default function PaginaEvento() {
                   ]
                     .filter(Boolean)
                     .join(" · ");
-                  const podeTirar = dados.organizador && pessoa.id !== dados.eu.id;
-                  const podeMarcar = dados.organizador && dados.pagamento.custoPorPessoa != null && !pessoa.isento;
+                  const podeTirar = podeOrganizar && pessoa.id !== dados.eu.id;
+                  const podeMarcar = podeOrganizar && dados.pagamento.custoPorPessoa != null && !pessoa.isento;
                   const totalOrganizadores = dados.participantes.filter((item) => item.organizador).length;
-                  const podeTornarOrganizador = dados.organizador && pessoa.temTelefone && !pessoa.organizador;
-                  const podeTirarOrganizacao = dados.organizador && pessoa.organizador && totalOrganizadores > 1;
+                  const podeTornarOrganizador = podeOrganizar && pessoa.temTelefone && !pessoa.organizador;
+                  const podeTirarOrganizacao = podeOrganizar && pessoa.organizador && totalOrganizadores > 1;
                   return (
                     <li
                       key={pessoa.id}
@@ -1020,7 +1089,7 @@ export default function PaginaEvento() {
                               {pessoa.pago ? "Desfazer" : "Marcar pago"}
                             </button>
                           ) : null}
-                          {dados.organizador ? (
+                          {podeOrganizar ? (
                             <div className="pessoa-menu">
                               <button
                                 className={`botao-mini botao-opcoes${opcoesPessoaId === pessoa.id ? " aberta" : ""}`}
@@ -1144,7 +1213,7 @@ export default function PaginaEvento() {
           {tela === "churrasco" ? (
           <BlocoChurrasco
             plano={dados.churrasco}
-            organizador={dados.organizador}
+            organizador={podeOrganizar}
             enviando={enviando}
             onSalvar={async (pessoas, bebemCerveja, precos: PrecosChurrasco) => {
               const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco`, "PATCH", {
@@ -1171,7 +1240,7 @@ export default function PaginaEvento() {
             <h2 className="titulo-secao">
               <TituloComIcone icone="compras">Compras</TituloComIcone>
             </h2>
-            {dados.organizador ? (
+            {podeOrganizar ? (
               <details className="recolhido">
                 <summary>Adicionar item</summary>
                 <form
@@ -1245,7 +1314,8 @@ export default function PaginaEvento() {
                     key={item.id}
                     item={item}
                     eu={dados.eu}
-                    organizador={dados.organizador}
+                    organizador={podeOrganizar}
+                    encerrado={!eventoAberto}
                     participantes={dados.participantes}
                     escolha={escolha}
                     setEscolha={setEscolha}
@@ -1311,7 +1381,8 @@ export default function PaginaEvento() {
               eventoId={eventoId}
               notas={dados.notas ?? []}
               eu={dados.eu}
-              organizador={dados.organizador}
+              organizador={podeOrganizar}
+              somenteLeitura={!eventoAberto}
               enviando={enviando}
               onGuardar={async (nomeNota, fotoNota) => {
                 const corpo = new FormData();
@@ -1333,7 +1404,7 @@ export default function PaginaEvento() {
             <h2 className="titulo-secao">
               <TituloComIcone icone="tarefas">Tarefas</TituloComIcone>
             </h2>
-            {dados.organizador ? (
+            {podeOrganizar ? (
               <details className="recolhido">
                 <summary>Adicionar tarefa</summary>
                 <form
@@ -1383,7 +1454,8 @@ export default function PaginaEvento() {
                     key={tarefa.id}
                     tarefa={tarefa}
                     eu={dados.eu}
-                    organizador={dados.organizador}
+                    organizador={podeOrganizar}
+                    encerrado={!eventoAberto}
                     participantes={dados.participantes}
                     escolha={escolha}
                     setEscolha={setEscolha}
@@ -1442,7 +1514,8 @@ export default function PaginaEvento() {
           <BlocoBrincadeiras
             brincadeiras={dados.brincadeiras}
             eu={dados.eu}
-            organizador={dados.organizador}
+            organizador={podeOrganizar}
+            somenteLeitura={!eventoAberto}
             enviando={enviando}
             onAdicionar={async (nomeBrincadeira, urlBrincadeira) => {
               const ok = Boolean(
@@ -1512,6 +1585,11 @@ export default function PaginaEvento() {
             <h2 className="titulo-secao">
               <TituloComIcone icone="ajustes">Ajustes do evento</TituloComIcone>
             </h2>
+            <p className="status-evento-linha">
+              <SeloStatusEvento status={dados.evento.status} />
+            </p>
+            {eventoAberto ? (
+              <>
                 <form
                   className="mini-form"
                   onSubmit={async (evento) => {
@@ -1548,6 +1626,111 @@ export default function PaginaEvento() {
                     Salvar quando e onde
                   </button>
                 </form>
+                <div className="acoes-status">
+                  <p className="ajuda">Mude o status conforme o evento anda.</p>
+                  {dados.evento.status !== "planejando" ? (
+                    <button
+                      className="botao botao-secundario"
+                      type="button"
+                      disabled={enviando}
+                      onClick={() => void mudarStatus("planejando", "O evento voltou para planejamento.")}
+                    >
+                      Marcar como planejando
+                    </button>
+                  ) : null}
+                  {dados.evento.status !== "acontecendo" ? (
+                    <button
+                      className="botao"
+                      type="button"
+                      disabled={enviando}
+                      onClick={() => void mudarStatus("acontecendo", "O evento está acontecendo.")}
+                    >
+                      Marcar como acontecendo
+                    </button>
+                  ) : null}
+                  {acaoGestao === "encerrar" ? (
+                    <>
+                      <p className="ajuda">O evento fica finalizado. As listas ficam só para consulta.</p>
+                      <button
+                        className="botao"
+                        type="button"
+                        disabled={enviando}
+                        onClick={() => void mudarStatus("finalizado", "O evento foi encerrado.")}
+                      >
+                        {enviando ? "Encerrando…" : "Confirmar encerramento"}
+                      </button>
+                      <button className="botao botao-secundario" type="button" onClick={() => setAcaoGestao(null)}>
+                        Manter o evento aberto
+                      </button>
+                    </>
+                  ) : (
+                    <button className="botao botao-secundario" type="button" onClick={() => setAcaoGestao("encerrar")}>
+                      Encerrar evento
+                    </button>
+                  )}
+                  {acaoGestao === "cancelar" ? (
+                    <>
+                      <p className="ajuda">O grupo vê que o evento foi cancelado. Dá para reabrir depois.</p>
+                      <button
+                        className="botao"
+                        type="button"
+                        disabled={enviando}
+                        onClick={() => void mudarStatus("cancelado", "O evento foi cancelado.")}
+                      >
+                        {enviando ? "Cancelando…" : "Confirmar cancelamento"}
+                      </button>
+                      <button className="botao botao-secundario" type="button" onClick={() => setAcaoGestao(null)}>
+                        Manter o evento
+                      </button>
+                    </>
+                  ) : (
+                    <button className="botao botao-secundario" type="button" onClick={() => setAcaoGestao("cancelar")}>
+                      Cancelar evento
+                    </button>
+                  )}
+                </div>
+              </>
+            ) : (
+              <div className="acoes-status">
+                <p className="ajuda">{textoEventoFechado(dados.evento.status)} Reabra se ainda precisar organizar.</p>
+                {acaoGestao === "reabrir" ? (
+                  <>
+                    <button
+                      className="botao"
+                      type="button"
+                      disabled={enviando}
+                      onClick={() => void mudarStatus("planejando", "O evento voltou para planejamento.")}
+                    >
+                      {enviando ? "Reabrindo…" : "Confirmar reabertura"}
+                    </button>
+                    <button className="botao botao-secundario" type="button" onClick={() => setAcaoGestao(null)}>
+                      Manter encerrado
+                    </button>
+                  </>
+                ) : (
+                  <button className="botao" type="button" onClick={() => setAcaoGestao("reabrir")}>
+                    Reabrir evento
+                  </button>
+                )}
+              </div>
+            )}
+            <div className="acoes-status">
+              {acaoGestao === "deletar" ? (
+                <>
+                  <p className="ajuda">O evento some da lista de todo mundo. Isso não tem volta.</p>
+                  <button className="botao botao-perigo" type="button" disabled={enviando} onClick={() => void deletarEvento()}>
+                    {enviando ? "Deletando…" : "Confirmar exclusão"}
+                  </button>
+                  <button className="botao botao-secundario" type="button" onClick={() => setAcaoGestao(null)}>
+                    Manter o evento
+                  </button>
+                </>
+              ) : (
+                <button className="botao botao-perigo" type="button" onClick={() => setAcaoGestao("deletar")}>
+                  Deletar evento
+                </button>
+              )}
+            </div>
           </section>
           ) : null}
 
@@ -1593,6 +1776,7 @@ export default function PaginaEvento() {
                 </button>
               </div>
             ) : null}
+            {eventoAberto ? (
             <details className="recolhido">
               <summary>Meus dados no churrasco</summary>
               <form
@@ -1611,7 +1795,8 @@ export default function PaginaEvento() {
                 </button>
               </form>
             </details>
-            {editandoNome ? (
+            ) : null}
+            {editandoNome && eventoAberto ? (
               <form onSubmit={salvarNome}>
                 <div className="campo">
                   <label htmlFor="nome-corrigido">Corrigir nome</label>
@@ -1642,9 +1827,11 @@ export default function PaginaEvento() {
               </form>
             ) : (
               <div className="acoes">
+                {eventoAberto ? (
                 <button className="botao botao-secundario" type="button" onClick={() => setEditandoNome(true)}>
                   Corrigir meu nome
                 </button>
+                ) : null}
                 {saindoLista ? (
                   <>
                     {dados.organizador && dados.participantes.filter((pessoa) => pessoa.organizador).length <= 1 ? (
@@ -1714,6 +1901,7 @@ function CartaoItem({
   item,
   eu,
   organizador,
+  encerrado,
   participantes,
   escolha,
   setEscolha,
@@ -1729,6 +1917,7 @@ function CartaoItem({
   item: ItemPublico;
   eu: PessoaPublica;
   organizador: boolean;
+  encerrado: boolean;
   participantes: PessoaPublica[];
   escolha: string | null;
   setEscolha: (valor: string | null) => void;
@@ -1913,7 +2102,7 @@ function CartaoItem({
           ))}
         </ul>
       ) : null}
-      {!item.compraFeita || organizador || euCompro ? (
+      {!encerrado && (!item.compraFeita || organizador || euCompro) ? (
         <div className="linha-acoes item-acoes-compactas">
           {item.compraFeita ? null : (
             <button
@@ -2006,6 +2195,7 @@ function CartaoTarefa({
   tarefa,
   eu,
   organizador,
+  encerrado,
   participantes,
   escolha,
   setEscolha,
@@ -2021,6 +2211,7 @@ function CartaoTarefa({
   tarefa: TarefaPublica;
   eu: PessoaPublica;
   organizador: boolean;
+  encerrado: boolean;
   participantes: PessoaPublica[];
   escolha: string | null;
   setEscolha: (valor: string | null) => void;
@@ -2166,7 +2357,7 @@ function CartaoTarefa({
           ))}
         </ul>
       ) : null}
-      {!tarefa.feita || organizador || euFaco ? (
+      {!encerrado && (!tarefa.feita || organizador || euFaco) ? (
         <div className="linha-acoes papel-acoes">
           {tarefa.feita ? null : (
             <button
@@ -2261,10 +2452,12 @@ function TelaInicio({
   dados,
   faltando,
   onIr,
+  mostrarFaltando,
 }: {
   dados: EventoAberto;
   faltando: { compras: ItemPublico[]; tarefas: TarefaPublica[] };
   onIr: (tela: TelaEvento) => void;
+  mostrarFaltando: boolean;
 }) {
   const minhasCompras = dados.itens.filter((item) => item.compradores.some((pessoa) => pessoa.id === dados.eu.id));
   const minhasTarefas = dados.tarefas.filter((tarefa) =>
@@ -2277,6 +2470,7 @@ function TelaInicio({
 
   return (
     <div className="inicio-evento">
+      {mostrarFaltando ? (
       <BlocoFaltando
         faltando={faltando}
         faltaPagar={
@@ -2287,6 +2481,7 @@ function TelaInicio({
         pagamentoDefinido={dados.pagamento.custoPorPessoa != null}
         onIr={onIr}
       />
+      ) : null}
       <section className="cartao bloco cartao-inicio">
         <h2 className="titulo-secao">
           <TituloComIcone icone="inicio">Abrir</TituloComIcone>
@@ -2423,6 +2618,7 @@ function TelaMais({
 
 function BlocoPagamento({
   dados,
+  somenteLeitura,
   custoTexto,
   chavePixTexto,
   enviando,
@@ -2433,6 +2629,7 @@ function BlocoPagamento({
   onCopiarPix,
 }: {
   dados: EventoAberto;
+  somenteLeitura: boolean;
   custoTexto: string;
   chavePixTexto: string;
   enviando: boolean;
@@ -2446,7 +2643,8 @@ function BlocoPagamento({
   const chavePix = dados.pagamento.chavePix;
   const [editando, setEditando] = useState(false);
   const [editandoPix, setEditandoPix] = useState(false);
-  const mostrarFormulario = dados.organizador && (custo == null || editando);
+  const podeEditar = dados.organizador && !somenteLeitura;
+  const mostrarFormulario = podeEditar && (custo == null || editando);
   const pagantes = dados.participantes.filter((pessoa) => !pessoa.isento);
   const pagos = pagantes.filter((pessoa) => pessoa.pago).length;
   const pessoas = pagantes.length;
@@ -2460,14 +2658,14 @@ function BlocoPagamento({
 
   return (
     <div className="pagamento-resumo">
-      {custo == null && !dados.organizador ? (
+      {custo == null && !podeEditar ? (
         <p className="pagamento-valor">O organizador ainda não definiu o valor por pessoa.</p>
       ) : null}
       {custo != null && !editando ? (
         <div className="caixa-evento">
           <div className="caixa-topo">
             <p className="caixa-linha">{formatarDinheiro(custo)} por pessoa</p>
-            {dados.organizador ? (
+            {podeEditar ? (
               <button
                 className="botao-mini"
                 type="button"
@@ -2496,7 +2694,7 @@ function BlocoPagamento({
           </div>
         </div>
       ) : null}
-      {!editandoPix && (chavePix || dados.organizador) ? (
+      {!editandoPix && (chavePix || podeEditar) ? (
         <div className="pix-chave">
           <div>
             <p className="pagamento-valor">Pix para pagar</p>
@@ -2508,7 +2706,7 @@ function BlocoPagamento({
                 Copiar chave
               </button>
             ) : null}
-            {dados.organizador ? (
+            {podeEditar ? (
               <button
                 className="botao-mini"
                 type="button"
@@ -2562,7 +2760,7 @@ function BlocoPagamento({
           </div>
         </form>
       ) : null}
-      {dados.organizador && editandoPix ? (
+      {podeEditar && editandoPix ? (
         <form
           className="mini-form pessoas-form"
           onSubmit={async (evento) => {

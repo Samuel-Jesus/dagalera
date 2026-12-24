@@ -23,7 +23,7 @@ O claymorphism aqui serve para hierarquia: o que é ação, o que é campo e o q
 | `--tinta` | `#2f2548` | Texto |
 | `--tinta-suave` | `#5b4e74` | Apoio em superfície clara |
 | `--cartao` | `#ffffff` | Superfície do formulário, da lista e da barra |
-| `--lilas` | `#c4a3f7` | Botão principal e aba ativa |
+| `--lilas` | `#c4a3f7` | Botão principal e rótulo da aba ativa |
 | `--lilas-suave` | `#e6d7fb` | Própria presença |
 | `--rosa` | `#ffb4d0` | Marca, erro e um dos destaques |
 | `--ceu` | `#93c6ff` | Data, voto e ação compacta |
@@ -125,7 +125,7 @@ Cada brincadeira é um cartão com o nome, o blob Font Awesome da origem e o vot
 
 ### Barra e grade
 
-A barra inferior é uma almofada branca flutuante. A aba ativa fica lilás e afunda. A grade “Abrir” usa o blob clay da tela junto do rótulo. Os atalhos da grade ficam com espaço entre si, e o conteúdo do evento termina acima da barra.
+A barra inferior é uma almofada branca flutuante. A aba ativa fica sem fundo: o rótulo ganha a cor lilás e o conjunto cresce um pouco. A grade “Abrir” usa o blob clay da tela junto do rótulo. Os atalhos da grade ficam com espaço entre si, e o conteúdo do evento termina acima da barra.
 
 ### Mensagens
 

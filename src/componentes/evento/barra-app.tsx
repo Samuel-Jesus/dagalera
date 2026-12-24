@@ -21,7 +21,7 @@ export function BarraApp({
           onClick={() => onIr(aba.id)}
         >
           <IconeClay nome={aba.icone} tamanho="sm" />
-          {aba.rotulo}
+          <span>{aba.rotulo}</span>
         </button>
       ))}
     </nav>

@@ -1139,11 +1139,25 @@ button.link-evento {
   border-radius: 11px;
 }
 
+.barra-app button {
+  transition: transform 120ms ease;
+}
+
+.barra-app button:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
+}
+
 .barra-app button.ativa {
-  background: var(--lilas);
-  color: var(--tinta);
-  font-weight: 800;
-  box-shadow: var(--pouf-control-active);
+  background: transparent;
+  box-shadow: none;
+  transform: scale(1.16);
+  z-index: 1;
+}
+
+.barra-app button.ativa span {
+  color: color-mix(in srgb, var(--lilas) 28%, var(--tinta));
+  font-weight: 900;
 }
 
 .pagina > .botao {
@@ -1196,6 +1210,10 @@ button.link-evento {
 
   .gaveta-evento {
     animation: none;
+  }
+
+  .barra-app button {
+    transition: none;
   }
 }
 

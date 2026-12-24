@@ -254,6 +254,14 @@ input {
   font-weight: 800;
 }
 
+.quem-sou-home {
+  margin: 0 0 var(--espaco-3);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 1.02rem;
+  font-weight: 900;
+}
+
 .avatar-clay {
   display: inline-grid;
   flex: 0 0 auto;
@@ -373,6 +381,7 @@ h2,
   color: var(--tinta);
   font-weight: 700;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .ajuda {
@@ -573,6 +582,107 @@ textarea:focus {
   margin-top: var(--espaco-3);
 }
 
+.acoes-home {
+  margin-top: var(--espaco-4);
+}
+
+.acoes-home .botao-secundario {
+  margin-top: var(--espaco-3);
+}
+
+.lista-home {
+  margin-top: 0;
+}
+
+.lista-eventos {
+  gap: var(--espaco-4);
+}
+
+.lista-eventos li,
+.lista li:has(.cartao-evento) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.cartao-evento {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 4.75rem;
+  padding: 0.9rem 1rem calc(0.9rem + 4px);
+  border: 0;
+  border-radius: var(--raio-mini);
+  background: var(--cartao);
+  box-shadow: var(--pouf-row);
+  color: var(--tinta);
+  text-align: left;
+  text-decoration: none;
+}
+
+.cartao-evento .icone-clay {
+  margin-top: 0.1rem;
+}
+
+.cartao-evento-texto {
+  display: grid;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.cartao-evento-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.35rem 0.55rem;
+}
+
+.cartao-evento-nome {
+  flex: 1 1 8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 1.08rem;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.cartao-evento-quando,
+.cartao-evento-local {
+  color: var(--tinta-suave);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.selo-novas {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0.12rem 0.62rem;
+  border-radius: 999px;
+  background: var(--lilas);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.cartao-evento:active {
+  transform: translateY(2px);
+  box-shadow: var(--pouf-control-active);
+}
+
+.cartao-evento:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+}
+
 .acoes .ajuda {
   margin-bottom: 0;
 }
@@ -604,7 +714,8 @@ textarea:focus {
   margin-top: var(--espaco-4);
 }
 
-.inicio-evento .bloco {
+.inicio-evento .bloco,
+.bloco.lista-home {
   margin-top: 0;
 }
 
@@ -813,6 +924,7 @@ button.link-evento {
   .grade-telas button:active,
   .lista-mais button:active,
   .link-evento:active,
+  .cartao-evento:active,
   .voltar-tela:active,
   .botao-mini:active:not(:disabled),
   .linha-faltando:active {
@@ -2221,6 +2333,15 @@ form > .botao + .botao,
   .pagina-app .marca {
     margin-bottom: 0.4rem;
     font-size: 0.88rem;
+  }
+
+  .cartao-evento {
+    padding: 0.8rem 0.85rem calc(0.8rem + 4px);
+    gap: 0.65rem;
+  }
+
+  .cartao-evento-nome {
+    font-size: 1.02rem;
   }
 
   .topo-app h1 {

@@ -81,7 +81,7 @@ Ordem:
 4. Botão principal: Entrar.
 5. Botão de apoio: Cadastrar, que pede telefone e nome.
 
-Depois de entrar, a home mostra os eventos da pessoa e o botão Criar evento. Criar não pede telefone de novo.
+Depois de entrar, a home mostra o nome da pessoa, os eventos — cada um com nome, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. Trocar telefone fica abaixo, como ação de apoio.
 
 ### Entrada do evento
 

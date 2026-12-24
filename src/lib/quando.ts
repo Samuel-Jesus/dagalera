@@ -75,3 +75,10 @@ export function textoQuandoLocal(dados: DadosQuando): string {
   ].filter(Boolean);
   return partes.join(" · ");
 }
+
+export function textoDataHora(dados: DadosQuando): string {
+  const partes = [dados.data ? textoData(dados.data) : "", dados.hora ? `às ${dados.hora}` : ""].filter(
+    Boolean,
+  );
+  return partes.join(" · ");
+}

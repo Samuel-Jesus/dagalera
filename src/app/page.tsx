@@ -7,9 +7,10 @@ import {
   CamposQuando,
   type CamposQuandoValor,
 } from "@/componentes/campos-quando";
+import { AvatarClay } from "@/componentes/avatar-clay";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
 import { IconeClay } from "@/componentes/icone-clay";
-import { textoQuandoLocal } from "@/lib/quando";
+import { textoDataHora } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
 
 type Sessao = {
@@ -17,6 +18,10 @@ type Sessao = {
   nome: string | null;
   eventos: EventoResumo[];
 };
+
+function textoNovas(quantidade: number) {
+  return `${quantidade} ${quantidade === 1 ? "nova" : "novas"}`;
+}
 
 export default function PaginaInicial() {
   const [carregando, setCarregando] = useState(true);
@@ -157,10 +162,13 @@ export default function PaginaInicial() {
       {!carregando && autenticado ? (
         <>
           <h1>Seus eventos</h1>
-          <p className="lead">
-            {nomeConta ? `${nomeConta}, abra um evento ou crie um novo.` : "Abra um evento ou crie um novo."} Cada
-            parte da festa fica na sua tela.
-          </p>
+          {nomeConta ? (
+            <p className="quem-sou quem-sou-home">
+              <AvatarClay id={nomeConta} nome={nomeConta} tamanho="sm" />
+              <span>{nomeConta}</span>
+            </p>
+          ) : null}
+          <p className="lead">Abra um evento ou crie um novo. Cada parte da festa fica na sua tela.</p>
 
           {erro && !criando ? (
             <p className="erro" role="alert">
@@ -169,22 +177,28 @@ export default function PaginaInicial() {
           ) : null}
 
           {eventos.length > 0 ? (
-            <section className="bloco">
-              <ul className="lista">
-                {eventos.map((evento) => (
-                  <li key={evento.id}>
-                    <Link className="link-evento" href={`/e/${evento.id}`}>
-                      <IconeClay nome="calendario" tamanho="sm" />
-                      <span>
-                        {evento.nome}
-                        {textoQuandoLocal(evento) ? ` · ${textoQuandoLocal(evento)}` : ""}
-                        {evento.naoLidas > 0
-                          ? ` · ${evento.naoLidas} ${evento.naoLidas === 1 ? "nova" : "novas"}`
-                          : ""}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+            <section className="bloco lista-home">
+              <ul className="lista lista-eventos">
+                {eventos.map((evento) => {
+                  const dataHora = textoDataHora(evento);
+                  return (
+                    <li key={evento.id}>
+                      <Link className="cartao-evento" href={`/e/${evento.id}`}>
+                        <IconeClay nome="calendario" tamanho="md" />
+                        <span className="cartao-evento-texto">
+                          <span className="cartao-evento-topo">
+                            <span className="cartao-evento-nome">{evento.nome}</span>
+                            {evento.naoLidas > 0 ? (
+                              <span className="selo-novas">{textoNovas(evento.naoLidas)}</span>
+                            ) : null}
+                          </span>
+                          {dataHora ? <span className="cartao-evento-quando">{dataHora}</span> : null}
+                          {evento.local ? <span className="cartao-evento-local">{evento.local}</span> : null}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ) : (
@@ -192,7 +206,7 @@ export default function PaginaInicial() {
           )}
 
           {!criando ? (
-            <div className="acoes">
+            <div className="acoes acoes-home">
               <button className="botao" type="button" onClick={() => setCriando(true)}>
                 Criar evento
               </button>

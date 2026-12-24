@@ -11,7 +11,6 @@ export function BlocoBrincadeiras({
   eu,
   organizador,
   somenteLeitura = false,
-  enviando,
   onAdicionar,
   onVotar,
   onRemover,
@@ -28,7 +27,22 @@ export function BlocoBrincadeiras({
   const [nome, setNome] = useState("");
   const [url, setUrl] = useState("");
   const [adicionando, setAdicionando] = useState(false);
+  const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
+  const [ocupados, setOcupados] = useState<string[]>([]);
   const [removendoId, setRemovendoId] = useState<string | null>(null);
+
+  function estaOcupado(id: string) {
+    return ocupados.includes(id);
+  }
+
+  async function comBrincadeira(id: string, acao: () => Promise<void>) {
+    setOcupados((atuais) => (atuais.includes(id) ? atuais : [...atuais, id]));
+    try {
+      await acao();
+    } finally {
+      setOcupados((atuais) => atuais.filter((atual) => atual !== id));
+    }
+  }
   const maisVotos = useMemo(
     () => brincadeiras.reduce((maior, item) => Math.max(maior, item.votos), 0),
     [brincadeiras],
@@ -36,7 +50,13 @@ export function BlocoBrincadeiras({
 
   async function adicionar(evento: FormEvent) {
     evento.preventDefault();
-    const ok = await onAdicionar(nome, url);
+    setAdicionandoOcupado(true);
+    let ok = false;
+    try {
+      ok = await onAdicionar(nome, url);
+    } finally {
+      setAdicionandoOcupado(false);
+    }
     if (ok) {
       setNome("");
       setUrl("");
@@ -95,8 +115,8 @@ export function BlocoBrincadeiras({
               placeholder="youtube.com/..."
             />
           </div>
-          <button className="botao botao-secundario" type="submit" disabled={enviando}>
-            <TextoComIcone icone="adicionar">Adicionar brincadeira</TextoComIcone>
+          <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+            <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar brincadeira"}</TextoComIcone>
           </button>
         </form>
       )}
@@ -148,8 +168,8 @@ export function BlocoBrincadeiras({
                   <button
                     className="botao-mini"
                     type="button"
-                    disabled={enviando}
-                    onClick={() => void onVotar(brincadeira.id, !brincadeira.euVotei)}
+                    disabled={estaOcupado(brincadeira.id)}
+                    onClick={() => void comBrincadeira(brincadeira.id, () => onVotar(brincadeira.id, !brincadeira.euVotei))}
                   >
                     <TextoComIcone icone={brincadeira.euVotei ? "sair" : "voto"}>
                       {brincadeira.euVotei ? "Tirar meu voto" : "Quero essa"}
@@ -160,7 +180,7 @@ export function BlocoBrincadeiras({
                     <button
                       className="botao-mini perigo"
                       type="button"
-                      disabled={enviando}
+                      disabled={estaOcupado(brincadeira.id)}
                       onClick={() => setRemovendoId(brincadeira.id)}
                     >
                       <TextoComIcone icone="remover">Remover</TextoComIcone>
@@ -173,13 +193,17 @@ export function BlocoBrincadeiras({
                     <button
                       className="botao"
                       type="button"
-                      disabled={enviando}
-                      onClick={async () => {
-                        await onRemover(brincadeira.id);
-                        setRemovendoId(null);
-                      }}
+                      disabled={estaOcupado(brincadeira.id)}
+                      onClick={() =>
+                        void comBrincadeira(brincadeira.id, async () => {
+                          await onRemover(brincadeira.id);
+                          setRemovendoId(null);
+                        })
+                      }
                     >
-                      <TextoComIcone icone="remover">{enviando ? "Removendo…" : "Remover brincadeira"}</TextoComIcone>
+                      <TextoComIcone icone="remover">
+                        {estaOcupado(brincadeira.id) ? "Removendo…" : "Remover brincadeira"}
+                      </TextoComIcone>
                     </button>
                     <button
                       className="botao botao-secundario"

@@ -18,7 +18,6 @@ export function CartaoTarefa({
   menuAberto,
   setMenuAberto,
   acima,
-  enviando,
   onPapel,
   onFeito,
   onSalvar,
@@ -41,8 +40,19 @@ export function CartaoTarefa({
   onRemover: () => Promise<void>;
 }) {
   const euFaco = tarefa.responsaveis.some((pessoa) => pessoa.id === eu.id);
+  const [ocupado, setOcupado] = useState(false);
   const [removendo, setRemovendo] = useState(false);
   const [editando, setEditando] = useState(false);
+
+  async function correr(acao: () => Promise<void>) {
+    if (ocupado) return;
+    setOcupado(true);
+    try {
+      await acao();
+    } finally {
+      setOcupado(false);
+    }
+  }
   const [titulo, setTitulo] = useState(tarefa.titulo);
   const escolhaId = `tarefa-${tarefa.id}`;
 
@@ -55,10 +65,12 @@ export function CartaoTarefa({
       <article className="item">
         <form
           className="item-edicao"
-          onSubmit={async (evento) => {
+          onSubmit={(evento) => {
             evento.preventDefault();
-            const ok = await onSalvar(titulo);
-            if (ok) setEditando(false);
+            void correr(async () => {
+              const ok = await onSalvar(titulo);
+              if (ok) setEditando(false);
+            });
           }}
         >
           <div className="campo">
@@ -73,8 +85,8 @@ export function CartaoTarefa({
             />
           </div>
           <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">{enviando ? "Salvando…" : "Salvar tarefa"}</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={ocupado}>
+              <TextoComIcone icone="salvar">{ocupado ? "Salvando…" : "Salvar tarefa"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -133,7 +145,7 @@ export function CartaoTarefa({
               className="perigo"
               type="button"
               role="menuitem"
-              disabled={enviando}
+              disabled={ocupado}
               onClick={() => {
                 setMenuAberto(false);
                 setEscolha(null);
@@ -162,9 +174,9 @@ export function CartaoTarefa({
                 <button
                   className="botao-mini"
                   type="button"
-                  disabled={enviando}
+                  disabled={ocupado}
                   aria-label={`Tirar ${pessoa.nome} da tarefa ${tarefa.titulo}`}
-                  onClick={() => void onPapel(false, pessoa.id)}
+                  onClick={() => void correr(() => onPapel(false, pessoa.id))}
                 >
                   Tirar
                 </button>
@@ -179,9 +191,9 @@ export function CartaoTarefa({
             <button
               className={`botao-mini${euFaco ? " botao-mini-quiet" : " botao-assumir"}`}
               type="button"
-              disabled={enviando}
+              disabled={ocupado}
               aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
-              onClick={() => void onPapel(!euFaco)}
+              onClick={() => void correr(() => onPapel(!euFaco))}
             >
               <TextoComIcone icone={euFaco ? "sair" : "tarefas"}>
                 {euFaco ? "Não vou fazer" : "Eu faço"}
@@ -192,8 +204,8 @@ export function CartaoTarefa({
             <button
               className={`botao-mini ${tarefa.feita ? "botao-mini-apoio" : "botao-mini-feito"}`}
               type="button"
-              disabled={enviando}
-              onClick={() => void onFeito(!tarefa.feita)}
+              disabled={ocupado}
+              onClick={() => void correr(() => onFeito(!tarefa.feita))}
             >
               <TextoComIcone icone={tarefa.feita ? "reabrir" : "feito"}>
                 {tarefa.feita ? "Reabrir" : "Marcar feita"}
@@ -208,8 +220,8 @@ export function CartaoTarefa({
           <EscolhaPessoas
             participantes={participantes}
             ocupados={tarefa.responsaveis}
-            enviando={enviando}
-            onEscolher={(participanteId) => onPapel(true, participanteId)}
+            enviando={ocupado}
+            onEscolher={(participanteId) => correr(() => onPapel(true, participanteId))}
           />
           <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
             <TextoComIcone icone="fechar">Fechar</TextoComIcone>
@@ -220,8 +232,8 @@ export function CartaoTarefa({
         <div className="item-confirma">
           <p className="ajuda">Essa tarefa sai da lista.</p>
           <div className="linha-acoes">
-            <button className="botao-mini perigo" type="button" disabled={enviando} onClick={() => void onRemover()}>
-              <TextoComIcone icone="remover">{enviando ? "Removendo…" : "Remover tarefa"}</TextoComIcone>
+            <button className="botao-mini perigo" type="button" disabled={ocupado} onClick={() => void correr(() => onRemover())}>
+              <TextoComIcone icone="remover">{ocupado ? "Removendo…" : "Remover tarefa"}</TextoComIcone>
             </button>
             <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
               Manter tarefa

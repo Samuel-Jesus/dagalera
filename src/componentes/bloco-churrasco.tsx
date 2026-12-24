@@ -75,7 +75,6 @@ function ContaChurrasco({ plano }: { plano: PlanoChurrasco }) {
 export function BlocoChurrasco({
   plano,
   organizador,
-  enviando,
   onSalvar,
   onLevarParaLista,
 }: {
@@ -91,6 +90,8 @@ export function BlocoChurrasco({
   const [precosTexto, setPrecosTexto] = useState<Record<keyof PrecosChurrasco, string>>(() =>
     textoDosPrecos(plano.precos),
   );
+  const [levandoLista, setLevandoLista] = useState(false);
+  const [salvandoCalculo, setSalvandoCalculo] = useState(false);
 
   useEffect(() => {
     setPessoas(String(plano.pessoas));
@@ -101,7 +102,12 @@ export function BlocoChurrasco({
 
   async function salvar(evento: FormEvent) {
     evento.preventDefault();
-    await onSalvar(Number(pessoas), Number(bebemCerveja), precos);
+    setSalvandoCalculo(true);
+    try {
+      await onSalvar(Number(pessoas), Number(bebemCerveja), precos);
+    } finally {
+      setSalvandoCalculo(false);
+    }
   }
 
   return (
@@ -136,11 +142,18 @@ export function BlocoChurrasco({
             <button
               className="botao"
               type="button"
-              disabled={enviando}
-              onClick={() => void onLevarParaLista()}
+              disabled={levandoLista}
+              onClick={() => {
+                setLevandoLista(true);
+                void onLevarParaLista().finally(() => setLevandoLista(false));
+              }}
             >
               <TextoComIcone icone="compras">
-                {plano.listaDesatualizada ? "Atualizar lista de compras" : "Colocar na lista de compras"}
+                {levandoLista
+                  ? "Colocando na lista…"
+                  : plano.listaDesatualizada
+                    ? "Atualizar lista de compras"
+                    : "Colocar na lista de compras"}
               </TextoComIcone>
             </button>
           ) : null}
@@ -205,8 +218,8 @@ export function BlocoChurrasco({
                 ))}
               </div>
             </div>
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">Atualizar cálculo</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={salvandoCalculo}>
+              <TextoComIcone icone="salvar">{salvandoCalculo ? "Atualizando…" : "Atualizar cálculo"}</TextoComIcone>
             </button>
           </form>
         </details>

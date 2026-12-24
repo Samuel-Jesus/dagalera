@@ -664,7 +664,7 @@ Campos têm rótulo, erros usam `role="alert"` e o foco é visível. Ações com
 **Prioridade:** P0  
 **Status:** Feito
 
-Ações de envio mostram progresso. Assumir ou largar um item também precisa confirmar na hora.
+Ações de envio mostram progresso. Assumir ou largar um item também precisa confirmar na hora. O progresso fica no item ou na tarefa tocada; os outros blocos seguem disponíveis.
 
 ### RNF-08 — Desempenho percebido
 

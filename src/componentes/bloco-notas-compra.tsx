@@ -12,7 +12,6 @@ export function BlocoNotasCompra({
   eu,
   organizador,
   somenteLeitura = false,
-  enviando,
   onGuardar,
   onRemover,
 }: {
@@ -28,14 +27,26 @@ export function BlocoNotasCompra({
   const [nome, setNome] = useState("");
   const [foto, setFoto] = useState<Blob | null>(null);
   const [guardando, setGuardando] = useState(false);
+  const [guardandoOcupado, setGuardandoOcupado] = useState(false);
+  const [ocupados, setOcupados] = useState<string[]>([]);
   const [abertaId, setAbertaId] = useState<string | null>(null);
   const [removendoId, setRemovendoId] = useState<string | null>(null);
+
+  function estaOcupado(id: string) {
+    return ocupados.includes(id);
+  }
   const notaAberta = notas.find((nota) => nota.id === abertaId) ?? null;
 
   async function guardar(evento: FormEvent) {
     evento.preventDefault();
     if (!foto) return;
-    const ok = await onGuardar(nome, foto);
+    setGuardandoOcupado(true);
+    let ok = false;
+    try {
+      ok = await onGuardar(nome, foto);
+    } finally {
+      setGuardandoOcupado(false);
+    }
     if (ok) {
       setNome("");
       setFoto(null);
@@ -82,8 +93,8 @@ export function BlocoNotasCompra({
             />
           </div>
           <CampoFotoNota id="foto-nota" valor={foto} onChange={setFoto} />
-          <button className="botao botao-secundario" type="submit" disabled={enviando || !foto}>
-            <TextoComIcone icone="camera">Guardar nota</TextoComIcone>
+          <button className="botao botao-secundario" type="submit" disabled={guardandoOcupado || !foto}>
+            <TextoComIcone icone="camera">{guardandoOcupado ? "Guardando…" : "Guardar nota"}</TextoComIcone>
           </button>
         </form>
       )}
@@ -125,14 +136,19 @@ export function BlocoNotasCompra({
                       <button
                         className="botao"
                         type="button"
-                        disabled={enviando}
+                        disabled={estaOcupado(nota.id)}
                         onClick={async () => {
-                          await onRemover(nota.id);
-                          setRemovendoId(null);
-                          if (abertaId === nota.id) setAbertaId(null);
+                          setOcupados((atuais) => (atuais.includes(nota.id) ? atuais : [...atuais, nota.id]));
+                          try {
+                            await onRemover(nota.id);
+                            setRemovendoId(null);
+                            if (abertaId === nota.id) setAbertaId(null);
+                          } finally {
+                            setOcupados((atuais) => atuais.filter((atual) => atual !== nota.id));
+                          }
                         }}
                       >
-                        <TextoComIcone icone="remover">{enviando ? "Tirando…" : "Tirar nota"}</TextoComIcone>
+                        <TextoComIcone icone="remover">{estaOcupado(nota.id) ? "Tirando…" : "Tirar nota"}</TextoComIcone>
                       </button>
                       <button
                         className="botao botao-secundario"
@@ -146,7 +162,7 @@ export function BlocoNotasCompra({
                     <button
                       className="botao-mini perigo"
                       type="button"
-                      disabled={enviando}
+                      disabled={estaOcupado(nota.id)}
                       onClick={() => setRemovendoId(nota.id)}
                     >
                       <TextoComIcone icone="remover">Tirar nota</TextoComIcone>

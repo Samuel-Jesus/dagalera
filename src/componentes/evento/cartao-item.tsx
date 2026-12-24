@@ -18,7 +18,6 @@ export function CartaoItem({
   menuAberto,
   setMenuAberto,
   acima,
-  enviando,
   onPapel,
   onFeito,
   onSalvar,
@@ -41,8 +40,19 @@ export function CartaoItem({
   onRemover: () => Promise<void>;
 }) {
   const euCompro = item.compradores.some((pessoa) => pessoa.id === eu.id);
+  const [ocupado, setOcupado] = useState(false);
   const [removendo, setRemovendo] = useState(false);
   const [editando, setEditando] = useState(false);
+
+  async function correr(acao: () => Promise<void>) {
+    if (ocupado) return;
+    setOcupado(true);
+    try {
+      await acao();
+    } finally {
+      setOcupado(false);
+    }
+  }
   const [nome, setNome] = useState(item.nome);
   const [quantidade, setQuantidade] = useState(item.quantidade ?? "");
   const [observacao, setObservacao] = useState(item.observacao ?? "");
@@ -60,10 +70,12 @@ export function CartaoItem({
       <article className="item item-compra">
         <form
           className="item-edicao"
-          onSubmit={async (evento) => {
+          onSubmit={(evento) => {
             evento.preventDefault();
-            const ok = await onSalvar(nome, quantidade, observacao);
-            if (ok) setEditando(false);
+            void correr(async () => {
+              const ok = await onSalvar(nome, quantidade, observacao);
+              if (ok) setEditando(false);
+            });
           }}
         >
           <div className="campo">
@@ -98,8 +110,8 @@ export function CartaoItem({
             />
           </div>
           <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">{enviando ? "Salvando…" : "Salvar item"}</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={ocupado}>
+              <TextoComIcone icone="salvar">{ocupado ? "Salvando…" : "Salvar item"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -144,8 +156,8 @@ export function CartaoItem({
                 <button
                   className="item-quem-tirar"
                   type="button"
-                  onClick={() => void onPapel(false, pessoa.id)}
-                  disabled={enviando}
+                  onClick={() => void correr(() => onPapel(false, pessoa.id))}
+                  disabled={ocupado}
                   aria-label={`Tirar ${pessoa.nome} da compra de ${item.nome}`}
                 >
                   Tirar
@@ -196,7 +208,7 @@ export function CartaoItem({
               className="perigo"
               type="button"
               role="menuitem"
-              disabled={enviando}
+              disabled={ocupado}
               onClick={() => {
                 setMenuAberto(false);
                 setEscolha(null);
@@ -214,8 +226,8 @@ export function CartaoItem({
             <button
               className={`botao-mini${euCompro ? " botao-mini-quiet" : " botao-assumir"}`}
               type="button"
-              onClick={() => void onPapel(!euCompro)}
-              disabled={enviando}
+              onClick={() => void correr(() => onPapel(!euCompro))}
+              disabled={ocupado}
               aria-label={`${euCompro ? "Não vou comprar" : "Eu compro"} ${item.nome}`}
             >
               <TextoComIcone icone={euCompro ? "sair" : "compras"}>
@@ -227,8 +239,8 @@ export function CartaoItem({
             <button
               className={`botao-mini ${item.compraFeita ? "botao-mini-apoio" : "botao-mini-feito"}`}
               type="button"
-              onClick={() => void onFeito(!item.compraFeita)}
-              disabled={enviando}
+              onClick={() => void correr(() => onFeito(!item.compraFeita))}
+              disabled={ocupado}
             >
               <TextoComIcone icone={item.compraFeita ? "reabrir" : "feito"}>
                 {item.compraFeita ? "Reabrir" : "Feito"}
@@ -244,8 +256,8 @@ export function CartaoItem({
           <EscolhaPessoas
             participantes={participantes}
             ocupados={item.compradores}
-            enviando={enviando}
-            onEscolher={(participanteId) => onPapel(true, participanteId)}
+            enviando={ocupado}
+            onEscolher={(participanteId) => correr(() => onPapel(true, participanteId))}
           />
           <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
             <TextoComIcone icone="fechar">Fechar</TextoComIcone>
@@ -257,8 +269,8 @@ export function CartaoItem({
         <div className="item-confirma">
           <p className="ajuda">Esse item sai da lista de compras.</p>
           <div className="linha-acoes">
-            <button className="botao-mini perigo" type="button" disabled={enviando} onClick={() => void onRemover()}>
-              <TextoComIcone icone="remover">{enviando ? "Removendo…" : "Remover item"}</TextoComIcone>
+            <button className="botao-mini perigo" type="button" disabled={ocupado} onClick={() => void correr(() => onRemover())}>
+              <TextoComIcone icone="remover">{ocupado ? "Removendo…" : "Remover item"}</TextoComIcone>
             </button>
             <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
               Manter item

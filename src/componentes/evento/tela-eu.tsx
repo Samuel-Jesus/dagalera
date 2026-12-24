@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent } from "react";
+import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
@@ -14,7 +14,6 @@ export function TelaEu({
   dados,
   eventoId,
   eventoAberto,
-  enviando,
   presencaEu,
   editandoNome,
   nomeCorrigido,
@@ -45,10 +44,14 @@ export function TelaEu({
   enviar: EnviarAcao;
   setAviso: (valor: string) => void;
   setErro: (valor: string) => void;
-  onSalvarNome: (evento: FormEvent) => void;
-  onSairDaLista: () => void;
+  onSalvarNome: (evento: FormEvent) => Promise<void>;
+  onSairDaLista: () => Promise<void>;
   onSair: () => void;
 }) {
+  const [salvandoDados, setSalvandoDados] = useState(false);
+  const [salvandoNome, setSalvandoNome] = useState(false);
+  const [saindo, setSaindo] = useState(false);
+
   return (
     <section className="cartao bloco">
       <h2 className="titulo-secao">
@@ -94,19 +97,29 @@ export function TelaEu({
             className="mini-form dados-churrasco"
             onSubmit={async (evento) => {
               evento.preventDefault();
-              const ok = Boolean(await enviar(`/api/eventos/${eventoId}/perfil`, "PATCH", corpoDaPresenca(presencaEu)));
-              if (ok) setAviso("Seus dados do churrasco foram atualizados.");
+              setSalvandoDados(true);
+              try {
+                const ok = Boolean(await enviar(`/api/eventos/${eventoId}/perfil`, "PATCH", corpoDaPresenca(presencaEu)));
+                if (ok) setAviso("Seus dados do churrasco foram atualizados.");
+              } finally {
+                setSalvandoDados(false);
+              }
             }}
           >
             <CamposPresenca idPrefixo="eu" valor={presencaEu} onChange={onPresencaEu} />
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">Salvar meus dados</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={salvandoDados}>
+              <TextoComIcone icone="salvar">{salvandoDados ? "Salvando…" : "Salvar meus dados"}</TextoComIcone>
             </button>
           </form>
         </details>
       ) : null}
       {editandoNome && eventoAberto ? (
-        <form onSubmit={onSalvarNome}>
+        <form
+          onSubmit={(evento) => {
+            setSalvandoNome(true);
+            void onSalvarNome(evento).finally(() => setSalvandoNome(false));
+          }}
+        >
           <div className="campo">
             <label htmlFor="nome-corrigido">Corrigir nome</label>
             <input
@@ -119,8 +132,8 @@ export function TelaEu({
             />
           </div>
           <div className="acoes">
-            <button className="botao" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">{enviando ? "Salvando…" : "Salvar nome"}</TextoComIcone>
+            <button className="botao" type="submit" disabled={salvandoNome}>
+              <TextoComIcone icone="salvar">{salvandoNome ? "Salvando…" : "Salvar nome"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -153,8 +166,16 @@ export function TelaEu({
               ) : (
                 <>
                   <p className="ajuda">Você sai da lista. O que você tinha assumido fica livre de novo.</p>
-                  <button className="botao" type="button" disabled={enviando} onClick={onSairDaLista}>
-                    <TextoComIcone icone="sair">{enviando ? "Saindo…" : "Sair da lista"}</TextoComIcone>
+                  <button
+                    className="botao"
+                    type="button"
+                    disabled={saindo}
+                    onClick={() => {
+                      setSaindo(true);
+                      void onSairDaLista().finally(() => setSaindo(false));
+                    }}
+                  >
+                    <TextoComIcone icone="sair">{saindo ? "Saindo…" : "Sair da lista"}</TextoComIcone>
                   </button>
                   <button className="botao botao-secundario" type="button" onClick={() => onSaindoLista(false)}>
                     Continuar na lista

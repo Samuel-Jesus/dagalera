@@ -37,6 +37,7 @@ export function TelaTarefas({
   setAviso: (valor: string) => void;
 }) {
   const [adicionandoTarefa, setAdicionandoTarefa] = useState(false);
+  const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
 
   return (
     <section className="cartao bloco" id="tarefas">
@@ -62,12 +63,17 @@ export function TelaTarefas({
         <form
           id="form-tarefa"
           className="mini-form"
-          onSubmit={async (evento) => {
+            onSubmit={async (evento) => {
             evento.preventDefault();
-            const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa }));
-            if (ok) {
-              onTituloTarefa("");
-              setAviso("Tarefa adicionada.");
+            setAdicionandoOcupado(true);
+            try {
+              const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa }));
+              if (ok) {
+                onTituloTarefa("");
+                setAviso("Tarefa adicionada.");
+              }
+            } finally {
+              setAdicionandoOcupado(false);
             }
           }}
         >
@@ -83,8 +89,8 @@ export function TelaTarefas({
               placeholder="Buscar o som"
             />
           </div>
-          <button className="botao botao-secundario" type="submit" disabled={enviando}>
-            <TextoComIcone icone="adicionar">Adicionar tarefa</TextoComIcone>
+          <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+            <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar tarefa"}</TextoComIcone>
           </button>
         </form>
       ) : null}

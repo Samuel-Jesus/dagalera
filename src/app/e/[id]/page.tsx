@@ -57,6 +57,8 @@ export default function PaginaEvento() {
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const pedidosEmCurso = useRef(0);
+  const filaEnvio = useRef(Promise.resolve());
   const [editandoNome, setEditandoNome] = useState(false);
   const [nomeCorrigido, setNomeCorrigido] = useState("");
   const [nomeItem, setNomeItem] = useState("");
@@ -155,50 +157,72 @@ export default function PaginaEvento() {
     return () => document.removeEventListener("visibilitychange", aoVoltar);
   }, [carregar]);
 
-  async function enviarFormulario(url: string, corpo: FormData) {
+  function comecarEnvio() {
+    pedidosEmCurso.current += 1;
     setErro("");
     setEnviando(true);
+  }
+
+  function terminarEnvio() {
+    pedidosEmCurso.current -= 1;
+    if (pedidosEmCurso.current === 0) setEnviando(false);
+  }
+
+  function enfileirar<T>(trabalho: () => Promise<T>): Promise<T> {
+    const proximo = filaEnvio.current.then(trabalho, trabalho);
+    filaEnvio.current = proximo.then(
+      () => undefined,
+      () => undefined,
+    );
+    return proximo;
+  }
+
+  async function enviarFormulario(url: string, corpo: FormData) {
+    comecarEnvio();
     try {
-      const resposta = await fetch(url, {
-        method: "POST",
-        body: corpo,
+      return await enfileirar(async () => {
+        const resposta = await fetch(url, {
+          method: "POST",
+          body: corpo,
+        });
+        const dados = (await resposta.json()) as EventoAberto & { erro?: string };
+        if (!resposta.ok || !dados.autenticado) {
+          setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
+          return null;
+        }
+        aplicar(dados);
+        return dados;
       });
-      const dados = (await resposta.json()) as EventoAberto & { erro?: string };
-      if (!resposta.ok || !dados.autenticado) {
-        setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
-        return null;
-      }
-      aplicar(dados);
-      return dados;
     } catch {
       setErro("Não foi possível concluir. Tente de novo.");
       return null;
     } finally {
-      setEnviando(false);
+      terminarEnvio();
     }
   }
 
   async function enviar(url: string, metodo: string, corpo?: unknown) {
-    setErro("");
-    setEnviando(true);
+    comecarEnvio();
     try {
-      const resposta = await fetch(url, {
-        method: metodo,
-        headers: corpo ? { "content-type": "application/json" } : undefined,
-        body: corpo ? JSON.stringify(corpo) : undefined,
+      return await enfileirar(async () => {
+        const resposta = await fetch(url, {
+          method: metodo,
+          headers: corpo ? { "content-type": "application/json" } : undefined,
+          body: corpo ? JSON.stringify(corpo) : undefined,
+        });
+        const dados = (await resposta.json()) as EventoAberto & { erro?: string; primeiraVez?: boolean };
+        if (!resposta.ok || !dados.autenticado) {
+          setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
+          return null;
+        }
+        aplicar(dados);
+        return dados;
       });
-      const dados = (await resposta.json()) as EventoAberto & { erro?: string; primeiraVez?: boolean };
-      if (!resposta.ok || !dados.autenticado) {
-        setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
-        return null;
-      }
-      aplicar(dados);
-      return dados;
     } catch {
       setErro("Não foi possível concluir. Tente de novo.");
       return null;
     } finally {
-      setEnviando(false);
+      terminarEnvio();
     }
   }
 
@@ -705,8 +729,8 @@ export default function PaginaEvento() {
               onAcaoGestao={setAcaoGestao}
               enviar={enviar}
               setAviso={setAviso}
-              onMudarStatus={(status, mensagem) => void mudarStatus(status, mensagem)}
-              onDeletar={() => void deletarEvento()}
+              onMudarStatus={mudarStatus}
+              onDeletar={deletarEvento}
             />
           ) : null}
 
@@ -732,7 +756,7 @@ export default function PaginaEvento() {
               setAviso={setAviso}
               setErro={setErro}
               onSalvarNome={salvarNome}
-              onSairDaLista={() => void sairDaLista()}
+              onSairDaLista={sairDaLista}
               onSair={() => void sair()}
             />
           ) : null}

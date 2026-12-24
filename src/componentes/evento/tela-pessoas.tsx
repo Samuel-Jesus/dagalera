@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
@@ -15,7 +16,6 @@ export function TelaPessoas({
   eventoId,
   eventoAberto,
   podeOrganizar,
-  enviando,
   custoTexto,
   chavePixTexto,
   adicionandoPessoa,
@@ -65,6 +65,22 @@ export function TelaPessoas({
   setErro: (valor: string) => void;
   setAviso: (valor: string) => void;
 }) {
+  const [ocupados, setOcupados] = useState<string[]>([]);
+  const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
+
+  function estaOcupado(id: string) {
+    return ocupados.includes(id);
+  }
+
+  async function comPessoa(id: string, acao: () => Promise<void>) {
+    setOcupados((atuais) => (atuais.includes(id) ? atuais : [...atuais, id]));
+    try {
+      await acao();
+    } finally {
+      setOcupados((atuais) => atuais.filter((atual) => atual !== id));
+    }
+  }
+
   return (
     <section className="cartao bloco" id="presencas">
       <div className="pessoas-cabeca">
@@ -81,7 +97,6 @@ export function TelaPessoas({
           somenteLeitura={!eventoAberto}
           custoTexto={custoTexto}
           chavePixTexto={chavePixTexto}
-          enviando={enviando}
           onCustoTexto={onCustoTexto}
           onChavePixTexto={onChavePixTexto}
           onSalvarCusto={async () => {
@@ -124,14 +139,20 @@ export function TelaPessoas({
               className="mini-form pessoas-form"
               onSubmit={async (evento) => {
                 evento.preventDefault();
-                const ok = Boolean(
-                  await enviar(`/api/eventos/${eventoId}/participantes`, "POST", {
-                    telefone: telefonePessoa,
-                    nome: nomePessoa,
-                    isento: isentoPessoa,
-                    organizador: organizaPessoa && telefonePessoa.trim() !== "",
-                  }),
-                );
+                setAdicionandoOcupado(true);
+                let ok = false;
+                try {
+                  ok = Boolean(
+                    await enviar(`/api/eventos/${eventoId}/participantes`, "POST", {
+                      telefone: telefonePessoa,
+                      nome: nomePessoa,
+                      isento: isentoPessoa,
+                      organizador: organizaPessoa && telefonePessoa.trim() !== "",
+                    }),
+                  );
+                } finally {
+                  setAdicionandoOcupado(false);
+                }
                 if (ok) {
                   const tinhaTelefone = telefonePessoa.trim() !== "";
                   const vaiOrganizar = organizaPessoa && tinhaTelefone;
@@ -196,8 +217,8 @@ export function TelaPessoas({
                 Sem telefone, a pessoa entra na lista e no churrasco. Com telefone, ela pode organizar o evento junto.
                 Isento não entra no caixa.
               </p>
-              <button className="botao botao-secundario" type="submit" disabled={enviando}>
-                <TextoComIcone icone="adicionar">Adicionar pessoa</TextoComIcone>
+              <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+                <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar pessoa"}</TextoComIcone>
               </button>
             </form>
           ) : null}
@@ -247,13 +268,15 @@ export function TelaPessoas({
                       <button
                         className="botao-mini"
                         type="button"
-                        disabled={enviando}
+                        disabled={estaOcupado(pessoa.id)}
                         aria-label={
                           pessoa.pago ? `Desfazer pagamento de ${pessoa.nome}` : `Marcar ${pessoa.nome} como pago`
                         }
                         onClick={() =>
-                          void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                            pago: !pessoa.pago,
+                          void comPessoa(pessoa.id, async () => {
+                            await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                              pago: !pessoa.pago,
+                            });
                           })
                         }
                       >
@@ -282,11 +305,13 @@ export function TelaPessoas({
                             <button
                               type="button"
                               role="menuitem"
-                              disabled={enviando}
+                              disabled={estaOcupado(pessoa.id)}
                               onClick={() => {
                                 onOpcoesPessoaId(null);
-                                void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                                  isento: !pessoa.isento,
+                                void comPessoa(pessoa.id, async () => {
+                                  await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                    isento: !pessoa.isento,
+                                  });
                                 });
                               }}
                             >
@@ -298,12 +323,15 @@ export function TelaPessoas({
                               <button
                                 type="button"
                                 role="menuitem"
-                                disabled={enviando}
+                                disabled={estaOcupado(pessoa.id)}
                                 onClick={() => {
                                   onOpcoesPessoaId(null);
-                                  void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                                    organizador: true,
-                                  }).then((ok) => {
+                                  void comPessoa(pessoa.id, async () => {
+                                    const ok = Boolean(
+                                      await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                        organizador: true,
+                                      }),
+                                    );
                                     if (ok) setAviso(`${pessoa.nome} agora organiza o evento.`);
                                   });
                                 }}
@@ -315,12 +343,15 @@ export function TelaPessoas({
                               <button
                                 type="button"
                                 role="menuitem"
-                                disabled={enviando}
+                                disabled={estaOcupado(pessoa.id)}
                                 onClick={() => {
                                   onOpcoesPessoaId(null);
-                                  void enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                                    organizador: false,
-                                  }).then((ok) => {
+                                  void comPessoa(pessoa.id, async () => {
+                                    const ok = Boolean(
+                                      await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                        organizador: false,
+                                      }),
+                                    );
                                     if (ok) setAviso(`${pessoa.nome} não organiza mais o evento.`);
                                   });
                                 }}
@@ -333,7 +364,7 @@ export function TelaPessoas({
                                 className="perigo"
                                 type="button"
                                 role="menuitem"
-                                disabled={enviando}
+                                disabled={estaOcupado(pessoa.id)}
                                 onClick={() => {
                                   onOpcoesPessoaId(null);
                                   onTirandoId(pessoa.id);
@@ -356,13 +387,15 @@ export function TelaPessoas({
                     <button
                       className="botao"
                       type="button"
-                      disabled={enviando}
-                      onClick={async () => {
-                        const ok = Boolean(await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "DELETE"));
-                        if (ok) setAviso(`${pessoa.nome} saiu da lista.`);
-                      }}
+                      disabled={estaOcupado(pessoa.id)}
+                      onClick={() =>
+                        void comPessoa(pessoa.id, async () => {
+                          const ok = Boolean(await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "DELETE"));
+                          if (ok) setAviso(`${pessoa.nome} saiu da lista.`);
+                        })
+                      }
                     >
-                      <TextoComIcone icone="remover">{enviando ? "Tirando…" : "Tirar da lista"}</TextoComIcone>
+                      <TextoComIcone icone="remover">{estaOcupado(pessoa.id) ? "Tirando…" : "Tirar da lista"}</TextoComIcone>
                     </button>
                     <button className="botao botao-secundario" type="button" onClick={() => onTirandoId(null)}>
                       Manter na lista

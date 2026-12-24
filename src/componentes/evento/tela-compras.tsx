@@ -48,6 +48,7 @@ export function TelaCompras({
   setAviso: (valor: string) => void;
 }) {
   const [adicionandoItem, setAdicionandoItem] = useState(false);
+  const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [observacaoAberta, setObservacaoAberta] = useState(false);
   const mostrarObservacao = observacaoAberta || observacaoItem.trim() !== "";
 
@@ -78,19 +79,24 @@ export function TelaCompras({
             className="mini-form form-item"
             onSubmit={async (evento) => {
               evento.preventDefault();
-              const ok = Boolean(
-                await enviar(`/api/eventos/${eventoId}/itens`, "POST", {
-                  nome: nomeItem,
-                  quantidade: quantidadeItem,
-                  observacao: observacaoItem,
-                }),
-              );
-              if (ok) {
-                onNomeItem("");
-                onQuantidadeItem("");
-                onObservacaoItem("");
-                setObservacaoAberta(false);
-                setAviso("Item adicionado.");
+              setAdicionandoOcupado(true);
+              try {
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/itens`, "POST", {
+                    nome: nomeItem,
+                    quantidade: quantidadeItem,
+                    observacao: observacaoItem,
+                  }),
+                );
+                if (ok) {
+                  onNomeItem("");
+                  onQuantidadeItem("");
+                  onObservacaoItem("");
+                  setObservacaoAberta(false);
+                  setAviso("Item adicionado.");
+                }
+              } finally {
+                setAdicionandoOcupado(false);
               }
             }}
           >
@@ -141,8 +147,8 @@ export function TelaCompras({
                   Adicionar observação
               </button>
             )}
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="adicionar">{enviando ? "Adicionando…" : "Adicionar item"}</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+              <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar item"}</TextoComIcone>
             </button>
           </form>
         ) : null}

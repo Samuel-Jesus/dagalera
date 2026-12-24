@@ -11,7 +11,6 @@ export function BlocoPagamento({
   somenteLeitura,
   custoTexto,
   chavePixTexto,
-  enviando,
   onCustoTexto,
   onChavePixTexto,
   onSalvarCusto,
@@ -22,7 +21,6 @@ export function BlocoPagamento({
   somenteLeitura: boolean;
   custoTexto: string;
   chavePixTexto: string;
-  enviando: boolean;
   onCustoTexto: (valor: string) => void;
   onChavePixTexto: (valor: string) => void;
   onSalvarCusto: () => Promise<boolean>;
@@ -33,6 +31,8 @@ export function BlocoPagamento({
   const chavePix = dados.pagamento.chavePix;
   const [editando, setEditando] = useState(false);
   const [editandoPix, setEditandoPix] = useState(false);
+  const [salvandoCusto, setSalvandoCusto] = useState(false);
+  const [salvandoPix, setSalvandoPix] = useState(false);
   const podeEditar = dados.organizador && !somenteLeitura;
   const mostrarFormulario = podeEditar && (custo == null || editando);
   const pagantes = dados.participantes.filter((pessoa) => !pessoa.isento);
@@ -118,8 +118,13 @@ export function BlocoPagamento({
           className="mini-form pessoas-form"
           onSubmit={async (evento) => {
             evento.preventDefault();
-            const ok = await onSalvarCusto();
-            if (ok) setEditando(false);
+            setSalvandoCusto(true);
+            try {
+              const ok = await onSalvarCusto();
+              if (ok) setEditando(false);
+            } finally {
+              setSalvandoCusto(false);
+            }
           }}
         >
           <div className="campo">
@@ -134,8 +139,8 @@ export function BlocoPagamento({
             />
           </div>
           <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">Salvar valor</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={salvandoCusto}>
+              <TextoComIcone icone="salvar">{salvandoCusto ? "Salvando…" : "Salvar valor"}</TextoComIcone>
             </button>
             {custo != null ? (
               <button
@@ -157,8 +162,13 @@ export function BlocoPagamento({
           className="mini-form pessoas-form"
           onSubmit={async (evento) => {
             evento.preventDefault();
-            const ok = await onSalvarPix();
-            if (ok) setEditandoPix(false);
+            setSalvandoPix(true);
+            try {
+              const ok = await onSalvarPix();
+              if (ok) setEditandoPix(false);
+            } finally {
+              setSalvandoPix(false);
+            }
           }}
         >
           <div className="campo">
@@ -173,8 +183,8 @@ export function BlocoPagamento({
             />
           </div>
           <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">Salvar chave</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={salvandoPix}>
+              <TextoComIcone icone="salvar">{salvandoPix ? "Salvando…" : "Salvar chave"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"

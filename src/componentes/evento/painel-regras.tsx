@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { GavetaEvento } from "@/componentes/evento/gaveta-evento";
 import { EditorRico } from "@/componentes/editor-rico";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
@@ -10,7 +11,6 @@ export function PainelRegras({
   podeOrganizar,
   editandoAviso,
   avisoTexto,
-  enviando,
   onFechar,
   onAvisoTexto,
   onEditandoAviso,
@@ -26,6 +26,8 @@ export function PainelRegras({
   onEditandoAviso: (valor: boolean) => void;
   onSalvar: () => Promise<void>;
 }) {
+  const [salvando, setSalvando] = useState(false);
+
   return (
     <GavetaEvento tituloId="titulo-regras-evento" onFechar={onFechar}>
       <div className="aviso-evento-topo">
@@ -46,7 +48,12 @@ export function PainelRegras({
           className="mini-form"
           onSubmit={async (evento) => {
             evento.preventDefault();
-            await onSalvar();
+            setSalvando(true);
+            try {
+              await onSalvar();
+            } finally {
+              setSalvando(false);
+            }
           }}
         >
           <EditorRico
@@ -56,8 +63,8 @@ export function PainelRegras({
             onChange={onAvisoTexto}
           />
           <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">Salvar regras</TextoComIcone>
+            <button className="botao botao-secundario" type="submit" disabled={salvando}>
+              <TextoComIcone icone="salvar">{salvando ? "Salvando…" : "Salvar regras"}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"

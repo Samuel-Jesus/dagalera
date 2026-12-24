@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
-import { TextoComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import type { PessoaPublica, TarefaPublica } from "@/lib/tipos";
 
 export function CartaoTarefa({
@@ -62,7 +62,7 @@ export function CartaoTarefa({
 
   if (editando) {
     return (
-      <article className="item">
+      <article className="item item-tarefa">
         <form
           className="item-edicao"
           onSubmit={(evento) => {
@@ -105,9 +105,39 @@ export function CartaoTarefa({
   }
 
   return (
-    <article className={`item${tarefa.feita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
+    <article className={`item item-tarefa${tarefa.feita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
-        <h3>{tarefa.titulo}</h3>
+        <div className="item-titulo">
+          <h3>{tarefa.titulo}</h3>
+          {tarefa.feita ? (
+            <p className="item-estado">
+              <IconeClay nome="feito" tamanho="sm" />
+              Feita
+            </p>
+          ) : tarefa.responsaveis.length === 0 ? (
+            <p className="pendente">
+              <IconeClay nome="aviso" tamanho="sm" />
+              Falta alguém fazer
+            </p>
+          ) : null}
+          {tarefa.responsaveis.map((pessoa) => (
+            <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
+              <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
+              <span>{pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}</span>
+              {organizador && !tarefa.feita ? (
+                <button
+                  className="item-quem-tirar"
+                  type="button"
+                  onClick={() => void correr(() => onPapel(false, pessoa.id))}
+                  disabled={ocupado}
+                  aria-label={`Tirar ${pessoa.nome} da tarefa ${tarefa.titulo}`}
+                >
+                  Tirar
+                </button>
+              ) : null}
+            </span>
+          ))}
+        </div>
         {organizador ? (
           <MenuMais
             aberto={menuAberto}
@@ -157,36 +187,8 @@ export function CartaoTarefa({
           </MenuMais>
         ) : null}
       </div>
-      {tarefa.feita || tarefa.responsaveis.length === 0 ? (
-        <div className="papel-cabeca tarefa-cabeca">
-          {tarefa.feita ? <p className="item-estado">Feita</p> : <p className="pendente">Falta alguém fazer</p>}
-        </div>
-      ) : null}
-      {tarefa.responsaveis.length > 0 ? (
-        <ul className="nomes">
-          {tarefa.responsaveis.map((pessoa) => (
-            <li key={pessoa.id} className={pessoa.id === eu.id ? "eu" : undefined}>
-              <span className="pessoa-identidade">
-                <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
-                {pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}
-              </span>
-              {organizador && !tarefa.feita ? (
-                <button
-                  className="botao-mini"
-                  type="button"
-                  disabled={ocupado}
-                  aria-label={`Tirar ${pessoa.nome} da tarefa ${tarefa.titulo}`}
-                  onClick={() => void correr(() => onPapel(false, pessoa.id))}
-                >
-                  Tirar
-                </button>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      ) : null}
       {!encerrado && (!tarefa.feita || organizador || euFaco) ? (
-        <div className="linha-acoes papel-acoes">
+        <div className="linha-acoes item-acoes-compactas">
           {tarefa.feita ? null : (
             <button
               className={`botao-mini${euFaco ? " botao-mini-quiet" : " botao-assumir"}`}
@@ -208,7 +210,7 @@ export function CartaoTarefa({
               onClick={() => void correr(() => onFeito(!tarefa.feita))}
             >
               <TextoComIcone icone={tarefa.feita ? "reabrir" : "feito"}>
-                {tarefa.feita ? "Reabrir" : "Marcar feita"}
+                {tarefa.feita ? "Reabrir" : "Feita"}
               </TextoComIcone>
             </button>
           ) : null}

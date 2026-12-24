@@ -154,11 +154,11 @@ Abaixo da lista, o bloco **Notas das compras** guarda a foto do cupom, da nota f
 
 Tarefa cobre o que precisa ser feito no evento, inclusive organizar ou separar o que chegou. Cada tarefa mostra:
 
-- o que fazer;
-- quem está responsável;
+- o que fazer e a pendência na mesma linha;
+- quem está responsável, no lugar de “Falta alguém fazer” quando alguém assume;
 - ação “Eu faço”.
 
-Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída aparece como “Feita”. Enquanto a tarefa está aberta, quem já assumiu vê “Não vou fazer”. Com a tarefa feita, o bloco mostra quem fez. “Eu faço”, “Não vou fazer”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir.
+Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída aparece como “Feita”. Enquanto a tarefa está aberta, quem já assumiu vê “Não vou fazer”. Com a tarefa feita, o bloco mostra quem fez. “Eu faço”, “Não vou fazer”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. O organizador marca a tarefa com **Feita**, na mesma linha de **Eu faço**.
 
 Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. A tarefa sem responsável sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
 

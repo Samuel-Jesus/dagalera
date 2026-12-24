@@ -1842,7 +1842,8 @@ button.link-evento {
   min-width: 0;
 }
 
-.item-compra .item-titulo {
+.item-compra .item-titulo,
+.item-tarefa .item-titulo {
   display: flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
@@ -1863,16 +1864,19 @@ button.link-evento {
   font-weight: 900;
 }
 
-.item-compra {
+.item-compra,
+.item-tarefa {
   padding: 0.7rem 0.75rem calc(0.7rem + 3px);
 }
 
-.item-compra .item-cabeca {
+.item-compra .item-cabeca,
+.item-tarefa .item-cabeca {
   align-items: center;
   margin: 0 0 var(--espaco-3);
 }
 
-.item-compra h3 {
+.item-compra h3,
+.item-tarefa h3 {
   margin: 0;
   font-size: 1.08rem;
   line-height: 1.2;
@@ -1880,7 +1884,9 @@ button.link-evento {
 
 .item.item-compra .item-qtd,
 .item.item-compra .item-estado,
-.item.item-compra .pendente {
+.item.item-compra .pendente,
+.item.item-tarefa .item-estado,
+.item.item-tarefa .pendente {
   gap: 0.22rem;
   min-height: 1.4rem;
   margin: 0;
@@ -1889,12 +1895,15 @@ button.link-evento {
 }
 
 .item.item-compra .item-estado,
-.item.item-compra .pendente {
+.item.item-compra .pendente,
+.item.item-tarefa .item-estado,
+.item.item-tarefa .pendente {
   display: inline-flex;
   align-items: center;
 }
 
-.item-compra .item-titulo .icone-clay {
+.item-compra .item-titulo .icone-clay,
+.item-tarefa .item-titulo .icone-clay {
   width: auto;
   height: auto;
   border-radius: 0;
@@ -1903,7 +1912,8 @@ button.link-evento {
   font-size: 0.66rem;
 }
 
-.item-compra .item-titulo .icone-clay svg {
+.item-compra .item-titulo .icone-clay svg,
+.item-tarefa .item-titulo .icone-clay svg {
   transform: none;
 }
 
@@ -2931,7 +2941,8 @@ form > .botao + .botao,
     padding: 0.8rem 0.8rem calc(0.8rem + 3px);
   }
 
-  .item-compra {
+  .item-compra,
+  .item-tarefa {
     padding: 0.7rem 0.75rem calc(0.7rem + 3px);
   }
 
@@ -2949,7 +2960,9 @@ form > .botao + .botao,
 
   .item.item-compra .pendente,
   .item.item-compra .item-qtd,
-  .item.item-compra .item-estado {
+  .item.item-compra .item-estado,
+  .item.item-tarefa .pendente,
+  .item.item-tarefa .item-estado {
     min-height: 1.4rem;
     padding: 0.06rem 0.46rem;
   }

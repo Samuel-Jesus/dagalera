@@ -1,6 +1,7 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { atualizarItem, buscarItem, removerItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { tagsDoCorpo } from "@/lib/tags-item";
 import { normalizarNome, normalizarTextoOpcional } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,8 @@ export async function PATCH(request: Request, contexto: Params) {
   const { id, itemId } = await contexto.params;
   const acesso = await contextoDoOrganizador(id);
   if ("resposta" in acesso) return acesso.resposta;
-  if (!(await buscarItem(id, itemId))) {
+  const item = await buscarItem(id, itemId);
+  if (!item) {
     return erro("Item não encontrado.", 404);
   }
 
@@ -31,7 +33,12 @@ export async function PATCH(request: Request, contexto: Params) {
     return erro("A observação pode ter até 140 caracteres.", 400);
   }
 
-  await atualizarItem(itemId, nome, quantidade, observacao);
+  const tags = typeof corpo === "object" && corpo !== null && "tags" in corpo ? tagsDoCorpo(corpo) : item.tags;
+  if (!tags) {
+    return erro("Use até 6 tags, cada uma com até 24 caracteres.", 400);
+  }
+
+  await atualizarItem(itemId, nome, quantidade, observacao, tags);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

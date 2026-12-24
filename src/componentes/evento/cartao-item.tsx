@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
+import { CamposTags, ChipsTags } from "@/componentes/evento/tags-item";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import type { ItemPublico, PessoaPublica } from "@/lib/tipos";
 
@@ -20,6 +21,7 @@ export function CartaoItem({
   acima,
   onPapel,
   onFeito,
+  sugestoesTags,
   onSalvar,
   onRemover,
 }: {
@@ -36,7 +38,8 @@ export function CartaoItem({
   enviando: boolean;
   onPapel: (ativo: boolean, participanteId?: string) => Promise<void>;
   onFeito: (feito: boolean) => Promise<void>;
-  onSalvar: (nome: string, quantidade: string, observacao: string) => Promise<boolean>;
+  sugestoesTags: string[];
+  onSalvar: (nome: string, quantidade: string, observacao: string, tags: string[]) => Promise<boolean>;
   onRemover: () => Promise<void>;
 }) {
   const euCompro = item.compradores.some((pessoa) => pessoa.id === eu.id);
@@ -56,6 +59,7 @@ export function CartaoItem({
   const [nome, setNome] = useState(item.nome);
   const [quantidade, setQuantidade] = useState(item.quantidade ?? "");
   const [observacao, setObservacao] = useState(item.observacao ?? "");
+  const [tags, setTags] = useState(item.tags ?? []);
   const escolhaCompra = `comprar-${item.id}`;
 
   useEffect(() => {
@@ -63,7 +67,8 @@ export function CartaoItem({
     setNome(item.nome);
     setQuantidade(item.quantidade ?? "");
     setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
-  }, [editando, item.nome, item.quantidade, item.observacao]);
+    setTags(item.tags ?? []);
+  }, [editando, item.nome, item.quantidade, item.observacao, item.tags]);
 
   if (editando) {
     return (
@@ -73,7 +78,7 @@ export function CartaoItem({
           onSubmit={(evento) => {
             evento.preventDefault();
             void correr(async () => {
-              const ok = await onSalvar(nome, quantidade, observacao);
+              const ok = await onSalvar(nome, quantidade, observacao, tags);
               if (ok) setEditando(false);
             });
           }}
@@ -109,6 +114,7 @@ export function CartaoItem({
               maxLength={140}
             />
           </div>
+          <CamposTags id={`editar-tags-${item.id}`} tags={tags} sugestoes={sugestoesTags} onTags={setTags} />
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={ocupado}>
               <TextoComIcone icone="salvar">{ocupado ? "Salvando…" : "Salvar item"}</TextoComIcone>
@@ -121,6 +127,7 @@ export function CartaoItem({
                 setNome(item.nome);
                 setQuantidade(item.quantidade ?? "");
                 setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
+                setTags(item.tags ?? []);
               }}
             >
               Cancelar
@@ -165,6 +172,7 @@ export function CartaoItem({
               ) : null}
             </span>
           ))}
+          <ChipsTags tags={item.tags ?? []} />
           {item.observacao && item.observacao !== "Sugerido pelo cálculo do churrasco" ? (
             <p className="item-nota">{item.observacao}</p>
           ) : null}
@@ -186,6 +194,7 @@ export function CartaoItem({
                 setNome(item.nome);
                 setQuantidade(item.quantidade ?? "");
                 setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
+                setTags(item.tags ?? []);
                 setEditando(true);
               }}
             >

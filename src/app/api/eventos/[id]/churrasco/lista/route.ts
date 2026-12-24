@@ -9,6 +9,7 @@ import {
 } from "@/lib/eventos";
 import { json } from "@/lib/http";
 import { notificarConfirmados } from "@/lib/notificacoes";
+import { mesclarTag, TAG_CHURRASCO } from "@/lib/tags-item";
 
 export const dynamic = "force-dynamic";
 
@@ -22,10 +23,16 @@ export async function POST(_request: Request, contexto: { params: Promise<{ id: 
   for (const item of eventoAtual.churrasco.itens) {
     const existente = await buscarItemPorNome(id, item.nome);
     if (existente) {
-      await atualizarItem(existente.id, item.nome, item.quantidadeTexto, existente.observacao);
+      await atualizarItem(
+        existente.id,
+        item.nome,
+        item.quantidadeTexto,
+        existente.observacao,
+        mesclarTag(existente.tags, TAG_CHURRASCO),
+      );
       continue;
     }
-    await criarItem(id, item.nome, item.quantidadeTexto, null);
+    await criarItem(id, item.nome, item.quantidadeTexto, null, [TAG_CHURRASCO]);
   }
 
   await salvarAssinaturaLista(id, assinaturaDoPlano(eventoAtual.churrasco));

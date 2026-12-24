@@ -34,7 +34,8 @@ export function montarResumoGrupo(entrada: {
     entrada.itens.length > 0
       ? entrada.itens.map((item) => {
           const quantidade = item.quantidade ? ` · ${item.quantidade}` : "";
-          return `- ${item.nome}${quantidade}`;
+          const tags = item.tags?.length ? ` · ${item.tags.join(", ")}` : "";
+          return `- ${item.nome}${quantidade}${tags}`;
         })
       : entrada.churrasco.itens.map((item) => `- ${item.nome} · ${item.quantidadeTexto}`);
 

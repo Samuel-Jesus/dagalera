@@ -132,6 +132,7 @@ Cada item mostra:
 
 - nome do item;
 - quantidade e pendência na mesma linha do nome;
+- tags discretas, se houver, como Churrasco;
 - observação, se houver;
 - quem compra, no lugar de “Quem vai?” quando alguém assume;
 - ação “Eu compro”.
@@ -140,9 +141,9 @@ Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar�
 
 Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo correspondente. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
-Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
+Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. Se houver tags, uma fileira discreta filtra a lista. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
 
-O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade e observação no próprio bloco. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
+O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade, observação e tags no próprio bloco. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
 Organizar ou separar um item não fica neste bloco. Isso entra como tarefa.
 

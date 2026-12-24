@@ -2,6 +2,7 @@ import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { criarItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { notificarConfirmados } from "@/lib/notificacoes";
+import { tagsDoCorpo } from "@/lib/tags-item";
 import { normalizarNome, normalizarTextoOpcional } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +29,12 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
     return erro("A observação pode ter até 140 caracteres.", 400);
   }
 
-  await criarItem(id, nome, quantidade, observacao);
+  const tags = tagsDoCorpo(corpo);
+  if (!tags) {
+    return erro("Use até 6 tags, cada uma com até 24 caracteres.", 400);
+  }
+
+  await criarItem(id, nome, quantidade, observacao, tags);
   await notificarConfirmados(id, `Novo item para comprar: ${nome}.`, "compras", acesso.participante.id);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);

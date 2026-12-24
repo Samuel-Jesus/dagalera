@@ -23,6 +23,7 @@ import type {
   TarefaPublica,
 } from "@/lib/tipos";
 import { listarNotificacoes } from "@/lib/notificacoes";
+import { lerTagsSalvas, tagsParaSalvar } from "@/lib/tags-item";
 
 type EventoLinha = {
   id: string;
@@ -463,9 +464,10 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     nome: string;
     quantidade: string | null;
     observacao: string | null;
+    tags: unknown;
     compra_feita: boolean;
   }>(
-    `select id, nome, quantidade, observacao, compra_feita
+    `select id, nome, quantidade, observacao, tags, compra_feita
      from itens
      where evento_id = $1
      order by criado_em asc, nome asc`,
@@ -491,6 +493,7 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     nome: item.nome,
     quantidade: item.quantidade,
     observacao: item.observacao,
+    tags: lerTagsSalvas(item.tags),
     compraFeita: item.compra_feita,
     compradores: responsaveis
       .filter((linha) => linha.item_id === item.id)
@@ -674,20 +677,36 @@ export async function salvarChurrasco(
 export async function buscarItemPorNome(
   eventoId: string,
   nome: string,
-): Promise<{ id: string; observacao: string | null } | null> {
-  const linhas = await sql<{ id: string; observacao: string | null }>(
-    "select id, observacao from itens where evento_id = $1 and lower(nome) = lower($2)",
+): Promise<{ id: string; observacao: string | null; tags: string[] } | null> {
+  const linhas = await sql<{ id: string; observacao: string | null; tags: unknown }>(
+    "select id, observacao, tags from itens where evento_id = $1 and lower(nome) = lower($2)",
     [eventoId, nome],
   );
-  return linhas[0] ?? null;
+  const item = linhas[0];
+  return item ? { id: item.id, observacao: item.observacao, tags: lerTagsSalvas(item.tags) } : null;
 }
 
 export async function buscarItem(eventoId: string, itemId: string) {
-  const linhas = await sql<{ id: string; evento_id: string; nome: string; compra_feita: boolean }>(
-    "select id, evento_id, nome, compra_feita from itens where id = $1 and evento_id = $2",
+  const linhas = await sql<{
+    id: string;
+    evento_id: string;
+    nome: string;
+    compra_feita: boolean;
+    tags: unknown;
+  }>(
+    "select id, evento_id, nome, compra_feita, tags from itens where id = $1 and evento_id = $2",
     [itemId, eventoId],
   );
-  return linhas[0] ?? null;
+  const item = linhas[0];
+  return item
+    ? {
+        id: item.id,
+        evento_id: item.evento_id,
+        nome: item.nome,
+        compra_feita: item.compra_feita,
+        tags: lerTagsSalvas(item.tags),
+      }
+    : null;
 }
 
 export async function buscarTarefa(eventoId: string, tarefaId: string) {
@@ -703,11 +722,12 @@ export async function criarItem(
   nome: string,
   quantidade: string | null,
   observacao: string | null,
+  tags: string[] = [],
 ): Promise<void> {
   await sql(
-    `insert into itens (id, evento_id, nome, quantidade, observacao)
-     values ($1, $2, $3, $4, $5)`,
-    [novoId(), eventoId, nome, quantidade, observacao],
+    `insert into itens (id, evento_id, nome, quantidade, observacao, tags)
+     values ($1, $2, $3, $4, $5, $6)`,
+    [novoId(), eventoId, nome, quantidade, observacao, tagsParaSalvar(tags)],
   );
 }
 
@@ -716,12 +736,13 @@ export async function atualizarItem(
   nome: string,
   quantidade: string | null,
   observacao: string | null,
+  tags: string[],
 ): Promise<void> {
   await sql(
     `update itens
-     set nome = $1, quantidade = $2, observacao = $3
-     where id = $4`,
-    [nome, quantidade, observacao, itemId],
+     set nome = $1, quantidade = $2, observacao = $3, tags = $4
+     where id = $5`,
+    [nome, quantidade, observacao, tagsParaSalvar(tags), itemId],
   );
 }
 

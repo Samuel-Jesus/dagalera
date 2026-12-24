@@ -198,7 +198,7 @@ Quem cria o evento vira o organizador. A identificação usa o mesmo telefone da
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador adiciona itens que precisam ser comprados para o evento. Cada item tem nome obrigatório. Quantidade e observação são opcionais.
+O organizador adiciona itens que precisam ser comprados para o evento. Cada item tem nome obrigatório. Quantidade, observação e tags são opcionais.
 
 **Aceite:**
 
@@ -206,6 +206,9 @@ O organizador adiciona itens que precisam ser comprados para o evento. Cada item
 - Item sem quantidade continua válido.
 - Item sem responsável fica marcado como pendente.
 - Só o organizador cria, edita ou remove item.
+- O organizador pode marcar o item com tags, como Churrasco ou outra coisa.
+- Item colocado pelo cálculo entra com a tag Churrasco.
+- A lista pode ser filtrada pela tag.
 
 ### RF-13b — Guardar fotos das notas de compra
 
@@ -357,7 +360,7 @@ O organizador pode calcular para outro número de pessoas, informar quantos bebe
 - Convidado vê o cálculo e não altera pessoas nem preços.
 - Só o organizador grava o ajuste.
 - Os preços continuam aproximados e podem ser editados.
-- O organizador pode colocar os itens calculados na lista de compras, com a quantidade.
+- O organizador pode colocar os itens calculados na lista de compras, com a quantidade e a tag Churrasco.
 
 ### RF-24 — Mostrar data, horário e local
 

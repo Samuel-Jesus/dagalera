@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
 import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
 import { CartaoItem } from "@/componentes/evento/cartao-item";
+import { CamposTags, FiltroTags } from "@/componentes/evento/tags-item";
 import { pesoItem, textoContagem } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import type { PrecosChurrasco } from "@/lib/churrasco";
+import { mesmaTag, tagsDaLista } from "@/lib/tags-item";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaCompras({
@@ -56,7 +58,24 @@ export function TelaCompras({
   const [adicionandoItem, setAdicionandoItem] = useState(false);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [observacaoAberta, setObservacaoAberta] = useState(false);
+  const [tagsAbertas, setTagsAbertas] = useState(false);
+  const [tagsItem, setTagsItem] = useState<string[]>([]);
+  const [filtroTag, setFiltroTag] = useState<string | null>(null);
   const mostrarObservacao = observacaoAberta || observacaoItem.trim() !== "";
+  const mostrarTags = tagsAbertas || tagsItem.length > 0;
+  const tagsDisponiveis = useMemo(() => tagsDaLista(dados.itens), [dados.itens]);
+  const itensVisiveis = useMemo(() => {
+    const lista = filtroTag
+      ? dados.itens.filter((item) => (item.tags ?? []).some((tag) => mesmaTag(tag, filtroTag)))
+      : dados.itens;
+    return [...lista].sort((a, b) => pesoItem(a) - pesoItem(b));
+  }, [dados.itens, filtroTag]);
+
+  useEffect(() => {
+    if (filtroTag && !tagsDisponiveis.some((tag) => mesmaTag(tag, filtroTag))) {
+      setFiltroTag(null);
+    }
+  }, [filtroTag, tagsDisponiveis]);
 
   return (
     <>
@@ -92,6 +111,7 @@ export function TelaCompras({
                     nome: nomeItem,
                     quantidade: quantidadeItem,
                     observacao: observacaoItem,
+                    tags: tagsItem,
                   }),
                 );
                 if (ok) {
@@ -99,6 +119,8 @@ export function TelaCompras({
                   onQuantidadeItem("");
                   onObservacaoItem("");
                   setObservacaoAberta(false);
+                  setTagsItem([]);
+                  setTagsAbertas(false);
                   setAviso("Item adicionado.");
                 }
               } finally {
@@ -153,6 +175,22 @@ export function TelaCompras({
                   Adicionar observação
               </button>
             )}
+            {mostrarTags ? (
+              <CamposTags
+                id="tags-item"
+                tags={tagsItem}
+                sugestoes={tagsDisponiveis}
+                onTags={setTagsItem}
+              />
+            ) : (
+              <button
+                className="form-item-observacao"
+                type="button"
+                onClick={() => setTagsAbertas(true)}
+              >
+                Adicionar tag
+              </button>
+            )}
             <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
               <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar item"}</TextoComIcone>
             </button>
@@ -167,11 +205,15 @@ export function TelaCompras({
               {textoContagem(dados.itens.length, "item", "itens")}
               {` · ${dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length} sem comprador`}
             </p>
+            <FiltroTags tags={tagsDisponiveis} ativa={filtroTag} onAtiva={setFiltroTag} />
+            {itensVisiveis.length === 0 ? (
+              <p className="vazio">Nenhum item com essa tag.</p>
+            ) : (
             <div className="pilha">
-              {[...dados.itens].sort((a, b) => pesoItem(a) - pesoItem(b)).map((item, indice, lista) => (
+              {itensVisiveis.map((item, indice, lista) => (
                 <CartaoItem
                   key={item.id}
-                  item={item}
+                  item={{ ...item, tags: item.tags ?? [] }}
                   eu={dados.eu}
                   organizador={podeOrganizar}
                   encerrado={!eventoAberto}
@@ -182,6 +224,7 @@ export function TelaCompras({
                   setMenuAberto={(aberto) => onMenuAberto(aberto ? `item-${item.id}` : null)}
                   acima={indice === lista.length - 1}
                   enviando={enviando}
+                  sugestoesTags={tagsDisponiveis}
                   onPapel={async (ativo, participanteId) => {
                     const ok = Boolean(
                       await enviar(
@@ -212,12 +255,13 @@ export function TelaCompras({
                       setAviso(feito ? `Compra de ${item.nome} marcada como feita.` : `Compra de ${item.nome} reaberta.`);
                     }
                   }}
-                  onSalvar={async (nome, quantidade, observacao) => {
+                  onSalvar={async (nome, quantidade, observacao, tags) => {
                     const ok = Boolean(
                       await enviar(`/api/eventos/${eventoId}/itens/${item.id}`, "PATCH", {
                         nome,
                         quantidade,
                         observacao,
+                        tags,
                       }),
                     );
                     if (ok) setAviso("Item atualizado.");
@@ -230,6 +274,7 @@ export function TelaCompras({
                 />
               ))}
             </div>
+            )}
           </>
         )}
       </section>

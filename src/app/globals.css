@@ -1743,6 +1743,10 @@ button.link-evento {
   outline-offset: 3px;
 }
 
+.form-item .form-item-observacao + .form-item-observacao {
+  margin-left: 0.85rem;
+}
+
 .recolhido .mini-form,
 .recolhido .campo,
 .recolhido .ajuda,
@@ -1917,9 +1921,114 @@ button.link-evento {
   transform: none;
 }
 
-.item-compra .item-nota {
+.item-compra .item-nota,
+.item-compra .item-tags {
   flex: 1 1 100%;
   margin: 0;
+}
+
+.item-tags,
+.filtro-tags,
+.campo-tags-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+
+.item-tag,
+.filtro-tags button,
+.campo-tags-opcoes button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35rem;
+  margin: 0;
+  padding: 0.04rem 0.46rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lilas) 16%, var(--cartao));
+  box-shadow: none;
+  color: var(--tinta-suave);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.item-tag-churrasco,
+.campo-tags-opcoes button.ligada.item-tag-churrasco {
+  background: color-mix(in srgb, var(--pessego) 42%, var(--cartao));
+  color: var(--tinta);
+}
+
+.filtro-tags {
+  margin: 0 0 var(--espaco-3);
+}
+
+.filtro-tags button,
+.campo-tags-opcoes button {
+  cursor: pointer;
+  min-height: 1.7rem;
+  padding: 0.12rem 0.55rem;
+}
+
+.filtro-tags button.ligada,
+.campo-tags-opcoes button.ligada {
+  background: color-mix(in srgb, var(--lilas) 34%, var(--cartao));
+  color: var(--tinta);
+}
+
+.campo-tags {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 var(--espaco-3);
+}
+
+.campo-tags-rotulo,
+.campo-tags-nova label {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.campo-tags-nova {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 0.45rem;
+  align-items: center;
+}
+
+.campo-tags-nova label {
+  grid-column: 1 / -1;
+}
+
+.campo-tags-nova input {
+  min-height: 2.35rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-field);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.campo-tags-nova button {
+  min-height: 2.35rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lilas) 22%, var(--cartao));
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.campo-tags-nova button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .item-quem {

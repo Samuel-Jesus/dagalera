@@ -84,14 +84,29 @@ export function TelaPessoas({
   return (
     <section className="cartao bloco" id="presencas">
       <div className="pessoas-cabeca">
-        <h2 className="titulo-secao">
-          <TituloComIcone icone="pessoas">
-            {`Pessoas · ${dados.participantes.length}${dados.churrasco.pessoasLista !== dados.participantes.length
-              ? ` · ${dados.churrasco.pessoasLista} no churrasco`
-              : ""
-              }`}
-          </TituloComIcone>
-        </h2>
+        <div className="secao-cabeca">
+          <h2 className="titulo-secao">
+            <TituloComIcone icone="pessoas">
+              {`Pessoas · ${dados.participantes.length}${dados.churrasco.pessoasLista !== dados.participantes.length
+                ? ` · ${dados.churrasco.pessoasLista} no churrasco`
+                : ""
+                }`}
+            </TituloComIcone>
+          </h2>
+          {podeOrganizar ? (
+            <button
+              className="botao-mini botao-assumir"
+              type="button"
+              aria-expanded={adicionandoPessoa}
+              aria-controls="form-pessoa"
+              onClick={() => onAdicionandoPessoa((atual) => !atual)}
+            >
+              <TextoComIcone icone={adicionandoPessoa ? "fechar" : "adicionar"}>
+                {adicionandoPessoa ? "Fechar" : "Adicionar pessoa"}
+              </TextoComIcone>
+            </button>
+          ) : null}
+        </div>
         <BlocoPagamento
           dados={dados}
           somenteLeitura={!eventoAberto}
@@ -127,101 +142,95 @@ export function TelaPessoas({
           }}
         />
       </div>
-      {podeOrganizar ? (
+      {podeOrganizar && adicionandoPessoa ? (
         <div className="pessoas-lista-topo">
-          <button className="botao-mini" type="button" onClick={() => onAdicionandoPessoa((atual) => !atual)}>
-            <TextoComIcone icone={adicionandoPessoa ? "fechar" : "adicionar"}>
-              {adicionandoPessoa ? "Fechar" : "Adicionar pessoa"}
-            </TextoComIcone>
-          </button>
-          {adicionandoPessoa ? (
-            <form
-              className="mini-form pessoas-form"
-              onSubmit={async (evento) => {
-                evento.preventDefault();
-                setAdicionandoOcupado(true);
-                let ok = false;
-                try {
-                  ok = Boolean(
-                    await enviar(`/api/eventos/${eventoId}/participantes`, "POST", {
-                      telefone: telefonePessoa,
-                      nome: nomePessoa,
-                      isento: isentoPessoa,
-                      organizador: organizaPessoa && telefonePessoa.trim() !== "",
-                    }),
-                  );
-                } finally {
-                  setAdicionandoOcupado(false);
-                }
-                if (ok) {
-                  const tinhaTelefone = telefonePessoa.trim() !== "";
-                  const vaiOrganizar = organizaPessoa && tinhaTelefone;
-                  onTelefonePessoa("");
-                  onNomePessoa("");
-                  onIsentoPessoa(false);
-                  onOrganizaPessoa(false);
-                  onAdicionandoPessoa(false);
-                  setAviso(
-                    vaiOrganizar
-                      ? "Pessoa adicionada. Ela confirma o nick e já pode organizar o evento."
-                      : tinhaTelefone
-                        ? "Pessoa adicionada. Ela confirma o nick quando entrar."
-                        : "Pessoa adicionada na lista.",
-                  );
-                }
-              }}
-            >
-              <div className="campo">
-                <label htmlFor="nome-pessoa">Nome</label>
-                <input
-                  id="nome-pessoa"
-                  type="text"
-                  value={nomePessoa}
-                  onChange={(evento) => onNomePessoa(evento.target.value)}
-                  required
-                  maxLength={80}
-                  placeholder="Como aparece na lista"
-                />
-              </div>
-              <CampoTelefone
-                id="telefone-pessoa"
-                label="Telefone"
-                valor={telefonePessoa}
-                onChange={(valor) => {
-                  onTelefonePessoa(valor);
-                  if (valor.trim() === "") onOrganizaPessoa(false);
-                }}
-                obrigatorio={false}
+          <form
+            id="form-pessoa"
+            className="mini-form pessoas-form"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              setAdicionandoOcupado(true);
+              let ok = false;
+              try {
+                ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/participantes`, "POST", {
+                    telefone: telefonePessoa,
+                    nome: nomePessoa,
+                    isento: isentoPessoa,
+                    organizador: organizaPessoa && telefonePessoa.trim() !== "",
+                  }),
+                );
+              } finally {
+                setAdicionandoOcupado(false);
+              }
+              if (ok) {
+                const tinhaTelefone = telefonePessoa.trim() !== "";
+                const vaiOrganizar = organizaPessoa && tinhaTelefone;
+                onTelefonePessoa("");
+                onNomePessoa("");
+                onIsentoPessoa(false);
+                onOrganizaPessoa(false);
+                onAdicionandoPessoa(false);
+                setAviso(
+                  vaiOrganizar
+                    ? "Pessoa adicionada. Ela confirma o nick e já pode organizar o evento."
+                    : tinhaTelefone
+                      ? "Pessoa adicionada. Ela confirma o nick quando entrar."
+                      : "Pessoa adicionada na lista.",
+                );
+              }
+            }}
+          >
+            <div className="campo">
+              <label htmlFor="nome-pessoa">Nome</label>
+              <input
+                id="nome-pessoa"
+                type="text"
+                value={nomePessoa}
+                onChange={(evento) => onNomePessoa(evento.target.value)}
+                required
+                maxLength={80}
+                placeholder="Como aparece na lista"
               />
-              <label className="opcao" htmlFor="pessoa-isenta">
+            </div>
+            <CampoTelefone
+              id="telefone-pessoa"
+              label="Telefone"
+              valor={telefonePessoa}
+              onChange={(valor) => {
+                onTelefonePessoa(valor);
+                if (valor.trim() === "") onOrganizaPessoa(false);
+              }}
+              obrigatorio={false}
+            />
+            <label className="opcao" htmlFor="pessoa-isenta">
+              <input
+                id="pessoa-isenta"
+                type="checkbox"
+                checked={isentoPessoa}
+                onChange={(evento) => onIsentoPessoa(evento.target.checked)}
+              />
+              Isento
+            </label>
+            {telefonePessoa.trim() !== "" ? (
+              <label className="opcao" htmlFor="pessoa-organiza">
                 <input
-                  id="pessoa-isenta"
+                  id="pessoa-organiza"
                   type="checkbox"
-                  checked={isentoPessoa}
-                  onChange={(evento) => onIsentoPessoa(evento.target.checked)}
+                  checked={organizaPessoa}
+                  onChange={(evento) => onOrganizaPessoa(evento.target.checked)}
                 />
-                Isento
+                Também organiza o evento
               </label>
-              {telefonePessoa.trim() !== "" ? (
-                <label className="opcao" htmlFor="pessoa-organiza">
-                  <input
-                    id="pessoa-organiza"
-                    type="checkbox"
-                    checked={organizaPessoa}
-                    onChange={(evento) => onOrganizaPessoa(evento.target.checked)}
-                  />
-                  Também organiza o evento
-                </label>
-              ) : null}
-              <p className="ajuda">
-                Sem telefone, a pessoa entra na lista e no churrasco. Com telefone, ela pode organizar o evento junto.
-                Isento não entra no caixa.
-              </p>
-              <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-                <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar pessoa"}</TextoComIcone>
-              </button>
-            </form>
-          ) : null}
+            ) : null}
+            <p className="ajuda">
+              Sem telefone, a pessoa entra na lista e no churrasco. Com telefone, ela pode organizar o evento junto.
+              Isento não entra no caixa.
+            </p>
+            <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+              <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar pessoa"}</TextoComIcone>
+            </button>
+          </form>
         </div>
       ) : null}
       {dados.participantes.length === 0 ? (
@@ -245,7 +254,7 @@ export function TelaPessoas({
             return (
               <li
                 key={pessoa.id}
-                className={`${pessoa.id === dados.eu.id ? "eu" : ""}${opcoesPessoaId === pessoa.id ? " menu-aberto" : ""}`.trim() || undefined}
+                className={`pessoa-item${pessoa.id === dados.eu.id ? " eu" : ""}${opcoesPessoaId === pessoa.id ? " menu-aberto" : ""}`}
               >
                 <div className="pessoa-linha">
                   <span className="pessoa-identidade">
@@ -266,7 +275,7 @@ export function TelaPessoas({
                     ) : null}
                     {podeMarcar ? (
                       <button
-                        className="botao-mini"
+                        className={pessoa.pago ? "botao-mini botao-pagar botao-mini-apoio" : "botao-mini botao-pagar botao-mini-feito"}
                         type="button"
                         disabled={estaOcupado(pessoa.id)}
                         aria-label={

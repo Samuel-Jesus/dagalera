@@ -1,20 +1,33 @@
 "use client";
 
+import { GavetaEvento } from "@/componentes/evento/gaveta-evento";
 import type { TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
 
 export function TelaMais({
   organizador,
   onIr,
+  onFechar,
 }: {
   organizador: boolean;
   onIr: (tela: TelaEvento) => void;
+  onFechar: () => void;
 }) {
   return (
-    <section className="cartao bloco">
-      <h2 className="titulo-secao">
-        <TituloComIcone icone="mais">Mais</TituloComIcone>
-      </h2>
+    <GavetaEvento tituloId="titulo-mais" onFechar={onFechar} lado="base">
+      <div className="aviso-evento-topo">
+        <h2 className="titulo-secao" id="titulo-mais">
+          <TituloComIcone icone="mais">Mais</TituloComIcone>
+        </h2>
+        <button
+          className="botao-mini botao-fechar-aviso"
+          type="button"
+          aria-label="Fechar mais"
+          onClick={onFechar}
+        >
+          <IconeClay nome="fechar" tamanho="sm" />
+        </button>
+      </div>
       <div className="lista-mais">
         <button type="button" onClick={() => onIr("churrasco")}>
           <IconeClay nome="churrasco" />
@@ -39,6 +52,6 @@ export function TelaMais({
           Minha participação
         </button>
       </div>
-    </section>
+    </GavetaEvento>
   );
 }

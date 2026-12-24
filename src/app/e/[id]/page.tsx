@@ -88,6 +88,7 @@ export default function PaginaEvento() {
   const [adicionandoPessoa, setAdicionandoPessoa] = useState(false);
   const [acaoGestao, setAcaoGestao] = useState<AcaoGestao>(null);
   const [tela, setTela] = useState<TelaEvento>("inicio");
+  const [maisAberto, setMaisAberto] = useState(false);
   const [modoEntrada, setModoEntrada] = useState<"entrar" | "cadastrar">("entrar");
   const noEvento = useRef(false);
 
@@ -353,7 +354,14 @@ export default function PaginaEvento() {
 
   useEffect(() => {
     const sincronizar = () => {
-      setTela(telaDoHash(window.location.hash));
+      const proxima = telaDoHash(window.location.hash);
+      if (proxima === "mais") {
+        setMaisAberto(true);
+        setTela((atual) => (atual === "mais" ? "inicio" : atual));
+      } else {
+        setTela(proxima);
+        setMaisAberto(false);
+      }
       setEscolha(null);
       setMenuAberto(null);
       window.scrollTo(0, 0);
@@ -412,7 +420,8 @@ export default function PaginaEvento() {
   function irPara(proxima: TelaEvento) {
     const url = proxima === "inicio" ? window.location.pathname : `${window.location.pathname}#${proxima}`;
     window.history.pushState(null, "", url);
-    setTela(proxima);
+    setTela(proxima === "mais" ? "inicio" : proxima);
+    setMaisAberto(proxima === "mais");
     setEscolha(null);
     setMenuAberto(null);
     setNotificacoesAberto(false);
@@ -420,7 +429,16 @@ export default function PaginaEvento() {
     window.scrollTo(0, 0);
   }
 
+  function alternarMais() {
+    setAvisoAberto(false);
+    setEditandoAviso(false);
+    setNotificacoesAberto(false);
+    setNotificacoesNovas([]);
+    setMaisAberto((atual) => !atual);
+  }
+
   async function abrirNotificacoes() {
+    setMaisAberto(false);
     setAvisoAberto(false);
     setEditandoAviso(false);
     if (notificacoesAberto) {
@@ -503,6 +521,7 @@ export default function PaginaEvento() {
             avisoAberto={avisoAberto}
             notificacoesAberto={notificacoesAberto}
             onAlternarRegras={() => {
+              setMaisAberto(false);
               setNotificacoesAberto(false);
               setNotificacoesNovas([]);
               setAvisoAberto((atual) => !atual);
@@ -702,8 +721,8 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {tela === "mais" ? (
-            <TelaMais organizador={dados.organizador} onIr={irPara} />
+          {maisAberto ? (
+            <TelaMais organizador={dados.organizador} onIr={irPara} onFechar={() => setMaisAberto(false)} />
           ) : null}
 
           {tela === "compartilhar" ? (
@@ -735,7 +754,7 @@ export default function PaginaEvento() {
           ) : null}
 
           {tela === "ajustes" && !dados.organizador ? (
-            <TelaMais organizador={false} onIr={irPara} />
+            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
           ) : null}
 
           {tela === "eu" ? (
@@ -761,7 +780,7 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          <BarraApp tela={tela} onIr={irPara} />
+          <BarraApp tela={tela} maisAberto={maisAberto} onIr={irPara} onMais={alternarMais} />
         </>
       ) : null}
     </main>

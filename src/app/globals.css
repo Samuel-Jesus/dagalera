@@ -2636,6 +2636,48 @@ a.botao {
   animation: gaveta-evento-sair 0.18s ease-out;
 }
 
+.barra-app.acima {
+  z-index: 14;
+}
+
+.gaveta-evento.gaveta-mais {
+  position: fixed;
+  top: auto;
+  right: 12px;
+  bottom: calc(5.7rem + env(safe-area-inset-bottom, 0px));
+  left: 12px;
+  width: min(36rem, calc(100% - 24px));
+  max-height: min(32rem, calc(100dvh - 8.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  margin: 0 auto;
+  transform-origin: bottom center;
+  animation-name: gaveta-mais-sair;
+}
+
+.gaveta-mais .aviso-evento-topo {
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.gaveta-mais .lista-mais {
+  gap: 0.45rem;
+}
+
+.gaveta-mais .lista-mais button {
+  min-height: var(--toque);
+  padding: 0.55rem 0.7rem calc(0.55rem + 3px);
+}
+
+@keyframes gaveta-mais-sair {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes gaveta-evento-sair {
   from {
     opacity: 0;
@@ -3019,6 +3061,19 @@ form > .botao + .botao,
     width: calc(100% - 16px);
     gap: 4px;
     padding: 6px 6px 10px;
+    border-radius: 26px;
+  }
+
+  .gaveta-evento.gaveta-mais {
+    right: 8px;
+    left: 8px;
+    bottom: calc(5.35rem + env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 7.6rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+
+  .gaveta-mais.cartao {
+    padding: 0.85rem 0.75rem calc(0.85rem + 5px);
     border-radius: 26px;
   }
 

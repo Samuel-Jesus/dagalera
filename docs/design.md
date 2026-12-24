@@ -125,7 +125,7 @@ Cada brincadeira é um cartão com o nome, o blob Font Awesome da origem e o vot
 
 ### Barra e grade
 
-A barra inferior é uma almofada branca flutuante. A aba ativa fica sem fundo: o rótulo ganha a cor lilás e o conjunto cresce um pouco. A grade “Abrir” usa o blob clay da tela junto do rótulo. Os atalhos da grade ficam com espaço entre si, e o conteúdo do evento termina acima da barra.
+A barra inferior é uma almofada branca flutuante. A aba ativa fica sem fundo: o rótulo ganha a cor lilás e o conjunto cresce um pouco. **Mais** abre uma gaveta acima da barra, na mesma largura dela, com Churrasco, Brincadeiras, Compartilhar, Ajustes e Minha participação. No celular a gaveta ocupa a largura útil, os itens ficam com área de toque confortável e a página de trás não rola. O fundo fica desfocado. Toque fora, no X ou Escape fecha. A grade “Abrir” usa o blob clay da tela junto do rótulo. Os atalhos da grade ficam com espaço entre si, e o conteúdo do evento termina acima da barra.
 
 ### Mensagens
 

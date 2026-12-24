@@ -343,6 +343,7 @@ O evento calcula quanto comprar de carne, acompanhamento, bebida, carvão, gelo 
 - O bloco mostra o total das bebidas, o total geral e o valor por pessoa.
 - Sem presença, o cálculo pede confirmação em vez de inventar quantidade.
 - Se a lista de compras foi montada e o cálculo mudou, o evento avisa que as quantidades estão desatualizadas.
+- O cálculo aparece na tela de compras, junto da lista. Link antigo com `#churrasco` abre essa tela.
 
 ### RF-23 — Organizador ajusta pessoas e preços do churrasco
 

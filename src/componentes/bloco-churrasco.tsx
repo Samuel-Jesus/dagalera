@@ -80,7 +80,6 @@ export function BlocoChurrasco({
 }: {
   plano: PlanoChurrasco;
   organizador: boolean;
-  enviando: boolean;
   onSalvar: (pessoas: number, bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
   onLevarParaLista: () => Promise<boolean>;
 }) {
@@ -113,7 +112,7 @@ export function BlocoChurrasco({
   return (
     <section className="cartao bloco bloco-churrasco" id="churrasco">
       <h2 className="titulo-secao">
-        <TituloComIcone icone="churrasco">Churrasco</TituloComIcone>
+        <TituloComIcone icone="churrasco">Cálculo do churrasco</TituloComIcone>
       </h2>
 
       {plano.pessoas === 0 ? (
@@ -136,7 +135,10 @@ export function BlocoChurrasco({
             </p>
           ) : null}
 
-          <ContaChurrasco plano={plano} />
+          <details className="recolhido">
+            <summary>Ver a conta</summary>
+            <ContaChurrasco plano={plano} />
+          </details>
 
           {organizador ? (
             <button

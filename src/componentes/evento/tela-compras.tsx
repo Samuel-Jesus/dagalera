@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
 import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
 import { CartaoItem } from "@/componentes/evento/cartao-item";
 import { pesoItem, textoContagem } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import type { PrecosChurrasco } from "@/lib/churrasco";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaCompras({
@@ -27,6 +29,8 @@ export function TelaCompras({
   enviar,
   enviarFormulario,
   setAviso,
+  onSalvarChurrasco,
+  onLevarChurrascoParaLista,
 }: {
   dados: EventoAberto;
   eventoId: string;
@@ -46,6 +50,8 @@ export function TelaCompras({
   enviar: EnviarAcao;
   enviarFormulario: EnviarFormulario;
   setAviso: (valor: string) => void;
+  onSalvarChurrasco: (pessoas: number, bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
+  onLevarChurrascoParaLista: () => Promise<boolean>;
 }) {
   const [adicionandoItem, setAdicionandoItem] = useState(false);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
@@ -227,6 +233,12 @@ export function TelaCompras({
           </>
         )}
       </section>
+      <BlocoChurrasco
+        plano={dados.churrasco}
+        organizador={podeOrganizar}
+        onSalvar={onSalvarChurrasco}
+        onLevarParaLista={onLevarChurrascoParaLista}
+      />
       <BlocoNotasCompra
         eventoId={eventoId}
         notas={dados.notas ?? []}

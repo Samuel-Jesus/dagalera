@@ -56,19 +56,14 @@ export function TelaInicio({
                   : `${pessoas} · ${dados.participantes.filter((pessoa) => !pessoa.pago && !pessoa.isento).length} falta pagar`}
             </span>
           </button>
-          <button type="button" onClick={() => onIr("churrasco")}>
-            <IconeClay nome="churrasco" tamanho="lg" />
-            Churrasco
-            <span>
-              {dados.churrasco.pessoas === 0 ? "Aguardando a lista" : formatarDinheiro(dados.churrasco.totalGeral)}
-            </span>
-          </button>
           <button type="button" onClick={() => onIr("compras")}>
             <IconeClay nome="compras" tamanho="lg" />
             Compras
             <span>
               {dados.itens.length === 0
-                ? "Nenhum item ainda"
+                ? dados.churrasco.pessoas === 0
+                  ? "Nenhum item ainda"
+                  : formatarDinheiro(dados.churrasco.totalGeral)
                 : faltando.compras.length === 0
                   ? "Tudo com comprador"
                   : `${faltando.compras.length} sem comprador`}

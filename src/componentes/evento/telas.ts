@@ -38,11 +38,13 @@ export const ABAS_APP: { id: TelaEvento; rotulo: string; icone: NomeIconeClay }[
 
 export function telaDoHash(hash: string): TelaEvento {
   const valor = hash.replace(/^#/, "") as TelaEvento;
+  if (valor === "churrasco") return "compras";
   return TELAS_EVENTO.includes(valor) ? valor : "inicio";
 }
 
 export function abaDaTela(tela: TelaEvento): TelaEvento {
-  if (tela === "churrasco" || tela === "brincadeiras" || tela === "compartilhar" || tela === "ajustes" || tela === "eu") {
+  if (tela === "churrasco") return "compras";
+  if (tela === "brincadeiras" || tela === "compartilhar" || tela === "ajustes" || tela === "eu") {
     return "mais";
   }
   return tela;

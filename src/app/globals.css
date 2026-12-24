@@ -2343,6 +2343,10 @@ a.botao {
   margin: 0.15rem 0 1rem;
 }
 
+.recolhido .churrasco-conta {
+  margin: 0 0.9rem 0.95rem;
+}
+
 .grupo-churrasco {
   margin-top: 0;
 }

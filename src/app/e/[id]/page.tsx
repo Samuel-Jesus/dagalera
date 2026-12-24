@@ -27,7 +27,6 @@ import { TelaTarefas } from "@/componentes/evento/tela-tarefas";
 import { telaDoHash, type AcaoGestao, type TelaEvento } from "@/componentes/evento/telas";
 import { TopoEvento } from "@/componentes/evento/topo-evento";
 import { BlocoBrincadeiras } from "@/componentes/bloco-brincadeiras";
-import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
 import { CAMPOS_PRESENCA_VAZIOS, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import { CAMPOS_QUANDO_VAZIOS, type CamposQuandoValor } from "@/componentes/campos-quando";
 import { IconeClay } from "@/componentes/icone-clay";
@@ -354,6 +353,10 @@ export default function PaginaEvento() {
 
   useEffect(() => {
     const sincronizar = () => {
+      const hashAntigo = window.location.hash === "#churrasco";
+      if (hashAntigo) {
+        window.history.replaceState(null, "", `${window.location.pathname}#compras`);
+      }
       const proxima = telaDoHash(window.location.hash);
       if (proxima === "mais") {
         setMaisAberto(true);
@@ -365,6 +368,11 @@ export default function PaginaEvento() {
       setEscolha(null);
       setMenuAberto(null);
       window.scrollTo(0, 0);
+      if (hashAntigo) {
+        window.requestAnimationFrame(() => {
+          document.getElementById("churrasco")?.scrollIntoView({ block: "start" });
+        });
+      }
     };
     sincronizar();
     window.addEventListener("hashchange", sincronizar);
@@ -418,10 +426,11 @@ export default function PaginaEvento() {
   }, [menuAberto]);
 
   function irPara(proxima: TelaEvento) {
-    const url = proxima === "inicio" ? window.location.pathname : `${window.location.pathname}#${proxima}`;
+    const destino = proxima === "churrasco" ? "compras" : proxima;
+    const url = destino === "inicio" ? window.location.pathname : `${window.location.pathname}#${destino}`;
     window.history.pushState(null, "", url);
-    setTela(proxima === "mais" ? "inicio" : proxima);
-    setMaisAberto(proxima === "mais");
+    setTela(destino === "mais" ? "inicio" : destino);
+    setMaisAberto(destino === "mais");
     setEscolha(null);
     setMenuAberto(null);
     setNotificacoesAberto(false);
@@ -622,31 +631,6 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {tela === "churrasco" ? (
-            <BlocoChurrasco
-              plano={dados.churrasco}
-              organizador={podeOrganizar}
-              enviando={enviando}
-              onSalvar={async (pessoas, bebemCerveja, precos: PrecosChurrasco) => {
-                const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco`, "PATCH", {
-                  pessoas,
-                  bebemCerveja,
-                  precos,
-                }));
-                if (ok) setAviso("Cálculo do churrasco atualizado.");
-                return ok;
-              }}
-              onLevarParaLista={async () => {
-                const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco/lista`, "POST"));
-                if (ok) {
-                  setAviso("Itens do churrasco colocados na lista de compras.");
-                  irPara("compras");
-                }
-                return ok;
-              }}
-            />
-          ) : null}
-
           {tela === "compras" ? (
             <TelaCompras
               dados={dados}
@@ -667,6 +651,20 @@ export default function PaginaEvento() {
               enviar={enviar}
               enviarFormulario={enviarFormulario}
               setAviso={setAviso}
+              onSalvarChurrasco={async (pessoas, bebemCerveja, precos: PrecosChurrasco) => {
+                const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco`, "PATCH", {
+                  pessoas,
+                  bebemCerveja,
+                  precos,
+                }));
+                if (ok) setAviso("Cálculo do churrasco atualizado.");
+                return ok;
+              }}
+              onLevarChurrascoParaLista={async () => {
+                const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco/lista`, "POST"));
+                if (ok) setAviso("Itens do churrasco colocados na lista de compras.");
+                return ok;
+              }}
             />
           ) : null}
 

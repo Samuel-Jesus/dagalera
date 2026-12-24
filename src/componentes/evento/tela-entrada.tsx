@@ -56,7 +56,7 @@ export function TelaEntrada({
             ? `Você entra como ${nomeSalvo}.`
             : modoEntrada === "cadastrar"
               ? "Informe o telefone e o nome que deve aparecer na lista."
-              : "Entre com o telefone para ver quem vai, o churrasco, as compras, as tarefas e as brincadeiras."}
+              : "Entre com o telefone para ver quem vai, as compras, as tarefas e as brincadeiras."}
         </p>
       )}
       {!eventoAceitaMudanca(evento.status) ? (

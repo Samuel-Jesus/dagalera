@@ -34,8 +34,7 @@ Abrir o link do evento
     │
     ├─ sessão válida ──► entrar no evento ──► ver evento
     │                      ├─ presenças
-    │                      ├─ churrasco: quantidade, preço e total
-    │                      ├─ compras: eu compro e guardar nota
+    │                      ├─ compras: eu compro, cálculo do churrasco e guardar nota
     │                      ├─ tarefas: eu faço
     │                      └─ brincadeiras: colar link e votar
     │
@@ -101,23 +100,22 @@ Se o organizador já colocou aquele telefone, a pessoa entra e confirma o nick a
 
 ### Evento autenticado
 
-A página do evento tem cinco blocos, nesta ordem no celular:
+A página do evento tem estas partes no celular:
 
 1. **Pessoas** — quem vai, o valor por pessoa e quem já pagou. Cada pessoa aparece com avatar e nome. Quem organiza vê **Adicionar pessoa**, com ícone de mais, ao lado do título. O botão abre o formulário abaixo do caixa e, aberto, vira **Fechar**. O formulário pede o nome. O telefone é opcional. Com telefone, dá para marcar Também organiza o evento. Quem foi adicionada com telefone confirma o nick ao entrar. Sem telefone, o nome entra direto e a pessoa conta no churrasco. Com valor definido, o caixa mostra o total, o que já entrou e o que falta. A chave Pix aparece para copiar. O formulário de valor e o de Pix ficam recolhidos depois de definidos. Cada nome mostra pago, falta pagar ou isento. Quem organiza aparece com o selo Organiza. Quem está isento não entra no caixa. Quem ainda não confirmou o nick aparece com “falta confirmar”. Quem organiza marca o pagamento na linha. **Marcar pago** fica em menta. Depois de pago, **Desfazer** fica menor e amarelo. O ícone de mais abre um dropdown com marcar isento, tornar organizador, tirar da organização e tirar da lista. O dropdown fecha ao tocar fora ou apertar Escape.
-2. **Churrasco** — quanto comprar, preço aproximado e total.
-3. **Compras** — o que precisa ser comprado e as fotos das notas dessas compras. Quem organiza vê **Adicionar item**, com ícone de mais, ao lado do título. O botão abre o formulário abaixo e, aberto, vira **Fechar**. **Guardar nota** fica ao lado de Notas das compras, com o ícone da câmera.
-4. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou. Quem organiza vê **Adicionar tarefa**, com ícone de mais, ao lado do título.
-5. **Brincadeiras** — links com origem e votos. Quem confirmou vê **Adicionar brincadeira**, com ícone de mais, ao lado do título.
+2. **Compras** — o que precisa ser comprado, o cálculo do churrasco e as fotos das notas dessas compras. Quem organiza vê **Adicionar item**, com ícone de mais, ao lado do título. O botão abre o formulário abaixo e, aberto, vira **Fechar**. **Guardar nota** fica ao lado de Notas das compras, com o ícone da câmera.
+3. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou. Quem organiza vê **Adicionar tarefa**, com ícone de mais, ao lado do título.
+4. **Brincadeiras** — links com origem e votos. Quem confirmou vê **Adicionar brincadeira**, com ícone de mais, ao lado do título.
 
-No topo, **Meus eventos**, o aviso e o sino ficam numa barra. No meio, menor e centralizada, fica a data com horário e local. Abaixo, o nome do evento e o status ficam lado a lado e centralizados. Na tela inicial aparece o próprio nome. Em seguida aparece o bloco “O que ainda falta”, com as compras e tarefas sem responsável. Em Ajustes, quem organiza muda o status, encerra, cancela, reabre ou deleta o evento. Encerrar, cancelar e deletar pedem confirmação. **Meus eventos** volta à lista sem tirar a pessoa da festa. O ícone de aviso abre as regras e o sino abre as notificações. O painel sai do ícone e fica logo abaixo. **Mais**, na barra de baixo, abre uma gaveta acima do botão, com Churrasco, Brincadeiras, Compartilhar, Ajustes e Minha participação. O fundo fica desfocado. Toque fora, no X ou Escape fecha. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Os nomes ficam em selos, para a lista ficar fácil de ler. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
+No topo, **Meus eventos**, o aviso e o sino ficam numa barra. No meio, menor e centralizada, fica a data com horário e local. Abaixo, o nome do evento e o status ficam lado a lado e centralizados. Na tela inicial aparece o próprio nome. Em seguida aparece o bloco “O que ainda falta”, com as compras e tarefas sem responsável. Em Ajustes, quem organiza muda o status, encerra, cancela, reabre ou deleta o evento. Encerrar, cancelar e deletar pedem confirmação. **Meus eventos** volta à lista sem tirar a pessoa da festa. O ícone de aviso abre as regras e o sino abre as notificações. O painel sai do ícone e fica logo abaixo. **Mais**, na barra de baixo, abre uma gaveta acima do botão, com Brincadeiras, Compartilhar, Ajustes e Minha participação. O fundo fica desfocado. Toque fora, no X ou Escape fecha. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. Os nomes ficam em selos, para a lista ficar fácil de ler. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento.
 
 A correção do próprio nome, a saída da lista e a troca de telefone ficam como ações secundárias. “Não vou mais” pede confirmação antes de tirar a pessoa da lista. O organizador também pode corrigir o nome do evento e tirar outra pessoa da lista, com confirmação.
 
-### Bloco de churrasco
+### Cálculo do churrasco
 
-O cálculo parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
+O cálculo fica na tela de compras, depois da lista. Parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
 
-O total aparece primeiro. Em seguida vem a conta, com quantidade, preço e total de cada item. O ajuste de pessoas, cerveja e preços fica recolhido em “Ajustar cálculo e preços”. Se a lista de compras ficou para trás, o bloco avisa e o organizador atualiza as quantidades.
+O total aparece primeiro. A conta, com quantidade, preço e total de cada item, fica recolhida em “Ver a conta”. O ajuste de pessoas, cerveja e preços fica recolhido em “Ajustar cálculo e preços”. Se a lista de compras ficou para trás, o bloco avisa e o organizador atualiza as quantidades. Link antigo com `#churrasco` abre Compras.
 
 O bloco mostra:
 
@@ -336,12 +334,12 @@ Evitar:
 ## Celular
 
 - Uma coluna.
-- Blocos empilhados: presenças, churrasco, compras, tarefas, brincadeiras.
+- Blocos empilhados: presenças, compras com o cálculo do churrasco, tarefas, brincadeiras.
 - Ações de assumir com área de toque de pelo menos 48px. O texto de ajuda fica perto do campo, e o botão ganha folga depois da ajuda.
 - Organizador adiciona item ou tarefa sem sair do evento.
 - Ação rara, como trocar telefone, fica longe do botão principal.
 
-Se a página ficar longa, o topo pode ter atalhos “Presenças”, “Churrasco”, “Compras”, “Tarefas” e “Brincadeiras” para rolar até o bloco. Isso é apoio, não uma navegação complicada.
+Se a página ficar longa, o topo pode ter atalhos “Presenças”, “Compras”, “Tarefas” e “Brincadeiras” para rolar até o bloco. Isso é apoio, não uma navegação complicada.
 
 ## Acessibilidade
 

@@ -13,6 +13,8 @@ function nomesDosItens(itens: ItemPublico[]): string[] {
 function LinhaFaltando({
   icone,
   tipo,
+  tom,
+  quantidade,
   falta,
   nomes = [],
   caminho,
@@ -20,6 +22,8 @@ function LinhaFaltando({
 }: {
   icone: NomeIconeClay;
   tipo: string;
+  tom: "pagamento" | "compras" | "tarefas";
+  quantidade: number;
   falta: string;
   nomes?: string[];
   caminho: string;
@@ -27,16 +31,25 @@ function LinhaFaltando({
 }) {
   const visiveis = nomes.slice(0, LIMITE_NOMES);
   const resto = nomes.length - visiveis.length;
+  const resumo = `${quantidade} ${falta}`;
 
   return (
-    <button className="linha-faltando" type="button" onClick={onAbrir} aria-label={`${falta}. ${caminho}`}>
+    <button
+      className={`linha-faltando linha-faltando-${tom}`}
+      type="button"
+      onClick={onAbrir}
+      aria-label={`${resumo}. ${caminho}`}
+    >
       <IconeClay nome={icone} tamanho="sm" />
       <span className="linha-faltando-texto">
         <span className="linha-faltando-cabeca">
           <span className="linha-faltando-tipo">{tipo}</span>
           <span className="linha-faltando-caminho">{caminho}</span>
         </span>
-        <span className="linha-faltando-falta">{falta}</span>
+        <span className="linha-faltando-falta">
+          <strong className="linha-faltando-numero">{quantidade}</strong>
+          <span>{falta}</span>
+        </span>
         {visiveis.length > 0 ? (
           <span className="linha-faltando-nomes">
             {visiveis.map((nome, indice) => (
@@ -82,7 +95,9 @@ export function BlocoFaltando({
           <LinhaFaltando
             icone="pagamento"
             tipo="Pagamento"
-            falta={faltaPagar === 1 ? "1 pessoa ainda não pagou" : `${faltaPagar} pessoas ainda não pagaram`}
+            tom="pagamento"
+            quantidade={faltaPagar}
+            falta={faltaPagar === 1 ? "pessoa ainda não pagou" : "pessoas ainda não pagaram"}
             caminho="Abrir pessoas"
             onAbrir={() => onIr("pessoas")}
           />
@@ -91,9 +106,9 @@ export function BlocoFaltando({
           <LinhaFaltando
             icone="compras"
             tipo="Compras"
-            falta={
-              faltando.compras.length === 1 ? "1 item sem comprador" : `${faltando.compras.length} itens sem comprador`
-            }
+            tom="compras"
+            quantidade={faltando.compras.length}
+            falta={faltando.compras.length === 1 ? "item sem comprador" : "itens sem comprador"}
             nomes={nomesDosItens(faltando.compras)}
             caminho="Abrir compras"
             onAbrir={() => onIr("compras")}
@@ -103,9 +118,9 @@ export function BlocoFaltando({
           <LinhaFaltando
             icone="tarefas"
             tipo="Tarefas"
-            falta={
-              faltando.tarefas.length === 1 ? "1 tarefa sem ninguém" : `${faltando.tarefas.length} tarefas sem ninguém`
-            }
+            tom="tarefas"
+            quantidade={faltando.tarefas.length}
+            falta={faltando.tarefas.length === 1 ? "tarefa sem ninguém" : "tarefas sem ninguém"}
             nomes={faltando.tarefas.map((tarefa) => tarefa.titulo)}
             caminho="Abrir tarefas"
             onAbrir={() => onIr("tarefas")}

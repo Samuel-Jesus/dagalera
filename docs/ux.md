@@ -232,7 +232,7 @@ Lista vazia não some. A frase explica o estado.
 
 ### Pendente
 
-Item ou tarefa sem responsável usa texto, não só cor. No topo, cada pendência diz o tipo, o que falta e para onde ir.
+Item ou tarefa sem responsável usa texto, não só cor. No topo, cada pendência diz o tipo, o que falta e para onde ir. O número do que falta aparece maior que o restante do texto. Cada tipo usa um tom próprio sobre o amarelo de pendência. A linha fica compacta, e o nome longo no selo cabe em uma linha.
 
 ### Sucesso
 

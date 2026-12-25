@@ -1756,20 +1756,20 @@ button.link-evento {
 
 .faltando {
   display: grid;
-  gap: var(--espaco-3);
+  gap: 0.55rem;
 }
 
 .linha-faltando {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: start;
-  gap: 0.7rem;
+  gap: 0.55rem;
   width: 100%;
   min-height: var(--toque);
-  padding: 0.8rem 0.85rem calc(0.8rem + 3px);
+  padding: 0.62rem 0.7rem calc(0.62rem + 3px);
   border: 0;
   border-radius: var(--raio-mini);
-  background: var(--manteiga);
+  background: color-mix(in srgb, var(--manteiga) 78%, var(--cartao));
   box-shadow: var(--pouf-control);
   color: var(--tinta);
   font: inherit;
@@ -1777,56 +1777,98 @@ button.link-evento {
   cursor: pointer;
 }
 
+.linha-faltando-pagamento {
+  background: color-mix(in srgb, var(--pessego) 42%, var(--manteiga));
+}
+
+.linha-faltando-compras {
+  background: color-mix(in srgb, var(--menta) 38%, var(--manteiga));
+}
+
+.linha-faltando-tarefas {
+  background: color-mix(in srgb, var(--ceu) 34%, var(--manteiga));
+}
+
+.linha-faltando > .icone-clay {
+  margin-top: 0.08rem;
+}
+
 .linha-faltando-texto {
   display: grid;
-  gap: 0.28rem;
+  gap: 0.18rem;
   min-width: 0;
 }
 
 .linha-faltando-cabeca {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.55rem;
+  gap: 0.45rem;
+  min-width: 0;
 }
 
 .linha-faltando-tipo {
+  min-width: 0;
+  color: var(--tinta-suave);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 0.78rem;
-  font-weight: 900;
+  font-size: 0.7rem;
+  font-weight: 800;
 }
 
 .linha-faltando-falta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--tinta-suave);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 1.02rem;
-  font-weight: 900;
+  font-size: 0.8rem;
+  font-weight: 800;
   line-height: 1.25;
+}
+
+.linha-faltando-numero {
+  flex: 0 0 auto;
+  color: var(--tinta);
+  font-size: 1.38rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .linha-faltando-caminho {
   flex: 0 0 auto;
   color: var(--tinta-suave);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   font-weight: 800;
-  line-height: 1.3;
+  line-height: 1.2;
   text-align: right;
+  white-space: nowrap;
+}
+
+.linha-faltando-caminho::after {
+  content: " ›";
 }
 
 .linha-faltando-nomes {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
+  gap: 0.28rem;
+  margin-top: 0.12rem;
 }
 
 .linha-faltando-nome {
   max-width: 100%;
-  padding: 0.14rem 0.52rem 0.2rem;
+  overflow: hidden;
+  padding: 0.1rem 0.46rem 0.16rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--cartao) 62%, var(--manteiga));
-  font-size: 0.78rem;
+  background: color-mix(in srgb, var(--cartao) 82%, transparent);
+  color: var(--tinta);
+  font-size: 0.74rem;
   font-weight: 800;
-  line-height: 1.3;
-  overflow-wrap: anywhere;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .linha-faltando:active {
@@ -3495,8 +3537,25 @@ form > .botao + .botao,
     margin-left: 0;
   }
 
+  .faltando {
+    gap: 0.45rem;
+  }
+
+  .linha-faltando {
+    gap: 0.48rem;
+    padding: 0.55rem 0.62rem calc(0.55rem + 3px);
+  }
+
+  .linha-faltando-numero {
+    font-size: 1.28rem;
+  }
+
+  .linha-faltando-falta {
+    font-size: 0.78rem;
+  }
+
   .linha-faltando-cabeca {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .barra-app button.ativa {

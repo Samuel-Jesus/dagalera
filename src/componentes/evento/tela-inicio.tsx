@@ -53,7 +53,20 @@ export function TelaInicio({
           <TituloComIcone icone="eu">O que é seu</TituloComIcone>
         </h2>
         {minhasCompras.length === 0 && minhasTarefas.length === 0 ? (
-          <p className="vazio">Você ainda não assumiu compra ou tarefa.</p>
+          <div className="vazio-seu">
+            <p>Você ainda não assumiu compra ou tarefa.</p>
+            <p className="ajuda">Pegue um item em Compras ou uma tarefa em Tarefas para acompanhar aqui.</p>
+            <div className="vazio-seu-acoes">
+              <button type="button" onClick={() => onIr("compras")}>
+                <IconeClay nome="compras" tamanho="sm" />
+                Abrir compras
+              </button>
+              <button type="button" onClick={() => onIr("tarefas")}>
+                <IconeClay nome="tarefas" tamanho="sm" />
+                Abrir tarefas
+              </button>
+            </div>
+          </div>
         ) : (
           <div className="lista-seu">
             {minhasCompras.length > 0 ? (

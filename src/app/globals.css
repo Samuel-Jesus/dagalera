@@ -56,6 +56,11 @@
     inset 0 4px 0 rgba(255, 255, 255, 0.9),
     0 8px 18px color-mix(in srgb, var(--tinta) 11%, transparent);
   --pouf-quiet: inset 0 0 0 2px color-mix(in srgb, var(--lilas) 55%, transparent);
+  --pouf-vidro:
+    inset 0 calc(-1 * var(--lip)) 0 color-mix(in srgb, var(--lilas) 28%, transparent),
+    inset 0 5px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 16px 32px color-mix(in srgb, var(--tinta) 12%, transparent);
 }
 
 * {
@@ -81,7 +86,7 @@ body {
 }
 
 html {
-  scroll-padding-top: calc(7.2rem + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(8rem + env(safe-area-inset-top, 0px));
   scroll-padding-bottom: calc(8.1rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -145,18 +150,40 @@ summary,
   z-index: 6;
   display: grid;
   gap: 0.55rem;
-  width: min(36rem, 100%);
+  width: min(36rem, calc(100% - 24px));
   margin: 0 auto;
   padding:
-    max(0.7rem, env(safe-area-inset-top, 0px))
-    max(1rem, env(safe-area-inset-right, 0px))
-    0.35rem
-    max(1rem, env(safe-area-inset-left, 0px));
+    calc(max(0.45rem, env(safe-area-inset-top, 0px)) + 0.55rem)
+    0.85rem
+    calc(0.5rem + var(--lip))
+    0.85rem;
   background: transparent;
 }
 
+.topo-fixo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: max(0.4rem, env(safe-area-inset-top, 0px));
+  right: 0;
+  bottom: 0.28rem;
+  left: 0;
+  border-radius: var(--raio);
+  background: color-mix(in srgb, var(--cartao) 34%, transparent);
+  box-shadow: var(--pouf-vidro);
+  backdrop-filter: blur(8px) saturate(1.25);
+  -webkit-backdrop-filter: blur(8px) saturate(1.25);
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topo-fixo::before {
+    background: color-mix(in srgb, var(--cartao) 78%, var(--papel));
+  }
+}
+
 .topo-fixo-espaco {
-  height: var(--topo-fixo-altura, calc(6.4rem + env(safe-area-inset-top, 0px)));
+  height: var(--topo-fixo-altura, calc(7.4rem + env(safe-area-inset-top, 0px)));
 }
 
 .topo-marca {
@@ -970,6 +997,67 @@ textarea:focus {
   line-height: 1.4;
 }
 
+.vazio-seu {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.9rem;
+  border-radius: var(--raio-mini);
+  background: var(--manteiga);
+  box-shadow: var(--pouf-field);
+}
+
+.vazio-seu p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.vazio-seu .ajuda {
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.vazio-seu-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+
+.vazio-seu-acoes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: var(--toque);
+  padding: 0.4rem 0.55rem 0.52rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cartao);
+  box-shadow: var(--pouf-row);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.vazio-seu-acoes button:active {
+  transform: translateY(2px);
+  box-shadow: var(--pouf-control-active);
+}
+
+.vazio-seu-acoes button:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
+}
+
+.vazio-seu-acoes .icone-clay {
+  flex: 0 0 auto;
+}
+
 .carregando {
   position: fixed;
   top: 50%;
@@ -1583,12 +1671,22 @@ button.link-evento {
 
   .topo-fixo {
     gap: 0.4rem;
-    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
-    padding-bottom: 0.4rem;
+    width: calc(100% - 16px);
+    padding:
+      calc(max(0.4rem, env(safe-area-inset-top, 0px)) + 0.45rem)
+      0.7rem
+      calc(0.42rem + var(--lip))
+      0.7rem;
+  }
+
+  .topo-fixo::before {
+    top: max(0.32rem, env(safe-area-inset-top, 0px));
+    bottom: 0.22rem;
+    border-radius: 26px;
   }
 
   .topo-fixo-espaco {
-    height: var(--topo-fixo-altura, calc(5.8rem + env(safe-area-inset-top, 0px)));
+    height: var(--topo-fixo-altura, calc(6.8rem + env(safe-area-inset-top, 0px)));
   }
 
   .topo-marca {
@@ -1634,7 +1732,8 @@ button.link-evento {
 }
 
 @media (max-width: 22rem) {
-  .grade-telas {
+  .grade-telas,
+  .vazio-seu-acoes {
     grid-template-columns: 1fr;
   }
 
@@ -1653,6 +1752,7 @@ button.link-evento {
   .cartao-evento:active,
   .voltar-tela:active,
   .botao-mini:active:not(:disabled),
+  .vazio-seu-acoes button:active,
   .linha-faltando:active {
     transform: none;
   }
@@ -3791,6 +3891,7 @@ a.botao {
 .titulo-secao + .ajuda,
 .titulo-secao + .recolhido,
 .titulo-secao + .vazio,
+.titulo-secao + .vazio-seu,
 .titulo-secao + .lista-resumo,
 .titulo-secao + .lista,
 .titulo-secao + .pilha,

@@ -559,8 +559,9 @@ export default function PaginaEvento() {
             onAbrirNotificacoes={() => void abrirNotificacoes()}
             onVoltar={voltar}
             gaveta={
-              notificacoesAberto ? (
+              <>
                 <PainelNotificacoes
+                  aberto={notificacoesAberto}
                   notificacoes={dados.notificacoes ?? []}
                   notificacoesNovas={notificacoesNovas}
                   onFechar={() => {
@@ -569,8 +570,8 @@ export default function PaginaEvento() {
                   }}
                   onAbrir={abrirNotificacao}
                 />
-              ) : avisoAberto ? (
                 <PainelRegras
+                  aberto={avisoAberto}
                   aviso={dados.aviso}
                   podeOrganizar={podeOrganizar}
                   editandoAviso={editandoAviso}
@@ -595,7 +596,7 @@ export default function PaginaEvento() {
                     }
                   }}
                 />
-              ) : null
+              </>
             }
           />
           {erro ? (
@@ -805,15 +806,14 @@ export default function PaginaEvento() {
           ) : null}
           </div>
 
-          {maisAberto ? (
-            <TelaMais
-              organizador={dados.organizador}
-              brincadeiras={dados.areas.brincadeiras}
-              eventoId={eventoId}
-              onIr={irPara}
-              onFechar={() => setMaisAberto(false)}
-            />
-          ) : null}
+          <TelaMais
+            aberto={maisAberto}
+            organizador={dados.organizador}
+            brincadeiras={dados.areas.brincadeiras}
+            eventoId={eventoId}
+            onIr={irPara}
+            onFechar={() => setMaisAberto(false)}
+          />
 
           <BarraApp tela={tela} maisAberto={maisAberto} areas={dados.areas} onIr={irPara} onMais={alternarMais} />
         </>

@@ -1,36 +1,26 @@
 "use client";
 
-import { GavetaEvento } from "@/componentes/evento/gaveta-evento";
+import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import { textoQuandoNotificacao } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
 import type { DestinoNotificacao, NotificacaoPublica } from "@/lib/tipos";
 
 export function PainelNotificacoes({
+  aberto,
   notificacoes,
   notificacoesNovas,
   onFechar,
   onAbrir,
 }: {
+  aberto: boolean;
   notificacoes: NotificacaoPublica[];
   notificacoesNovas: string[];
   onFechar: () => void;
   onAbrir: (destino: DestinoNotificacao) => void;
 }) {
   return (
-    <GavetaEvento tituloId="titulo-notificacoes-evento" onFechar={onFechar}>
-      <div className="aviso-evento-topo">
-        <h2 className="titulo-secao" id="titulo-notificacoes-evento">
-          <TituloComIcone icone="notificacao">Notificações</TituloComIcone>
-        </h2>
-        <button
-          className="botao-mini botao-fechar-aviso"
-          type="button"
-          aria-label="Fechar notificações"
-          onClick={onFechar}
-        >
-          <IconeClay nome="fechar" tamanho="sm" />
-        </button>
-      </div>
+    <GavetaEvento aberto={aberto} tituloId="titulo-notificacoes-evento" onFechar={onFechar}>
+      <TopoNotificacoes />
       {notificacoes.length === 0 ? (
         <p className="vazio">Nenhuma notificação ainda.</p>
       ) : (
@@ -48,5 +38,24 @@ export function PainelNotificacoes({
         </ul>
       )}
     </GavetaEvento>
+  );
+}
+
+function TopoNotificacoes() {
+  const fechar = useFecharGaveta();
+  return (
+    <div className="aviso-evento-topo">
+      <h2 className="titulo-secao" id="titulo-notificacoes-evento">
+        <TituloComIcone icone="notificacao">Notificações</TituloComIcone>
+      </h2>
+      <button
+        className="botao-mini botao-fechar-aviso"
+        type="button"
+        aria-label="Fechar notificações"
+        onClick={fechar}
+      >
+        <IconeClay nome="fechar" tamanho="sm" />
+      </button>
+    </div>
   );
 }

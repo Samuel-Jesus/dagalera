@@ -151,6 +151,7 @@ export function FormularioCriarEvento({
         </p>
       ) : null}
 
+      <div className="criar-evento-etapa-corpo" key={etapa}>
       {etapa === "nome" ? (
         <div className="campo">
           <label htmlFor="nome-evento">Nome do evento</label>
@@ -259,6 +260,8 @@ export function FormularioCriarEvento({
           </TextoComIcone>
         </button>
       ) : null}
+
+      </div>
 
       <div className="criar-evento-saidas">
         {etapa !== "nome" ? (

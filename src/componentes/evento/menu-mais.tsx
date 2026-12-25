@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { CamadaAnimada } from "@/componentes/presenca-animada";
 import { IconeClay } from "@/componentes/icone-clay";
 
 export function MenuMais({
@@ -29,11 +30,9 @@ export function MenuMais({
         <IconeClay nome="mais" tamanho="sm" />
         <span className="botao-opcoes-texto">Opções</span>
       </button>
-      {aberto ? (
-        <div className={`menu-dropdown${acima ? " acima" : ""}`} role="menu">
-          {children}
-        </div>
-      ) : null}
+      <CamadaAnimada aberto={aberto} className={`menu-dropdown${acima ? " acima" : ""}`} role="menu">
+        {children}
+      </CamadaAnimada>
     </div>
   );
 }

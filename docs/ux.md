@@ -87,7 +87,7 @@ Abaixo do formulário, **Como funciona** abre o walkthrough. Depois de entrar, a
 
 ### Walkthrough
 
-O walkthrough apresenta o app em passos curtos. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A primeira abertura da home mostra o walkthrough, com conta nova ou antiga. Depois, **Como funciona** fica na entrada, na home, no início do evento e em Mais. A pessoa avança, volta ou pula. Cada passo entra com um fade curto. No último passo, entra, vê seus eventos ou volta ao evento.
+O walkthrough apresenta o app em passos curtos. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A primeira abertura da home mostra o walkthrough, com conta nova ou antiga. Depois, **Como funciona** fica na entrada, na home, no início do evento e em Mais. A pessoa avança, volta ou pula. Cada passo entra com um fade curto, e o ponto atual se alarga com uma transição curta. No último passo, entra, vê seus eventos ou volta ao evento.
 
 ### Entrada do evento
 
@@ -222,7 +222,7 @@ Essas ações não aparecem para o convidado. No item, o único campo obrigatór
 
 ### Carregando
 
-Mostra que o app está abrindo o evento. O selo “Carregando…” fica no centro da tela. Depois, a tela e os blocos entram com um fade curto. Trocar de tela repete essa entrada. Evita formulário piscando para quem já estava autenticado. Ao tocar numa ação, só aquele item, tarefa, pessoa, brincadeira, nota ou formulário espera a confirmação. Os outros continuam livres. Entrar, confirmar nick e criar evento esperam só o próprio envio.
+Mostra que o app está abrindo o evento. O selo “Carregando…” fica no centro da tela e pulsa de leve. Depois, a tela e os blocos entram com um fade curto. Trocar de tela repete essa entrada. Menu, gaveta e etapa da criação também entram e saem com esse tempo curto. Evita formulário piscando para quem já estava autenticado. Ao tocar numa ação, só aquele item, tarefa, pessoa, brincadeira, nota ou formulário espera a confirmação. Os outros continuam livres. Entrar, confirmar nick e criar evento esperam só o próprio envio.
 
 ### Vazio
 

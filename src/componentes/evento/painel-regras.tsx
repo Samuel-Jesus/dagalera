@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { GavetaEvento } from "@/componentes/evento/gaveta-evento";
+import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import { EditorRico } from "@/componentes/editor-rico";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { TextoMarkdown } from "@/componentes/texto-markdown";
 
 export function PainelRegras({
+  aberto,
   aviso,
   podeOrganizar,
   editandoAviso,
@@ -16,6 +17,7 @@ export function PainelRegras({
   onEditandoAviso,
   onSalvar,
 }: {
+  aberto: boolean;
   aviso: string;
   podeOrganizar: boolean;
   editandoAviso: boolean;
@@ -29,20 +31,8 @@ export function PainelRegras({
   const [salvando, setSalvando] = useState(false);
 
   return (
-    <GavetaEvento tituloId="titulo-regras-evento" onFechar={onFechar}>
-      <div className="aviso-evento-topo">
-        <h2 className="titulo-secao" id="titulo-regras-evento">
-          <TituloComIcone icone="aviso">Regras do evento</TituloComIcone>
-        </h2>
-        <button
-          className="botao-mini botao-fechar-aviso"
-          type="button"
-          aria-label="Fechar regras"
-          onClick={onFechar}
-        >
-          <IconeClay nome="fechar" tamanho="sm" />
-        </button>
-      </div>
+    <GavetaEvento aberto={aberto} tituloId="titulo-regras-evento" onFechar={onFechar}>
+      <TopoRegras />
       {editandoAviso && podeOrganizar ? (
         <form
           className="mini-form"
@@ -112,5 +102,24 @@ export function PainelRegras({
         </>
       )}
     </GavetaEvento>
+  );
+}
+
+function TopoRegras() {
+  const fechar = useFecharGaveta();
+  return (
+    <div className="aviso-evento-topo">
+      <h2 className="titulo-secao" id="titulo-regras-evento">
+        <TituloComIcone icone="aviso">Regras do evento</TituloComIcone>
+      </h2>
+      <button
+        className="botao-mini botao-fechar-aviso"
+        type="button"
+        aria-label="Fechar regras"
+        onClick={fechar}
+      >
+        <IconeClay nome="fechar" tamanho="sm" />
+      </button>
+    </div>
   );
 }

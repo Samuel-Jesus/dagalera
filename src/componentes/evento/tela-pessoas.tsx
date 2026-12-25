@@ -5,6 +5,7 @@ import { AvatarClay } from "@/componentes/avatar-clay";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
 import { CampoTelefone } from "@/componentes/campo-telefone";
+import { CamadaAnimada } from "@/componentes/presenca-animada";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { copiarTexto } from "@/lib/copiar-texto";
 import { dinheiroDaMascara } from "@/lib/dinheiro";
@@ -320,11 +321,11 @@ export function TelaPessoas({
                         >
                           <IconeClay nome="mais" tamanho="sm" />
                         </button>
-                        {opcoesPessoaId === pessoa.id ? (
-                          <div
-                            className={`pessoa-dropdown${indice === dados.participantes.length - 1 ? " acima" : ""}`}
-                            role="menu"
-                          >
+                        <CamadaAnimada
+                          aberto={opcoesPessoaId === pessoa.id}
+                          className={`pessoa-dropdown${indice === dados.participantes.length - 1 ? " acima" : ""}`}
+                          role="menu"
+                        >
                             <button
                               type="button"
                               role="menuitem"
@@ -396,8 +397,7 @@ export function TelaPessoas({
                                 <TextoComIcone icone="remover">Tirar da lista</TextoComIcone>
                               </button>
                             ) : null}
-                          </div>
-                        ) : null}
+                        </CamadaAnimada>
                       </div>
                     ) : null}
                   </div>

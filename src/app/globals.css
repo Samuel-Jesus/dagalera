@@ -61,6 +61,9 @@
     inset 0 5px 0 rgba(255, 255, 255, 0.42),
     inset 0 0 0 1px rgba(255, 255, 255, 0.5),
     0 16px 32px color-mix(in srgb, var(--tinta) 12%, transparent);
+  --tempo-toque: 140ms;
+  --tempo-curto: 180ms;
+  --curva-clay: cubic-bezier(0.22, 0.8, 0.28, 1);
 }
 
 * {
@@ -295,6 +298,9 @@ summary,
   box-shadow: var(--pouf-control);
   color: var(--tinta);
   cursor: pointer;
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    box-shadow var(--tempo-toque) var(--curva-clay);
 }
 
 .botao-aviso .icone-clay {
@@ -403,6 +409,7 @@ summary,
   background: transparent;
   box-shadow: none;
   font-size: 0.86rem;
+  animation: entra-suave 0.26s ease-out both;
 }
 
 .pagina > .marca .icone-clay {
@@ -500,6 +507,9 @@ summary,
   border-radius: 999px;
   background: var(--cartao);
   box-shadow: var(--pouf-row);
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    box-shadow var(--tempo-toque) var(--curva-clay);
   color: var(--tinta);
   font-family: var(--fonte-titulo), sans-serif;
   font-size: 0.92rem;
@@ -718,6 +728,7 @@ textarea {
   font-size: 1rem;
   font-weight: 800;
   box-shadow: var(--pouf-field);
+  transition: box-shadow var(--tempo-curto) ease;
 }
 
 input[type="date"],
@@ -759,6 +770,10 @@ textarea:focus {
   font-size: 1.02rem;
   font-weight: 900;
   cursor: pointer;
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    box-shadow var(--tempo-toque) var(--curva-clay),
+    opacity var(--tempo-curto) ease;
 }
 
 .botao:active:not(:disabled) {
@@ -867,6 +882,9 @@ textarea:focus {
   border-radius: 24px;
   background: var(--cartao);
   box-shadow: var(--pouf-row);
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    box-shadow var(--tempo-toque) var(--curva-clay);
   color: var(--tinta);
   text-align: left;
   text-decoration: none;
@@ -1380,7 +1398,9 @@ textarea:focus {
   box-shadow: var(--pouf-row);
   font-weight: 800;
   transform: translate(-50%, -50%);
-  animation: entra-carregando 0.2s ease-out;
+  animation:
+    entra-carregando 0.2s ease-out,
+    pulso-carregando 1.1s ease-in-out 0.2s infinite;
 }
 
 @keyframes entra-carregando {
@@ -1389,6 +1409,18 @@ textarea:focus {
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes pulso-carregando {
+  0%,
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.98);
   }
 }
 
@@ -1431,8 +1463,17 @@ textarea:focus {
 #form-nota,
 .gaveta-evento .mini-form,
 .item-escolha,
-.item-confirma {
+.item-confirma,
+.erro,
+.ok,
+.criar-evento-etapa-corpo,
+.recolhido[open] > :not(summary) {
   animation: entra-suave 0.2s ease-out;
+}
+
+.criar-evento-etapa-corpo {
+  display: grid;
+  gap: 0;
 }
 
 .bloco {
@@ -1920,8 +1961,11 @@ button.link-evento {
   border-radius: 11px;
 }
 
-.barra-app button {
-  transition: transform 120ms ease;
+.barra-app button,
+.barra-app button span {
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    color var(--tempo-curto) ease;
 }
 
 .barra-app button:focus-visible {
@@ -2048,6 +2092,43 @@ button.link-evento {
   }
 }
 
+.grade-telas button,
+.grade-telas a,
+.lista-mais button,
+.lista-mais a,
+.link-evento,
+.linha-faltando,
+.vazio-seu-acoes button,
+.link-seu,
+.criar-evento-escolha,
+.pessoa-dropdown button,
+.menu-dropdown button,
+.opcao,
+.tom-whatsapp,
+.item,
+.filtro-tags button,
+.campo-tags-opcoes button,
+.opcao input[type="checkbox"],
+.tom-whatsapp input[type="radio"] {
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    box-shadow var(--tempo-toque) var(--curva-clay),
+    background-color var(--tempo-curto) ease,
+    color var(--tempo-curto) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .botao:hover:not(:disabled):not(:active),
+  .botao-mini:hover:not(:disabled):not(:active),
+  .cartao-evento:hover:not(:active),
+  .grade-telas button:hover:not(:active),
+  .grade-telas a:hover:not(:active),
+  .lista-mais button:hover:not(:active),
+  .lista-mais a:hover:not(:active) {
+    transform: translateY(-1px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .botao:active:not(:disabled),
   .grade-telas button:active,
@@ -2086,15 +2167,49 @@ button.link-evento {
   #form-nota,
   .gaveta-evento .mini-form,
   .item-escolha,
-  .item-confirma {
+  .item-confirma,
+  .erro,
+  .ok,
+  .criar-evento-etapa-corpo,
+  .recolhido[open] > :not(summary),
+  .pagina > .marca,
+  .pessoa-dropdown,
+  .menu-dropdown,
+  .gaveta-evento-fundo {
     animation: none;
   }
 
-  .gaveta-evento {
+  .gaveta-evento,
+  .gaveta-evento-fundo,
+  .pessoa-dropdown,
+  .menu-dropdown {
     animation: none;
   }
 
-  .barra-app button {
+  .barra-app button,
+  .barra-app button span,
+  .botao,
+  .botao-mini,
+  .botao-aviso,
+  .cartao-evento,
+  .voltar-tela,
+  .grade-telas button,
+  .grade-telas a,
+  .lista-mais button,
+  .lista-mais a,
+  .link-evento,
+  .linha-faltando,
+  .vazio-seu-acoes button,
+  .link-seu,
+  .criar-evento-escolha,
+  .pessoa-dropdown button,
+  .menu-dropdown button,
+  .opcao,
+  .tom-whatsapp,
+  .item,
+  .filtro-tags button,
+  .campo-tags-opcoes button,
+  .walkthrough-ponto::after {
     transition: none;
   }
 }
@@ -2318,6 +2433,14 @@ button.link-evento {
   border-radius: var(--raio-mini);
   background: var(--cartao);
   box-shadow: var(--pouf-row);
+  transform-origin: top right;
+  animation: menu-entra 0.16s var(--curva-clay);
+}
+
+.item:has(.menu-dropdown),
+.lista li.pessoa-item:has(.pessoa-dropdown) {
+  position: relative;
+  z-index: 3;
 }
 
 .pessoa-dropdown {
@@ -2334,6 +2457,55 @@ button.link-evento {
 .menu-dropdown.acima {
   top: auto;
   bottom: calc(100% + 0.4rem);
+  transform-origin: bottom right;
+  animation-name: menu-entra-acima;
+}
+
+.pessoa-dropdown.saindo,
+.menu-dropdown.saindo {
+  pointer-events: none;
+  animation: menu-sai 0.14s ease-in forwards;
+}
+
+.pessoa-dropdown.acima.saindo,
+.menu-dropdown.acima.saindo {
+  animation-name: menu-sai-acima;
+}
+
+@keyframes menu-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-entra-acima {
+  from {
+    opacity: 0;
+    transform: translateY(0.3rem) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes menu-sai {
+  to {
+    opacity: 0;
+    transform: translateY(-0.2rem) scale(0.98);
+  }
+}
+
+@keyframes menu-sai-acima {
+  to {
+    opacity: 0;
+    transform: translateY(0.2rem) scale(0.98);
+  }
 }
 
 .pessoa-dropdown button,
@@ -2767,6 +2939,9 @@ button.link-evento {
   border-right: 3px solid var(--tinta);
   border-bottom: 3px solid var(--tinta);
   transform: rotate(45deg);
+  transition:
+    transform var(--tempo-curto) var(--curva-clay),
+    margin-top var(--tempo-curto) var(--curva-clay);
 }
 
 .recolhido[open] summary::after {
@@ -3462,6 +3637,10 @@ button.link-evento {
   background: var(--ceu);
   color: var(--tinta);
   box-shadow: var(--pouf-control);
+  transition:
+    transform var(--tempo-toque) var(--curva-clay),
+    box-shadow var(--tempo-toque) var(--curva-clay),
+    background-color var(--tempo-curto) ease;
   font-family: var(--fonte-titulo), sans-serif;
   font-size: 0.86rem;
   font-weight: 900;
@@ -4209,6 +4388,12 @@ button.churrasco-pendencia:focus-visible {
   background: color-mix(in srgb, var(--papel) 22%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  animation: fundo-entra 0.18s ease-out;
+}
+
+.gaveta-evento-fundo.saindo {
+  pointer-events: none;
+  animation: fundo-sai 0.18s ease-out forwards;
 }
 
 .topo-icones .botao-aviso {
@@ -4226,7 +4411,12 @@ button.churrasco-pendencia:focus-visible {
   margin: 0;
   overflow: auto;
   transform-origin: top right;
-  animation: gaveta-evento-sair 0.18s ease-out;
+  animation: gaveta-evento-sair 0.18s var(--curva-clay);
+}
+
+.gaveta-evento.saindo {
+  pointer-events: none;
+  animation: gaveta-evento-entra 0.16s ease-in forwards;
 }
 
 .barra-app.acima {
@@ -4244,6 +4434,10 @@ button.churrasco-pendencia:focus-visible {
   margin: 0 auto;
   transform-origin: bottom center;
   animation-name: gaveta-mais-sair;
+}
+
+.gaveta-evento.gaveta-mais.saindo {
+  animation-name: gaveta-mais-entra;
 }
 
 .gaveta-mais .aviso-evento-topo {
@@ -4280,6 +4474,35 @@ button.churrasco-pendencia:focus-visible {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes gaveta-mais-entra {
+  to {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.96);
+  }
+}
+
+@keyframes gaveta-evento-entra {
+  to {
+    opacity: 0;
+    transform: translateY(-0.28rem) scale(0.96);
+  }
+}
+
+@keyframes fundo-entra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fundo-sai {
+  to {
+    opacity: 0;
   }
 }
 
@@ -5120,6 +5343,9 @@ a.marca {
   border-radius: 999px;
   background: var(--cartao);
   box-shadow: var(--pouf-row);
+  transition:
+    width var(--tempo-curto) var(--curva-clay),
+    background-color var(--tempo-curto) ease;
 }
 
 .walkthrough-ponto.ativo::after {
@@ -5445,5 +5671,56 @@ a.marca {
 
   .walkthrough-nav {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina > .marca,
+  .carregando,
+  .erro,
+  .ok,
+  .criar-evento-etapa-corpo,
+  .recolhido[open] > :not(summary),
+  .pessoa-dropdown,
+  .menu-dropdown,
+  .gaveta-evento,
+  .gaveta-evento-fundo {
+    animation: none;
+  }
+
+  .botao,
+  .botao-mini,
+  .botao-aviso,
+  .cartao-evento,
+  .voltar-tela,
+  .barra-app button,
+  .barra-app button span,
+  .grade-telas button,
+  .grade-telas a,
+  .lista-mais button,
+  .lista-mais a,
+  .link-evento,
+  .linha-faltando,
+  .vazio-seu-acoes button,
+  .link-seu,
+  .criar-evento-escolha,
+  .opcao,
+  .tom-whatsapp,
+  .item,
+  input,
+  textarea,
+  .walkthrough-ponto::after,
+  .recolhido summary::after {
+    transition: none;
+  }
+
+  .botao:hover:not(:disabled):not(:active),
+  .botao-mini:hover:not(:disabled):not(:active),
+  .cartao-evento:hover,
+  .grade-telas button:hover,
+  .grade-telas a:hover,
+  .lista-mais button:hover,
+  .lista-mais a:hover {
+    transform: none;
   }
 }

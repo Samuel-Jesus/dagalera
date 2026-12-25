@@ -33,6 +33,10 @@ export function TelaMais({
         </button>
       </div>
       <div className="lista-mais">
+        <Link href="/">
+          <IconeClay nome="inicio" />
+          Meus eventos
+        </Link>
         <button type="button" onClick={() => onIr("brincadeiras")}>
           <IconeClay nome="brincadeiras" />
           Brincadeiras

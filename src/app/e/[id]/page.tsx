@@ -481,10 +481,12 @@ export default function PaginaEvento() {
 
   return (
     <main className={dados ? "pagina pagina-larga pagina-app" : "pagina pagina-larga"}>
-      <p className="marca marca-discreta">
-        <IconeClay nome="festa" tamanho="sm" />
-        Organiza Eventos
-      </p>
+      {dados && dados.eu.nomeConfirmado ? null : (
+        <p className="marca marca-discreta">
+          <IconeClay nome="festa" tamanho="sm" />
+          Organiza Eventos
+        </p>
+      )}
 
       {estado.fase === "carregando" ? <p className="carregando">Carregando…</p> : null}
 

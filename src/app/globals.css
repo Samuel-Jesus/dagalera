@@ -121,13 +121,45 @@ summary,
 
 .topo-app {
   display: grid;
-  gap: var(--espaco-3);
+  gap: 0.55rem;
   margin-bottom: 0;
+}
+
+.topo-marca {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.topo-marca .marca-discreta {
+  justify-content: flex-start;
+  width: auto;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
+.topo-marca .quem-sou {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 58%;
+  margin-left: auto;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+}
+
+.topo-marca .quem-sou span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .topo-barra {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.45rem;
 }
@@ -150,7 +182,7 @@ summary,
 }
 
 .topo-barra .quando-evento {
-  justify-self: center;
+  justify-self: start;
 }
 
 .topo-barra .voltar-tela {
@@ -183,9 +215,6 @@ summary,
   line-height: 1;
 }
 
-.topo-identidade .quem-sou {
-  justify-content: center;
-}
 
 .botao-aviso {
   display: inline-flex;
@@ -1228,28 +1257,42 @@ button.link-evento {
 }
 
 @media (max-width: 40rem) {
-  .topo-barra {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "nav icones"
-      "quando quando";
+  .topo-app {
+    gap: 0.4rem;
   }
 
-  .topo-barra-sem-data {
-    grid-template-areas: "nav icones";
+  .topo-marca {
+    gap: 0.4rem;
+  }
+
+  .topo-marca .marca-discreta {
+    font-size: 0.76rem;
+  }
+
+  .topo-marca .quem-sou {
+    max-width: 52%;
+    gap: 0.32rem;
+    font-size: 0.8rem;
+  }
+
+  .topo-barra {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem;
   }
 
   .topo-navegacao {
-    grid-area: nav;
-  }
-
-  .topo-icones {
-    grid-area: icones;
+    flex-wrap: nowrap;
+    min-width: 0;
+    gap: 0.35rem;
   }
 
   .topo-barra .quando-evento {
-    grid-area: quando;
-    justify-self: center;
+    justify-self: start;
+    gap: 0.32rem;
+  }
+
+  .topo-identidade {
+    gap: 0.3rem;
   }
 }
 
@@ -3203,6 +3246,11 @@ form > .botao + .botao,
     font-size: 0.88rem;
   }
 
+  .pagina-app .topo-marca .marca {
+    margin-bottom: 0;
+    font-size: 0.76rem;
+  }
+
   .cartao-evento {
     padding: 0.85rem 0.85rem calc(0.85rem + 5px);
     gap: 0.7rem;
@@ -3344,6 +3392,7 @@ form > .botao + .botao,
   }
 
   .topo-navegacao {
+    flex-wrap: nowrap;
     min-width: 0;
   }
 

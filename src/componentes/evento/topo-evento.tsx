@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { telaComVoltar, type TelaEvento } from "@/componentes/evento/telas";
@@ -36,42 +35,49 @@ export function TopoEvento({
 
   return (
     <header className="topo-app">
+      <div className="topo-marca">
+        <p className="marca marca-discreta">
+          <IconeClay nome="festa" tamanho="sm" />
+          Organiza Eventos
+        </p>
+        <p className="quem-sou">
+          <AvatarClay id={dados.eu.id} nome={dados.eu.nome} tamanho="sm" />
+          <span>{dados.eu.nome}</span>
+        </p>
+      </div>
+
       <div
         className={`topo-barra${temQuando ? "" : " topo-barra-sem-data"}${
           telaComVoltar(tela) ? " topo-barra-interna" : ""
         }`}
       >
         <div className="topo-navegacao">
-          <Link className="voltar-tela" href="/">
-            <IconeClay nome="inicio" tamanho="sm" />
-            Meus eventos
-          </Link>
           {telaComVoltar(tela) ? (
             <button className="voltar-tela" type="button" onClick={onVoltar}>
               <IconeClay nome="voltar" tamanho="sm" />
               Voltar
             </button>
           ) : null}
+          {temQuando ? (
+            <div className="quando-evento">
+              {data ? (
+                <span className="mostrador-data">
+                  <span className="mostrador-data-mes">{data.mes}</span>
+                  <span className="mostrador-data-dia">{data.dia}</span>
+                  <span className="mostrador-data-ano">{data.ano}</span>
+                </span>
+              ) : (
+                <IconeClay nome="calendario" tamanho="sm" />
+              )}
+              {hora || local ? (
+                <div className="quando-evento-apoio">
+                  {hora ? <p className="quando-evento-hora">às {hora}</p> : null}
+                  {local ? <p className="quando-evento-local">{local}</p> : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
-        {temQuando ? (
-          <div className="quando-evento">
-            {data ? (
-              <span className="mostrador-data">
-                <span className="mostrador-data-mes">{data.mes}</span>
-                <span className="mostrador-data-dia">{data.dia}</span>
-                <span className="mostrador-data-ano">{data.ano}</span>
-              </span>
-            ) : (
-              <IconeClay nome="calendario" tamanho="sm" />
-            )}
-            {hora || local ? (
-              <div className="quando-evento-apoio">
-                {hora ? <p className="quando-evento-hora">às {hora}</p> : null}
-                {local ? <p className="quando-evento-local">{local}</p> : null}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
         <div className="topo-icones">
           {dados.organizador || dados.aviso ? (
             <button
@@ -103,12 +109,6 @@ export function TopoEvento({
           <h1>{dados.evento.nome}</h1>
           <SeloStatusEvento status={dados.evento.status} />
         </div>
-        {tela === "inicio" ? (
-          <p className="quem-sou">
-            <AvatarClay id={dados.eu.id} nome={dados.eu.nome} tamanho="sm" />
-            Você · {dados.eu.nome}
-          </p>
-        ) : null}
       </div>
     </header>
   );

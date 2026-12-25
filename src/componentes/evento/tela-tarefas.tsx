@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { CartaoTarefa } from "@/componentes/evento/cartao-tarefa";
-import { pesoTarefa, textoContagem } from "@/componentes/evento/telas";
+import { ResumoLista } from "@/componentes/evento/resumo-lista";
+import { pesoTarefa } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import type { EventoAberto } from "@/lib/tipos";
 
@@ -99,13 +100,16 @@ export function TelaTarefas({
         <p className="vazio">Nenhuma tarefa ainda.</p>
       ) : (
         <>
-          <p className="lista-resumo">
-            {textoContagem(dados.tarefas.length, "tarefa", "tarefas")}
-            {` · ${dados.tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0).length} sem ninguém`}
-            {dados.tarefas.some((tarefa) => tarefa.feita)
-              ? ` · ${textoContagem(dados.tarefas.filter((tarefa) => tarefa.feita).length, "feita", "feitas")}`
-              : ""}
-          </p>
+          <ResumoLista
+            total={dados.tarefas.length}
+            totalUm="tarefa"
+            totalVarios="tarefas"
+            pendentes={dados.tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0).length}
+            pendenteTexto="sem ninguém"
+            feitas={dados.tarefas.filter((tarefa) => tarefa.feita).length}
+            feitaUm="feita"
+            feitaVarios="feitas"
+          />
           <div className="pilha">
             {[...dados.tarefas].sort((a, b) => pesoTarefa(a) - pesoTarefa(b)).map((tarefa, indice, lista) => (
               <CartaoTarefa

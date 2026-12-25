@@ -268,7 +268,7 @@ export function CartaoItem({
             enviando={ocupado}
             onEscolher={(participanteId) => correr(() => onPapel(true, participanteId))}
           />
-          <button className="botao-mini" type="button" onClick={() => setEscolha(null)}>
+          <button className="botao-mini escolha-fechar" type="button" onClick={() => setEscolha(null)}>
             <TextoComIcone icone="fechar">Fechar</TextoComIcone>
           </button>
         </div>

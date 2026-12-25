@@ -28,8 +28,9 @@ export function TelaInicio({
     dados.churrasco.pessoasLista === dados.participantes.length
       ? `${dados.participantes.length} ${dados.participantes.length === 1 ? "presença" : "presenças"}`
       : `${dados.participantes.length} presenças · ${dados.churrasco.pessoasLista} pessoas`;
+  const vePagamento = dados.organizador;
   const faltaPagar =
-    dados.pagamento.custoPorPessoa == null
+    !vePagamento || dados.pagamento.custoPorPessoa == null
       ? 0
       : dados.participantes.filter((pessoa) => !pessoa.pago && !pessoa.isento).length;
   const [comprasAbertas, setComprasAbertas] = useState(true);
@@ -43,7 +44,7 @@ export function TelaInicio({
         <BlocoFaltando
           faltando={faltando}
           faltaPagar={faltaPagar}
-          pagamentoDefinido={dados.pagamento.custoPorPessoa != null}
+          pagamentoDefinido={vePagamento && dados.pagamento.custoPorPessoa != null}
           onIr={onIr}
         />
       ) : null}
@@ -149,7 +150,7 @@ export function TelaInicio({
             Pessoas
             <span>
               {pessoas}
-              {dados.pagamento.custoPorPessoa == null ? null : faltaPagar === 0 ? (
+              {!vePagamento || dados.pagamento.custoPorPessoa == null ? null : faltaPagar === 0 ? (
                 <span className="grade-telas-ok">Caixa em dia</span>
               ) : (
                 <span className="grade-telas-alerta">

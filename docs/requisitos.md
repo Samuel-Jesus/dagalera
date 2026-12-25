@@ -343,6 +343,7 @@ Além do “pegar para si”, o organizador pode colocar outra pessoa confirmada
 **Aceite:**
 
 - O organizador escolhe a pessoa pelo nome na lista de presença.
+- Na escolha, dá para buscar o nome.
 - Dá para atribuir compra ou tarefa enquanto o item ou a tarefa ainda não estão feitos.
 - A atribuição não remove quem já era responsável.
 - O organizador também pode tirar alguém de uma responsabilidade enquanto o item ou a tarefa ainda não estão feitos.
@@ -520,7 +521,7 @@ No topo do evento, antes das listas longas, a pessoa vê o que ainda está sem r
 **Aceite:**
 
 - Lista compras sem comprador e tarefas abertas sem ninguém.
-- Se o valor por pessoa estiver definido, lista também quem ainda não pagou. Quem está isento não entra nessa pendência.
+- Se o valor por pessoa estiver definido, quem organiza também vê quem ainda não pagou. Quem está isento não entra nessa pendência. O convidado não vê essa pendência de pagamento.
 - Cada pendência leva à lista de compras, de tarefas ou de pessoas.
 - Se tudo estiver coberto, o bloco diz que compras e tarefas estão cobertas. Com valor definido, inclui os pagamentos.
 
@@ -543,13 +544,14 @@ O evento pode ter um custo por pessoa confirmada. Só o organizador define ou co
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador marca quem já pagou. A lista mostra pago, falta pagar ou isento.
+O organizador marca quem já pagou. Só quem organiza vê, na lista, pago, falta pagar ou isento.
 
 **Aceite:**
 
 - Só o organizador marca ou desmarca o pagamento.
 - A pessoa vê o próprio estado em Minha participação.
-- Com o valor definido, cada nome da lista mostra se já pagou, se falta pagar ou se está isento.
+- Com o valor definido, só quem organiza vê em cada nome se a pessoa já pagou, se falta pagar ou se está isenta.
+- O convidado não vê quem pagou ou deixou de pagar.
 - Sem valor definido, ninguém é marcado como pago.
 - Quem está isento não entra no caixa e não aparece como falta pagar.
 - Só o organizador marca ou tira o isento.
@@ -578,10 +580,12 @@ O organizador coloca uma pessoa no evento com nome. O telefone é opcional. Com 
 **Prioridade:** P0  
 **Status:** Feito
 
-Com o valor por pessoa definido, a tela de pessoas mostra o caixa: total, o arrecadado e quanto falta.
+Com o valor por pessoa definido, só quem organiza vê o caixa: total, quantas pessoas já pagaram, o arrecadado e quanto falta.
 
 **Aceite:**
 
+- Só o organizador vê o caixa.
+- O convidado vê o valor por pessoa e a chave Pix, sem o caixa.
 - O total é o valor por pessoa vezes o número de pessoas que não estão isentas.
 - O valor recebido usa só quem está marcado como pago.
 - Sem valor definido, o caixa não aparece.
@@ -743,7 +747,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 29. O topo do evento lista o que ainda está sem responsável.
 30. O organizador define o valor por pessoa e marca quem já pagou.
 31. O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-32. Com valor definido, o caixa soma o total, o arrecadado e o que falta. Quem está isento fica de fora dessa conta.
+32. Com valor definido, só quem organiza vê o caixa: total, o arrecadado e o que falta. Quem está isento fica de fora dessa conta.
 33. O organizador cadastra a chave Pix do evento para o grupo copiar.
 34. O organizador pode marcar uma pessoa como isenta.
 35. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.

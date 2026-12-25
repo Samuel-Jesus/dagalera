@@ -16,7 +16,7 @@ Um app web para vários eventos. Cada evento tem:
 - fotos das notas do que foi comprado;
 - tarefas a fazer;
 - brincadeiras com link do YouTube, Instagram ou outro lugar;
-- valor por pessoa, caixa com a soma e quem já pagou;
+- valor por pessoa e chave Pix para o grupo; caixa com a soma e quem já pagou, visíveis para quem organiza;
 - chave Pix do evento para copiar na hora de pagar;
 - resumo para colar no grupo;
 - notificações do que mudou no evento.

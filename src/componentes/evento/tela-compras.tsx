@@ -6,7 +6,8 @@ import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
 import { CartaoItem } from "@/componentes/evento/cartao-item";
 import { CamposTags, FiltroTags } from "@/componentes/evento/tags-item";
-import { pesoItem, textoContagem } from "@/componentes/evento/telas";
+import { ResumoLista } from "@/componentes/evento/resumo-lista";
+import { pesoItem } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import type { PrecosChurrasco } from "@/lib/churrasco";
 import { mesmaTag, tagsDaLista } from "@/lib/tags-item";
@@ -201,10 +202,13 @@ export function TelaCompras({
           <p className="vazio">Nenhum item de compra ainda.</p>
         ) : (
           <>
-            <p className="lista-resumo">
-              {textoContagem(dados.itens.length, "item", "itens")}
-              {` · ${dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length} sem comprador`}
-            </p>
+            <ResumoLista
+              total={dados.itens.length}
+              totalUm="item"
+              totalVarios="itens"
+              pendentes={dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length}
+              pendenteTexto="sem comprador"
+            />
             <FiltroTags tags={tagsDisponiveis} ativa={filtroTag} onAtiva={setFiltroTag} />
             {itensVisiveis.length === 0 ? (
               <p className="vazio">Nenhum item com essa tag.</p>

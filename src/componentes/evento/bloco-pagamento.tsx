@@ -34,6 +34,7 @@ export function BlocoPagamento({
   const [salvandoCusto, setSalvandoCusto] = useState(false);
   const [salvandoPix, setSalvandoPix] = useState(false);
   const podeEditar = dados.organizador && !somenteLeitura;
+  const mostraCaixa = dados.organizador;
   const mostrarFormulario = podeEditar && (custo == null || editando);
   const pagantes = dados.participantes.filter((pessoa) => !pessoa.isento);
   const pagos = pagantes.filter((pessoa) => pessoa.pago).length;
@@ -52,42 +53,48 @@ export function BlocoPagamento({
         <p className="pagamento-valor">O organizador ainda não definiu o valor por pessoa.</p>
       ) : null}
       {custo != null && !editando ? (
-        <div className="caixa-evento">
-          <div className="caixa-topo">
-            <p className="caixa-linha">
-              <strong>{formatarDinheiro(custo)}</strong> por pessoa
-            </p>
-            {podeEditar ? (
-              <button
-                className="botao-mini"
-                type="button"
-                onClick={() => {
-                  onCustoTexto(valorAtual());
-                  setEditando(true);
-                }}
-              >
-                <TextoComIcone icone="editar">Alterar valor</TextoComIcone>
-              </button>
-            ) : null}
-          </div>
-          <div className="caixa-grade">
-            <div className="caixa-bloco caixa-total-bloco">
-              <p className="caixa-rotulo">Caixa</p>
-              <p className="caixa-total">{formatarDinheiro(total)}</p>
-              <p className="caixa-progresso">
-                {pagos} de {pessoas} {pessoas === 1 ? "pagou" : "pagaram"}
+        mostraCaixa ? (
+          <div className="caixa-evento">
+            <div className="caixa-topo">
+              <p className="caixa-linha">
+                <strong>{formatarDinheiro(custo)}</strong> por pessoa
               </p>
+              {podeEditar ? (
+                <button
+                  className="botao-mini"
+                  type="button"
+                  onClick={() => {
+                    onCustoTexto(valorAtual());
+                    setEditando(true);
+                  }}
+                >
+                  <TextoComIcone icone="editar">Alterar valor</TextoComIcone>
+                </button>
+              ) : null}
             </div>
-            <div className="caixa-bloco caixa-entrou">
-              <p className="caixa-rotulo">Arrecadado</p>
-              <p className="caixa-valor">{formatarDinheiro(recebido)}</p>
-            </div>
-            <div className={falta > 0 ? "caixa-bloco caixa-falta" : "caixa-bloco caixa-entrou"}>
-              <p className="caixa-rotulo">Falta</p>
-              <p className="caixa-valor">{formatarDinheiro(falta)}</p>
+            <div className="caixa-grade">
+              <div className="caixa-bloco caixa-total-bloco">
+                <p className="caixa-rotulo">Caixa</p>
+                <p className="caixa-total">{formatarDinheiro(total)}</p>
+                <p className="caixa-progresso">
+                  {pagos} de {pessoas} {pessoas === 1 ? "pagou" : "pagaram"}
+                </p>
+              </div>
+              <div className="caixa-bloco caixa-entrou">
+                <p className="caixa-rotulo">Arrecadado</p>
+                <p className="caixa-valor">{formatarDinheiro(recebido)}</p>
+              </div>
+              <div className={falta > 0 ? "caixa-bloco caixa-falta" : "caixa-bloco caixa-entrou"}>
+                <p className="caixa-rotulo">Falta</p>
+                <p className="caixa-valor">{formatarDinheiro(falta)}</p>
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <p className="caixa-linha">
+            <strong>{formatarDinheiro(custo)}</strong> por pessoa
+          </p>
+        )
       ) : null}
       {!editandoPix && (chavePix || podeEditar) ? (
         <div className="pix-chave">

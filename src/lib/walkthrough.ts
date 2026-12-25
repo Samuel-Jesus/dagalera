@@ -104,7 +104,7 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     texto: "Quem organiza define o valor por pessoa, cadastra a chave Pix e marca quem já pagou.",
     como: [
       "Copie a chave Pix na tela de pessoas.",
-      "Pago fica em destaque, e falta pagar também aparece escrito.",
+      "Só quem organiza vê o caixa e quem já pagou.",
       "Quem está isento fica de fora do caixa.",
     ],
     cena: "pagamento",

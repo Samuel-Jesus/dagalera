@@ -254,14 +254,16 @@ export function TelaPessoas({
             const totalOrganizadores = dados.participantes.filter((item) => item.organizador).length;
             const podeTornarOrganizador = podeOrganizar && pessoa.temTelefone && !pessoa.organizador;
             const podeTirarOrganizacao = podeOrganizar && pessoa.organizador && totalOrganizadores > 1;
+            const vePagamento = dados.organizador;
             const mostraEstado =
-              pessoa.organizador || pessoa.isento || dados.pagamento.custoPorPessoa != null;
+              pessoa.organizador ||
+              (vePagamento && (pessoa.isento || dados.pagamento.custoPorPessoa != null));
             const selos = (
               <>
                 {pessoa.organizador ? <span className="selo-organiza">Organiza</span> : null}
-                {pessoa.isento ? (
+                {vePagamento && pessoa.isento ? (
                   <span className="selo-isento">Isento</span>
-                ) : dados.pagamento.custoPorPessoa != null ? (
+                ) : vePagamento && dados.pagamento.custoPorPessoa != null ? (
                   <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
                     {pessoa.pago ? "Pago" : "Falta pagar"}
                   </span>

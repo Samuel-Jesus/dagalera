@@ -1,5 +1,6 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons/faInstagram";
+import { faPix } from "@fortawesome/free-brands-svg-icons/faPix";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons/faYoutube";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons/faArrowUpRightFromSquare";
@@ -78,6 +79,7 @@ export type NomeIconeClay =
   | "voto"
   | "abrirLink"
   | "chave"
+  | "pix"
   | "encerrar"
   | "titulo"
   | "negrito"
@@ -124,6 +126,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   voto: "pink",
   abrirLink: "blue",
   chave: "mint",
+  pix: "mint",
   encerrar: "mint",
   titulo: "purple",
   negrito: "purple",
@@ -168,6 +171,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   voto: faHeart,
   abrirLink: faArrowUpRightFromSquare,
   chave: faKey,
+  pix: faPix,
   encerrar: faFlagCheckered,
   titulo: faHeading,
   negrito: faBold,

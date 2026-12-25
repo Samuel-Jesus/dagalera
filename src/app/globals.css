@@ -1550,6 +1550,17 @@ button.link-evento {
   background: var(--rebaixo);
 }
 
+.pix-identidade {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.pix-identidade .icone-clay {
+  flex: 0 0 auto;
+}
+
 .pix-acoes {
   display: flex;
   flex-wrap: wrap;

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
-import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
 import type { EventoAberto } from "@/lib/tipos";
@@ -73,9 +73,12 @@ export function TelaEu({
       ) : null}
       {dados.pagamento.chavePix && !dados.eu.pago && !dados.eu.isento ? (
         <div className="pix-chave">
-          <div>
-            <p className="pagamento-valor">Pix para pagar</p>
-            <p className="pix-valor">{dados.pagamento.chavePix}</p>
+          <div className="pix-identidade">
+            <IconeClay nome="pix" tamanho="sm" />
+            <div>
+              <p className="pagamento-valor">Pix para pagar</p>
+              <p className="pix-valor">{dados.pagamento.chavePix}</p>
+            </div>
           </div>
           <button
             className="botao-mini"

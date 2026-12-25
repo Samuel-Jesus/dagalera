@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TextoComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
 import type { EventoAberto } from "@/lib/tipos";
@@ -86,9 +86,12 @@ export function BlocoPagamento({
       ) : null}
       {!editandoPix && (chavePix || podeEditar) ? (
         <div className="pix-chave">
-          <div>
-            <p className="pagamento-valor">Pix para pagar</p>
-            <p className="pix-valor">{chavePix ?? "Nenhuma chave cadastrada."}</p>
+          <div className="pix-identidade">
+            <IconeClay nome="pix" tamanho="sm" />
+            <div>
+              <p className="pagamento-valor">Pix para pagar</p>
+              <p className="pix-valor">{chavePix ?? "Nenhuma chave cadastrada."}</p>
+            </div>
           </div>
           <div className="pix-acoes">
             {chavePix ? (
@@ -105,7 +108,7 @@ export function BlocoPagamento({
                   setEditandoPix(true);
                 }}
               >
-                <TextoComIcone icone={chavePix ? "editar" : "chave"}>
+                <TextoComIcone icone={chavePix ? "editar" : "pix"}>
                   {chavePix ? "Alterar Pix" : "Cadastrar Pix"}
                 </TextoComIcone>
               </button>

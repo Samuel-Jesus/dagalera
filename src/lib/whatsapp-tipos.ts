@@ -40,3 +40,15 @@ export function textoTipoWhatsapp(tipo: TipoWhatsapp): string {
   if (tipo === "confirmacao") return "Cobrar confirmação de quem foi adicionado";
   return "Enviar resumo de gastos";
 }
+
+export function rotuloTipoWhatsapp(tipo: string): string {
+  if (tipoWhatsappValido(tipo)) {
+    if (tipo === "pagamento") return "Cobrança de pagamento";
+    if (tipo === "tarefas") return "Tarefa sem preenchimento";
+    if (tipo === "prazo") return "Tarefa com limite de data";
+    if (tipo === "quando") return "Lembrete de data e local";
+    if (tipo === "confirmacao") return "Cobrança de confirmação";
+    return "Resumo de gastos";
+  }
+  return "Mensagem de WhatsApp";
+}

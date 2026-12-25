@@ -2,7 +2,7 @@ import { contextoDoOrganizadorGestao, respostaDoEvento } from "@/lib/acesso";
 import { atualizarWhatsappEvento, buscarEvento, tomWhatsappDoEvento, whatsappAtivoDe } from "@/lib/eventos";
 import { evolutionConfigurada } from "@/lib/evolution";
 import { erro, json, lerJson } from "@/lib/http";
-import { contarDestinatariosWhatsapp, dispararWhatsapp } from "@/lib/whatsapp";
+import { contarDestinatariosWhatsapp, dispararWhatsapp, listarHistoricoWhatsapp } from "@/lib/whatsapp";
 import { tipoWhatsappValido, tomWhatsappValido } from "@/lib/whatsapp-tipos";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +20,7 @@ export async function GET(_request: Request, contexto: { params: Promise<{ id: s
     tom: tomWhatsappDoEvento(evento),
     configurado: evolutionConfigurada(),
     destinatarios: await contarDestinatariosWhatsapp(id),
+    historico: await listarHistoricoWhatsapp(id),
   });
 }
 

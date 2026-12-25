@@ -108,7 +108,7 @@ Na home, cada evento é uma almofada branca. O nome fica em destaque e o status 
 
 ### WhatsApp nos ajustes
 
-Em Ajustes, o bloco de WhatsApp fica no mesmo cartão. Ligar e desligar usam o botão clay. Os três tons ficam em linhas rebaixadas, com o nome e uma frase curta. Cada disparo é um botão secundário. A confirmação diz quantas pessoas recebem e não mostra telefone.
+Em Ajustes, o bloco de WhatsApp fica no mesmo cartão. Ligar e desligar usam o botão clay. Os três tons ficam em linhas rebaixadas, com o nome e uma frase curta. Cada disparo é um botão secundário. A confirmação diz quantas pessoas recebem e não mostra telefone. O histórico fica abaixo, em linhas rebaixadas, com o nome, o tipo, o horário, o texto e se a mensagem saiu. Em Minha participação, a pessoa recusa o WhatsApp ou volta a receber, sem ver telefone de ninguém.
 
 ### Cálculo do churrasco
 

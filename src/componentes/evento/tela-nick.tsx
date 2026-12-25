@@ -1,7 +1,8 @@
 "use client";
 
-import { FormEvent } from "react";
+import { FormEvent, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { textoQuandoLocal } from "@/lib/quando";
@@ -9,21 +10,28 @@ import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaNick({
   dados,
+  eventoId,
   erro,
   nomeCorrigido,
   enviando,
   onNomeCorrigido,
   onSalvarNome,
   onSair,
+  enviar,
+  setAviso,
 }: {
   dados: EventoAberto;
+  eventoId: string;
   erro: string;
   nomeCorrigido: string;
   enviando: boolean;
   onNomeCorrigido: (valor: string) => void;
   onSalvarNome: (evento: FormEvent) => void;
   onSair: () => void;
+  enviar: EnviarAcao;
+  setAviso: (valor: string) => void;
 }) {
+  const [salvandoWhatsapp, setSalvandoWhatsapp] = useState(false);
   return (
     <>
       <header className="topo-app">
@@ -72,6 +80,42 @@ export function TelaNick({
             </button>
           </div>
         </form>
+        {dados.eu.temTelefone ? (
+          <div className="acoes-status">
+            <p className="ajuda">
+              {dados.eu.whatsappRecusado
+                ? "Você recusou as mensagens de WhatsApp deste evento."
+                : "Quem organiza pode mandar WhatsApp para cobrar a sua confirmação."}
+            </p>
+            <button
+              className="botao botao-secundario"
+              type="button"
+              disabled={salvandoWhatsapp}
+              onClick={async () => {
+                setSalvandoWhatsapp(true);
+                try {
+                  const recusado = !dados.eu.whatsappRecusado;
+                  const ok = Boolean(
+                    await enviar(`/api/eventos/${eventoId}/whatsapp/recusa`, "PATCH", { recusado }),
+                  );
+                  if (ok) {
+                    setAviso(
+                      recusado
+                        ? "Você não recebe mais WhatsApp deste evento."
+                        : "Você voltou a receber WhatsApp deste evento.",
+                    );
+                  }
+                } finally {
+                  setSalvandoWhatsapp(false);
+                }
+              }}
+            >
+              <TextoComIcone icone="whatsapp">
+                {dados.eu.whatsappRecusado ? "Voltar a receber WhatsApp" : "Não receber WhatsApp"}
+              </TextoComIcone>
+            </button>
+          </div>
+        ) : null}
       </section>
     </>
   );

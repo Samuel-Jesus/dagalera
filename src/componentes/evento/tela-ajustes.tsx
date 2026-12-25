@@ -7,9 +7,10 @@ import { CamposQuando, type CamposQuandoValor } from "@/componentes/campos-quand
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { textoEventoFechado, type StatusEvento } from "@/lib/status-evento";
-import type { EventoAberto } from "@/lib/tipos";
+import type { EnvioWhatsappPublico, EventoAberto } from "@/lib/tipos";
 import {
   TIPOS_WHATSAPP,
+  rotuloTipoWhatsapp,
   textoTipoWhatsapp,
   type ContagemWhatsapp,
   type TipoWhatsapp,
@@ -46,6 +47,18 @@ export function TelaAjustes({
   onMudarStatus: (status: StatusEvento, mensagem: string) => Promise<void>;
   onDeletar: () => Promise<void>;
 }) {
+  function textoHorarioWhatsapp(valor: string): string {
+    const data = new Date(valor);
+    if (Number.isNaN(data.getTime())) return valor;
+    return data.toLocaleString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  }
+
   const [salvandoNome, setSalvandoNome] = useState(false);
   const [salvandoQuando, setSalvandoQuando] = useState(false);
   const [mudandoStatus, setMudandoStatus] = useState(false);
@@ -55,6 +68,7 @@ export function TelaAjustes({
   const [tipoPendente, setTipoPendente] = useState<TipoWhatsapp | null>(null);
   const [whatsappConfigurado, setWhatsappConfigurado] = useState(false);
   const [destinatarios, setDestinatarios] = useState<ContagemWhatsapp | null>(null);
+  const [historico, setHistorico] = useState<EnvioWhatsappPublico[]>([]);
   const whatsapp = dados.whatsapp;
 
   async function mudarStatus(status: StatusEvento, mensagem: string) {
@@ -71,10 +85,12 @@ export function TelaAjustes({
     const corpo = (await resposta.json()) as {
       configurado?: boolean;
       destinatarios?: ContagemWhatsapp;
+      historico?: EnvioWhatsappPublico[];
     };
     if (!resposta.ok) return;
     setWhatsappConfigurado(Boolean(corpo.configurado));
     setDestinatarios(corpo.destinatarios ?? null);
+    setHistorico(corpo.historico ?? []);
   }
 
   useEffect(() => {
@@ -87,7 +103,7 @@ export function TelaAjustes({
       const ok = Boolean(await enviar(`/api/eventos/${eventoId}/whatsapp`, "PATCH", { ativo, tom }));
       if (ok) {
         setAviso(
-          ativo !== whatsapp.ativo
+          ativo !== whatsapp?.ativo
             ? ativo
               ? "WhatsApp do evento ligado."
               : "WhatsApp do evento desligado."
@@ -356,6 +372,26 @@ export function TelaAjustes({
                 </div>
               );
             })}
+          </div>
+          <div className="historico-whatsapp">
+            <h3 className="titulo-secao">Histórico de envios</h3>
+            {historico.length === 0 ? (
+              <p className="ajuda">Ainda não há mensagem de WhatsApp registrada neste evento.</p>
+            ) : (
+              <ul className="lista-historico-whatsapp">
+                {historico.map((envio) => (
+                  <li key={envio.id} className="item-historico-whatsapp">
+                    <p className="historico-whatsapp-topo">
+                      <strong>{envio.destinatario}</strong>
+                      <span>{rotuloTipoWhatsapp(envio.tipo)}</span>
+                    </p>
+                    <p className="ajuda">{textoHorarioWhatsapp(envio.criadoEm)}</p>
+                    <p>{envio.mensagem}</p>
+                    <p className={envio.enviada ? "ok" : "vazio"}>{envio.enviada ? "Enviada" : "Não saiu"}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       ) : null}

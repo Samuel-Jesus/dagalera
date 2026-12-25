@@ -50,6 +50,7 @@ export function TelaEu({
 }) {
   const [salvandoDados, setSalvandoDados] = useState(false);
   const [salvandoNome, setSalvandoNome] = useState(false);
+  const [salvandoWhatsapp, setSalvandoWhatsapp] = useState(false);
   const [saindo, setSaindo] = useState(false);
 
   return (
@@ -90,6 +91,42 @@ export function TelaEu({
             }}
           >
             <TextoComIcone icone="copiar">Copiar chave</TextoComIcone>
+          </button>
+        </div>
+      ) : null}
+      {dados.eu.temTelefone ? (
+        <div className="acoes-status">
+          <p className="ajuda">
+            {dados.eu.whatsappRecusado
+              ? "Você recusou as mensagens de WhatsApp deste evento."
+              : "Você recebe as mensagens de WhatsApp deste evento, quando quem organiza dispara."}
+          </p>
+          <button
+            className="botao botao-secundario"
+            type="button"
+            disabled={salvandoWhatsapp}
+            onClick={async () => {
+              setSalvandoWhatsapp(true);
+              try {
+                const recusado = !dados.eu.whatsappRecusado;
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/whatsapp/recusa`, "PATCH", { recusado }),
+                );
+                if (ok) {
+                  setAviso(
+                    recusado
+                      ? "Você não recebe mais WhatsApp deste evento."
+                      : "Você voltou a receber WhatsApp deste evento.",
+                  );
+                }
+              } finally {
+                setSalvandoWhatsapp(false);
+              }
+            }}
+          >
+            <TextoComIcone icone="whatsapp">
+              {dados.eu.whatsappRecusado ? "Voltar a receber WhatsApp" : "Não receber WhatsApp"}
+            </TextoComIcone>
           </button>
         </div>
       ) : null}

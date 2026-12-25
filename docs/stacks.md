@@ -41,7 +41,8 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos` | `POST` | Cria evento com a sessão. Data, horário e local são opcionais |
 | `/api/eventos/[id]` | `GET` `PATCH` `DELETE` | Devolve o evento; listas só para quem confirmou. O organizador atualiza nome, data, horário, local e as regras, ou deleta o evento |
 | `/api/eventos/[id]/status` | `PATCH` | Organizador muda o status: Planejando, Acontecendo, Finalizado ou Cancelado |
-| `/api/eventos/[id]/whatsapp` | `GET` `PATCH` `POST` | Organizador vê os destinatários, liga o WhatsApp e o tom, ou dispara um tipo de mensagem pela Evolution API |
+| `/api/eventos/[id]/whatsapp` | `GET` `PATCH` `POST` | Organizador vê destinatários e histórico, liga o WhatsApp e o tom, ou dispara um tipo de mensagem pela Evolution API |
+| `/api/eventos/[id]/whatsapp/recusa` | `PATCH` | A pessoa recusa ou volta a receber as mensagens de WhatsApp daquele evento |
 | `/api/eventos/[id]/notificacoes` | `POST` | Marca as notificações da pessoa como lidas |
 | `/api/eventos/[id]/presenca` | `DELETE` | Tira a pessoa da lista e das responsabilidades |
 | `/api/eventos/[id]/pagamento` | `PATCH` | Organizador define o valor por pessoa e a chave Pix |
@@ -145,6 +146,7 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem no
 | `isento` | Se a pessoa não entra no caixa |
 | `nome_confirmado` | Falso enquanto a pessoa adicionada ainda não confirmou o nick |
 | `organizador` | Se a pessoa organiza aquele evento |
+| `whatsapp_recusado` | Se a pessoa recusou as mensagens de WhatsApp daquele evento |
 | `criado_em` | Ordem de confirmação |
 
 **`itens`**
@@ -215,6 +217,19 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 | `prazo` | Data limite, opcional. O cadastro na tela fica para o requisito seguinte |
 | `criado_em` | Ordem |
 
+**`whatsapp_envios`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Envio |
+| `evento_id` | Evento |
+| `participante_id` | Quem recebeu; fica vazio se a pessoa sair da lista |
+| `destinatario_nome` | Nome de quem recebeu, sem telefone |
+| `tipo` | Tipo da mensagem |
+| `mensagem` | Texto enviado |
+| `enviada` | Se a Evolution API aceitou o envio |
+| `criado_em` | Horário |
+
 **`tarefa_responsaveis`**
 
 | Coluna | Papel |
@@ -222,7 +237,7 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 | `tarefa_id` | Tarefa |
 | `participante_id` | Pessoa confirmada |
 
-A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento. A migração `014_organizar_vira_tarefa.sql` tira o papel de organizar do item de compra e leva o que já estava atribuído para a lista de tarefas. A migração `015_foto_item.sql` guarda a foto opcional do produto. A migração `016_remover_foto_item.sql` tira essa foto do item. A migração `017_notas_compra.sql` guarda as fotos das notas do que foi comprado. A migração `018_notificacoes.sql` guarda as notificações de cada pessoa no evento. A migração `019_status_evento.sql` guarda o status do evento. A migração `020_tags_item.sql` guarda as tags do item de compra. A migração `021_preco_item.sql` guarda o preço da unidade do item. A migração `022_whatsapp_evento.sql` guarda se o WhatsApp está ligado, o tom do evento e o prazo opcional da tarefa.
+A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento. A migração `014_organizar_vira_tarefa.sql` tira o papel de organizar do item de compra e leva o que já estava atribuído para a lista de tarefas. A migração `015_foto_item.sql` guarda a foto opcional do produto. A migração `016_remover_foto_item.sql` tira essa foto do item. A migração `017_notas_compra.sql` guarda as fotos das notas do que foi comprado. A migração `018_notificacoes.sql` guarda as notificações de cada pessoa no evento. A migração `019_status_evento.sql` guarda o status do evento. A migração `020_tags_item.sql` guarda as tags do item de compra. A migração `021_preco_item.sql` guarda o preço da unidade do item. A migração `022_whatsapp_evento.sql` guarda se o WhatsApp está ligado, o tom do evento e o prazo opcional da tarefa. A migração `023_whatsapp_historico.sql` guarda a recusa de cada pessoa e o histórico de envios.
 
 Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env` e `.env.local`, aplica o que ainda não rodou quando existe `DATABASE_URL` e usa `DATABASE_URL_UNPOOLED` na conexão direta. Sem `DATABASE_URL`, o PGlite aplica as migrações ao abrir o banco.
 

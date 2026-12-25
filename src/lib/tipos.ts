@@ -19,6 +19,7 @@ export type PresencaPublica = PessoaPublica & {
   nomeConfirmado: boolean;
   organizador: boolean;
   temTelefone: boolean;
+  whatsappRecusado: boolean;
 };
 
 export type ItemPublico = {
@@ -71,6 +72,15 @@ export type NotificacaoPublica = {
   texto: string;
   destino: DestinoNotificacao;
   lida: boolean;
+  criadoEm: string;
+};
+
+export type EnvioWhatsappPublico = {
+  id: string;
+  tipo: string;
+  mensagem: string;
+  destinatario: string;
+  enviada: boolean;
   criadoEm: string;
 };
 

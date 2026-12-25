@@ -723,7 +723,7 @@ O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pesso
 ### RF-46 — Histórico e recusa das mensagens de WhatsApp
 
 **Prioridade:** P2  
-**Status:** Planejado
+**Status:** Feito
 
 A comunicação por WhatsApp guarda o histórico de cada envio: qual mensagem foi enviada, para quem e quando. Esse registro evita discussão posterior sobre cobrança ou aviso.
 
@@ -855,6 +855,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 38. Evento Finalizado ou Cancelado fica só para consulta, até quem organiza reabrir.
 39. Quem organiza pode deletar o evento, com confirmação.
 40. O WhatsApp do evento fica desligado até quem organiza ligar. Cada tipo de mensagem sai só quando quem organiza dispara. O tom vale para o evento inteiro. Pessoa sem telefone não recebe. O telefone continua oculto nas listas.
+41. Cada envio de WhatsApp fica no histórico do evento, com a mensagem, o nome de quem recebeu e o horário. Quem organiza consulta esse histórico. Cada membro pode recusar o WhatsApp e depois voltar a receber. A recusa vale só para essa pessoa.
 
 ## Decisões já tomadas
 
@@ -883,6 +884,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - O evento tem status: Planejando, Acontecendo, Finalizado ou Cancelado.
 - Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento.
 - O WhatsApp do evento usa a Evolution API. Quem organiza liga o envio, escolhe o tom do evento e dispara cada tipo de mensagem.
+- Cada envio de WhatsApp fica no histórico. Cada membro pode recusar as mensagens e depois voltar a receber.
 
 ## Fora de escopo
 

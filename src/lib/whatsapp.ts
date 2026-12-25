@@ -2,8 +2,10 @@ import { formatarDinheiro } from "@/lib/churrasco";
 import { sql } from "@/lib/db";
 import { enviarTextoEvolution, evolutionConfigurada } from "@/lib/evolution";
 import { buscarEvento, custoPorPessoaDe } from "@/lib/eventos";
+import { novoId } from "@/lib/ids";
 import { textoData, textoQuandoLocal } from "@/lib/quando";
 import { statusEventoDe } from "@/lib/status-evento";
+import type { EnvioWhatsappPublico } from "@/lib/tipos";
 import {
   tomWhatsappDe,
   type ContagemWhatsapp,
@@ -20,6 +22,7 @@ type PessoaWhatsapp = {
   pago: boolean;
   isento: boolean;
   nome_confirmado: boolean;
+  whatsapp_recusado: boolean;
 };
 
 type TarefaWhatsapp = {
@@ -40,7 +43,7 @@ function primeiroNome(nome: string): string {
 
 async function pessoasDoEvento(eventoId: string): Promise<PessoaWhatsapp[]> {
   return sql<PessoaWhatsapp>(
-    `select id, nome, telefone, pago, isento, nome_confirmado
+    `select id, nome, telefone, pago, isento, nome_confirmado, whatsapp_recusado
      from participantes
      where evento_id = $1
      order by criado_em asc, nome asc`,
@@ -76,8 +79,12 @@ async function tarefasDoEvento(eventoId: string): Promise<TarefaWhatsapp[]> {
   }));
 }
 
+function podeReceberWhatsapp(pessoa: PessoaWhatsapp): boolean {
+  return Boolean(pessoa.telefone) && !pessoa.whatsapp_recusado;
+}
+
 function confirmadasComTelefone(pessoas: PessoaWhatsapp[]): PessoaWhatsapp[] {
-  return pessoas.filter((pessoa) => pessoa.nome_confirmado !== false && Boolean(pessoa.telefone));
+  return pessoas.filter((pessoa) => pessoa.nome_confirmado !== false && podeReceberWhatsapp(pessoa));
 }
 
 function destinatariosDoTipo(
@@ -112,7 +119,7 @@ function destinatariosDoTipo(
     return confirmadasComTelefone(pessoas);
   }
   if (tipo === "confirmacao") {
-    return pessoas.filter((pessoa) => pessoa.nome_confirmado === false && Boolean(pessoa.telefone));
+    return pessoas.filter((pessoa) => pessoa.nome_confirmado === false && podeReceberWhatsapp(pessoa));
   }
   if (statusEventoDe(evento.status) !== "finalizado" || evento.custo == null) return [];
   return confirmadasComTelefone(pessoas);
@@ -279,6 +286,11 @@ export async function dispararWhatsapp(
     if (!pessoa.telefone) continue;
     const texto = textoDaMensagem(tipo, tom, pessoa, contexto);
     const saiu = await enviarTextoEvolution(numeroWhatsapp(pessoa.telefone), texto);
+    await sql(
+      `insert into whatsapp_envios (id, evento_id, participante_id, destinatario_nome, tipo, mensagem, enviada)
+       values ($1, $2, $3, $4, $5, $6, $7)`,
+      [novoId(), eventoId, pessoa.id, pessoa.nome, tipo, texto, saiu],
+    );
     if (saiu) enviadas += 1;
     else falhas += 1;
   }
@@ -287,4 +299,36 @@ export async function dispararWhatsapp(
     return { ok: false, erro: "Não foi possível enviar pelo WhatsApp. Tente de novo.", status: 502 };
   }
   return { ok: true, enviadas, falhas };
+}
+
+function instantePublico(valor: Date | string): string {
+  if (valor instanceof Date) return valor.toISOString();
+  const data = new Date(valor);
+  return Number.isNaN(data.getTime()) ? String(valor) : data.toISOString();
+}
+
+export async function listarHistoricoWhatsapp(eventoId: string): Promise<EnvioWhatsappPublico[]> {
+  const linhas = await sql<{
+    id: string;
+    tipo: string;
+    mensagem: string;
+    destinatario_nome: string;
+    enviada: boolean;
+    criado_em: Date | string;
+  }>(
+    `select id, tipo, mensagem, destinatario_nome, enviada, criado_em
+     from whatsapp_envios
+     where evento_id = $1
+     order by criado_em desc, id desc
+     limit 100`,
+    [eventoId],
+  );
+  return linhas.map((linha) => ({
+    id: linha.id,
+    tipo: linha.tipo,
+    mensagem: linha.mensagem,
+    destinatario: linha.destinatario_nome,
+    enviada: Boolean(linha.enviada),
+    criadoEm: instantePublico(linha.criado_em),
+  }));
 }

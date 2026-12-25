@@ -523,12 +523,15 @@ export default function PaginaEvento() {
         <div className="entra-tela">
           <TelaNick
             dados={dados}
+            eventoId={eventoId}
             erro={erro}
             nomeCorrigido={nomeCorrigido}
             enviando={enviando}
             onNomeCorrigido={setNomeCorrigido}
             onSalvarNome={salvarNome}
             onSair={() => void sair()}
+            enviar={enviar}
+            setAviso={setAviso}
           />
         </div>
       ) : null}

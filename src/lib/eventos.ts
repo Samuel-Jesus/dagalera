@@ -75,10 +75,12 @@ type ParticipanteLinha = {
   isento: boolean;
   nome_confirmado: boolean;
   organizador: boolean;
+  whatsapp_recusado: boolean;
 };
 
 const COLUNAS_PARTICIPANTE = `id, evento_id, telefone, nome, perfil, come_carne,
-  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, isento, nome_confirmado, organizador`;
+  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, isento, nome_confirmado, organizador,
+  whatsapp_recusado`;
 
 function perfilDe(valor: string): PerfilPresenca {
   return valor === "crianca" ? "crianca" : "adulto";
@@ -98,6 +100,7 @@ function presencaPublica(linha: ParticipanteLinha): PresencaPublica {
     nomeConfirmado: linha.nome_confirmado !== false,
     organizador: Boolean(linha.organizador),
     temTelefone: Boolean(linha.telefone),
+    whatsappRecusado: Boolean(linha.whatsapp_recusado),
   };
 }
 
@@ -251,6 +254,7 @@ export async function entrarOuAtualizarParticipante(
       isento: false,
       nome_confirmado: true,
       organizador: organiza,
+      whatsapp_recusado: false,
     },
   };
 }
@@ -299,6 +303,7 @@ export async function adicionarParticipantePendente(
     isento,
     nome_confirmado: nomeConfirmado,
     organizador: organiza,
+    whatsapp_recusado: false,
   };
 }
 
@@ -362,6 +367,15 @@ export function whatsappAtivoDe(evento: EventoLinha): boolean {
 export function tomWhatsappDoEvento(evento: EventoLinha): "rustico" | "brincadeira" | "cordial" {
   if (evento.whatsapp_tom === "rustico" || evento.whatsapp_tom === "brincadeira") return evento.whatsapp_tom;
   return "cordial";
+}
+
+export async function atualizarRecusaWhatsapp(participanteId: string, recusado: boolean): Promise<void> {
+  await sql(
+    `update participantes
+     set whatsapp_recusado = $1, atualizado_em = now()
+     where id = $2`,
+    [recusado, participanteId],
+  );
 }
 
 export async function atualizarWhatsappEvento(

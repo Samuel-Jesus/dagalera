@@ -83,6 +83,7 @@ Inclui:
 - Quem confirmou cadastrar brincadeira com link, ver se veio do YouTube, Instagram ou outro lugar, e votar para lembrar de fazer.
 - Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados.
 - Quem organiza pode ligar o WhatsApp do evento, escolher o tom e disparar cobranças e lembretes pela Evolution API.
+- O evento guarda o histórico dos envios. Cada pessoa pode recusar o WhatsApp e depois voltar a receber.
 - Qualquer pessoa vê, no walkthrough, o que o app faz e como usar cada parte.
 
 Fica de fora, por enquanto:

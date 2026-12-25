@@ -977,6 +977,38 @@ textarea:focus {
   gap: var(--espaco-2);
 }
 
+.historico-whatsapp {
+  display: grid;
+  gap: var(--espaco-3);
+}
+
+.lista-historico-whatsapp {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-historico-whatsapp {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--espaco-3);
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+}
+
+.historico-whatsapp-topo {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  margin: 0;
+}
+
+.item-historico-whatsapp p {
+  margin: 0;
+}
+
 .acoes-status .botao-perigo {
   background: var(--rosa);
 }

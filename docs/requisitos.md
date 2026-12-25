@@ -693,7 +693,7 @@ Quem organiza também escolhe o tom das mensagens, entre três opções pré-def
 
 Por enquanto, os tipos de mensagem são estes: pessoas que ainda não pagaram; tarefas que ainda faltam preencher; tarefas com limite de data para execução; lembrete da data e do local para quem confirmou presença; cobrança de confirmação para quem o organizador adicionou e ainda não confirmou; resumo de gastos depois do evento, com a divisão por pessoa. Exemplos de uso: cobrar quem ainda não pagou, avisar sobre tarefa pendente de preenchimento, avisar sobre tarefa com data limite, lembrar data e local, pedir a confirmação de quem o organizador adicionou e mandar o resumo de gastos.
 
-O prazo da tarefa entra neste requisito. O cadastro desse prazo fica no requisito próprio, que vem em seguida.
+O prazo da tarefa entra neste requisito. O cadastro desse prazo está no RF-47.
 
 O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pessoa. Cada disparo tem custo. Por isso, aviso de atribuição de tarefa, quando alguém se voluntaria, não sai pelo WhatsApp e fica só dentro do app.
 
@@ -739,6 +739,23 @@ Cada membro pode recusar, por conta própria, as mensagens de WhatsApp. A recusa
 - Quem não recusou continua recebendo as mensagens normalmente.
 - A pessoa que recusou pode voltar a receber, se quiser.
 - O telefone de outra pessoa continua oculto nas listas e no histórico visível aos demais membros.
+
+### RF-47 — Colocar prazo na tarefa
+
+**Prioridade:** P1  
+**Status:** Feito
+
+O organizador pode colocar um prazo na tarefa. O prazo é a data limite para fazer. A tarefa continua válida sem prazo. Quem confirmou vê o prazo na lista. Se a data já passou e a tarefa ainda não foi feita, a lista avisa que o prazo passou.
+
+**Aceite:**
+
+- Só o organizador coloca, muda ou tira o prazo.
+- Tarefa sem prazo continua válida.
+- O prazo é uma data. Data inválida não é aceita.
+- Quem confirmou vê o prazo na tarefa, quando ele existe.
+- Tarefa feita não marca o prazo como passado.
+- Tarefa aberta com data anterior a hoje mostra que o prazo passou.
+- O aviso de WhatsApp de tarefa com limite de data usa esse prazo.
 
 ## Requisitos não funcionais
 
@@ -856,6 +873,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 39. Quem organiza pode deletar o evento, com confirmação.
 40. O WhatsApp do evento fica desligado até quem organiza ligar. Cada tipo de mensagem sai só quando quem organiza dispara. O tom vale para o evento inteiro. Pessoa sem telefone não recebe. O telefone continua oculto nas listas.
 41. Cada envio de WhatsApp fica no histórico do evento, com a mensagem, o nome de quem recebeu e o horário. Quem organiza consulta esse histórico. Cada membro pode recusar o WhatsApp e depois voltar a receber. A recusa vale só para essa pessoa.
+42. O prazo da tarefa é opcional. Só quem organiza coloca, muda ou tira o prazo. Quem confirmou vê a data. Tarefa aberta com prazo vencido avisa que o prazo passou.
 
 ## Decisões já tomadas
 
@@ -885,6 +903,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento.
 - O WhatsApp do evento usa a Evolution API. Quem organiza liga o envio, escolhe o tom do evento e dispara cada tipo de mensagem.
 - Cada envio de WhatsApp fica no histórico. Cada membro pode recusar as mensagens e depois voltar a receber.
+- A tarefa pode ter prazo. O prazo é opcional e só quem organiza altera.
 
 ## Fora de escopo
 

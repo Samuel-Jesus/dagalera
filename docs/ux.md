@@ -162,6 +162,7 @@ Na tela de compras, depois da lista e do cálculo, o bloco **Notas das compras**
 Tarefa cobre o que precisa ser feito no evento, inclusive organizar ou separar o que chegou. Cada tarefa mostra:
 
 - o que fazer e a pendência na mesma linha;
+- o prazo, quando o organizador colocou uma data;
 - quem está responsável, no lugar de “Falta alguém fazer” quando alguém assume;
 - ação “Eu faço”.
 
@@ -169,7 +170,7 @@ Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída ap
 
 Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. O número fica maior que o texto, e o que falta fica maior ainda. Sem ninguém usa a mesma cor de Compras, âmbar escuro no próprio texto, e o que já está coberto fica em menta escura. O nome da tarefa fica acima da pendência, e as ações ficam menores embaixo. A tarefa sem responsável sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
 
-O organizador vê **Opções** na tarefa, com Editar tarefa, Colocar alguém e Remover tarefa. Editar corrige o texto no próprio bloco. A escolha é pelo nome da lista, com busca pelo nome. Também pode tirar um responsável. Remover pede confirmação. O organizador pode marcar a tarefa como feita mesmo sem responsável.
+O organizador vê **Opções** na tarefa, com Editar tarefa, Colocar alguém e Remover tarefa. Editar corrige o texto e o prazo no próprio bloco. O prazo é opcional. Se a data já passou e a tarefa ainda não foi feita, a linha diz “Prazo passou”. A escolha é pelo nome da lista, com busca pelo nome. Também pode tirar um responsável. Remover pede confirmação. O organizador pode marcar a tarefa como feita mesmo sem responsável.
 
 ### Bloco de brincadeiras
 

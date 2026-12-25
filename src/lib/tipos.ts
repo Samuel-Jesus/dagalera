@@ -37,6 +37,7 @@ export type TarefaPublica = {
   id: string;
   titulo: string;
   feita: boolean;
+  prazo: string | null;
   responsaveis: PessoaPublica[];
 };
 

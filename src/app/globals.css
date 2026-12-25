@@ -2754,9 +2754,19 @@ button.link-evento {
 .item.item-compra .item-estado,
 .item.item-compra .pendente,
 .item.item-tarefa .item-estado,
-.item.item-tarefa .pendente {
+.item.item-tarefa .pendente,
+.item.item-tarefa .item-prazo {
   display: inline-flex;
   align-items: center;
+}
+
+.item.item-tarefa .item-prazo {
+  gap: 0.22rem;
+  min-height: 1.4rem;
+  margin: 0;
+  padding: 0.06rem 0.46rem;
+  font-size: 0.7rem;
+  color: var(--tinta-suave);
 }
 
 .item-compra .item-titulo .icone-clay,

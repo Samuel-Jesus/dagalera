@@ -1,6 +1,7 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { atualizarTarefa, buscarTarefa, removerTarefa } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { normalizarData } from "@/lib/quando";
 import { normalizarNome } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
@@ -15,12 +16,18 @@ export async function PATCH(request: Request, contexto: Params) {
     return erro("Tarefa não encontrada.", 404);
   }
 
-  const titulo = normalizarNome(textoDoCampo(await lerJson(request), "titulo"));
+  const corpo = await lerJson(request);
+  const titulo = normalizarNome(textoDoCampo(corpo, "titulo"));
   if (!titulo) {
     return erro("Descreva a tarefa, com até 80 caracteres.", 400);
   }
+  const prazoBruto = textoDoCampo(corpo, "prazo").trim();
+  const prazo = prazoBruto ? normalizarData(prazoBruto) : null;
+  if (prazoBruto && !prazo) {
+    return erro("Informe o prazo da tarefa com uma data válida.", 400);
+  }
 
-  await atualizarTarefa(tarefaId, titulo);
+  await atualizarTarefa(tarefaId, titulo, prazo);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

@@ -620,8 +620,8 @@ async function listarBrincadeiras(eventoId: string, euId: string): Promise<Brinc
 }
 
 async function listarTarefas(eventoId: string): Promise<TarefaPublica[]> {
-  const tarefas = await sql<{ id: string; titulo: string; feita: boolean }>(
-    `select id, titulo, feita
+  const tarefas = await sql<{ id: string; titulo: string; feita: boolean; prazo: string | Date | null }>(
+    `select id, titulo, feita, prazo::text as prazo
      from tarefas
      where evento_id = $1
      order by criado_em asc, titulo asc`,
@@ -642,6 +642,7 @@ async function listarTarefas(eventoId: string): Promise<TarefaPublica[]> {
     id: tarefa.id,
     titulo: tarefa.titulo,
     feita: tarefa.feita,
+    prazo: tarefa.prazo ? String(tarefa.prazo).slice(0, 10) : null,
     responsaveis: responsaveis
       .filter((linha) => linha.tarefa_id === tarefa.id)
       .map((linha) => ({ id: linha.id, nome: linha.nome })),
@@ -939,16 +940,17 @@ export async function definirVotoBrincadeira(
   );
 }
 
-export async function criarTarefa(eventoId: string, titulo: string): Promise<void> {
-  await sql(`insert into tarefas (id, evento_id, titulo) values ($1, $2, $3)`, [
+export async function criarTarefa(eventoId: string, titulo: string, prazo: string | null): Promise<void> {
+  await sql(`insert into tarefas (id, evento_id, titulo, prazo) values ($1, $2, $3, $4)`, [
     novoId(),
     eventoId,
     titulo,
+    prazo,
   ]);
 }
 
-export async function atualizarTarefa(tarefaId: string, titulo: string): Promise<void> {
-  await sql("update tarefas set titulo = $1 where id = $2", [titulo, tarefaId]);
+export async function atualizarTarefa(tarefaId: string, titulo: string, prazo: string | null): Promise<void> {
+  await sql("update tarefas set titulo = $1, prazo = $2 where id = $3", [titulo, prazo, tarefaId]);
 }
 
 export async function removerTarefa(tarefaId: string): Promise<void> {

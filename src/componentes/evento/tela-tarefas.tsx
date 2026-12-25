@@ -39,6 +39,7 @@ export function TelaTarefas({
 }) {
   const [adicionandoTarefa, setAdicionandoTarefa] = useState(false);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
+  const [prazoTarefa, setPrazoTarefa] = useState("");
 
   return (
     <section className="cartao bloco" id="tarefas">
@@ -68,9 +69,12 @@ export function TelaTarefas({
             evento.preventDefault();
             setAdicionandoOcupado(true);
             try {
-              const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa }));
+              const ok = Boolean(
+                await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa, prazo: prazoTarefa }),
+              );
               if (ok) {
                 onTituloTarefa("");
+                setPrazoTarefa("");
                 setAviso("Tarefa adicionada.");
               }
             } finally {
@@ -88,6 +92,15 @@ export function TelaTarefas({
               required
               maxLength={80}
               placeholder="Buscar o som"
+            />
+          </div>
+          <div className="campo">
+            <label htmlFor="prazo-tarefa">Prazo, se houver</label>
+            <input
+              id="prazo-tarefa"
+              type="date"
+              value={prazoTarefa}
+              onChange={(evento) => setPrazoTarefa(evento.target.value)}
             />
           </div>
           <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
@@ -153,8 +166,10 @@ export function TelaTarefas({
                   const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas/${tarefa.id}/feito`, "POST", { feita }));
                   if (ok) setAviso(feita ? `Tarefa feita: ${tarefa.titulo}.` : `Tarefa reaberta: ${tarefa.titulo}.`);
                 }}
-                onSalvar={async (titulo) => {
-                  const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas/${tarefa.id}`, "PATCH", { titulo }));
+                onSalvar={async (titulo, prazo) => {
+                  const ok = Boolean(
+                    await enviar(`/api/eventos/${eventoId}/tarefas/${tarefa.id}`, "PATCH", { titulo, prazo }),
+                  );
                   if (ok) setAviso("Tarefa atualizada.");
                   return ok;
                 }}

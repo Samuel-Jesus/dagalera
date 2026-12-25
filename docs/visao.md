@@ -68,7 +68,7 @@ Inclui:
 - Item de compra com nome obrigatório, e quantidade e preço opcionais.
 - Item de compra com responsáveis por comprar.
 - Quem confirmou fotografa a nota da compra com a câmera e guarda no bloco da tela de compras.
-- Tarefa com um ou mais responsáveis. Organizar ou separar o que chegou entra como tarefa.
+- Tarefa com um ou mais responsáveis. Organizar ou separar o que chegou entra como tarefa. O organizador pode colocar um prazo.
 - Pessoa confirmada se candidatar a um item ou tarefa.
 - Organizador colocar ou tirar outra pessoa de uma responsabilidade.
 - Várias pessoas no mesmo item ou na mesma tarefa.

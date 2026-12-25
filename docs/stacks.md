@@ -60,8 +60,8 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos/[id]/notas` | `POST` | Quem confirmou guarda a foto da nota da compra |
 | `/api/eventos/[id]/notas/[notaId]` | `DELETE` | Quem guardou a nota ou o organizador tira a nota |
 | `/api/eventos/[id]/notas/[notaId]/foto` | `GET` | Devolve a foto da nota para quem confirmou |
-| `/api/eventos/[id]/tarefas` | `POST` | Organizador cria tarefa |
-| `/api/eventos/[id]/tarefas/[tarefaId]` | `PATCH` `DELETE` | Organizador edita ou remove tarefa |
+| `/api/eventos/[id]/tarefas` | `POST` | Organizador cria tarefa; o prazo é opcional |
+| `/api/eventos/[id]/tarefas/[tarefaId]` | `PATCH` `DELETE` | Organizador edita título e prazo, ou remove tarefa |
 | `/api/eventos/[id]/tarefas/[tarefaId]/papel` | `POST` `DELETE` | Assume, larga ou, se organizador, atribui a tarefa |
 | `/api/eventos/[id]/tarefas/[tarefaId]/feito` | `POST` | Marca a tarefa como feita |
 | `/api/eventos/[id]/brincadeiras` | `POST` | Quem confirmou cadastra brincadeira com nome e link |
@@ -214,7 +214,7 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 | `evento_id` | Evento |
 | `titulo` | O que fazer |
 | `feita` | Tarefa concluída |
-| `prazo` | Data limite, opcional. O cadastro na tela fica para o requisito seguinte |
+| `prazo` | Data limite, opcional. Só o organizador coloca, muda ou tira |
 | `criado_em` | Ordem |
 
 **`whatsapp_envios`**

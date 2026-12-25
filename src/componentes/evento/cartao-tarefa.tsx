@@ -5,6 +5,7 @@ import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { textoData } from "@/lib/quando";
 import type { PessoaPublica, TarefaPublica } from "@/lib/tipos";
 
 export function CartaoTarefa({
@@ -36,7 +37,7 @@ export function CartaoTarefa({
   enviando: boolean;
   onPapel: (ativo: boolean, participanteId?: string) => Promise<void>;
   onFeito: (feita: boolean) => Promise<void>;
-  onSalvar: (titulo: string) => Promise<boolean>;
+  onSalvar: (titulo: string, prazo: string) => Promise<boolean>;
   onRemover: () => Promise<void>;
 }) {
   const euFaco = tarefa.responsaveis.some((pessoa) => pessoa.id === eu.id);
@@ -54,11 +55,16 @@ export function CartaoTarefa({
     }
   }
   const [titulo, setTitulo] = useState(tarefa.titulo);
+  const [prazo, setPrazo] = useState(tarefa.prazo ?? "");
   const escolhaId = `tarefa-${tarefa.id}`;
+  const prazoPassou = Boolean(tarefa.prazo && !tarefa.feita && tarefa.prazo < hojeLocal());
 
   useEffect(() => {
-    if (!editando) setTitulo(tarefa.titulo);
-  }, [editando, tarefa.titulo]);
+    if (!editando) {
+      setTitulo(tarefa.titulo);
+      setPrazo(tarefa.prazo ?? "");
+    }
+  }, [editando, tarefa.prazo, tarefa.titulo]);
 
   if (editando) {
     return (
@@ -68,7 +74,7 @@ export function CartaoTarefa({
           onSubmit={(evento) => {
             evento.preventDefault();
             void correr(async () => {
-              const ok = await onSalvar(titulo);
+              const ok = await onSalvar(titulo, prazo);
               if (ok) setEditando(false);
             });
           }}
@@ -84,6 +90,15 @@ export function CartaoTarefa({
               maxLength={80}
             />
           </div>
+          <div className="campo">
+            <label htmlFor={`editar-prazo-${tarefa.id}`}>Prazo, se houver</label>
+            <input
+              id={`editar-prazo-${tarefa.id}`}
+              type="date"
+              value={prazo}
+              onChange={(evento) => setPrazo(evento.target.value)}
+            />
+          </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={ocupado}>
               <TextoComIcone icone="salvar">{ocupado ? "Salvando…" : "Salvar tarefa"}</TextoComIcone>
@@ -94,6 +109,7 @@ export function CartaoTarefa({
               onClick={() => {
                 setEditando(false);
                 setTitulo(tarefa.titulo);
+                setPrazo(tarefa.prazo ?? "");
               }}
             >
               Cancelar
@@ -109,6 +125,18 @@ export function CartaoTarefa({
       <div className="item-cabeca">
         <div className="item-titulo">
           <h3>{tarefa.titulo}</h3>
+          {tarefa.prazo ? (
+            <p className={prazoPassou ? "pendente" : "item-prazo"}>
+              {prazoPassou ? (
+                <>
+                  <IconeClay nome="aviso" tamanho="sm" />
+                  Prazo passou · {textoData(tarefa.prazo)}
+                </>
+              ) : (
+                <>Até {textoData(tarefa.prazo)}</>
+              )}
+            </p>
+          ) : null}
           {tarefa.feita ? (
             <p className="item-estado">
               <IconeClay nome="feito" tamanho="sm" />
@@ -153,6 +181,7 @@ export function CartaoTarefa({
                 setEscolha(null);
                 setRemovendo(false);
                 setTitulo(tarefa.titulo);
+                setPrazo(tarefa.prazo ?? "");
                 setEditando(true);
               }}
             >
@@ -245,4 +274,11 @@ export function CartaoTarefa({
       ) : null}
     </article>
   );
+}
+
+function hojeLocal(): string {
+  const agora = new Date();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0");
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return `${agora.getFullYear()}-${mes}-${dia}`;
 }

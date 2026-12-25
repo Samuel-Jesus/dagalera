@@ -6,6 +6,7 @@ import { BlocoFaltando } from "@/componentes/evento/bloco-faltando";
 import type { TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
 import { formatarDinheiro } from "@/lib/churrasco";
+import { textoData } from "@/lib/quando";
 import type { EventoAberto, ItemPublico, TarefaPublica } from "@/lib/tipos";
 import { hrefWalkthrough } from "@/lib/walkthrough";
 
@@ -139,7 +140,10 @@ export function TelaInicio({
                           type="button"
                           onClick={() => onIr("tarefas")}
                         >
-                          <span className="seu-nome">{tarefa.titulo}</span>
+                          <span className="seu-nome">
+                            {tarefa.titulo}
+                            {tarefa.prazo ? ` · até ${textoData(tarefa.prazo)}` : ""}
+                          </span>
                           <span className="seu-estado">
                             {tarefa.feita ? <span className="selo-feito">Feita</span> : null}
                           </span>

@@ -91,7 +91,7 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     titulo: "Tarefas com dono",
     texto: "Buscar gelo, montar a mesa ou separar o que chegou entra como tarefa. Quem confirmou assume com Eu faço.",
     como: [
-      "Quem organiza adiciona a tarefa.",
+      "Quem organiza adiciona a tarefa e pode colocar um prazo.",
       "Toque em Eu faço para ficar com ela.",
       "O topo mostra o que ainda está sem ninguém.",
     ],

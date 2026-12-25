@@ -336,7 +336,7 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
     <main className="pagina pagina-walkthrough">
       <Link className="marca" href={destinoFinal}>
         <IconeClay nome="festa" tamanho="sm" />
-        Organiza Eventos
+        DaGalera Eventos
       </Link>
 
       <div className="walkthrough-progresso">

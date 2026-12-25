@@ -1,4 +1,4 @@
-# Organiza Eventos
+# DaGalera Eventos
 
 App web para organizar eventos: presença, churrasco, compras, tarefas e brincadeiras.
 

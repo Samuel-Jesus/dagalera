@@ -135,7 +135,7 @@ export default function PaginaInicial() {
     <main className="pagina">
       <p className="marca">
         <IconeClay nome="festa" tamanho="sm" />
-        Organiza Eventos
+        DaGalera Eventos
       </p>
 
       {carregando ? <p className="carregando">Carregando…</p> : null}

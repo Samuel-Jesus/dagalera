@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { telaComVoltar, type TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay } from "@/componentes/icone-clay";
@@ -33,25 +33,46 @@ export function TopoEvento({
   const local = dados.evento.local;
   const temQuando = Boolean(data || hora || local);
   const topoRef = useRef<HTMLDivElement>(null);
+  const tituloRef = useRef<HTMLElement>(null);
+  const [tituloOculto, setTituloOculto] = useState(false);
 
   useLayoutEffect(() => {
     const topo = topoRef.current;
-    if (!topo) return;
+    const titulo = tituloRef.current;
+    if (!topo || !titulo) return;
     const pagina = topo.closest(".pagina-app");
     if (!(pagina instanceof HTMLElement)) return;
 
     function medir() {
+      if (!(pagina instanceof HTMLElement) || !topo) return;
       pagina.style.setProperty("--topo-fixo-altura", `${topo.offsetHeight}px`);
     }
 
+    function atualizarTitulo() {
+      if (!titulo || !topo) return;
+      const encontrouTopo = titulo.getBoundingClientRect().top <= topo.getBoundingClientRect().bottom;
+      setTituloOculto((atual) => (atual === encontrouTopo ? atual : encontrouTopo));
+    }
+
+    function aoRolar() {
+      medir();
+      atualizarTitulo();
+    }
+
     medir();
-    const observador = new ResizeObserver(medir);
+    atualizarTitulo();
+    const observador = new ResizeObserver(aoRolar);
     observador.observe(topo);
+    observador.observe(titulo);
+    window.addEventListener("scroll", atualizarTitulo, { passive: true });
+    window.addEventListener("resize", aoRolar);
     return () => {
       observador.disconnect();
-      pagina.style.removeProperty("--topo-fixo-altura");
+      window.removeEventListener("scroll", atualizarTitulo);
+      window.removeEventListener("resize", aoRolar);
+      if (pagina instanceof HTMLElement) pagina.style.removeProperty("--topo-fixo-altura");
     };
-  }, [tela, temQuando, hora, local, dados.eu.nome]);
+  }, [tela, temQuando, hora, local, dados.eu.nome, dados.evento.nome, dados.evento.status]);
 
   return (
     <>
@@ -59,7 +80,7 @@ export function TopoEvento({
         <div className="topo-marca">
           <p className="marca marca-discreta">
             <IconeClay nome="festa" tamanho="sm" />
-            Organiza Eventos
+            DaGalera Eventos
           </p>
           <p className="quem-sou">
             <AvatarClay id={dados.eu.id} nome={dados.eu.nome} tamanho="sm" />
@@ -68,9 +89,8 @@ export function TopoEvento({
         </div>
 
         <div
-          className={`topo-barra${temQuando ? "" : " topo-barra-sem-data"}${
-            telaComVoltar(tela) ? " topo-barra-interna" : ""
-          }`}
+          className={`topo-barra${temQuando ? "" : " topo-barra-sem-data"}${telaComVoltar(tela) ? " topo-barra-interna" : ""
+            }`}
         >
           <div className="topo-navegacao">
             {telaComVoltar(tela) ? (
@@ -127,7 +147,7 @@ export function TopoEvento({
       </div>
       <div className="topo-fixo-espaco" aria-hidden="true" />
 
-      <header className="topo-app">
+      <header className={`topo-app${tituloOculto ? " topo-app-oculto" : ""}`} ref={tituloRef}>
         <div className="topo-identidade">
           <div className="topo-titulo-linha">
             <h1>{dados.evento.nome}</h1>

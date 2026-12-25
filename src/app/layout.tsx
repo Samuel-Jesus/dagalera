@@ -14,11 +14,11 @@ const fonte = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Organiza Eventos",
+  title: "DaGalera Eventos",
   description: "Crie o evento, confirme presença e combine compras, tarefas e brincadeiras.",
   appleWebApp: {
     capable: true,
-    title: "Organiza Eventos",
+    title: "DaGalera Eventos",
     statusBarStyle: "default",
   },
 };

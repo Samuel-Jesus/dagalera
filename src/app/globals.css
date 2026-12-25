@@ -126,6 +126,15 @@ summary,
   gap: 0.45rem;
   margin-top: 0.7rem;
   margin-bottom: 0;
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.topo-app-oculto {
+  opacity: 0;
+  transform: translateY(-0.4rem);
+  pointer-events: none;
 }
 
 .topo-fixo {
@@ -1567,6 +1576,14 @@ button.link-evento {
 
   .recolhido summary::after {
     transition: none;
+  }
+
+  .topo-app {
+    transition: none;
+  }
+
+  .topo-app-oculto {
+    transform: none;
   }
 
   .gaveta-evento {

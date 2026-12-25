@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { Walkthrough } from "@/componentes/walkthrough";
 
 export const metadata: Metadata = {
-  title: "Como funciona · Organiza Eventos",
-  description: "Veja o que o Organiza Eventos faz e como usar presença, compras, tarefas, pagamento e brincadeiras.",
+  title: "Como funciona · DaGalera Eventos",
+  description: "Veja o que o DaGalera Eventos faz e como usar presença, compras, tarefas, pagamento e brincadeiras.",
 };
 
 export default async function PaginaConhecer({

@@ -343,7 +343,7 @@ export default function PaginaEvento() {
         ? estado.dados.evento.nome
         : estado.fase === "entrada"
           ? estado.evento.nome
-          : "Organiza Eventos";
+          : "DaGalera Eventos";
     document.title = nome;
     const id = window.setTimeout(() => {
       document.title = nome;
@@ -484,7 +484,7 @@ export default function PaginaEvento() {
       {dados && dados.eu.nomeConfirmado ? null : (
         <p className="marca marca-discreta">
           <IconeClay nome="festa" tamanho="sm" />
-          Organiza Eventos
+          DaGalera Eventos
         </p>
       )}
 

@@ -1131,7 +1131,8 @@ button.link-evento {
 
 .grade-telas {
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--espaco-3);
+  gap: 0.55rem;
+  align-items: stretch;
 }
 
 .grade-telas button,
@@ -1158,9 +1159,35 @@ button.link-evento {
 .grade-telas button,
 .grade-telas a {
   justify-items: start;
-  min-height: 6.3rem;
-  padding: 0.8rem 0.8rem calc(0.8rem + 3px);
-  gap: 0.35rem;
+  align-content: start;
+  min-height: 5.4rem;
+  padding: 0.68rem 0.7rem calc(0.68rem + 3px);
+  gap: 0.22rem;
+  font-size: 0.94rem;
+}
+
+.cartao .grade-telas .grade-pessoas {
+  background: color-mix(in srgb, var(--ceu) 28%, var(--rebaixo));
+}
+
+.cartao .grade-telas .grade-compras {
+  background: color-mix(in srgb, var(--menta) 30%, var(--rebaixo));
+}
+
+.cartao .grade-telas .grade-tarefas {
+  background: color-mix(in srgb, var(--manteiga) 42%, var(--rebaixo));
+}
+
+.cartao .grade-telas .grade-brincadeiras {
+  background: color-mix(in srgb, var(--rosa) 28%, var(--rebaixo));
+}
+
+.cartao .grade-telas .grade-compartilhar {
+  background: color-mix(in srgb, var(--ceu) 18%, var(--rebaixo));
+}
+
+.cartao .grade-telas .grade-conhecer {
+  background: color-mix(in srgb, var(--lilas) 26%, var(--rebaixo));
 }
 
 .grade-telas button:active,
@@ -1181,10 +1208,182 @@ button.link-evento {
 }
 
 .grade-telas span {
+  display: grid;
+  gap: 0.08rem;
   font-family: var(--fonte-corpo), sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  line-height: 1.25;
   color: var(--tinta-suave);
+}
+
+.grade-telas-alerta,
+.grade-telas-ok {
+  font-weight: 800;
+}
+
+.grade-telas-alerta {
+  color: var(--tinta);
+}
+
+.grade-telas-alerta strong {
+  font-weight: 900;
+}
+
+.grade-telas-ok {
+  color: var(--tinta-suave);
+}
+
+.lista-seu {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.seu-grupo {
+  display: grid;
+  gap: 0.28rem;
+  padding: 0.55rem 0.55rem 0.6rem;
+  border-radius: 18px;
+  box-shadow: var(--pouf-field);
+}
+
+.seu-grupo-compras {
+  background: var(--rebaixo);
+}
+
+.seu-grupo-tarefas {
+  background: color-mix(in srgb, var(--manteiga) 38%, var(--cartao));
+}
+
+.seu-grupo-titulo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.1rem 0.15rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.seu-grupo-nome {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 0;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.seu-grupo-nome span {
+  color: var(--tinta);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.seu-grupo-acao {
+  color: var(--tinta);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.seu-grupo-titulo:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.lista-seu-itens {
+  display: grid;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-seu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 3.4rem;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.48rem 0.62rem 0.55rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cartao);
+  box-shadow: none;
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.link-seu-tarefa {
+  grid-template-columns: minmax(0, 1fr) 3.4rem;
+}
+
+.link-seu-feito {
+  background: var(--menta-suave);
+}
+
+.seu-nome {
+  min-width: 0;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.seu-qtd {
+  justify-self: end;
+  min-width: 2.4rem;
+  padding: 0.08rem 0.42rem 0.12rem;
+  border-radius: 999px;
+  background: var(--rebaixo);
+  color: var(--tinta);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.seu-qtd:empty {
+  visibility: hidden;
+}
+
+.seu-estado {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 1.15rem;
+}
+
+.selo-feito {
+  flex: 0 0 auto;
+  padding: 0.08rem 0.42rem 0.12rem;
+  border-radius: 999px;
+  background: var(--menta);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.link-seu:active {
+  transform: translateY(1px);
+  background: var(--cartao);
+}
+
+.link-seu:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
 }
 
 .barra-app {
@@ -3292,17 +3491,46 @@ form > .botao + .botao,
     min-height: 2.6rem;
   }
 
+  .grade-telas {
+    gap: 0.45rem;
+  }
+
   .grade-telas button,
   .grade-telas a {
-    min-height: 5.2rem;
-    padding: 0.62rem 0.68rem calc(0.62rem + 3px);
-    font-size: 0.92rem;
+    min-height: 4.7rem;
+    padding: 0.55rem 0.58rem calc(0.55rem + 3px);
+    font-size: 0.88rem;
   }
 
   .grade-telas .icone-clay-lg {
-    width: 2.75rem;
-    height: 2.75rem;
-    font-size: 1.12rem;
+    width: 2.35rem;
+    height: 2.35rem;
+    font-size: 1rem;
+    border-radius: 13px;
+  }
+
+  .grade-telas span {
+    font-size: 0.74rem;
+  }
+
+  .seu-grupo {
+    padding: 0.48rem 0.48rem 0.52rem;
+    border-radius: 16px;
+  }
+
+  .link-seu {
+    min-height: 2.5rem;
+    padding: 0.42rem 0.55rem 0.48rem;
+  }
+
+  .seu-nome {
+    font-size: 0.86rem;
+  }
+
+  .seu-grupo .icone-clay-sm {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 0.82rem;
   }
 
   .lista li {

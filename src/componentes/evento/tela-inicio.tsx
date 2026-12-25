@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { BlocoFaltando } from "@/componentes/evento/bloco-faltando";
 import type { TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
@@ -27,62 +28,171 @@ export function TelaInicio({
     dados.churrasco.pessoasLista === dados.participantes.length
       ? `${dados.participantes.length} ${dados.participantes.length === 1 ? "presença" : "presenças"}`
       : `${dados.participantes.length} presenças · ${dados.churrasco.pessoasLista} pessoas`;
+  const faltaPagar =
+    dados.pagamento.custoPorPessoa == null
+      ? 0
+      : dados.participantes.filter((pessoa) => !pessoa.pago && !pessoa.isento).length;
+  const [comprasAbertas, setComprasAbertas] = useState(true);
+  const [tarefasAbertas, setTarefasAbertas] = useState(true);
+  const comprasFeitas = minhasCompras.filter((item) => item.compraFeita).length;
+  const tarefasFeitas = minhasTarefas.filter((tarefa) => tarefa.feita).length;
 
   return (
     <div className="inicio-evento">
       {mostrarFaltando ? (
         <BlocoFaltando
           faltando={faltando}
-          faltaPagar={
-            dados.pagamento.custoPorPessoa == null
-              ? 0
-              : dados.participantes.filter((pessoa) => !pessoa.pago && !pessoa.isento).length
-          }
+          faltaPagar={faltaPagar}
           pagamentoDefinido={dados.pagamento.custoPorPessoa != null}
           onIr={onIr}
         />
       ) : null}
       <section className="cartao bloco cartao-inicio">
         <h2 className="titulo-secao">
+          <TituloComIcone icone="eu">O que é seu</TituloComIcone>
+        </h2>
+        {minhasCompras.length === 0 && minhasTarefas.length === 0 ? (
+          <p className="vazio">Você ainda não assumiu compra ou tarefa.</p>
+        ) : (
+          <div className="lista-seu">
+            {minhasCompras.length > 0 ? (
+              <div className="seu-grupo seu-grupo-compras">
+                <button
+                  className="seu-grupo-titulo"
+                  type="button"
+                  aria-expanded={comprasAbertas}
+                  aria-label={comprasAbertas ? "Minimizar compras" : "Mostrar compras"}
+                  onClick={() => setComprasAbertas((atual) => !atual)}
+                >
+                  <IconeClay nome="compras" tamanho="sm" />
+                  <span className="seu-grupo-nome">
+                    Compras
+                    <span>
+                      {comprasAbertas
+                        ? minhasCompras.length
+                        : `${comprasFeitas} de ${minhasCompras.length} feitas`}
+                    </span>
+                  </span>
+                  <span className="seu-grupo-acao">{comprasAbertas ? "Minimizar" : "Mostrar"}</span>
+                </button>
+                {comprasAbertas ? (
+                  <ul className="lista-seu-itens">
+                    {minhasCompras.map((item) => (
+                      <li key={`compra-${item.id}`}>
+                        <button
+                          className={`link-seu${item.compraFeita ? " link-seu-feito" : ""}`}
+                          type="button"
+                          onClick={() => onIr("compras")}
+                        >
+                          <span className="seu-nome">{item.nome}</span>
+                          <span className="seu-qtd">{item.quantidade ?? ""}</span>
+                          <span className="seu-estado">
+                            {item.compraFeita ? <span className="selo-feito">Feito</span> : null}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+            {minhasTarefas.length > 0 ? (
+              <div className="seu-grupo seu-grupo-tarefas">
+                <button
+                  className="seu-grupo-titulo"
+                  type="button"
+                  aria-expanded={tarefasAbertas}
+                  aria-label={tarefasAbertas ? "Minimizar tarefas" : "Mostrar tarefas"}
+                  onClick={() => setTarefasAbertas((atual) => !atual)}
+                >
+                  <IconeClay nome="tarefas" tamanho="sm" />
+                  <span className="seu-grupo-nome">
+                    Tarefas
+                    <span>
+                      {tarefasAbertas
+                        ? minhasTarefas.length
+                        : `${tarefasFeitas} de ${minhasTarefas.length} feitas`}
+                    </span>
+                  </span>
+                  <span className="seu-grupo-acao">{tarefasAbertas ? "Minimizar" : "Mostrar"}</span>
+                </button>
+                {tarefasAbertas ? (
+                  <ul className="lista-seu-itens">
+                    {minhasTarefas.map((tarefa) => (
+                      <li key={`tarefa-${tarefa.id}`}>
+                        <button
+                          className={`link-seu link-seu-tarefa${tarefa.feita ? " link-seu-feito" : ""}`}
+                          type="button"
+                          onClick={() => onIr("tarefas")}
+                        >
+                          <span className="seu-nome">{tarefa.titulo}</span>
+                          <span className="seu-estado">
+                            {tarefa.feita ? <span className="selo-feito">Feita</span> : null}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        )}
+      </section>
+      <section className="cartao bloco cartao-inicio">
+        <h2 className="titulo-secao">
           <TituloComIcone icone="inicio">Abrir</TituloComIcone>
         </h2>
         <div className="grade-telas">
-          <button type="button" onClick={() => onIr("pessoas")}>
+          <button className="grade-pessoas" type="button" onClick={() => onIr("pessoas")}>
             <IconeClay nome="pessoas" tamanho="lg" />
             Pessoas
             <span>
-              {dados.pagamento.custoPorPessoa == null
-                ? pessoas
-                : dados.participantes.every((pessoa) => pessoa.pago || pessoa.isento)
-                  ? `${pessoas} · caixa em dia`
-                  : `${pessoas} · ${dados.participantes.filter((pessoa) => !pessoa.pago && !pessoa.isento).length} falta pagar`}
+              {pessoas}
+              {dados.pagamento.custoPorPessoa == null ? null : faltaPagar === 0 ? (
+                <span className="grade-telas-ok">Caixa em dia</span>
+              ) : (
+                <span className="grade-telas-alerta">
+                  <strong>{faltaPagar}</strong> sem pagar
+                </span>
+              )}
             </span>
           </button>
-          <button type="button" onClick={() => onIr("compras")}>
+          <button className="grade-compras" type="button" onClick={() => onIr("compras")}>
             <IconeClay nome="compras" tamanho="lg" />
             Compras
             <span>
-              {dados.itens.length === 0
-                ? dados.churrasco.pessoas === 0
-                  ? "Nenhum item ainda"
-                  : formatarDinheiro(dados.churrasco.totalGeral)
-                : faltando.compras.length === 0
-                  ? "Tudo com comprador"
-                  : `${faltando.compras.length} sem comprador`}
+              {dados.itens.length === 0 ? (
+                dados.churrasco.pessoas === 0 ? (
+                  "Nenhum item ainda"
+                ) : (
+                  formatarDinheiro(dados.churrasco.totalGeral)
+                )
+              ) : faltando.compras.length === 0 ? (
+                <span className="grade-telas-ok">Tudo com comprador</span>
+              ) : (
+                <span className="grade-telas-alerta">
+                  <strong>{faltando.compras.length}</strong> sem comprador
+                </span>
+              )}
             </span>
           </button>
-          <button type="button" onClick={() => onIr("tarefas")}>
+          <button className="grade-tarefas" type="button" onClick={() => onIr("tarefas")}>
             <IconeClay nome="tarefas" tamanho="lg" />
             Tarefas
             <span>
-              {dados.tarefas.length === 0
-                ? "Nenhuma ainda"
-                : faltando.tarefas.length === 0
-                  ? "Todas cobertas"
-                  : `${faltando.tarefas.length} sem ninguém`}
+              {dados.tarefas.length === 0 ? (
+                "Nenhuma ainda"
+              ) : faltando.tarefas.length === 0 ? (
+                <span className="grade-telas-ok">Todas cobertas</span>
+              ) : (
+                <span className="grade-telas-alerta">
+                  <strong>{faltando.tarefas.length}</strong> sem ninguém
+                </span>
+              )}
             </span>
           </button>
-          <button type="button" onClick={() => onIr("brincadeiras")}>
+          <button className="grade-brincadeiras" type="button" onClick={() => onIr("brincadeiras")}>
             <IconeClay nome="brincadeiras" tamanho="lg" />
             Brincadeiras
             <span>
@@ -91,44 +201,17 @@ export function TelaInicio({
                 : `${dados.brincadeiras.length} ${dados.brincadeiras.length === 1 ? "link" : "links"}`}
             </span>
           </button>
-          <button type="button" onClick={() => onIr("compartilhar")}>
+          <button className="grade-compartilhar" type="button" onClick={() => onIr("compartilhar")}>
             <IconeClay nome="compartilhar" tamanho="lg" />
             Compartilhar
             <span>Link e resumo</span>
           </button>
-          <Link href={hrefWalkthrough(`/e/${dados.evento.id}`)}>
+          <Link className="grade-conhecer" href={hrefWalkthrough(`/e/${dados.evento.id}`)}>
             <IconeClay nome="conhecer" tamanho="lg" />
             Como funciona
-            <span>O que o app faz e como usar</span>
+            <span>Como usar</span>
           </Link>
         </div>
-      </section>
-      <section className="cartao bloco cartao-inicio">
-        <h2 className="titulo-secao">
-          <TituloComIcone icone="eu">O que é seu</TituloComIcone>
-        </h2>
-        {minhasCompras.length === 0 && minhasTarefas.length === 0 ? (
-          <p className="vazio">Você ainda não assumiu compra ou tarefa.</p>
-        ) : (
-          <ul className="lista">
-            {minhasCompras.map((item) => (
-              <li key={`compra-${item.id}`}>
-                <button className="link-evento" type="button" onClick={() => onIr("compras")}>
-                  <IconeClay nome="compras" tamanho="sm" />
-                  Comprar {item.nome}
-                </button>
-              </li>
-            ))}
-            {minhasTarefas.map((tarefa) => (
-              <li key={`tarefa-${tarefa.id}`}>
-                <button className="link-evento" type="button" onClick={() => onIr("tarefas")}>
-                  <IconeClay nome="tarefas" tamanho="sm" />
-                  Tarefa · {tarefa.titulo}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
     </div>
   );

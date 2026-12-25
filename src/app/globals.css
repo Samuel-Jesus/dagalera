@@ -1070,13 +1070,87 @@ textarea:focus {
 
 .disparo-whatsapp {
   display: grid;
+  gap: var(--espaco-3);
+  padding: 0.75rem 0.8rem calc(0.75rem + 3px);
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+}
+
+.disparo-whatsapp-aberto {
+  background: var(--lilas-suave);
+}
+
+.disparo-whatsapp-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.disparo-whatsapp-texto {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.disparo-whatsapp-texto strong {
+  font-family: var(--fonte-titulo), sans-serif;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.disparo-whatsapp .ajuda {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.disparo-whatsapp-enviar {
+  flex: 0 0 auto;
+  min-height: 2.5rem;
+  background: var(--lilas);
+}
+
+.disparo-whatsapp-selo {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.55rem 0.28rem;
+  border-radius: 999px;
+  background: var(--cartao);
+  color: var(--tinta-suave);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.disparo-whatsapp-confirma {
+  display: grid;
   gap: var(--espaco-2);
 }
 
-.disparo-whatsapp .botao {
-  white-space: normal;
-  line-height: 1.25;
-  text-wrap: balance;
+.vazio-historico-whatsapp {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.95rem;
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-field);
+}
+
+.vazio-historico-whatsapp p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.vazio-historico-whatsapp .ajuda {
+  margin: 0.2rem 0 0;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .lista-historico-whatsapp {

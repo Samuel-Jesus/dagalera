@@ -24,6 +24,7 @@ import { faFlagCheckered } from "@fortawesome/free-solid-svg-icons/faFlagChecker
 import { faGamepad } from "@fortawesome/free-solid-svg-icons/faGamepad";
 import { faGear } from "@fortawesome/free-solid-svg-icons/faGear";
 import { faHeading } from "@fortawesome/free-solid-svg-icons/faHeading";
+import { faHistory } from "@fortawesome/free-solid-svg-icons/faHistory";
 import { faHeart } from "@fortawesome/free-solid-svg-icons/faHeart";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
 import { faItalic } from "@fortawesome/free-solid-svg-icons/faItalic";
@@ -32,6 +33,7 @@ import { faLink } from "@fortawesome/free-solid-svg-icons/faLink";
 import { faListCheck } from "@fortawesome/free-solid-svg-icons/faListCheck";
 import { faListOl } from "@fortawesome/free-solid-svg-icons/faListOl";
 import { faListUl } from "@fortawesome/free-solid-svg-icons/faListUl";
+import { faPaperPlane } from "@fortawesome/free-solid-svg-icons/faPaperPlane";
 import { faPen } from "@fortawesome/free-solid-svg-icons/faPen";
 import { faPlus } from "@fortawesome/free-solid-svg-icons/faPlus";
 import { faReceipt } from "@fortawesome/free-solid-svg-icons/faReceipt";
@@ -95,7 +97,9 @@ export type NomeIconeClay =
   | "whatsapp"
   | "tomRustico"
   | "tomBrincadeira"
-  | "tomCordial";
+  | "tomCordial"
+  | "historico"
+  | "disparar";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
@@ -148,6 +152,8 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   tomRustico: "orange",
   tomBrincadeira: "pink",
   tomCordial: "mint",
+  historico: "blue",
+  disparar: "mint",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -198,6 +204,8 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   tomRustico: faFaceMeh,
   tomBrincadeira: faFaceLaughWink,
   tomCordial: faFaceSmile,
+  historico: faHistory,
+  disparar: faPaperPlane,
 };
 
 export function IconeClay({

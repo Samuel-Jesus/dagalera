@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
-import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
 import type { EnvioWhatsappPublico, EventoAberto } from "@/lib/tipos";
 import {
   TIPOS_WHATSAPP,
@@ -12,6 +12,38 @@ import {
   type TipoWhatsapp,
   type TomWhatsapp,
 } from "@/lib/whatsapp-tipos";
+
+const ICONE_DO_TIPO: Record<TipoWhatsapp, NomeIconeClay> = {
+  pagamento: "pagamento",
+  tarefas: "tarefas",
+  prazo: "calendario",
+  quando: "calendario",
+  confirmacao: "pessoas",
+  gastos: "nota",
+};
+
+function textoQuantidade(quantidade: number): string {
+  return quantidade === 1 ? "Vai para 1 pessoa" : `Vai para ${quantidade} pessoas`;
+}
+
+function motivoSemEnvio(tipo: TipoWhatsapp, dados: EventoAberto): string {
+  if (tipo === "pagamento") {
+    return dados.pagamento.custoPorPessoa == null
+      ? "Defina o valor por pessoa antes."
+      : "Ninguém com telefone está devendo.";
+  }
+  if (tipo === "tarefas") return "Não há tarefa sem preenchimento.";
+  if (tipo === "prazo") return "Não há tarefa aberta com prazo.";
+  if (tipo === "quando") {
+    return !dados.evento.data && !dados.evento.local
+      ? "Informe a data ou o local antes."
+      : "Ninguém confirmado com telefone.";
+  }
+  if (tipo === "confirmacao") return "Ninguém adicionado espera confirmação.";
+  if (dados.evento.status !== "finalizado") return "O resumo sai depois que o evento terminar.";
+  if (dados.pagamento.custoPorPessoa == null) return "Defina o valor por pessoa antes.";
+  return "Ninguém confirmado com telefone.";
+}
 
 export function TelaMensagens({
   dados,
@@ -156,59 +188,87 @@ export function TelaMensagens({
         ) : null}
         {whatsapp.ativo ? (
           <div className="disparos-whatsapp">
-            <h3 className="titulo-secao">Disparar</h3>
+            <h3 className="titulo-secao">
+              <TituloComIcone icone="disparar">Disparar</TituloComIcone>
+            </h3>
             {whatsappConfigurado === false ? (
               <p className="ajuda">As mensagens ficam paradas por enquanto.</p>
             ) : whatsappConfigurado !== true || !destinatarios ? null : (
-              TIPOS_WHATSAPP.map((tipo) => {
-                const quantidade = destinatarios[tipo] ?? 0;
-                const podeEnviar = quantidade > 0;
-                return (
-                  <div key={tipo} className="disparo-whatsapp">
-                    {tipoPendente === tipo ? (
-                      <>
-                        <p className="ajuda">
-                          Esta mensagem vai para {quantidade} {quantidade === 1 ? "pessoa" : "pessoas"}. O telefone
-                          continua oculto.
-                        </p>
-                        <button
-                          className="botao"
-                          type="button"
-                          disabled={enviandoWhatsapp != null}
-                          onClick={() => void dispararWhatsapp(tipo)}
-                        >
-                          <TextoComIcone icone="whatsapp">
-                            {enviandoWhatsapp === tipo ? "Enviando…" : "Confirmar envio"}
-                          </TextoComIcone>
-                        </button>
-                        <button className="botao botao-secundario" type="button" onClick={() => setTipoPendente(null)}>
-                          Manter sem enviar
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        className="botao botao-secundario"
-                        type="button"
-                        disabled={!podeEnviar || enviandoWhatsapp != null}
-                        onClick={() => setTipoPendente(tipo)}
-                      >
-                        <TextoComIcone icone="whatsapp">
-                          {textoTipoWhatsapp(tipo)}
-                          {quantidade > 0 ? ` · ${quantidade}` : ""}
-                        </TextoComIcone>
-                      </button>
-                    )}
-                  </div>
-                );
-              })
+              <>
+                <p className="ajuda">Toque em Enviar e confirme. O telefone de cada pessoa continua oculto.</p>
+                {TIPOS_WHATSAPP.map((tipo) => {
+                  const quantidade = destinatarios[tipo] ?? 0;
+                  const podeEnviar = quantidade > 0;
+                  const confirmando = tipoPendente === tipo;
+                  return (
+                    <div
+                      key={tipo}
+                      className={confirmando ? "disparo-whatsapp disparo-whatsapp-aberto" : "disparo-whatsapp"}
+                    >
+                      <div className="disparo-whatsapp-linha">
+                        <IconeClay nome={ICONE_DO_TIPO[tipo]} tamanho="sm" />
+                        <div className="disparo-whatsapp-texto">
+                          <strong>{textoTipoWhatsapp(tipo)}</strong>
+                          <span className="ajuda">
+                            {podeEnviar ? textoQuantidade(quantidade) : motivoSemEnvio(tipo, dados)}
+                          </span>
+                        </div>
+                        {podeEnviar && !confirmando ? (
+                          <button
+                            className="botao-mini disparo-whatsapp-enviar"
+                            type="button"
+                            disabled={enviandoWhatsapp != null}
+                            onClick={() => setTipoPendente(tipo)}
+                          >
+                            <TextoComIcone icone="whatsapp">Enviar</TextoComIcone>
+                          </button>
+                        ) : null}
+                        {!podeEnviar ? <span className="disparo-whatsapp-selo">Sem envio</span> : null}
+                      </div>
+                      {confirmando ? (
+                        <div className="disparo-whatsapp-confirma">
+                          <p className="ajuda">
+                            Esta mensagem vai para {quantidade} {quantidade === 1 ? "pessoa" : "pessoas"}.
+                          </p>
+                          <button
+                            className="botao"
+                            type="button"
+                            disabled={enviandoWhatsapp != null}
+                            onClick={() => void dispararWhatsapp(tipo)}
+                          >
+                            <TextoComIcone icone="whatsapp">
+                              {enviandoWhatsapp === tipo ? "Enviando…" : "Confirmar envio"}
+                            </TextoComIcone>
+                          </button>
+                          <button
+                            className="botao botao-secundario"
+                            type="button"
+                            onClick={() => setTipoPendente(null)}
+                          >
+                            Manter sem enviar
+                          </button>
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </>
             )}
           </div>
         ) : null}
         {whatsapp.ativo || historico.length > 0 ? (
           <div className="historico-whatsapp">
-            <h3 className="titulo-secao">Histórico de envios</h3>
+            <h3 className="titulo-secao">
+              <TituloComIcone icone="historico">Histórico de envios</TituloComIcone>
+            </h3>
             {historico.length === 0 ? (
-              <p className="vazio">Ainda não há mensagem de WhatsApp registrada neste evento.</p>
+              <div className="vazio-historico-whatsapp">
+                <IconeClay nome="historico" tamanho="sm" />
+                <div>
+                  <p>Nenhuma mensagem enviada ainda.</p>
+                  <p className="ajuda">Quando você disparar, o registro aparece aqui.</p>
+                </div>
+              </div>
             ) : (
               <ul className="lista-historico-whatsapp">
                 {historico.map((envio) => (

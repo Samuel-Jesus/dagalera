@@ -148,7 +148,7 @@ Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar�
 
 Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo correspondente. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
-Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O número fica maior que o texto. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. Se houver tags, uma fileira discreta filtra a lista. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
+Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. Se houver tags, uma fileira discreta filtra a lista. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
 
 O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade, observação e tags no próprio bloco. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Dá para buscar o nome. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
@@ -166,7 +166,7 @@ Tarefa cobre o que precisa ser feito no evento, inclusive organizar ou separar o
 
 Tarefa sem ninguém aparece como “Falta alguém fazer”. Tarefa concluída aparece como “Feita”. Enquanto a tarefa está aberta, quem já assumiu vê “Não vou fazer”. Com a tarefa feita, o bloco mostra quem fez. “Eu faço”, “Não vou fazer”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. O organizador marca a tarefa com **Feita**, na mesma linha de **Eu faço**.
 
-Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. O número fica maior que o texto. Sem ninguém usa a mesma cor de Compras, âmbar escuro no próprio texto, e o que já está coberto fica em menta escura. A tarefa sem responsável sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
+Acima da lista, o resumo diz quantas tarefas existem, quantas estão sem ninguém e quantas já foram feitas. O número fica maior que o texto, e o que falta fica maior ainda. Sem ninguém usa a mesma cor de Compras, âmbar escuro no próprio texto, e o que já está coberto fica em menta escura. O nome da tarefa fica acima da pendência, e as ações ficam menores embaixo. A tarefa sem responsável sobe primeiro. O próprio nome aparece com “Você”, junto do avatar.
 
 O organizador vê **Opções** na tarefa, com Editar tarefa, Colocar alguém e Remover tarefa. Editar corrige o texto no próprio bloco. A escolha é pelo nome da lista, com busca pelo nome. Também pode tirar um responsável. Remover pede confirmação. O organizador pode marcar a tarefa como feita mesmo sem responsável.
 

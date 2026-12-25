@@ -137,7 +137,7 @@ O walkthrough usa a mesma coluna da entrada. Cada passo é um cartão clay, com 
 - Erro: bloco rosa com texto direto.
 - Sucesso: bloco menta.
 - Vazio: bloco amarelo.
-- Carregando: selo branco com “Carregando…”.
+- Carregando: selo branco com “Carregando…”, no centro da tela.
 
 ## Movimento
 

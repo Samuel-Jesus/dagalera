@@ -218,7 +218,7 @@ Essas ações não aparecem para o convidado. No item, o único campo obrigatór
 
 ### Carregando
 
-Mostra que o app está abrindo o evento. Evita formulário piscando para quem já estava autenticado. Ao tocar numa ação, só aquele item, tarefa, pessoa, brincadeira, nota ou formulário espera a confirmação. Os outros continuam livres. Entrar, confirmar nick e criar evento esperam só o próprio envio.
+Mostra que o app está abrindo o evento. O selo “Carregando…” fica no centro da tela. Evita formulário piscando para quem já estava autenticado. Ao tocar numa ação, só aquele item, tarefa, pessoa, brincadeira, nota ou formulário espera a confirmação. Os outros continuam livres. Entrar, confirmar nick e criar evento esperam só o próprio envio.
 
 ### Vazio
 

@@ -946,16 +946,21 @@ textarea:focus {
 }
 
 .carregando {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin: 0 0 var(--espaco-3);
+  margin: 0;
   padding: 0.5rem 0.9rem 0.65rem;
   border: 0;
   border-radius: 999px;
   background: var(--cartao);
   box-shadow: var(--pouf-row);
   font-weight: 800;
+  transform: translate(-50%, -50%);
 }
 
 .bloco {

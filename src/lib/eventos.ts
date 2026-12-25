@@ -41,11 +41,13 @@ type EventoLinha = {
   chave_pix: string | null;
   aviso: string | null;
   status: string | null;
+  whatsapp_ativo: boolean;
+  whatsapp_tom: string | null;
 };
 
 const COLUNAS_EVENTO = `id, nome, organizador_telefone, quando_data, quando_hora, local_evento,
   churrasco_pessoas, churrasco_bebem_cerveja, churrasco_precos, churrasco_lista_assinatura,
-  custo_por_pessoa, chave_pix, aviso, status`;
+  custo_por_pessoa, chave_pix, aviso, status, whatsapp_ativo, whatsapp_tom`;
 
 export function eventoPublico(evento: EventoLinha): EventoResumo {
   return {
@@ -353,6 +355,23 @@ export async function atualizarAvisoEvento(eventoId: string, aviso: string | nul
   await sql("update eventos set aviso = $1 where id = $2", [aviso, eventoId]);
 }
 
+export function whatsappAtivoDe(evento: EventoLinha): boolean {
+  return Boolean(evento.whatsapp_ativo);
+}
+
+export function tomWhatsappDoEvento(evento: EventoLinha): "rustico" | "brincadeira" | "cordial" {
+  if (evento.whatsapp_tom === "rustico" || evento.whatsapp_tom === "brincadeira") return evento.whatsapp_tom;
+  return "cordial";
+}
+
+export async function atualizarWhatsappEvento(
+  eventoId: string,
+  ativo: boolean,
+  tom: "rustico" | "brincadeira" | "cordial",
+): Promise<void> {
+  await sql("update eventos set whatsapp_ativo = $1, whatsapp_tom = $2 where id = $3", [ativo, tom, eventoId]);
+}
+
 export async function atualizarCustoPorPessoa(eventoId: string, custo: number | null): Promise<void> {
   await sql("update eventos set custo_por_pessoa = $1 where id = $2", [custo, eventoId]);
 }
@@ -651,6 +670,9 @@ export async function montarEventoAberto(
     tarefas,
     brincadeiras,
     pagamento: { custoPorPessoa: custoPorPessoaDe(evento), chavePix: chavePixDe(evento) },
+    whatsapp: participanteEhOrganizador(participante)
+      ? { ativo: whatsappAtivoDe(evento), tom: tomWhatsappDoEvento(evento) }
+      : null,
     churrasco: {
       ...plano,
       totalGeral: itens.length === 0 ? plano.totalGeral : totais.totalGeral,

@@ -1,6 +1,7 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons/faInstagram";
 import { faPix } from "@fortawesome/free-brands-svg-icons/faPix";
+import { faWhatsapp } from "@fortawesome/free-brands-svg-icons/faWhatsapp";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons/faYoutube";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons/faArrowUpRightFromSquare";
@@ -87,7 +88,8 @@ export type NomeIconeClay =
   | "italico"
   | "lista"
   | "numeros"
-  | "conhecer";
+  | "conhecer"
+  | "whatsapp";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
@@ -136,6 +138,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   lista: "blue",
   numeros: "blue",
   conhecer: "purple",
+  whatsapp: "mint",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -182,6 +185,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   lista: faListUl,
   numeros: faListOl,
   conhecer: faCircleQuestion,
+  whatsapp: faWhatsapp,
 };
 
 export function IconeClay({

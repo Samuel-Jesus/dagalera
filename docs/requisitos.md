@@ -667,7 +667,7 @@ Quem organiza pode colocar outra pessoa da lista, com telefone, para organizar o
 **Prioridade:** P1  
 **Status:** Feito
 
-Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A notificação leva à tela correspondente. Sem SMS e sem aviso fora do app.
+Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A notificação leva à tela correspondente. O sino fica dentro do app. O WhatsApp, quando ligado, sai só se quem organiza disparar, como no RF-45.
 
 **Aceite:**
 
@@ -683,26 +683,32 @@ Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A
 ### RF-45 — Enviar alertas pelo WhatsApp
 
 **Prioridade:** P2  
-**Status:** Pendente de verificação pelo usuário
+**Status:** Feito
 
-O evento pode usar uma API de WhatsApp para enviar alertas e mensagens aos membros. A função é opcional: quem organiza escolhe se as mensagens ficam ativas. Com a função desligada, o evento segue só com os avisos de dentro do app.
+O evento pode usar a Evolution API para enviar alertas e mensagens de WhatsApp aos membros. A função é opcional: quem organiza escolhe se as mensagens ficam ativas. Com a função desligada, o evento segue só com os avisos de dentro do app.
 
-Quem organiza também escolhe o tom das mensagens, entre três opções pré-definidas. Rústico é direto e sem cerimônia. Brincadeira usa humor leve. Cordial é mais educado e organizado, adequado para cobranças sem soar agressivo. O tom escolhido vale para os envios daquele evento.
+Quem organiza dispara cada tipo de mensagem. O envio não sai sozinho.
 
-Por enquanto, os tipos de mensagem são estes: pessoas que ainda não pagaram; tarefas que ainda faltam preencher; tarefas com limite de data para execução; lembrete da data e do local para quem confirmou presença; cobrança de confirmação para quem ainda não respondeu o convite; resumo de gastos depois do evento, com a divisão por pessoa. Exemplos de uso: cobrar quem ainda não pagou, avisar sobre tarefa pendente de preenchimento, avisar sobre tarefa com data limite, lembrar data e local, pedir a confirmação de quem ainda não respondeu e mandar o resumo de gastos.
+Quem organiza também escolhe o tom das mensagens, entre três opções pré-definidas. Rústico é direto e sem cerimônia. Brincadeira usa humor leve. Cordial é mais educado e organizado, adequado para cobranças sem soar agressivo. O tom escolhido vale para o evento inteiro.
+
+Por enquanto, os tipos de mensagem são estes: pessoas que ainda não pagaram; tarefas que ainda faltam preencher; tarefas com limite de data para execução; lembrete da data e do local para quem confirmou presença; cobrança de confirmação para quem o organizador adicionou e ainda não confirmou; resumo de gastos depois do evento, com a divisão por pessoa. Exemplos de uso: cobrar quem ainda não pagou, avisar sobre tarefa pendente de preenchimento, avisar sobre tarefa com data limite, lembrar data e local, pedir a confirmação de quem o organizador adicionou e mandar o resumo de gastos.
+
+O prazo da tarefa entra neste requisito. O cadastro desse prazo fica no requisito próprio, que vem em seguida.
 
 O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pessoa. Cada disparo tem custo. Por isso, aviso de atribuição de tarefa, quando alguém se voluntaria, não sai pelo WhatsApp e fica só dentro do app.
 
 **Aceite:**
 
-- A função usa uma API de WhatsApp para enviar alertas e mensagens aos membros do evento.
+- A função usa a Evolution API para enviar alertas e mensagens de WhatsApp aos membros do evento.
 - Quem organiza liga ou desliga o envio. Sem ativar, nenhum membro recebe mensagem por esse caminho.
-- Com a função ligada, o sistema pode cobrar pessoas que ainda não pagaram.
-- Com a função ligada, o sistema pode avisar sobre tarefas pendentes de preenchimento.
-- Com a função ligada, o sistema pode avisar sobre tarefas que têm limite de data para execução.
-- Com a função ligada, o sistema pode lembrar a data e o local do evento para quem confirmou presença.
-- Com a função ligada, o sistema pode cobrar a confirmação de quem ainda não respondeu o convite.
-- Com a função ligada, o sistema pode enviar, depois do evento, o resumo de gastos com a divisão por pessoa.
+- Quem organiza dispara cada tipo de mensagem. O sistema não envia sozinho.
+- Com a função ligada, quem organiza pode cobrar pessoas que ainda não pagaram.
+- Com a função ligada, quem organiza pode avisar sobre tarefas pendentes de preenchimento.
+- Com a função ligada, quem organiza pode avisar sobre tarefas que têm limite de data para execução.
+- Com a função ligada, quem organiza pode lembrar a data e o local do evento para quem confirmou presença.
+- Com a função ligada, quem organiza pode cobrar a confirmação de quem foi adicionado por quem organiza e ainda não confirmou.
+- A cobrança de confirmação vale para a pessoa adicionada pelo organizador. Quem só tem o link, e ainda não foi adicionado, fica de fora.
+- Com a função ligada, quem organiza pode enviar, depois do evento, o resumo de gastos com a divisão por pessoa.
 - Os tipos de mensagem, por enquanto, ficam nesses seis: falta de pagamento, tarefa ainda sem preenchimento, tarefa com limite de data, lembrete de data e local, cobrança de confirmação e resumo de gastos.
 - O WhatsApp fica reservado para cobranças e prazos.
 - Aviso de atribuição de tarefa, quando alguém se voluntaria, não sai pelo WhatsApp e fica só dentro do app, porque cada disparo tem custo.
@@ -710,10 +716,9 @@ O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pesso
 - Rústico é direto e sem cerimônia.
 - Brincadeira usa humor leve.
 - Cordial é mais educado e organizado, adequado para cobranças sem soar agressivo.
-- A mensagem sai no tom escolhido para aquele evento.
+- O tom vale para o evento inteiro. A mensagem sai no tom escolhido para aquele evento.
 - Pessoa sem telefone não recebe a mensagem pelo WhatsApp.
 - O telefone de outra pessoa continua oculto nas listas e nas telas do evento.
-- Este requisito ainda está pendente de verificação pelo usuário.
 
 ### RF-46 — Histórico e recusa das mensagens de WhatsApp
 
@@ -849,6 +854,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 37. O evento começa em Planejando. Quem organiza pode marcar Acontecendo, Finalizado ou Cancelado.
 38. Evento Finalizado ou Cancelado fica só para consulta, até quem organiza reabrir.
 39. Quem organiza pode deletar o evento, com confirmação.
+40. O WhatsApp do evento fica desligado até quem organiza ligar. Cada tipo de mensagem sai só quando quem organiza dispara. O tom vale para o evento inteiro. Pessoa sem telefone não recebe. O telefone continua oculto nas listas.
 
 ## Decisões já tomadas
 
@@ -876,6 +882,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.
 - O evento tem status: Planejando, Acontecendo, Finalizado ou Cancelado.
 - Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento.
+- O WhatsApp do evento usa a Evolution API. Quem organiza liga o envio, escolhe o tom do evento e dispara cada tipo de mensagem.
 
 ## Fora de escopo
 

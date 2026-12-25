@@ -944,6 +944,39 @@ textarea:focus {
   margin-top: var(--espaco-4);
 }
 
+.bloco-whatsapp {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-top: var(--espaco-4);
+}
+
+.tons-whatsapp {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tom-whatsapp {
+  display: flex;
+  gap: var(--espaco-3);
+  align-items: flex-start;
+  padding: var(--espaco-3);
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+}
+
+.tom-whatsapp span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.disparo-whatsapp {
+  display: grid;
+  gap: var(--espaco-2);
+}
+
 .acoes-status .botao-perigo {
   background: var(--rosa);
 }

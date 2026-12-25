@@ -101,6 +101,10 @@ export type EventoAberto = {
     custoPorPessoa: number | null;
     chavePix: string | null;
   };
+  whatsapp: {
+    ativo: boolean;
+    tom: "rustico" | "brincadeira" | "cordial";
+  } | null;
 };
 
 export type EventoFechado = {

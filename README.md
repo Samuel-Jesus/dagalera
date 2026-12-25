@@ -18,7 +18,7 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 **Regras e resumo.** O organizador escreve as regras do evento num editor rico; quem confirmou lê o aviso no topo. Quem confirmou também pode copiar um resumo para colar no grupo, com pessoas, compras, totais, valor por pessoa e as brincadeiras mais votadas, sem telefone.
 
-**Notificações.** O sino do evento mostra o que mudou: compra, tarefa, pagamento, presença e combinados. A home também mostra quantas notificações novas cada evento tem.
+**Notificações.** O sino do evento mostra o que mudou: compra, tarefa, pagamento, presença e combinados. A home também mostra quantas notificações novas cada evento tem. Quem organiza pode ligar o WhatsApp, escolher o tom e disparar cobranças e lembretes. O telefone de outra pessoa continua oculto.
 
 **Status.** O evento começa em Planejando. Quem organiza marca Acontecendo, encerra, cancela ou reabre. Encerrado ou cancelado, o grupo só consulta. Quem organiza também pode deletar o evento, com confirmação.
 

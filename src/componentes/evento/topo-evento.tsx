@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { telaComVoltar, type TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { partesData } from "@/lib/quando";
 import type { EventoAberto } from "@/lib/tipos";
@@ -27,8 +28,9 @@ export function TopoEvento({
   onVoltar: () => void;
   gaveta?: ReactNode;
 }) {
+  const { idioma, textos } = useIdioma();
   const naoLidas = (dados.notificacoes ?? []).filter((item) => !item.lida).length;
-  const data = partesData(dados.evento.data);
+  const data = partesData(dados.evento.data, idioma);
   const hora = dados.evento.hora;
   const local = dados.evento.local;
   const temQuando = Boolean(data || hora || local);
@@ -80,7 +82,7 @@ export function TopoEvento({
         <div className="topo-marca">
           <p className="marca marca-discreta">
             <IconeClay nome="festa" tamanho="sm" />
-            DaGalera Eventos
+            {textos.marca}
           </p>
           <p className="quem-sou">
             <AvatarClay id={dados.eu.id} nome={dados.eu.nome} tamanho="sm" />
@@ -96,7 +98,7 @@ export function TopoEvento({
             {telaComVoltar(tela) ? (
               <button className="voltar-tela" type="button" onClick={onVoltar}>
                 <IconeClay nome="voltar" tamanho="sm" />
-                Voltar
+                {textos.voltar}
               </button>
             ) : null}
             {temQuando ? (
@@ -112,7 +114,7 @@ export function TopoEvento({
                 )}
                 {hora || local ? (
                   <div className="quando-evento-apoio">
-                    {hora ? <p className="quando-evento-hora">às {hora}</p> : null}
+                    {hora ? <p className="quando-evento-hora">{textos.horaAs(hora)}</p> : null}
                     {local ? <p className="quando-evento-local">{local}</p> : null}
                   </div>
                 ) : null}
@@ -125,7 +127,7 @@ export function TopoEvento({
                 className={`botao-aviso${avisoAberto ? " aberto" : ""}`}
                 type="button"
                 aria-expanded={avisoAberto}
-                aria-label="Regras do evento"
+                aria-label={textos.regrasEvento}
                 onClick={onAlternarRegras}
               >
                 <IconeClay nome="aviso" tamanho="sm" />
@@ -135,7 +137,7 @@ export function TopoEvento({
               className={`botao-aviso botao-notificacoes${notificacoesAberto ? " aberto" : ""}`}
               type="button"
               aria-expanded={notificacoesAberto}
-              aria-label={naoLidas ? `Notificações, ${naoLidas} novas` : "Notificações"}
+              aria-label={naoLidas ? textos.notificacoesNovas(naoLidas) : textos.notificacoes}
               onClick={onAbrirNotificacoes}
             >
               <IconeClay nome="notificacao" tamanho="sm" />

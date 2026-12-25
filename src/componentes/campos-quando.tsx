@@ -1,5 +1,7 @@
 "use client";
 
+import { useIdioma } from "@/componentes/provedor-idioma";
+
 export type CamposQuandoValor = {
   data: string;
   hora: string;
@@ -21,10 +23,11 @@ export function CamposQuando({
   valor: CamposQuandoValor;
   onChange: (valor: CamposQuandoValor) => void;
 }) {
+  const { textos } = useIdioma();
   return (
     <div className="campos-quando">
       <div className="campo">
-        <label htmlFor={`${idPrefixo}-data`}>Data</label>
+        <label htmlFor={`${idPrefixo}-data`}>{textos.data}</label>
         <input
           id={`${idPrefixo}-data`}
           type="date"
@@ -33,7 +36,7 @@ export function CamposQuando({
         />
       </div>
       <div className="campo">
-        <label htmlFor={`${idPrefixo}-hora`}>Horário</label>
+        <label htmlFor={`${idPrefixo}-hora`}>{textos.horario}</label>
         <input
           id={`${idPrefixo}-hora`}
           type="time"
@@ -42,7 +45,7 @@ export function CamposQuando({
         />
       </div>
       <div className="campo">
-        <label htmlFor={`${idPrefixo}-local`}>Local</label>
+        <label htmlFor={`${idPrefixo}-local`}>{textos.local}</label>
         <input
           id={`${idPrefixo}-local`}
           type="text"
@@ -51,7 +54,7 @@ export function CamposQuando({
           value={valor.local}
           onChange={(evento) => onChange({ ...valor, local: evento.target.value })}
           maxLength={120}
-          placeholder="Casa, sítio ou salão"
+          placeholder={textos.localPlaceholder}
         />
       </div>
     </div>

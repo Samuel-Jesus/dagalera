@@ -3,6 +3,7 @@ import { sql } from "@/lib/db";
 import { enviarTextoEvolution, evolutionConfigurada } from "@/lib/evolution";
 import { buscarEvento, custoPorPessoaDe } from "@/lib/eventos";
 import { novoId } from "@/lib/ids";
+import type { Idioma } from "@/lib/idioma";
 import { textoData, textoQuandoLocal } from "@/lib/quando";
 import { statusEventoDe } from "@/lib/status-evento";
 import type { EnvioWhatsappPublico } from "@/lib/tipos";
@@ -129,7 +130,12 @@ function listaTitulos(tarefas: TarefaWhatsapp[]): string {
   return tarefas.map((tarefa) => tarefa.titulo).join(", ");
 }
 
-function textoPagamento(tom: TomWhatsapp, nome: string, evento: string, valor: string): string {
+function textoPagamento(tom: TomWhatsapp, nome: string, evento: string, valor: string, idioma: Idioma): string {
+  if (idioma === "en") {
+    if (tom === "rustico") return `${nome}, the payment for ${evento} is still open: ${valor}.`;
+    if (tom === "brincadeira") return `${nome}, the deal for ${evento} is still open: ${valor}. Can we settle it?`;
+    return `Hi, ${nome}. In the event ${evento}, the amount per person is ${valor} and your payment has not been marked yet. When you can, sort it out with the organizer.`;
+  }
   if (tom === "rustico") return `${nome}, falta o pagamento de ${evento}: ${valor}.`;
   if (tom === "brincadeira") {
     return `${nome}, o combinado de ${evento} ainda está em aberto: ${valor}. Bora acertar?`;
@@ -137,7 +143,12 @@ function textoPagamento(tom: TomWhatsapp, nome: string, evento: string, valor: s
   return `Olá, ${nome}. No evento ${evento}, o valor por pessoa é ${valor} e o seu pagamento ainda não foi marcado. Quando puder, combine com quem organiza.`;
 }
 
-function textoTarefas(tom: TomWhatsapp, nome: string, evento: string, tarefas: string): string {
+function textoTarefas(tom: TomWhatsapp, nome: string, evento: string, tarefas: string, idioma: Idioma): string {
+  if (idioma === "en") {
+    if (tom === "rustico") return `${nome}, in ${evento} someone is still needed for: ${tarefas}.`;
+    if (tom === "brincadeira") return `${nome}, ${evento} still has a task with no owner: ${tarefas}. Who takes it?`;
+    return `Hi, ${nome}. In the event ${evento}, these tasks still have nobody assigned: ${tarefas}. If you can, take one of them in the app.`;
+  }
   if (tom === "rustico") return `${nome}, em ${evento} ainda falta alguém para: ${tarefas}.`;
   if (tom === "brincadeira") {
     return `${nome}, ${evento} ainda tem tarefa sem dono: ${tarefas}. Quem pega?`;
@@ -145,7 +156,12 @@ function textoTarefas(tom: TomWhatsapp, nome: string, evento: string, tarefas: s
   return `Olá, ${nome}. No evento ${evento}, estas tarefas ainda não têm quem faça: ${tarefas}. Se puder, assuma uma delas no app.`;
 }
 
-function textoPrazo(tom: TomWhatsapp, nome: string, evento: string, tarefas: string): string {
+function textoPrazo(tom: TomWhatsapp, nome: string, evento: string, tarefas: string, idioma: Idioma): string {
+  if (idioma === "en") {
+    if (tom === "rustico") return `${nome}, a due date is coming in ${evento}: ${tarefas}.`;
+    if (tom === "brincadeira") return `${nome}, the clock of ${evento} is already watching these tasks: ${tarefas}.`;
+    return `Hi, ${nome}. In the event ${evento}, these tasks have a due date: ${tarefas}. Check the date and the progress in the app.`;
+  }
   if (tom === "rustico") return `${nome}, prazo chegando em ${evento}: ${tarefas}.`;
   if (tom === "brincadeira") {
     return `${nome}, o relógio de ${evento} já está de olho nestas tarefas: ${tarefas}.`;
@@ -153,13 +169,30 @@ function textoPrazo(tom: TomWhatsapp, nome: string, evento: string, tarefas: str
   return `Olá, ${nome}. No evento ${evento}, estas tarefas têm limite de data: ${tarefas}. Confira o prazo e o andamento no app.`;
 }
 
-function textoQuando(tom: TomWhatsapp, nome: string, evento: string, quando: string, link: string): string {
+function textoQuando(
+  tom: TomWhatsapp,
+  nome: string,
+  evento: string,
+  quando: string,
+  link: string,
+  idioma: Idioma,
+): string {
+  if (idioma === "en") {
+    if (tom === "rustico") return `${nome}, ${evento}: ${quando}. ${link}`;
+    if (tom === "brincadeira") return `${nome}, mark this: ${evento} is ${quando}. ${link}`;
+    return `Hi, ${nome}. Reminder for the event ${evento}: ${quando}. The link is ${link}`;
+  }
   if (tom === "rustico") return `${nome}, ${evento}: ${quando}. ${link}`;
   if (tom === "brincadeira") return `${nome}, marca aí: ${evento} é ${quando}. ${link}`;
   return `Olá, ${nome}. Lembrete do evento ${evento}: ${quando}. O link é ${link}`;
 }
 
-function textoConfirmacao(tom: TomWhatsapp, nome: string, evento: string, link: string): string {
+function textoConfirmacao(tom: TomWhatsapp, nome: string, evento: string, link: string, idioma: Idioma): string {
+  if (idioma === "en") {
+    if (tom === "rustico") return `${nome}, attendance still needs to be confirmed in ${evento}. ${link}`;
+    if (tom === "brincadeira") return `${nome}, ${evento} already put you on the list. You just need to confirm: ${link}`;
+    return `Hi, ${nome}. You were added to the event ${evento} and have not confirmed attendance yet. When you can, join with this link: ${link}`;
+  }
   if (tom === "rustico") return `${nome}, falta confirmar presença em ${evento}. ${link}`;
   if (tom === "brincadeira") return `${nome}, ${evento} já te colocou na lista. Só falta você confirmar: ${link}`;
   return `Olá, ${nome}. Você foi adicionada ao evento ${evento} e ainda não confirmou presença. Quando puder, entre por este link: ${link}`;
@@ -171,7 +204,13 @@ function textoGastos(
   evento: string,
   valor: string,
   situacao: string,
+  idioma: Idioma,
 ): string {
+  if (idioma === "en") {
+    if (tom === "rustico") return `${nome}, expenses for ${evento}: ${valor} per person. ${situacao}`;
+    if (tom === "brincadeira") return `${nome}, we closed the bill for ${evento}: ${valor} per person. ${situacao}`;
+    return `Hi, ${nome}. The event ${evento} is over. The split came to ${valor} per person. ${situacao}`;
+  }
   if (tom === "rustico") return `${nome}, gastos de ${evento}: ${valor} por pessoa. ${situacao}`;
   if (tom === "brincadeira") {
     return `${nome}, fechamos a conta de ${evento}: ${valor} por pessoa. ${situacao}`;
@@ -179,7 +218,12 @@ function textoGastos(
   return `Olá, ${nome}. O evento ${evento} terminou. A divisão ficou em ${valor} por pessoa. ${situacao}`;
 }
 
-function situacaoPagamento(pessoa: PessoaWhatsapp): string {
+function situacaoPagamento(pessoa: PessoaWhatsapp, idioma: Idioma): string {
+  if (idioma === "en") {
+    if (pessoa.isento) return "You were exempt in this event.";
+    if (pessoa.pago) return "Your payment is already marked.";
+    return "Your payment has not been marked yet.";
+  }
   if (pessoa.isento) return "Você ficou isento neste evento.";
   if (pessoa.pago) return "Seu pagamento já está marcado.";
   return "Seu pagamento ainda não foi marcado.";
@@ -197,14 +241,15 @@ function textoDaMensagem(
     tarefasSemDono: string;
     tarefasComPrazo: string;
   },
+  idioma: Idioma,
 ): string {
   const nome = primeiroNome(pessoa.nome);
-  if (tipo === "pagamento") return textoPagamento(tom, nome, contexto.evento, contexto.valor);
-  if (tipo === "tarefas") return textoTarefas(tom, nome, contexto.evento, contexto.tarefasSemDono);
-  if (tipo === "prazo") return textoPrazo(tom, nome, contexto.evento, contexto.tarefasComPrazo);
-  if (tipo === "quando") return textoQuando(tom, nome, contexto.evento, contexto.quando, contexto.link);
-  if (tipo === "confirmacao") return textoConfirmacao(tom, nome, contexto.evento, contexto.link);
-  return textoGastos(tom, nome, contexto.evento, contexto.valor, situacaoPagamento(pessoa));
+  if (tipo === "pagamento") return textoPagamento(tom, nome, contexto.evento, contexto.valor, idioma);
+  if (tipo === "tarefas") return textoTarefas(tom, nome, contexto.evento, contexto.tarefasSemDono, idioma);
+  if (tipo === "prazo") return textoPrazo(tom, nome, contexto.evento, contexto.tarefasComPrazo, idioma);
+  if (tipo === "quando") return textoQuando(tom, nome, contexto.evento, contexto.quando, contexto.link, idioma);
+  if (tipo === "confirmacao") return textoConfirmacao(tom, nome, contexto.evento, contexto.link, idioma);
+  return textoGastos(tom, nome, contexto.evento, contexto.valor, situacaoPagamento(pessoa, idioma), idioma);
 }
 
 export async function contarDestinatariosWhatsapp(eventoId: string): Promise<ContagemWhatsapp> {
@@ -239,6 +284,7 @@ export async function dispararWhatsapp(
   eventoId: string,
   tipo: TipoWhatsapp,
   link: string,
+  idioma: Idioma = "pt",
 ): Promise<{ ok: true; enviadas: number; falhas: number } | { ok: false; erro: string; status: number }> {
   const evento = await buscarEvento(eventoId);
   if (!evento) return { ok: false, erro: "Evento não encontrado.", status: 404 };
@@ -265,16 +311,19 @@ export async function dispararWhatsapp(
   const tarefasSemDono = listaTitulos(tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0));
   const tarefasComPrazo = tarefas
     .filter((tarefa) => !tarefa.feita && tarefa.prazo)
-    .map((tarefa) => `${tarefa.titulo} até ${textoData(tarefa.prazo)}`)
+    .map((tarefa) => `${tarefa.titulo} ${idioma === "en" ? "by" : "até"} ${textoData(tarefa.prazo)}`)
     .join(", ");
   const contexto = {
     evento: evento.nome,
     valor: custo == null ? "" : formatarDinheiro(custo),
-    quando: textoQuandoLocal({
-      data: evento.quando_data,
-      hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
-      local: evento.local_evento,
-    }),
+    quando: textoQuandoLocal(
+      {
+        data: evento.quando_data,
+        hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
+        local: evento.local_evento,
+      },
+      idioma,
+    ),
     link,
     tarefasSemDono,
     tarefasComPrazo,
@@ -284,7 +333,7 @@ export async function dispararWhatsapp(
   let falhas = 0;
   for (const pessoa of destinatarios) {
     if (!pessoa.telefone) continue;
-    const texto = textoDaMensagem(tipo, tom, pessoa, contexto);
+    const texto = textoDaMensagem(tipo, tom, pessoa, contexto, idioma);
     const saiu = await enviarTextoEvolution(numeroWhatsapp(pessoa.telefone), texto);
     await sql(
       `insert into whatsapp_envios (id, evento_id, participante_id, destinatario_nome, tipo, mensagem, enviada)

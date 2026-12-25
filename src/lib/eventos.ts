@@ -13,7 +13,9 @@ import {
 } from "@/lib/churrasco";
 import { sql } from "@/lib/db";
 import { novoId } from "@/lib/ids";
+import type { Idioma } from "@/lib/idioma";
 import { PRESENCA_PADRAO, type DadosPresenca, type PerfilPresenca } from "@/lib/presenca";
+import { nomeCalculoExibido, textoQuantidadeCalculo } from "@/lib/textos";
 import type { DadosQuando } from "@/lib/quando";
 import { statusEventoDe, type StatusEvento } from "@/lib/status-evento";
 import { lerTagsSalvas, mesmaTag, TAG_CHURRASCO, tagsParaSalvar } from "@/lib/tags-item";
@@ -329,6 +331,7 @@ export async function criarEvento(
     churrasco: true,
   },
   churrasco?: { itens: (keyof PrecosChurrasco)[]; pessoas: number | null },
+  idioma: Idioma = "pt",
 ): Promise<EventoResumo> {
   const id = novoId();
   await sql(
@@ -354,7 +357,7 @@ export async function criarEvento(
   );
   await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
   if (areas.churrasco && churrasco && churrasco.itens.length > 0) {
-    await montarListaDoChurrasco(id, churrasco.itens, churrasco.pessoas);
+    await montarListaDoChurrasco(id, churrasco.itens, churrasco.pessoas, idioma);
   }
   return {
     id,
@@ -397,6 +400,7 @@ export async function montarListaDoChurrasco(
   eventoId: string,
   chaves: (keyof PrecosChurrasco)[],
   pessoas: number | null,
+  idioma: Idioma = "pt",
 ): Promise<void> {
   const plano =
     pessoas == null
@@ -414,8 +418,8 @@ export async function montarListaDoChurrasco(
     const calculado = plano?.itens.find((item) => item.chave === chave);
     await criarItem(
       eventoId,
-      NOME_PRECO[chave],
-      calculado?.quantidadeTexto ?? null,
+      nomeCalculoExibido(NOME_PRECO[chave], idioma),
+      calculado?.quantidadeTexto ? textoQuantidadeCalculo(calculado.quantidadeTexto, idioma) : null,
       null,
       [TAG_CHURRASCO],
       calculado?.precoUnitario ?? PRECOS_PADRAO[chave],
@@ -783,12 +787,15 @@ export async function montarEventoAberto(
 export async function completarItensDoCalculo(
   eventoId: string,
   itens: { nome: string; quantidadeTexto: string; precoUnitario: number }[],
+  idioma: Idioma = "pt",
 ): Promise<number> {
   let adicionados = 0;
   for (const item of itens) {
-    const existente = await buscarItemPorNome(eventoId, item.nome);
+    const nome = nomeCalculoExibido(item.nome, idioma);
+    const quantidade = textoQuantidadeCalculo(item.quantidadeTexto, idioma);
+    const existente = (await buscarItemPorNome(eventoId, nome)) ?? (await buscarItemPorNome(eventoId, item.nome));
     if (existente) continue;
-    await criarItem(eventoId, item.nome, item.quantidadeTexto, null, [TAG_CHURRASCO], item.precoUnitario);
+    await criarItem(eventoId, nome, quantidade, null, [TAG_CHURRASCO], item.precoUnitario);
     adicionados += 1;
   }
   return adicionados;

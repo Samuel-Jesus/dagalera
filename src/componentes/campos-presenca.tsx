@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useIdioma } from "@/componentes/provedor-idioma";
 
 export type CamposPresencaValor = {
   crianca: boolean;
@@ -31,6 +32,7 @@ export function CamposPresenca({
   valor: CamposPresencaValor;
   onChange: (valor: CamposPresencaValor) => void;
 }) {
+  const { textos } = useIdioma();
   const [levoAcompanhante, setLevoAcompanhante] = useState(() => temAcompanhante(valor));
   const acompanhantes =
     Number(valor.acompanhantesAdultos || 0) + Number(valor.acompanhantesCriancas || 0);
@@ -48,7 +50,7 @@ export function CamposPresenca({
           checked={valor.crianca}
           onChange={(evento) => onChange({ ...valor, crianca: evento.target.checked })}
         />
-        Sou criança
+        {textos.souCrianca}
       </label>
       <label className="opcao" htmlFor={`${idPrefixo}-sem-carne`}>
         <input
@@ -57,7 +59,7 @@ export function CamposPresenca({
           checked={valor.naoComeCarne}
           onChange={(evento) => onChange({ ...valor, naoComeCarne: evento.target.checked })}
         />
-        Não como carne
+        {textos.naoComoCarne}
       </label>
       <label className="opcao" htmlFor={`${idPrefixo}-acompanhante`}>
         <input
@@ -77,12 +79,12 @@ export function CamposPresenca({
             }
           }}
         />
-        Levo acompanhante
+        {textos.levoAcompanhante}
       </label>
       {levoAcompanhante ? (
         <>
           <div className="campo">
-            <label htmlFor={`${idPrefixo}-adultos`}>Acompanhantes adultos</label>
+            <label htmlFor={`${idPrefixo}-adultos`}>{textos.acompanhantesAdultos}</label>
             <input
               id={`${idPrefixo}-adultos`}
               type="number"
@@ -94,7 +96,7 @@ export function CamposPresenca({
             />
           </div>
           <div className="campo">
-            <label htmlFor={`${idPrefixo}-criancas`}>Crianças comigo</label>
+            <label htmlFor={`${idPrefixo}-criancas`}>{textos.criancasComigo}</label>
             <input
               id={`${idPrefixo}-criancas`}
               type="number"
@@ -107,7 +109,7 @@ export function CamposPresenca({
           </div>
           {acompanhantes > 0 ? (
             <div className="campo">
-              <label htmlFor={`${idPrefixo}-acomp-sem-carne`}>Dos acompanhantes, quantos não comem carne</label>
+              <label htmlFor={`${idPrefixo}-acomp-sem-carne`}>{textos.acompanhantesSemCarne}</label>
               <input
                 id={`${idPrefixo}-acomp-sem-carne`}
                 type="number"

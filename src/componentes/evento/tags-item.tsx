@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { LIMITE_TAG, LIMITE_TAGS, mesmaTag, normalizarTag, TAG_CHURRASCO } from "@/lib/tags-item";
+import { textoTag } from "@/lib/textos";
 
 export function ChipsTags({ tags }: { tags: string[] }) {
+  const { idioma } = useIdioma();
   if (tags.length === 0) return null;
   return (
     <span className="item-tags">
       {tags.map((tag) => (
         <span key={tag} className={`item-tag${mesmaTag(tag, TAG_CHURRASCO) ? " item-tag-churrasco" : ""}`}>
-          {tag}
+          {textoTag(tag, idioma)}
         </span>
       ))}
     </span>
@@ -25,16 +28,17 @@ export function FiltroTags({
   ativa: string | null;
   onAtiva: (valor: string | null) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   if (tags.length === 0) return null;
   return (
-    <div className="filtro-tags" role="group" aria-label="Filtrar compras por tag">
+    <div className="filtro-tags" role="group" aria-label={textos.filtrarTag}>
       <button
         type="button"
         className={ativa == null ? "ligada" : undefined}
         aria-pressed={ativa == null}
         onClick={() => onAtiva(null)}
       >
-        Todas
+        {textos.todas}
       </button>
       {tags.map((tag) => (
         <button
@@ -49,7 +53,7 @@ export function FiltroTags({
           aria-pressed={Boolean(ativa && mesmaTag(ativa, tag))}
           onClick={() => onAtiva(ativa && mesmaTag(ativa, tag) ? null : tag)}
         >
-          {tag}
+          {textoTag(tag, idioma)}
         </button>
       ))}
     </div>
@@ -67,6 +71,7 @@ export function CamposTags({
   sugestoes: string[];
   onTags: (valor: string[]) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const [rascunho, setRascunho] = useState("");
   const opcoes = [TAG_CHURRASCO, ...sugestoes.filter((tag) => !mesmaTag(tag, TAG_CHURRASCO))];
   for (const tag of tags) {
@@ -94,7 +99,7 @@ export function CamposTags({
   return (
     <div className="campo-tags">
       <p className="campo-tags-rotulo" id={`${id}-rotulo`}>
-        Tags
+        {textos.tags}
       </p>
       <div className="campo-tags-opcoes" role="group" aria-labelledby={`${id}-rotulo`}>
         {opcoes.map((tag) => {
@@ -109,20 +114,20 @@ export function CamposTags({
               aria-pressed={ligada}
               onClick={() => alternar(tag)}
             >
-              {tag}
+              {textoTag(tag, idioma)}
             </button>
           );
         })}
       </div>
       {tags.length < LIMITE_TAGS ? (
         <div className="campo-tags-nova">
-          <label htmlFor={`${id}-nova`}>Outra tag</label>
+          <label htmlFor={`${id}-nova`}>{textos.outraTag}</label>
           <input
             id={`${id}-nova`}
             type="text"
             value={rascunho}
             maxLength={LIMITE_TAG}
-            placeholder="Outra tag"
+            placeholder={textos.outraTag}
             onChange={(evento) => setRascunho(evento.target.value)}
             onKeyDown={(evento) => {
               if (evento.key === "Enter") {
@@ -132,7 +137,7 @@ export function CamposTags({
             }}
           />
           <button type="button" onClick={incluir} disabled={!normalizarTag(rascunho)}>
-            Incluir
+            {textos.incluir}
           </button>
         </div>
       ) : null}

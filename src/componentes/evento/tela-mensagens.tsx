@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { IconeClay, TextoComIcone, TituloComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { EnvioWhatsappPublico, EventoAberto } from "@/lib/tipos";
+import { rotuloTipoEnvio, textoTipoEnvio, textoTom, type Textos } from "@/lib/textos";
 import {
   TIPOS_WHATSAPP,
-  rotuloTipoWhatsapp,
-  textoTipoWhatsapp,
   type ContagemWhatsapp,
   type TipoWhatsapp,
   type TomWhatsapp,
@@ -22,27 +22,19 @@ const ICONE_DO_TIPO: Record<TipoWhatsapp, NomeIconeClay> = {
   gastos: "nota",
 };
 
-function textoQuantidade(quantidade: number): string {
-  return quantidade === 1 ? "Vai para 1 pessoa" : `Vai para ${quantidade} pessoas`;
-}
-
-function motivoSemEnvio(tipo: TipoWhatsapp, dados: EventoAberto): string {
+function motivoSemEnvio(tipo: TipoWhatsapp, dados: EventoAberto, textos: Textos): string {
   if (tipo === "pagamento") {
-    return dados.pagamento.custoPorPessoa == null
-      ? "Defina o valor por pessoa antes."
-      : "Ninguém com telefone está devendo.";
+    return dados.pagamento.custoPorPessoa == null ? textos.definaValorAntes : textos.ninguemDevendo;
   }
-  if (tipo === "tarefas") return "Não há tarefa sem preenchimento.";
-  if (tipo === "prazo") return "Não há tarefa aberta com prazo.";
+  if (tipo === "tarefas") return textos.semTarefaAberta;
+  if (tipo === "prazo") return textos.semPrazoAberto;
   if (tipo === "quando") {
-    return !dados.evento.data && !dados.evento.local
-      ? "Informe a data ou o local antes."
-      : "Ninguém confirmado com telefone.";
+    return !dados.evento.data && !dados.evento.local ? textos.informeDataLocal : textos.ninguemComTelefone;
   }
-  if (tipo === "confirmacao") return "Ninguém adicionado espera confirmação.";
-  if (dados.evento.status !== "finalizado") return "O resumo sai depois que o evento terminar.";
-  if (dados.pagamento.custoPorPessoa == null) return "Defina o valor por pessoa antes.";
-  return "Ninguém confirmado com telefone.";
+  if (tipo === "confirmacao") return textos.ninguemEsperaConfirmacao;
+  if (dados.evento.status !== "finalizado") return textos.resumoDepois;
+  if (dados.pagamento.custoPorPessoa == null) return textos.definaValorAntes;
+  return textos.ninguemComTelefone;
 }
 
 export function TelaMensagens({
@@ -56,6 +48,7 @@ export function TelaMensagens({
   enviar: EnviarAcao;
   setAviso: (valor: string) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const [salvandoWhatsapp, setSalvandoWhatsapp] = useState(false);
   const [enviandoWhatsapp, setEnviandoWhatsapp] = useState<TipoWhatsapp | null>(null);
   const [tipoPendente, setTipoPendente] = useState<TipoWhatsapp | null>(null);
@@ -67,7 +60,7 @@ export function TelaMensagens({
   function textoHorarioWhatsapp(valor: string): string {
     const data = new Date(valor);
     if (Number.isNaN(data.getTime())) return valor;
-    return data.toLocaleString("pt-BR", {
+    return data.toLocaleString(idioma === "en" ? "en-US" : "pt-BR", {
       day: "2-digit",
       month: "2-digit",
       year: "numeric",
@@ -101,9 +94,9 @@ export function TelaMensagens({
         setAviso(
           ativo !== whatsapp?.ativo
             ? ativo
-              ? "WhatsApp do evento ligado."
-              : "WhatsApp do evento desligado."
-            : "Tom das mensagens atualizado.",
+              ? textos.whatsappLigado
+              : textos.whatsappDesligado
+            : textos.tomAtualizado,
         );
       }
     } finally {
@@ -114,18 +107,14 @@ export function TelaMensagens({
   async function dispararWhatsapp(tipo: TipoWhatsapp) {
     setEnviandoWhatsapp(tipo);
     try {
-      const resultado = (await enviar(`/api/eventos/${eventoId}/whatsapp`, "POST", { tipo })) as
+      const resultado = (await enviar(`/api/eventos/${eventoId}/whatsapp`, "POST", { tipo, idioma })) as
         | (EventoAberto & { whatsappEnvio?: { enviadas: number; falhas: number } })
         | null;
       if (!resultado) return;
       const enviadas = resultado.whatsappEnvio?.enviadas ?? 0;
       const falhas = resultado.whatsappEnvio?.falhas ?? 0;
       setTipoPendente(null);
-      setAviso(
-        falhas > 0
-          ? `Mensagem enviada para ${enviadas} ${enviadas === 1 ? "pessoa" : "pessoas"}. ${falhas} não saiu.`
-          : `Mensagem enviada para ${enviadas} ${enviadas === 1 ? "pessoa" : "pessoas"}.`,
-      );
+      setAviso(falhas > 0 ? textos.envioComFalha(enviadas, falhas) : textos.envioOk(enviadas));
       await carregarWhatsapp();
     } finally {
       setEnviandoWhatsapp(null);
@@ -137,16 +126,12 @@ export function TelaMensagens({
   return (
     <section className="cartao bloco">
       <h2 className="titulo-secao">
-        <TituloComIcone icone="whatsapp">Mensagens</TituloComIcone>
+        <TituloComIcone icone="whatsapp">{textos.mensagens}</TituloComIcone>
       </h2>
       <div className="bloco-whatsapp">
-        <p className="ajuda">
-          {whatsapp.ativo
-            ? "Escolha o tom e mande cada mensagem quando quiser."
-            : "Ligue o WhatsApp para cobrar e lembrar o grupo."}
-        </p>
+        <p className="ajuda">{whatsapp.ativo ? textos.whatsappLigadoAjuda : textos.whatsappDesligadoAjuda}</p>
         {whatsapp.ativo && whatsappConfigurado === false ? (
-          <p className="vazio">O WhatsApp ainda não está pronto neste app. As mensagens não saem.</p>
+          <p className="vazio">{textos.whatsappNaoPronto}</p>
         ) : null}
         <div className="acoes-whatsapp">
           <button
@@ -156,46 +141,49 @@ export function TelaMensagens({
             onClick={() => void salvarWhatsapp(!whatsapp.ativo, whatsapp.tom)}
           >
             <TextoComIcone icone="whatsapp">
-              {whatsapp.ativo ? "Desligar WhatsApp" : "Ligar WhatsApp"}
+              {whatsapp.ativo ? textos.desligarWhatsapp : textos.ligarWhatsapp}
             </TextoComIcone>
           </button>
         </div>
         {whatsapp.ativo ? (
           <fieldset className="tons-whatsapp" disabled={salvandoWhatsapp}>
-            <legend>Tom das mensagens</legend>
+            <legend>{textos.tomMensagens}</legend>
             {(
               [
-                ["rustico", "Rústico", "Direto e sem cerimônia.", "tomRustico"],
-                ["brincadeira", "Brincadeira", "Humor leve.", "tomBrincadeira"],
-                ["cordial", "Cordial", "Educado, bom para cobrança.", "tomCordial"],
+                ["rustico", "tomRustico"],
+                ["brincadeira", "tomBrincadeira"],
+                ["cordial", "tomCordial"],
               ] as const
-            ).map(([tom, nome, ajuda, icone]) => (
-              <label key={tom} className="tom-whatsapp">
-                <input
-                  type="radio"
-                  name="tom-whatsapp"
-                  checked={whatsapp.tom === tom}
-                  onChange={() => void salvarWhatsapp(whatsapp.ativo, tom)}
-                />
-                <IconeClay nome={icone} tamanho="sm" />
-                <span className="tom-whatsapp-texto">
-                  <strong>{nome}</strong>
-                  <span className="ajuda">{ajuda}</span>
-                </span>
-              </label>
-            ))}
+            ).map(([tom, icone]) => {
+              const rotulo = textoTom(tom, idioma);
+              return (
+                <label key={tom} className="tom-whatsapp">
+                  <input
+                    type="radio"
+                    name="tom-whatsapp"
+                    checked={whatsapp.tom === tom}
+                    onChange={() => void salvarWhatsapp(whatsapp.ativo, tom)}
+                  />
+                  <IconeClay nome={icone} tamanho="sm" />
+                  <span className="tom-whatsapp-texto">
+                    <strong>{rotulo.nome}</strong>
+                    <span className="ajuda">{rotulo.ajuda}</span>
+                  </span>
+                </label>
+              );
+            })}
           </fieldset>
         ) : null}
         {whatsapp.ativo ? (
           <div className="disparos-whatsapp">
             <h3 className="titulo-secao">
-              <TituloComIcone icone="disparar">Disparar</TituloComIcone>
+              <TituloComIcone icone="disparar">{textos.disparar}</TituloComIcone>
             </h3>
             {whatsappConfigurado === false ? (
-              <p className="ajuda">As mensagens ficam paradas por enquanto.</p>
+              <p className="ajuda">{textos.mensagensParadas}</p>
             ) : whatsappConfigurado !== true || !destinatarios ? null : (
               <>
-                <p className="ajuda">Toque em Enviar e confirme. O telefone de cada pessoa continua oculto.</p>
+                <p className="ajuda">{textos.dispararAjuda}</p>
                 {TIPOS_WHATSAPP.map((tipo) => {
                   const quantidade = destinatarios[tipo] ?? 0;
                   const podeEnviar = quantidade > 0;
@@ -208,9 +196,9 @@ export function TelaMensagens({
                       <div className="disparo-whatsapp-linha">
                         <IconeClay nome={ICONE_DO_TIPO[tipo]} tamanho="sm" />
                         <div className="disparo-whatsapp-texto">
-                          <strong>{textoTipoWhatsapp(tipo)}</strong>
+                          <strong>{textoTipoEnvio(tipo, idioma)}</strong>
                           <span className="ajuda">
-                            {podeEnviar ? textoQuantidade(quantidade) : motivoSemEnvio(tipo, dados)}
+                            {podeEnviar ? textos.vaiPara(quantidade) : motivoSemEnvio(tipo, dados, textos)}
                           </span>
                         </div>
                         {podeEnviar && !confirmando ? (
@@ -220,16 +208,14 @@ export function TelaMensagens({
                             disabled={enviandoWhatsapp != null}
                             onClick={() => setTipoPendente(tipo)}
                           >
-                            <TextoComIcone icone="whatsapp">Enviar</TextoComIcone>
+                            <TextoComIcone icone="whatsapp">{textos.enviar}</TextoComIcone>
                           </button>
                         ) : null}
-                        {!podeEnviar ? <span className="disparo-whatsapp-selo">Sem envio</span> : null}
+                        {!podeEnviar ? <span className="disparo-whatsapp-selo">{textos.semEnvio}</span> : null}
                       </div>
                       {confirmando ? (
                         <div className="disparo-whatsapp-confirma">
-                          <p className="ajuda">
-                            Esta mensagem vai para {quantidade} {quantidade === 1 ? "pessoa" : "pessoas"}.
-                          </p>
+                          <p className="ajuda">{textos.mensagemPara(quantidade)}</p>
                           <button
                             className="botao"
                             type="button"
@@ -237,7 +223,7 @@ export function TelaMensagens({
                             onClick={() => void dispararWhatsapp(tipo)}
                           >
                             <TextoComIcone icone="whatsapp">
-                              {enviandoWhatsapp === tipo ? "Enviando…" : "Confirmar envio"}
+                              {enviandoWhatsapp === tipo ? textos.enviando : textos.confirmarEnvio}
                             </TextoComIcone>
                           </button>
                           <button
@@ -245,7 +231,7 @@ export function TelaMensagens({
                             type="button"
                             onClick={() => setTipoPendente(null)}
                           >
-                            Manter sem enviar
+                            {textos.manterSemEnviar}
                           </button>
                         </div>
                       ) : null}
@@ -259,14 +245,14 @@ export function TelaMensagens({
         {whatsapp.ativo || historico.length > 0 ? (
           <div className="historico-whatsapp">
             <h3 className="titulo-secao">
-              <TituloComIcone icone="historico">Histórico de envios</TituloComIcone>
+              <TituloComIcone icone="historico">{textos.historicoEnvios}</TituloComIcone>
             </h3>
             {historico.length === 0 ? (
               <div className="vazio-historico-whatsapp">
                 <IconeClay nome="historico" tamanho="sm" />
                 <div>
-                  <p>Nenhuma mensagem enviada ainda.</p>
-                  <p className="ajuda">Quando você disparar, o registro aparece aqui.</p>
+                  <p>{textos.nenhumaMensagem}</p>
+                  <p className="ajuda">{textos.historicoAjuda}</p>
                 </div>
               </div>
             ) : (
@@ -275,11 +261,11 @@ export function TelaMensagens({
                   <li key={envio.id} className="item-historico-whatsapp">
                     <p className="historico-whatsapp-topo">
                       <strong>{envio.destinatario}</strong>
-                      <span>{rotuloTipoWhatsapp(envio.tipo)}</span>
+                      <span>{rotuloTipoEnvio(envio.tipo, idioma)}</span>
                     </p>
                     <p className="ajuda">{textoHorarioWhatsapp(envio.criadoEm)}</p>
                     <p>{envio.mensagem}</p>
-                    <p className={envio.enviada ? "ok" : "vazio"}>{envio.enviada ? "Enviada" : "Não saiu"}</p>
+                    <p className={envio.enviada ? "ok" : "vazio"}>{envio.enviada ? textos.enviada : textos.naoSaiu}</p>
                   </li>
                 ))}
               </ul>

@@ -7,9 +7,10 @@ import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
 import { CampoTelefone } from "@/componentes/campo-telefone";
 import { CamadaAnimada } from "@/componentes/presenca-animada";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { copiarTexto } from "@/lib/copiar-texto";
 import { dinheiroDaMascara } from "@/lib/dinheiro";
-import { textoDaPresenca } from "@/lib/presenca";
+import { textoPresenca } from "@/lib/textos";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaPessoas({
@@ -66,6 +67,7 @@ export function TelaPessoas({
   setErro: (valor: string) => void;
   setAviso: (valor: string) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const [ocupados, setOcupados] = useState<string[]>([]);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
 
@@ -88,10 +90,10 @@ export function TelaPessoas({
         <div className="secao-cabeca">
           <h2 className="titulo-secao">
             <TituloComIcone icone="pessoas">
-              {`Pessoas · ${dados.participantes.length}${dados.churrasco.pessoasLista !== dados.participantes.length
-                ? ` · ${dados.churrasco.pessoasLista} no churrasco`
-                : ""
-                }`}
+              {textos.pessoasTitulo(
+                dados.participantes.length,
+                dados.churrasco.pessoasLista !== dados.participantes.length ? dados.churrasco.pessoasLista : null,
+              )}
             </TituloComIcone>
           </h2>
           {podeOrganizar ? (
@@ -103,7 +105,7 @@ export function TelaPessoas({
               onClick={() => onAdicionandoPessoa((atual) => !atual)}
             >
               <TextoComIcone icone={adicionandoPessoa ? "fechar" : "adicionar"}>
-                {adicionandoPessoa ? "Fechar" : "Adicionar pessoa"}
+                {adicionandoPessoa ? textos.fechar : textos.adicionarPessoa}
               </TextoComIcone>
             </button>
           ) : null}
@@ -118,11 +120,11 @@ export function TelaPessoas({
           onSalvarCusto={async () => {
             const valor = custoTexto.trim() === "" ? null : dinheiroDaMascara(custoTexto);
             if ((valor == null && dados.pagamento.custoPorPessoa == null) || (valor != null && valor <= 0)) {
-              setErro("Informe o valor por pessoa, maior que zero.");
+              setErro(textos.valorMaiorQueZero);
               return false;
             }
             const ok = Boolean(await enviar(`/api/eventos/${eventoId}/pagamento`, "PATCH", { custoPorPessoa: valor }));
-            if (ok) setAviso(valor == null ? "Valor por pessoa removido." : "Valor salvo.");
+            if (ok) setAviso(valor == null ? textos.valorRemovido : textos.valorSalvo);
             return ok;
           }}
           onSalvarPix={async () => {
@@ -132,14 +134,14 @@ export function TelaPessoas({
                 chavePix: chave === "" ? null : chave,
               }),
             );
-            if (ok) setAviso(chave === "" ? "Chave Pix removida." : "Chave Pix salva.");
+            if (ok) setAviso(chave === "" ? textos.pixRemovida : textos.pixSalva);
             return ok;
           }}
           onCopiarPix={async () => {
             if (!dados.pagamento.chavePix) return;
             const ok = await copiarTexto(dados.pagamento.chavePix);
-            if (ok) setAviso("Chave Pix copiada.");
-            else setErro("Não foi possível copiar a chave Pix. Tente de novo.");
+            if (ok) setAviso(textos.pixCopiada);
+            else setErro(textos.falhaCopiarPix);
           }}
         />
       </div>
@@ -174,16 +176,16 @@ export function TelaPessoas({
                 onAdicionandoPessoa(false);
                 setAviso(
                   vaiOrganizar
-                    ? "Pessoa adicionada. Ela confirma o nick e já pode organizar o evento."
+                    ? textos.pessoaOrganiza
                     : tinhaTelefone
-                      ? "Pessoa adicionada. Ela confirma o nick quando entrar."
-                      : "Pessoa adicionada na lista.",
+                      ? textos.pessoaConfirmaNick
+                      : textos.pessoaNaLista,
                 );
               }
             }}
           >
             <div className="campo">
-              <label htmlFor="nome-pessoa">Nome</label>
+              <label htmlFor="nome-pessoa">{textos.nome}</label>
               <input
                 id="nome-pessoa"
                 type="text"
@@ -193,12 +195,12 @@ export function TelaPessoas({
                 onChange={(evento) => onNomePessoa(evento.target.value)}
                 required
                 maxLength={80}
-                placeholder="Como aparece na lista"
+                placeholder={textos.comoApareceLista}
               />
             </div>
             <CampoTelefone
               id="telefone-pessoa"
-              label="Telefone"
+              label={textos.telefone}
               valor={telefonePessoa}
               onChange={(valor) => {
                 onTelefonePessoa(valor);
@@ -214,7 +216,7 @@ export function TelaPessoas({
                 checked={isentoPessoa}
                 onChange={(evento) => onIsentoPessoa(evento.target.checked)}
               />
-              Isento
+              {textos.isento}
             </label>
             {telefonePessoa.trim() !== "" ? (
               <label className="opcao" htmlFor="pessoa-organiza">
@@ -224,25 +226,24 @@ export function TelaPessoas({
                   checked={organizaPessoa}
                   onChange={(evento) => onOrganizaPessoa(evento.target.checked)}
                 />
-                Também organiza o evento
+                {textos.tambemOrganiza}
               </label>
             ) : null}
             <p className="ajuda">
-              Sem telefone, a pessoa entra na lista e no churrasco. Com telefone, ela pode organizar o evento junto.
-              Isento não entra no caixa.
+              {textos.ajudaAdicionarPessoa}
             </p>
             <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-              <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar pessoa"}</TextoComIcone>
+              <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarPessoa}</TextoComIcone>
             </button>
           </form>
         </div>
       ) : null}
       {dados.participantes.length === 0 ? (
-        <p className="vazio">Ninguém confirmou ainda.</p>
+        <p className="vazio">{textos.ninguemConfirmou}</p>
       ) : (
         <ul className="lista lista-pessoas">
           {dados.participantes.map((pessoa, indice) => {
-            const detalhe = textoDaPresenca(pessoa);
+            const detalhe = textoPresenca(pessoa, idioma);
             const faltaConfirmar = !pessoa.nomeConfirmado;
             const compras = dados.itens.filter((item) =>
               item.compradores.some((comprador) => comprador.id === pessoa.id),
@@ -261,12 +262,12 @@ export function TelaPessoas({
               (vePagamento && (pessoa.isento || dados.pagamento.custoPorPessoa != null));
             const selos = (
               <>
-                {pessoa.organizador ? <span className="selo-organiza">Organiza</span> : null}
+                {pessoa.organizador ? <span className="selo-organiza">{textos.organiza}</span> : null}
                 {vePagamento && pessoa.isento ? (
-                  <span className="selo-isento">Isento</span>
+                  <span className="selo-isento">{textos.isento}</span>
                 ) : vePagamento && dados.pagamento.custoPorPessoa != null ? (
                   <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
-                    {pessoa.pago ? "Pago" : "Falta pagar"}
+                    {pessoa.pago ? textos.pago : textos.faltaPagar}
                   </span>
                 ) : null}
               </>
@@ -282,11 +283,11 @@ export function TelaPessoas({
                     <span className="pessoa-nome">
                       <span className="pessoa-nome-linha">
                         <span className="pessoa-nome-texto">{pessoa.nome}</span>
-                        {pessoa.id === dados.eu.id ? <span className="selo-voce">você</span> : null}
+                        {pessoa.id === dados.eu.id ? <span className="selo-voce">{textos.voce}</span> : null}
                       </span>
                       {faltaConfirmar || detalhe ? (
                         <span className="pessoa-apoio">
-                          {faltaConfirmar ? <span className="selo-confirmar">falta confirmar</span> : null}
+                          {faltaConfirmar ? <span className="selo-confirmar">{textos.faltaConfirmar}</span> : null}
                           {faltaConfirmar && detalhe ? " · " : null}
                           {detalhe}
                         </span>
@@ -295,12 +296,12 @@ export function TelaPessoas({
                         <span className="pessoa-pegou">
                           {compras > 0 ? (
                             <span className="pessoa-pegou-compras">
-                              {compras} {compras === 1 ? "compra" : "compras"}
+                              {compras} {compras === 1 ? textos.compra : textos.comprasPlural}
                             </span>
                           ) : null}
                           {tarefas > 0 ? (
                             <span className="pessoa-pegou-tarefas">
-                              {tarefas} {tarefas === 1 ? "tarefa" : "tarefas"}
+                              {tarefas} {tarefas === 1 ? textos.tarefa : textos.tarefasPlural}
                             </span>
                           ) : null}
                         </span>
@@ -316,7 +317,7 @@ export function TelaPessoas({
                           type="button"
                           aria-expanded={opcoesPessoaId === pessoa.id}
                           aria-haspopup="menu"
-                          aria-label={`Opções de ${pessoa.nome}`}
+                          aria-label={textos.opcoesDe(pessoa.nome)}
                           onClick={() => onOpcoesPessoaId((atual) => (atual === pessoa.id ? null : pessoa.id))}
                         >
                           <IconeClay nome="mais" tamanho="sm" />
@@ -340,7 +341,7 @@ export function TelaPessoas({
                               }}
                             >
                               <TextoComIcone icone={pessoa.isento ? "reabrir" : "feito"}>
-                                {pessoa.isento ? "Tirar isento" : "Marcar isento"}
+                                {pessoa.isento ? textos.tirarIsento : textos.marcarIsento}
                               </TextoComIcone>
                             </button>
                             {podeTornarOrganizador ? (
@@ -356,11 +357,11 @@ export function TelaPessoas({
                                         organizador: true,
                                       }),
                                     );
-                                    if (ok) setAviso(`${pessoa.nome} agora organiza o evento.`);
+                                    if (ok) setAviso(textos.agoraOrganiza(pessoa.nome));
                                   });
                                 }}
                               >
-                                <TextoComIcone icone="ajustes">Tornar organizador</TextoComIcone>
+                                <TextoComIcone icone="ajustes">{textos.tornarOrganizador}</TextoComIcone>
                               </button>
                             ) : null}
                             {podeTirarOrganizacao ? (
@@ -376,11 +377,11 @@ export function TelaPessoas({
                                         organizador: false,
                                       }),
                                     );
-                                    if (ok) setAviso(`${pessoa.nome} não organiza mais o evento.`);
+                                    if (ok) setAviso(textos.naoOrganizaMais(pessoa.nome));
                                   });
                                 }}
                               >
-                                <TextoComIcone icone="sair">Tirar da organização</TextoComIcone>
+                                <TextoComIcone icone="sair">{textos.tirarOrganizacao}</TextoComIcone>
                               </button>
                             ) : null}
                             {podeTirar ? (
@@ -394,7 +395,7 @@ export function TelaPessoas({
                                   onTirandoId(pessoa.id);
                                 }}
                               >
-                                <TextoComIcone icone="remover">Tirar da lista</TextoComIcone>
+                                <TextoComIcone icone="remover">{textos.tirarDaLista}</TextoComIcone>
                               </button>
                             ) : null}
                         </CamadaAnimada>
@@ -410,7 +411,7 @@ export function TelaPessoas({
                           type="button"
                           disabled={estaOcupado(pessoa.id)}
                           aria-label={
-                            pessoa.pago ? `Desfazer pagamento de ${pessoa.nome}` : `Marcar ${pessoa.nome} como pago`
+                            pessoa.pago ? textos.desfazerPagamento(pessoa.nome) : textos.marcarComoPago(pessoa.nome)
                           }
                           onClick={() =>
                             void comPessoa(pessoa.id, async () => {
@@ -421,7 +422,7 @@ export function TelaPessoas({
                           }
                         >
                           <TextoComIcone icone={pessoa.pago ? "reabrir" : "feito"}>
-                            {pessoa.pago ? "Desfazer" : "Marcar pago"}
+                            {pessoa.pago ? textos.desfazer : textos.marcarPago}
                           </TextoComIcone>
                         </button>
                       ) : null}
@@ -431,7 +432,7 @@ export function TelaPessoas({
                 {tirandoId === pessoa.id ? (
                   <div className="acoes">
                     <p className="ajuda">
-                      {pessoa.nome} sai da lista. O que essa pessoa tinha assumido fica livre de novo.
+                      {textos.saiDaLista(pessoa.nome)}
                     </p>
                     <button
                       className="botao"
@@ -440,14 +441,14 @@ export function TelaPessoas({
                       onClick={() =>
                         void comPessoa(pessoa.id, async () => {
                           const ok = Boolean(await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "DELETE"));
-                          if (ok) setAviso(`${pessoa.nome} saiu da lista.`);
+                          if (ok) setAviso(textos.saiuDaLista(pessoa.nome));
                         })
                       }
                     >
-                      <TextoComIcone icone="remover">{estaOcupado(pessoa.id) ? "Tirando…" : "Tirar da lista"}</TextoComIcone>
+                      <TextoComIcone icone="remover">{estaOcupado(pessoa.id) ? textos.tirando : textos.tirarDaLista}</TextoComIcone>
                     </button>
                     <button className="botao botao-secundario" type="button" onClick={() => onTirandoId(null)}>
-                      Manter na lista
+                      {textos.manterNaLista}
                     </button>
                   </div>
                 ) : null}

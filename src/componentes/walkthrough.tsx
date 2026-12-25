@@ -3,26 +3,29 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import { IconeClay, TextoComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import {
   destinoWalkthrough,
   indiceDoPasso,
   marcarWalkthroughVisto,
-  PASSOS_WALKTHROUGH,
+  passosWalkthrough,
   type CenaWalkthrough,
 } from "@/lib/walkthrough";
+import { mesCurto, type Textos } from "@/lib/textos";
 
 function pecaComo(indice: number) {
   return String(indice + 1);
 }
 
-function CenaBoasVindas() {
+function CenaBoasVindas({ textos }: { textos: Textos }) {
   const telas: { icone: NomeIconeClay; nome: string }[] = [
-    { icone: "pessoas", nome: "Pessoas" },
-    { icone: "compras", nome: "Compras" },
-    { icone: "tarefas", nome: "Tarefas" },
-    { icone: "brincadeiras", nome: "Brincadeiras" },
+    { icone: "pessoas", nome: textos.pessoas },
+    { icone: "compras", nome: textos.compras },
+    { icone: "tarefas", nome: textos.tarefas },
+    { icone: "brincadeiras", nome: textos.brincadeiras },
   ];
   return (
     <div className="walkthrough-icones">
@@ -36,47 +39,47 @@ function CenaBoasVindas() {
   );
 }
 
-function CenaEntrar() {
+function CenaEntrar({ textos }: { textos: Textos }) {
   return (
     <>
       <p className="walkthrough-campo-falso">
-        <span>Telefone</span>
+        <span>{textos.telefone}</span>
         <span>(11) 98765-4321</span>
       </p>
       <p className="walkthrough-botao-exemplo">
-        <TextoComIcone icone="entrar">Entrar</TextoComIcone>
+        <TextoComIcone icone="entrar">{textos.entrar}</TextoComIcone>
       </p>
-      <p className="walkthrough-apoio">Pode digitar com DDD. Não precisa de senha.</p>
+      <p className="walkthrough-apoio">{textos.ajudaTelefone}</p>
     </>
   );
 }
 
-function CenaEvento() {
+function CenaEvento({ textos, idioma }: { textos: Textos; idioma: "pt" | "en" }) {
   return (
     <>
       <div className="walkthrough-evento">
         <span className="mostrador-data">
-          <span className="mostrador-data-mes">jan</span>
+          <span className="mostrador-data-mes">{mesCurto(0, idioma)}</span>
           <span className="mostrador-data-dia">12</span>
           <span className="mostrador-data-ano">2027</span>
         </span>
         <span className="walkthrough-evento-texto">
           <span className="walkthrough-evento-topo">
-            <span>Churrasco de domingo</span>
+            <span>{textos.nomeEventoPlaceholder}</span>
             <SeloStatusEvento status="planejando" />
           </span>
-          <span className="walkthrough-apoio">às 13:00</span>
-          <span className="walkthrough-apoio">Quintal da Ana</span>
+          <span className="walkthrough-apoio">{textos.horaAs("13:00")}</span>
+          <span className="walkthrough-apoio">{textos.walkLocal}</span>
         </span>
       </div>
       <p className="walkthrough-botao-exemplo walkthrough-botao-exemplo-apoio">
-        <TextoComIcone icone="copiar">Copiar link</TextoComIcone>
+        <TextoComIcone icone="copiar">{textos.copiarLink}</TextoComIcone>
       </p>
     </>
   );
 }
 
-function CenaPresenca() {
+function CenaPresenca({ textos }: { textos: Textos }) {
   return (
     <ul className="walkthrough-pessoas">
       <li>
@@ -84,46 +87,46 @@ function CenaPresenca() {
           <AvatarClay id="ana-walk" nome="Ana" tamanho="sm" />
           <span>Ana</span>
         </span>
-        <span className="selo-organiza">Organiza</span>
+        <span className="selo-organiza">{textos.organiza}</span>
       </li>
       <li className="eu">
         <span className="pessoa-identidade">
-          <AvatarClay id="voce-walk" nome="Você" tamanho="sm" />
-          <span>Você · Bia</span>
+          <AvatarClay id="voce-walk" nome={textos.voce} tamanho="sm" />
+          <span>{textos.voceNome("Bia")}</span>
         </span>
-        <span className="selo-falta">Falta pagar</span>
+        <span className="selo-falta">{textos.faltaPagar}</span>
       </li>
       <li>
         <span className="pessoa-identidade">
           <AvatarClay id="caio-walk" nome="Caio" tamanho="sm" />
           <span>Caio</span>
         </span>
-        <span className="selo-pago">Pago</span>
+        <span className="selo-pago">{textos.pago}</span>
       </li>
     </ul>
   );
 }
 
-function CenaCompras() {
+function CenaCompras({ textos }: { textos: Textos }) {
   return (
     <>
       <div className="walkthrough-item">
         <div className="walkthrough-item-topo">
-          <strong>Gelo</strong>
-          <span className="walkthrough-qtd">2 sacos</span>
+          <strong>{textos.walkGelo}</strong>
+          <span className="walkthrough-qtd">{textos.walkDoisSacos}</span>
           <span className="walkthrough-pendente">
             <IconeClay nome="aviso" tamanho="sm" />
-            Quem vai?
+            {textos.quemVai}
           </span>
         </div>
         <p className="walkthrough-botao-exemplo">
-          <TextoComIcone icone="compras">Eu compro</TextoComIcone>
+          <TextoComIcone icone="compras">{textos.euCompro}</TextoComIcone>
         </p>
       </div>
       <div className="walkthrough-item walkthrough-item-feito">
         <div className="walkthrough-item-topo">
           <strong>Picanha</strong>
-          <span className="walkthrough-tag">Churrasco</span>
+          <span className="walkthrough-tag">{textos.tagChurrasco}</span>
         </div>
         <p className="walkthrough-quem">
           <AvatarClay id="ana-walk" nome="Ana" tamanho="sm" />
@@ -131,34 +134,34 @@ function CenaCompras() {
         </p>
       </div>
       <p className="walkthrough-total">
-        <span>Total aproximado</span>
+        <span>{textos.walkTotalAprox}</span>
         <strong>R$ 486,00</strong>
       </p>
     </>
   );
 }
 
-function CenaTarefas() {
+function CenaTarefas({ textos }: { textos: Textos }) {
   return (
     <>
       <div className="walkthrough-item">
         <div className="walkthrough-item-topo">
-          <strong>Buscar o som</strong>
+          <strong>{textos.placeholderTarefa}</strong>
           <span className="walkthrough-pendente">
             <IconeClay nome="aviso" tamanho="sm" />
-            Falta alguém fazer
+            {textos.faltaAlguem}
           </span>
         </div>
         <p className="walkthrough-botao-exemplo">
-          <TextoComIcone icone="tarefas">Eu faço</TextoComIcone>
+          <TextoComIcone icone="tarefas">{textos.euFaco}</TextoComIcone>
         </p>
       </div>
       <div className="walkthrough-item walkthrough-item-feito">
         <div className="walkthrough-item-topo">
-          <strong>Montar a mesa</strong>
+          <strong>{textos.walkMontarMesa}</strong>
           <span className="walkthrough-feito">
             <IconeClay nome="feito" tamanho="sm" />
-            Feita
+            {textos.feita}
           </span>
         </div>
       </div>
@@ -166,27 +169,27 @@ function CenaTarefas() {
   );
 }
 
-function CenaPagamento() {
+function CenaPagamento({ textos }: { textos: Textos }) {
   return (
     <>
       <div className="caixa-grade">
         <div className="caixa-bloco caixa-total-bloco">
-          <p className="caixa-rotulo">Total</p>
+          <p className="caixa-rotulo">{textos.total}</p>
           <p className="caixa-total">R$ 240</p>
         </div>
         <div className="caixa-bloco caixa-entrou">
-          <p className="caixa-rotulo">Arrecadado</p>
+          <p className="caixa-rotulo">{textos.arrecadado}</p>
           <p className="caixa-valor">R$ 160</p>
         </div>
         <div className="caixa-bloco caixa-falta">
-          <p className="caixa-rotulo">Falta</p>
+          <p className="caixa-rotulo">{textos.falta}</p>
           <p className="caixa-valor">R$ 80</p>
         </div>
       </div>
       <p className="walkthrough-pix">
         <IconeClay nome="pix" tamanho="sm" />
         <span>
-          <span className="walkthrough-apoio">Chave Pix</span>
+          <span className="walkthrough-apoio">{textos.chavePix}</span>
           festa@organiza
         </span>
       </p>
@@ -194,92 +197,94 @@ function CenaPagamento() {
   );
 }
 
-function CenaCombinados() {
+function CenaCombinados({ textos }: { textos: Textos }) {
   return (
     <>
       <div className="walkthrough-item walkthrough-item-feito">
         <div className="walkthrough-item-topo">
-          <strong>Queimada</strong>
-          <span className="walkthrough-mais-votada">Mais votada · lembrar de fazer</span>
+          <strong>{textos.walkQueimada}</strong>
+          <span className="walkthrough-mais-votada">{textos.maisVotada}</span>
         </div>
         <p className="walkthrough-origem">
           <IconeClay nome="youtube" tamanho="sm" />
-          YouTube · 4 votos
+          YouTube · 4 {textos.votos}
         </p>
         <p className="walkthrough-botao-exemplo">
-          <TextoComIcone icone="voto">Quero essa</TextoComIcone>
+          <TextoComIcone icone="voto">{textos.queroEssa}</TextoComIcone>
         </p>
       </div>
       <p className="walkthrough-aviso-sino">
         <IconeClay nome="notificacao" tamanho="sm" />
-        Ana vai comprar o gelo.
+        {textos.walkNotificacao}
       </p>
     </>
   );
 }
 
-function CenaComecar() {
+function CenaComecar({ textos }: { textos: Textos }) {
   return (
     <ul className="walkthrough-papeis">
       <li>
         <IconeClay nome="eu" tamanho="sm" />
         <span>
-          <strong>Convidado</strong>
-          Confirma presença, pega uma compra ou uma tarefa e vota nas brincadeiras.
+          <strong>{textos.walkConvidado}</strong>
+          {textos.walkConvidadoTexto}
         </span>
       </li>
       <li>
         <IconeClay nome="ajustes" tamanho="sm" />
         <span>
-          <strong>Organizador</strong>
-          Monta o evento, chama o grupo e vê o que ainda falta cobrir.
+          <strong>{textos.walkOrganizador}</strong>
+          {textos.walkOrganizadorTexto}
         </span>
       </li>
     </ul>
   );
 }
 
-function Cena({ cena }: { cena: CenaWalkthrough }) {
+function Cena({ cena, textos, idioma }: { cena: CenaWalkthrough; textos: Textos; idioma: "pt" | "en" }) {
   return (
     <div className="walkthrough-cena" aria-hidden="true">
-      <p className="walkthrough-exemplo">Exemplo</p>
-      {cena === "boas-vindas" ? <CenaBoasVindas /> : null}
-      {cena === "entrar" ? <CenaEntrar /> : null}
-      {cena === "evento" ? <CenaEvento /> : null}
-      {cena === "presenca" ? <CenaPresenca /> : null}
-      {cena === "compras" ? <CenaCompras /> : null}
-      {cena === "tarefas" ? <CenaTarefas /> : null}
-      {cena === "pagamento" ? <CenaPagamento /> : null}
-      {cena === "combinados" ? <CenaCombinados /> : null}
-      {cena === "comecar" ? <CenaComecar /> : null}
+      <p className="walkthrough-exemplo">{textos.exemplo}</p>
+      {cena === "boas-vindas" ? <CenaBoasVindas textos={textos} /> : null}
+      {cena === "entrar" ? <CenaEntrar textos={textos} /> : null}
+      {cena === "evento" ? <CenaEvento textos={textos} idioma={idioma} /> : null}
+      {cena === "presenca" ? <CenaPresenca textos={textos} /> : null}
+      {cena === "compras" ? <CenaCompras textos={textos} /> : null}
+      {cena === "tarefas" ? <CenaTarefas textos={textos} /> : null}
+      {cena === "pagamento" ? <CenaPagamento textos={textos} /> : null}
+      {cena === "combinados" ? <CenaCombinados textos={textos} /> : null}
+      {cena === "comecar" ? <CenaComecar textos={textos} /> : null}
     </div>
   );
 }
 
 export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; voltar?: string }) {
+  const { idioma, textos } = useIdioma();
+  const passos = passosWalkthrough(idioma);
   const [indice, setIndice] = useState(() => indiceDoPasso(passoInicial));
   const [autenticado, setAutenticado] = useState(false);
   const tituloRef = useRef<HTMLHeadingElement>(null);
   const toqueX = useRef<number | null>(null);
   const primeiroPasso = useRef(true);
-  const passo = PASSOS_WALKTHROUGH[indice];
-  const ultimo = indice === PASSOS_WALKTHROUGH.length - 1;
+  const passo = passos[indice];
+  const ultimo = indice === passos.length - 1;
   const destinoFinal = destinoWalkthrough(voltar);
-  const textoFinal = destinoFinal !== "/" ? "Voltar ao evento" : autenticado ? "Ver seus eventos" : "Entrar";
-  const textoPular = destinoFinal !== "/" ? "Pular e voltar" : "Pular e entrar";
+  const textoFinal = destinoFinal !== "/" ? textos.voltarEvento : autenticado ? textos.verSeusEventos : textos.entrar;
+  const textoPular = destinoFinal !== "/" ? textos.pularVoltar : textos.pularEntrar;
 
   const irPara = useCallback(
     (proximo: number) => {
-      const limite = Math.min(Math.max(proximo, 0), PASSOS_WALKTHROUGH.length - 1);
+      const limite = Math.min(Math.max(proximo, 0), passos.length - 1);
       setIndice(limite);
-      const id = PASSOS_WALKTHROUGH[limite].id;
+      const id = passos[limite].id;
       const params = new URLSearchParams();
       if (limite > 0) params.set("passo", id);
       if (voltar) params.set("voltar", voltar);
       const query = params.toString();
       window.history.replaceState(null, "", query ? `/conhecer?${query}` : "/conhecer");
     },
-    [voltar],
+    [passos, voltar],
   );
 
   useEffect(() => {
@@ -325,32 +330,30 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
       }
       if (evento.key === "End") {
         evento.preventDefault();
-        irPara(PASSOS_WALKTHROUGH.length - 1);
+        irPara(passos.length - 1);
       }
     }
     document.addEventListener("keydown", tecla);
     return () => document.removeEventListener("keydown", tecla);
-  }, [indice, irPara]);
+  }, [indice, irPara, passos.length]);
 
   return (
     <main className="pagina pagina-walkthrough">
       <Link className="marca" href={destinoFinal}>
         <IconeClay nome="festa" tamanho="sm" />
-        DaGalera Eventos
+        {textos.marca}
       </Link>
 
       <div className="walkthrough-progresso">
-        <p className="walkthrough-passo">
-          Passo {indice + 1} de {PASSOS_WALKTHROUGH.length}
-        </p>
-        <div className="walkthrough-pontos" role="group" aria-label="Passos do walkthrough">
-          {PASSOS_WALKTHROUGH.map((item, posicao) => (
+        <p className="walkthrough-passo">{textos.passoDe(indice + 1, passos.length)}</p>
+        <div className="walkthrough-pontos" role="group" aria-label={textos.passosWalkthrough}>
+          {passos.map((item, posicao) => (
             <button
               key={item.id}
               className={`walkthrough-ponto${posicao === indice ? " ativo" : ""}`}
               type="button"
               aria-current={posicao === indice ? "step" : undefined}
-              aria-label={`Ir para o passo ${posicao + 1}: ${item.titulo}`}
+              aria-label={textos.irPasso(posicao + 1, item.titulo)}
               onClick={() => irPara(posicao)}
             />
           ))}
@@ -380,7 +383,7 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
           {passo.titulo}
         </h1>
         <p className="lead">{passo.texto}</p>
-        <Cena cena={passo.cena} />
+        <Cena cena={passo.cena} textos={textos} idioma={idioma} />
         <ol className="walkthrough-como">
           {passo.como.map((linha, posicao) => (
             <li key={linha}>
@@ -392,13 +395,13 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
       </article>
 
       <p className="sr-only" aria-live="polite">
-        {passo.titulo}. Passo {indice + 1} de {PASSOS_WALKTHROUGH.length}.
+        {passo.titulo}. {textos.passoDe(indice + 1, passos.length)}.
       </p>
 
       <div className={`walkthrough-nav${indice === 0 ? " walkthrough-nav-inicio" : ""}`}>
         {indice > 0 ? (
           <button className="botao botao-secundario" type="button" onClick={() => irPara(indice - 1)}>
-            <TextoComIcone icone="voltar">Voltar</TextoComIcone>
+            <TextoComIcone icone="voltar">{textos.voltar}</TextoComIcone>
           </button>
         ) : null}
         {ultimo ? (
@@ -409,7 +412,7 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
           </Link>
         ) : (
           <button className="botao" type="button" onClick={() => irPara(indice + 1)}>
-            Continuar
+            {textos.continuar}
           </button>
         )}
       </div>
@@ -419,6 +422,8 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
           {textoPular}
         </Link>
       )}
+
+      <EscolhaIdioma />
     </main>
   );
 }

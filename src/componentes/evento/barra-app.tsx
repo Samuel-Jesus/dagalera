@@ -1,6 +1,7 @@
 "use client";
 
 import { IconeClay } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { ABAS_APP, abaDaTela, type TelaEvento } from "@/componentes/evento/telas";
 
 export function BarraApp({
@@ -16,6 +17,14 @@ export function BarraApp({
   onIr: (tela: TelaEvento) => void;
   onMais: () => void;
 }) {
+  const { textos } = useIdioma();
+  const rotulos = {
+    inicio: textos.inicio,
+    pessoas: textos.pessoas,
+    mais: textos.mais,
+    compras: textos.compras,
+    tarefas: textos.tarefas,
+  } as const;
   const abas = ABAS_APP.filter((aba) => {
     if (aba.id === "pessoas") return areas.pessoas;
     if (aba.id === "compras") return areas.compras;
@@ -25,7 +34,7 @@ export function BarraApp({
   return (
     <nav
       className={`barra-app${maisAberto ? " acima" : ""}`}
-      aria-label="Telas do evento"
+      aria-label={textos.telasDoEvento}
       style={{ gridTemplateColumns: `repeat(${abas.length}, 1fr)` }}
     >
       {abas.map((aba) => {
@@ -42,7 +51,7 @@ export function BarraApp({
             onClick={() => (ehMais ? onMais() : onIr(aba.id))}
           >
             <IconeClay nome={aba.icone} tamanho="sm" />
-            <span>{aba.rotulo}</span>
+            <span>{rotulos[aba.id as keyof typeof rotulos] ?? aba.rotulo}</span>
           </button>
         );
       })}

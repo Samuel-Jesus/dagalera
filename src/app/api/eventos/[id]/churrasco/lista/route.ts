@@ -2,11 +2,12 @@ import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { assinaturaDoPlano } from "@/lib/churrasco";
 import { completarItensDoCalculo, montarEventoAberto, salvarAssinaturaLista } from "@/lib/eventos";
 import { erro, json } from "@/lib/http";
+import { idiomaDoPedido } from "@/lib/idioma";
 import { notificarConfirmados } from "@/lib/notificacoes";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(_request: Request, contexto: { params: Promise<{ id: string }> }) {
+export async function POST(request: Request, contexto: { params: Promise<{ id: string }> }) {
   const { id } = await contexto.params;
   const acesso = await contextoDoOrganizador(id);
   if ("resposta" in acesso) return acesso.resposta;
@@ -16,7 +17,7 @@ export async function POST(_request: Request, contexto: { params: Promise<{ id: 
     return erro("A lista de compras já tem itens. Marque a tag Churrasco e o preço nos itens que quiser somar.", 409);
   }
 
-  await completarItensDoCalculo(id, eventoAtual.churrasco.itens);
+  await completarItensDoCalculo(id, eventoAtual.churrasco.itens, idiomaDoPedido(request));
   await salvarAssinaturaLista(id, assinaturaDoPlano(eventoAtual.churrasco));
   await notificarConfirmados(
     id,

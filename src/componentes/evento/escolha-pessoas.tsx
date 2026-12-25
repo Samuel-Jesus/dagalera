@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { PessoaPublica } from "@/lib/tipos";
 
 function chaveDoNome(nome: string): string {
@@ -23,6 +24,7 @@ export function EscolhaPessoas({
   enviando: boolean;
   onEscolher: (participanteId: string) => Promise<void>;
 }) {
+  const { textos } = useIdioma();
   const campoId = useId();
   const [busca, setBusca] = useState("");
   const disponiveis = participantes.filter((pessoa) => !ocupados.some((atual) => atual.id === pessoa.id));
@@ -33,15 +35,15 @@ export function EscolhaPessoas({
 
   return (
     <div className="escolha-bloco">
-      {disponiveis.length === 0 ? <p className="ajuda">Todo mundo da lista já está aqui.</p> : null}
+      {disponiveis.length === 0 ? <p className="ajuda">{textos.todoMundoAqui}</p> : null}
       {disponiveis.length > 0 ? (
         <div className="campo escolha-busca">
-          <label htmlFor={campoId}>Buscar nome</label>
+          <label htmlFor={campoId}>{textos.buscarNome}</label>
           <input
             id={campoId}
             type="search"
             value={busca}
-            placeholder="Digite o nome"
+            placeholder={textos.digiteNome}
             autoComplete="off"
             autoCapitalize="none"
             autoCorrect="off"
@@ -51,7 +53,7 @@ export function EscolhaPessoas({
         </div>
       ) : null}
       {disponiveis.length > 0 && encontradas.length === 0 ? (
-        <p className="ajuda">Nenhum nome com essa busca.</p>
+        <p className="ajuda">{textos.nenhumNome}</p>
       ) : null}
       <div className="escolha">
         {encontradas.map((pessoa) => (

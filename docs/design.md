@@ -59,6 +59,7 @@ Regras:
 ## Layout
 
 - Uma coluna central. Na entrada, largura máxima próxima de `28rem`. No evento, a coluna pode ir até cerca de `36rem` para caber compras e tarefas sem apertar os botões.
+- Na tela Entrar, a marca fica no topo. O formulário fica no centro vertical do espaço abaixo dela.
 - Espaço interno suficiente para o polegar. O ritmo usa a escala de `0.5rem`, `0.75rem` e `1rem`: o que é do mesmo grupo fica mais perto, e o bloco seguinte ganha folga.
 - A página respeita a área segura do aparelho, e o conteúdo do evento termina acima da barra.
 - Cartão branco, redondo e com lábio clay.
@@ -131,11 +132,15 @@ Cada brincadeira é um bloco rebaixado com o nome, o blob Font Awesome da origem
 
 ### Barra e grade
 
-A barra inferior é uma almofada branca flutuante. A ordem é Início, Pessoas, Mais, Compras e Tarefas. **Mais** fica no centro, um pouco maior que as outras abas, com metade do blob para fora da barra e o rótulo logo abaixo do ícone, no mesmo espaço das outras abas. A aba ativa fica sem fundo: o rótulo ganha a cor lilás e o conjunto cresce um pouco. **Mais** abre uma gaveta acima da barra, na mesma largura dela, com Brincadeiras, Compartilhar, Mensagens, Ajustes, Minha participação e Como funciona. Mensagens aparece só para quem organiza. No celular a gaveta ocupa a largura útil, os itens ficam com área de toque confortável e a página de trás não rola. O fundo fica desfocado. Toque fora, no X ou Escape fecha. Em **O que é seu**, o vazio fica amarelo, diz que ainda não há compra nem tarefa e oferece **Abrir compras** e **Abrir tarefas**. Com itens, compras e tarefas ficam em grupos separados, cada um num bloco rebaixado. O cabeçalho do grupo recolhe a lista: **Minimizar** fecha e **Mostrar** abre de novo. Fechado, o grupo mostra quantas já foram feitas. O nome do item fica inteiro na linha, a quantidade e o selo **Feito** ficam alinhados à direita. A linha pendente fica branca, a quantidade usa o rebaixo lilás, e o que já foi feito ganha fundo menta suave com o selo menta. Abaixo, a grade “Abrir” usa o blob clay da tela junto do rótulo. Cada atalho tem um tom leve da própria tela. O nome fica em destaque, e o estado abaixo fica menor. Quando falta alguém ou algum item, o número aparece em destaque. Os atalhos ficam compactos e com espaço entre si, e o conteúdo do evento termina acima da barra.
+A barra inferior é uma almofada branca flutuante. A ordem é Início, Pessoas, Mais, Compras e Tarefas. **Mais** fica no centro, um pouco maior que as outras abas, com metade do blob para fora da barra e o rótulo logo abaixo do ícone, no mesmo espaço das outras abas. A aba ativa fica sem fundo: o rótulo ganha a cor lilás e o conjunto cresce um pouco. **Mais** abre uma gaveta acima da barra, na mesma largura dela, com Brincadeiras, Compartilhar, Mensagens, Ajustes, Minha participação, Como funciona e a escolha de idioma. Mensagens aparece só para quem organiza. No celular a gaveta ocupa a largura útil, os itens ficam com área de toque confortável e a página de trás não rola. O fundo fica desfocado. Toque fora, no X ou Escape fecha. Em **O que é seu**, o vazio fica amarelo, diz que ainda não há compra nem tarefa e oferece **Abrir compras** e **Abrir tarefas**. Com itens, compras e tarefas ficam em grupos separados, cada um num bloco rebaixado. O cabeçalho do grupo recolhe a lista: **Minimizar** fecha e **Mostrar** abre de novo. Fechado, o grupo mostra quantas já foram feitas. O nome do item fica inteiro na linha, a quantidade e o selo **Feito** ficam alinhados à direita. A linha pendente fica branca, a quantidade usa o rebaixo lilás, e o que já foi feito ganha fundo menta suave com o selo menta. Abaixo, a grade “Abrir” usa o blob clay da tela junto do rótulo. Cada atalho tem um tom leve da própria tela. O nome fica em destaque, e o estado abaixo fica menor. Quando falta alguém ou algum item, o número aparece em destaque. Os atalhos ficam compactos e com espaço entre si, e o conteúdo do evento termina acima da barra.
 
 ### Walkthrough
 
 O walkthrough usa a mesma coluna da entrada. Cada passo é um cartão clay, com o blob da tela, o título, a frase de uso e um exemplo rebaixado. O exemplo mostra peças do app: mostrador da data, selo de status, item com pendência, caixa e chave Pix. Os passos numerados ficam em linhas rebaixadas. Os pontos do progresso saltam para o passo, e o ponto atual fica lilás e mais largo. Continuar é o botão lilás. Voltar é amarelo. Pular e entrar fica quieto, abaixo.
+
+### Idioma
+
+A escolha de idioma é uma linha compacta, com a bandeira e o nome da língua: Português e English. O idioma ligado ganha o lilás do botão principal. O outro fica no rebaixo. No evento, a escolha fica na gaveta Mais, abaixo de Como funciona. Antes de entrar, ela aparece na entrada, na home, no walkthrough e na confirmação do nick.
 
 ### Mensagens
 

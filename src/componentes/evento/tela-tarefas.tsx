@@ -6,6 +6,7 @@ import { CartaoTarefa } from "@/componentes/evento/cartao-tarefa";
 import { ResumoLista } from "@/componentes/evento/resumo-lista";
 import { pesoTarefa } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaTarefas({
@@ -37,6 +38,7 @@ export function TelaTarefas({
   enviar: EnviarAcao;
   setAviso: (valor: string) => void;
 }) {
+  const { textos } = useIdioma();
   const [adicionandoTarefa, setAdicionandoTarefa] = useState(false);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [prazoTarefa, setPrazoTarefa] = useState("");
@@ -45,7 +47,7 @@ export function TelaTarefas({
     <section className="cartao bloco" id="tarefas">
       <div className="secao-cabeca">
         <h2 className="titulo-secao">
-          <TituloComIcone icone="tarefas">Tarefas</TituloComIcone>
+          <TituloComIcone icone="tarefas">{textos.tarefas}</TituloComIcone>
         </h2>
         {podeOrganizar ? (
           <button
@@ -56,7 +58,7 @@ export function TelaTarefas({
             onClick={() => setAdicionandoTarefa((atual) => !atual)}
           >
             <TextoComIcone icone={adicionandoTarefa ? "fechar" : "adicionar"}>
-              {adicionandoTarefa ? "Fechar" : "Adicionar tarefa"}
+              {adicionandoTarefa ? textos.fechar : textos.adicionarTarefa}
             </TextoComIcone>
           </button>
         ) : null}
@@ -75,7 +77,7 @@ export function TelaTarefas({
               if (ok) {
                 onTituloTarefa("");
                 setPrazoTarefa("");
-                setAviso("Tarefa adicionada.");
+                setAviso(textos.tarefaAdicionada);
               }
             } finally {
               setAdicionandoOcupado(false);
@@ -83,7 +85,7 @@ export function TelaTarefas({
           }}
         >
           <div className="campo">
-            <label htmlFor="titulo-tarefa">Nova tarefa</label>
+            <label htmlFor="titulo-tarefa">{textos.novaTarefa}</label>
             <input
               id="titulo-tarefa"
               type="text"
@@ -91,11 +93,11 @@ export function TelaTarefas({
               onChange={(evento) => onTituloTarefa(evento.target.value)}
               required
               maxLength={80}
-              placeholder="Buscar o som"
+              placeholder={textos.placeholderTarefa}
             />
           </div>
           <div className="campo">
-            <label htmlFor="prazo-tarefa">Prazo, se houver</label>
+            <label htmlFor="prazo-tarefa">{textos.prazoSeHouver}</label>
             <input
               id="prazo-tarefa"
               type="date"
@@ -104,24 +106,24 @@ export function TelaTarefas({
             />
           </div>
           <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-            <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar tarefa"}</TextoComIcone>
+            <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarTarefa}</TextoComIcone>
           </button>
         </form>
       ) : null}
 
       {dados.tarefas.length === 0 ? (
-        <p className="vazio">Nenhuma tarefa ainda.</p>
+        <p className="vazio">{textos.nenhumaTarefa}</p>
       ) : (
         <>
           <ResumoLista
             total={dados.tarefas.length}
-            totalUm="tarefa"
-            totalVarios="tarefas"
+            totalUm={textos.tarefa}
+            totalVarios={textos.tarefasPlural}
             pendentes={dados.tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0).length}
-            pendenteTexto="sem ninguém"
+            pendenteTexto={textos.semNinguem}
             feitas={dados.tarefas.filter((tarefa) => tarefa.feita).length}
-            feitaUm="feita"
-            feitaVarios="feitas"
+            feitaUm={textos.feitaUm}
+            feitaVarios={textos.feitas}
           />
           <div className="pilha">
             {[...dados.tarefas].sort((a, b) => pesoTarefa(a) - pesoTarefa(b)).map((tarefa, indice, lista) => (
@@ -152,30 +154,30 @@ export function TelaTarefas({
                       ? dados.participantes.find((atual) => atual.id === participanteId)
                       : null;
                     if (!ativo && participanteId) {
-                      setAviso(pessoa ? `${pessoa.nome} saiu da tarefa de ${tarefa.titulo}.` : "Responsável removido.");
+                      setAviso(pessoa ? textos.saiuDaTarefa(pessoa.nome, tarefa.titulo) : textos.responsavelRemovido);
                     } else if (!ativo) {
-                      setAviso(`Você saiu da tarefa de ${tarefa.titulo}.`);
+                      setAviso(textos.voceSaiuTarefa(tarefa.titulo));
                     } else if (pessoa) {
-                      setAviso(`${pessoa.nome} ficou com a tarefa de ${tarefa.titulo}.`);
+                      setAviso(textos.ficouComTarefa(pessoa.nome, tarefa.titulo));
                     } else {
-                      setAviso(`Você ficou com a tarefa de ${tarefa.titulo}.`);
+                      setAviso(textos.voceFicouTarefa(tarefa.titulo));
                     }
                   }
                 }}
                 onFeito={async (feita) => {
                   const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas/${tarefa.id}/feito`, "POST", { feita }));
-                  if (ok) setAviso(feita ? `Tarefa feita: ${tarefa.titulo}.` : `Tarefa reaberta: ${tarefa.titulo}.`);
+                  if (ok) setAviso(feita ? textos.tarefaFeita(tarefa.titulo) : textos.tarefaReaberta(tarefa.titulo));
                 }}
                 onSalvar={async (titulo, prazo) => {
                   const ok = Boolean(
                     await enviar(`/api/eventos/${eventoId}/tarefas/${tarefa.id}`, "PATCH", { titulo, prazo }),
                   );
-                  if (ok) setAviso("Tarefa atualizada.");
+                  if (ok) setAviso(textos.tarefaAtualizada);
                   return ok;
                 }}
                 onRemover={async () => {
                   const ok = Boolean(await enviar(`/api/eventos/${eventoId}/tarefas/${tarefa.id}`, "DELETE"));
-                  if (ok) setAviso("Tarefa removida.");
+                  if (ok) setAviso(textos.tarefaRemovida);
                 }}
               />
             ))}

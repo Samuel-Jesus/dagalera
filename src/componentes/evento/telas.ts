@@ -1,4 +1,6 @@
 import type { NomeIconeClay } from "@/componentes/icone-clay";
+import type { Idioma } from "@/lib/idioma";
+import { textosDe } from "@/lib/textos";
 import type { ItemPublico, TarefaPublica } from "@/lib/tipos";
 
 export type TelaEvento =
@@ -89,14 +91,15 @@ export function textoContagem(total: number, singular: string, plural: string): 
   return `${total} ${total === 1 ? singular : plural}`;
 }
 
-export function textoQuandoNotificacao(iso: string): string {
+export function textoQuandoNotificacao(iso: string, idioma: Idioma = "pt"): string {
+  const textos = textosDe(idioma);
   const data = new Date(iso);
   if (Number.isNaN(data.getTime())) return "";
   const minutos = Math.max(0, Math.round((Date.now() - data.getTime()) / 60000));
-  if (minutos < 1) return "agora";
-  if (minutos < 60) return `há ${minutos} min`;
+  if (minutos < 1) return textos.agora;
+  if (minutos < 60) return textos.haMin(minutos);
   const horas = Math.round(minutos / 60);
-  if (horas < 24) return `há ${horas} h`;
-  if (horas < 48) return "ontem";
-  return data.toLocaleDateString("pt-BR");
+  if (horas < 24) return textos.haHora(horas);
+  if (horas < 48) return textos.ontem;
+  return data.toLocaleDateString(idioma === "en" ? "en-US" : "pt-BR");
 }

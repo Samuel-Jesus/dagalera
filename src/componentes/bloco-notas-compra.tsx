@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CampoFotoNota } from "@/componentes/campo-foto-nota";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { NotaCompraPublica, PessoaPublica } from "@/lib/tipos";
 
 export function BlocoNotasCompra({
@@ -24,6 +25,7 @@ export function BlocoNotasCompra({
   onGuardar: (nome: string, foto: Blob) => Promise<boolean>;
   onRemover: (notaId: string) => Promise<void>;
 }) {
+  const { textos } = useIdioma();
   const [nome, setNome] = useState("");
   const [foto, setFoto] = useState<Blob | null>(null);
   const [guardando, setGuardando] = useState(false);
@@ -58,7 +60,7 @@ export function BlocoNotasCompra({
     <section className="cartao bloco" id="notas-compras">
       <div className="secao-cabeca">
         <h2 className="titulo-secao">
-          <TituloComIcone icone="nota">Notas das compras</TituloComIcone>
+          <TituloComIcone icone="nota">{textos.notasCompras}</TituloComIcone>
         </h2>
         {somenteLeitura ? null : (
           <button
@@ -69,51 +71,51 @@ export function BlocoNotasCompra({
             onClick={() => setGuardando((atual) => !atual)}
           >
             <TextoComIcone icone={guardando ? "fechar" : "camera"}>
-              {guardando ? "Fechar" : "Guardar nota"}
+              {guardando ? textos.fechar : textos.guardarNota}
             </TextoComIcone>
           </button>
         )}
       </div>
       {somenteLeitura ? (
-        <p className="ajuda ajuda-notas">As notas deste evento ficam só para consulta.</p>
+        <p className="ajuda ajuda-notas">{textos.notasConsulta}</p>
       ) : null}
       {somenteLeitura || !guardando ? null : (
         <form id="form-nota" className="mini-form" onSubmit={guardar}>
           <div className="campo">
-            <label htmlFor="nome-nota">De onde é a nota (opcional)</label>
+            <label htmlFor="nome-nota">{textos.deOndeNota}</label>
             <input
               id="nome-nota"
               type="text"
               value={nome}
               onChange={(evento) => setNome(evento.target.value)}
               maxLength={80}
-              placeholder="Mercado, açougue ou padaria"
+              placeholder={textos.notaPlaceholder}
             />
           </div>
           <CampoFotoNota id="foto-nota" valor={foto} onChange={setFoto} />
           <button className="botao botao-secundario" type="submit" disabled={guardandoOcupado || !foto}>
-            <TextoComIcone icone="camera">{guardandoOcupado ? "Guardando…" : "Guardar nota"}</TextoComIcone>
+            <TextoComIcone icone="camera">{guardandoOcupado ? textos.guardando : textos.guardarNota}</TextoComIcone>
           </button>
         </form>
       )}
 
       {notas.length === 0 ? (
         <div className="vazio-notas">
-          <p>Nenhuma nota guardada ainda.</p>
+          <p>{textos.nenhumaNota}</p>
           {somenteLeitura ? null : (
-            <p className="ajuda">Guarde a foto da nota do que foi comprado. Quem confirmou presença pode ver.</p>
+            <p className="ajuda">{textos.ajudaNota}</p>
           )}
         </div>
       ) : (
         <>
           <p className="lista-resumo">
             <span className="lista-resumo-item">
-              <strong>{notas.length}</strong> {notas.length === 1 ? "nota" : "notas"}
+              <strong>{notas.length}</strong> {notas.length === 1 ? textos.nota : textos.notas}
             </span>
           </p>
           <div className="grade-notas">
             {notas.map((nota) => {
-              const titulo = nota.nome ?? "Nota da compra";
+              const titulo = nota.nome ?? textos.notaDaCompra;
               const podeRemover = !somenteLeitura && (organizador || nota.criadaPor?.id === eu.id);
               return (
                 <article key={nota.id} className="item nota-compra">
@@ -127,21 +129,21 @@ export function BlocoNotasCompra({
                   >
                     <img
                       src={`/api/eventos/${eventoId}/notas/${nota.id}/foto?v=${encodeURIComponent(nota.criadoEm)}`}
-                      alt={`Foto da ${titulo}`}
+                      alt={textos.fotoDa(titulo)}
                     />
                     <span>{titulo}</span>
                   </button>
                   {nota.criadaPor ? (
                     <p className="ajuda quem-sou nota-quem">
                       <AvatarClay id={nota.criadaPor.id} nome={nota.criadaPor.nome} tamanho="sm" />
-                      Guardou: {nota.criadaPor.nome}
-                      {nota.criadaPor.id === eu.id ? " · você" : ""}
+                      {textos.guardouDe(nota.criadaPor.nome)}
+                      {nota.criadaPor.id === eu.id ? ` · ${textos.voce}` : ""}
                     </p>
                   ) : null}
                   {podeRemover ? (
                     removendoId === nota.id ? (
                       <div className="acoes">
-                        <p className="ajuda">Essa nota sai do evento.</p>
+                        <p className="ajuda">{textos.notaSai}</p>
                         <button
                           className="botao"
                           type="button"
@@ -157,14 +159,14 @@ export function BlocoNotasCompra({
                             }
                           }}
                         >
-                          <TextoComIcone icone="remover">{estaOcupado(nota.id) ? "Tirando…" : "Tirar nota"}</TextoComIcone>
+                          <TextoComIcone icone="remover">{estaOcupado(nota.id) ? textos.tirando : textos.tirarNota}</TextoComIcone>
                         </button>
                         <button
                           className="botao botao-secundario"
                           type="button"
                           onClick={() => setRemovendoId(null)}
                         >
-                          Manter nota
+                          {textos.manterNota}
                         </button>
                       </div>
                     ) : (
@@ -174,7 +176,7 @@ export function BlocoNotasCompra({
                         disabled={estaOcupado(nota.id)}
                         onClick={() => setRemovendoId(nota.id)}
                       >
-                        <TextoComIcone icone="remover">Tirar nota</TextoComIcone>
+                        <TextoComIcone icone="remover">{textos.tirarNota}</TextoComIcone>
                       </button>
                     )
                   ) : null}
@@ -189,10 +191,10 @@ export function BlocoNotasCompra({
         <div className="nota-ampliada">
           <img
             src={`/api/eventos/${eventoId}/notas/${notaAberta.id}/foto?v=${encodeURIComponent(notaAberta.criadoEm)}`}
-            alt={`Foto ampliada da ${notaAberta.nome ?? "nota da compra"}`}
+            alt={textos.fotoAmpliada(notaAberta.nome ?? textos.notaDaCompra)}
           />
           <button className="botao botao-secundario" type="button" onClick={() => setAbertaId(null)}>
-            <TextoComIcone icone="fechar">Fechar foto</TextoComIcone>
+            <TextoComIcone icone="fechar">{textos.fecharFoto}</TextoComIcone>
           </button>
         </div>
       ) : null}

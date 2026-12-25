@@ -3,6 +3,7 @@ import { atualizarWhatsappEvento, buscarEvento, tomWhatsappDoEvento, whatsappAti
 import { evolutionConfigurada } from "@/lib/evolution";
 import { erro, json, lerJson } from "@/lib/http";
 import { contarDestinatariosWhatsapp, dispararWhatsapp, listarHistoricoWhatsapp } from "@/lib/whatsapp";
+import { idiomaDe, idiomaDoPedido } from "@/lib/idioma";
 import { tipoWhatsappValido, tomWhatsappValido } from "@/lib/whatsapp-tipos";
 
 export const dynamic = "force-dynamic";
@@ -54,13 +55,15 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
   if ("resposta" in acesso) return acesso.resposta;
 
   const corpo = await lerJson(request);
-  const tipo = typeof corpo === "object" && corpo !== null ? (corpo as { tipo?: unknown }).tipo : undefined;
+  const bruto = typeof corpo === "object" && corpo !== null ? (corpo as { tipo?: unknown; idioma?: unknown }) : {};
+  const tipo = bruto.tipo;
   if (!tipoWhatsappValido(tipo)) {
     return erro("Escolha o tipo de mensagem.", 400);
   }
+  const idioma = bruto.idioma === "en" || bruto.idioma === "pt" ? idiomaDe(bruto.idioma) : idiomaDoPedido(request);
 
   const origem = new URL(request.url).origin;
-  const resultado = await dispararWhatsapp(id, tipo, `${origem}/e/${id}`);
+  const resultado = await dispararWhatsapp(id, tipo, `${origem}/e/${id}`, idioma);
   if (!resultado.ok) {
     return erro(resultado.erro, resultado.status);
   }

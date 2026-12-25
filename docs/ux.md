@@ -82,12 +82,14 @@ Ordem:
 3. Telefone.
 4. Botão principal: Entrar.
 5. Botão de apoio: Cadastrar, que pede telefone e nome.
+6. Idioma, neste aparelho.
+7. **Como funciona**, para abrir o walkthrough.
 
-Abaixo do formulário, **Como funciona** abre o walkthrough. Depois de entrar, a home mostra **Seus eventos**, o nome da pessoa à direita, os eventos — cada um com nome, status, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. A criação anda em etapas: primeiro o nome, depois data, horário e local, que podem ficar em branco. Em seguida a pessoa cria agora, só com Pessoas, ou escolhe o que o evento vai ter: Pessoas, Compras, Tarefas, Brincadeiras e Churrasco. Churrasco liga Compras. Se marcar Churrasco, a etapa seguinte mostra os alimentos padrão, já com as carnes marcadas, e pergunta a quantidade de pessoas, que pode ficar em branco. Voltar retorna à etapa anterior. Trocar telefone fica abaixo, como ação de apoio. **Como funciona** continua disponível. Eventos em Acontecendo sobem primeiro; Cancelado fica por último.
+A marca fica no topo. O bloco de entrar fica no centro vertical do espaço abaixo dela. Abaixo do formulário, a pessoa escolhe o idioma e **Como funciona** abre o walkthrough. Depois de entrar, a home mostra **Seus eventos**, o nome da pessoa à direita, os eventos — cada um com nome, status, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. A criação anda em etapas: primeiro o nome, depois data, horário e local, que podem ficar em branco. Em seguida a pessoa cria agora, só com Pessoas, ou escolhe o que o evento vai ter: Pessoas, Compras, Tarefas, Brincadeiras e Churrasco. Churrasco liga Compras. Se marcar Churrasco, a etapa seguinte mostra os alimentos padrão, já com as carnes marcadas, e pergunta a quantidade de pessoas, que pode ficar em branco. Voltar retorna à etapa anterior. Trocar telefone fica abaixo, como ação de apoio. **Como funciona** continua disponível. Eventos em Acontecendo sobem primeiro; Cancelado fica por último.
 
 ### Walkthrough
 
-O walkthrough apresenta o app em passos curtos. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A primeira abertura da home mostra o walkthrough, com conta nova ou antiga. Depois, **Como funciona** fica na entrada, na home, no início do evento e em Mais. A pessoa avança, volta ou pula. Cada passo entra com um fade curto, e o ponto atual se alarga com uma transição curta. No último passo, entra, vê seus eventos ou volta ao evento.
+O walkthrough apresenta o app em passos curtos, no idioma escolhido neste aparelho. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A escolha de idioma também aparece no walkthrough. A primeira abertura da home mostra o walkthrough, com conta nova ou antiga. Depois, **Como funciona** fica na entrada, na home, no início do evento e em Mais. A pessoa avança, volta ou pula. Cada passo entra com um fade curto, e o ponto atual se alarga com uma transição curta. No último passo, entra, vê seus eventos ou volta ao evento.
 
 ### Entrada do evento
 
@@ -100,7 +102,8 @@ Ordem:
 5. Telefone, se ainda não houver sessão.
 6. Botão principal: Entrar no evento.
 7. Botão de apoio: Cadastrar, que pede telefone e nome.
-8. **Como funciona**, para abrir o walkthrough antes de entrar.
+8. Idioma, neste aparelho.
+9. **Como funciona**, para abrir o walkthrough antes de entrar.
 
 Se o evento estiver Finalizado ou Cancelado, quem ainda não está na lista vê o status e não entra. Quem já estava na lista abre o evento só para consulta.
 
@@ -115,7 +118,7 @@ A página do evento tem estas partes no celular:
 3. **Tarefas** — o que precisa ser feito, inclusive organizar ou separar o que chegou. Quem organiza vê **Adicionar tarefa**, com ícone de mais, ao lado do título, inclusive no celular.
 4. **Brincadeiras** — links com origem e votos. Quem confirmou vê **Adicionar**, com ícone de mais, ao lado do título, inclusive no celular. O nome acessível continua **Adicionar brincadeira**. O botão abre o formulário abaixo e, aberto, vira **Fechar**.
 
-No topo, a marca fica à esquerda e o nome de quem entrou fica no canto direito. Abaixo, a data com horário e local fica à esquerda, e o aviso e o sino ficam à direita. Essa faixa fica fixa quando a página rola, numa almofada de vidro claro e pouco fosco, e o conteúdo passa por trás ainda visível. Abaixo, com folga depois da faixa fixa, o nome do evento e o status ficam lado a lado e centralizados, sobem com a rolagem e somem com um fade curto assim que encontram o header do topo. Ao voltar, aparecem de novo com o mesmo efeito. Em seguida aparece o bloco “O que ainda falta”, com as compras e tarefas sem responsável. Em Ajustes, quem organiza muda o status, liga ou desliga Pessoas, Compras, Tarefas, Brincadeiras e Churrasco, encerra, cancela, reabre ou deleta o evento. A barra, o início e Mais mostram só as partes ligadas. Em **Mensagens**, quem organiza liga o WhatsApp, escolhe o tom Rústico, Brincadeira ou Cordial e dispara cada mensagem. O envio pede confirmação e diz quantas pessoas recebem, sem mostrar telefone. O histórico mostra o que saiu, para quem e quando. Em Minha participação, cada pessoa pode recusar o WhatsApp e depois voltar a receber. Encerrar, cancelar e deletar pedem confirmação. **Meus eventos** fica em **Mais** e volta à lista sem tirar a pessoa da festa. O ícone de aviso abre as regras e o sino abre as notificações. O painel sai do ícone e fica logo abaixo. **Mais**, no centro da barra de baixo e com metade do ícone para fora, abre uma gaveta acima do botão, com Meus eventos, Brincadeiras, Compartilhar, Mensagens, Ajustes, Minha participação e Como funciona. Mensagens aparece só para quem organiza. O fundo fica desfocado. Toque fora, no X ou Escape fecha. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. A pendência de pagamento aparece só para quem organiza. Os nomes ficam em selos, para a lista ficar fácil de ler. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Em seguida, **O que é seu** agrupa as compras e as tarefas que a pessoa assumiu. Se ainda não houver nada, o bloco amarelo diz isso e leva a Compras ou Tarefas. **Minimizar** recolhe o grupo, e **Mostrar** abre de novo. Fechado, o grupo diz quantas já foram feitas. O nome do item aparece por inteiro, a quantidade fica ao lado quando existe, e o que já foi feito ganha o selo correspondente. Toque na linha abre compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento. O nome da tela fica em destaque, e o que falta aparece com o número.
+No topo, a marca fica à esquerda e o nome de quem entrou fica no canto direito. Abaixo, a data com horário e local fica à esquerda, e o aviso e o sino ficam à direita. Essa faixa fica fixa quando a página rola, numa almofada de vidro claro e pouco fosco, e o conteúdo passa por trás ainda visível. Abaixo, com folga depois da faixa fixa, o nome do evento e o status ficam lado a lado e centralizados, sobem com a rolagem e somem com um fade curto assim que encontram o header do topo. Ao voltar, aparecem de novo com o mesmo efeito. Em seguida aparece o bloco “O que ainda falta”, com as compras e tarefas sem responsável. Em Ajustes, quem organiza muda o status, liga ou desliga Pessoas, Compras, Tarefas, Brincadeiras e Churrasco, encerra, cancela, reabre ou deleta o evento. O idioma deste aparelho fica na gaveta Mais, abaixo de Como funciona. A barra, o início e Mais mostram só as partes ligadas. Em **Mensagens**, quem organiza liga o WhatsApp, escolhe o tom Rústico, Brincadeira ou Cordial e dispara cada mensagem. O envio pede confirmação e diz quantas pessoas recebem, sem mostrar telefone. O histórico mostra o que saiu, para quem e quando. Em Minha participação, cada pessoa pode recusar o WhatsApp e depois voltar a receber. Encerrar, cancelar e deletar pedem confirmação. **Meus eventos** fica em **Mais** e volta à lista sem tirar a pessoa da festa. O ícone de aviso abre as regras e o sino abre as notificações. O painel sai do ícone e fica logo abaixo. **Mais**, no centro da barra de baixo e com metade do ícone para fora, abre uma gaveta acima do botão, com Meus eventos, Brincadeiras, Compartilhar, Mensagens, Ajustes, Minha participação, Como funciona e o idioma. Mensagens aparece só para quem organiza. O fundo fica desfocado. Toque fora, no X ou Escape fecha. O selo do sino mostra quantas ainda não foram lidas. Abrir o sino marca como lidas. Toque numa notificação abre a tela correspondente. O organizador escreve esse texto num editor rico, com título, negrito, lista e link. Cada pendência aparece numa linha amarela, com o tipo (Pagamento, Compras ou Tarefas), o que falta, o nome do item ou da tarefa quando houver, e o caminho para a lista. A pendência de pagamento aparece só para quem organiza. Os nomes ficam em selos, para a lista ficar fácil de ler. Quem está isento não entra na pendência de pagamento. Toque na linha abre pessoas, compras ou tarefas. Em seguida, **O que é seu** agrupa as compras e as tarefas que a pessoa assumiu. Se ainda não houver nada, o bloco amarelo diz isso e leva a Compras ou Tarefas. **Minimizar** recolhe o grupo, e **Mostrar** abre de novo. Fechado, o grupo diz quantas já foram feitas. O nome do item aparece por inteiro, a quantidade fica ao lado quando existe, e o que já foi feito ganha o selo correspondente. Toque na linha abre compras ou tarefas. Abaixo, a grade Abrir mostra o estado de cada parte do evento. O nome da tela fica em destaque, e o que falta aparece com o número.
 
 A correção do próprio nome, a saída da lista e a troca de telefone ficam como ações secundárias. “Não vou mais” pede confirmação antes de tirar a pessoa da lista. O organizador também pode corrigir o nome do evento e tirar outra pessoa da lista, com confirmação.
 
@@ -250,7 +253,7 @@ Item ou tarefa sem responsável usa texto, não só cor. No topo, cada pendênci
 
 ### Erro
 
-Mensagens em português, perto da ação:
+Mensagens no idioma escolhido, perto da ação:
 
 - Telefone inválido: pedir DDD e número.
 - Nome vazio: pedir o nome.
@@ -260,7 +263,7 @@ Mensagens em português, perto da ação:
 
 ## Textos
 
-Tom: próximo, curto, de combinado. Sem termo interno.
+Tom: próximo, curto, de combinado. Sem termo interno. A tabela mostra o português. Com o inglês escolhido, o app usa o mesmo sentido.
 
 | Situação | Texto recomendado |
 | --- | --- |

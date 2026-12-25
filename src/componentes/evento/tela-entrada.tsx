@@ -2,12 +2,16 @@
 
 import { FormEvent } from "react";
 import Link from "next/link";
+import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { textoQuandoLocal } from "@/lib/quando";
-import { eventoAceitaMudanca, textoEventoFechado } from "@/lib/status-evento";
+import { eventoAceitaMudanca } from "@/lib/status-evento";
+import { textoEventoFechadoIdioma } from "@/lib/textos";
 import type { EventoResumo } from "@/lib/tipos";
+import { traduzirErro } from "@/lib/traduzir-erro";
 import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaEntrada({
@@ -37,51 +41,55 @@ export function TelaEntrada({
   onSubmit: (evento: FormEvent) => void;
   onSair: () => void;
 }) {
+  const { idioma, textos } = useIdioma();
+  const quando = textoQuandoLocal(evento, idioma);
   return (
     <>
       <h1>{evento.nome}</h1>
       <p className="status-evento-linha">
         <SeloStatusEvento status={evento.status} />
       </p>
-      {textoQuandoLocal(evento) ? (
+      {quando ? (
         <p className="quando">
           <IconeClay nome="calendario" tamanho="sm" />
-          {textoQuandoLocal(evento)}
+          {quando}
         </p>
       ) : null}
       {!eventoAceitaMudanca(evento.status) ? (
-        <p className="lead">{textoEventoFechado(evento.status)} Quem já estava na lista ainda consegue ver.</p>
+        <p className="lead">
+          {textoEventoFechadoIdioma(evento.status, idioma)} {textos.eventoFechadoPodeVer}
+        </p>
       ) : (
         <p className="lead">
           {nomeSalvo
-            ? `Você entra como ${nomeSalvo}.`
+            ? textos.entraComo(nomeSalvo)
             : modoEntrada === "cadastrar"
-              ? "Informe o telefone e o nome que deve aparecer na lista."
-              : "Entre com o telefone para ver quem vai, as compras, as tarefas e as brincadeiras."}
+              ? textos.entrarLeadCadastro
+              : textos.entrarEventoLead}
         </p>
       )}
       {!eventoAceitaMudanca(evento.status) ? (
         <div className="acoes">
           <Link className="botao" href="/">
-            <TextoComIcone icone="inicio">Meus eventos</TextoComIcone>
+            <TextoComIcone icone="inicio">{textos.meusEventos}</TextoComIcone>
           </Link>
           <button className="botao botao-secundario" type="button" onClick={onSair}>
-            <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
+            <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
           </button>
         </div>
       ) : nomeSalvo ? (
         <form className="cartao" onSubmit={onSubmit}>
           {erro ? (
             <p className="erro" role="alert">
-              {erro}
+              {traduzirErro(erro, idioma)}
             </p>
           ) : null}
           <div className="acoes">
             <button className="botao" type="submit" disabled={enviando}>
-              <TextoComIcone icone="entrar">{enviando ? "Entrando…" : "Entrar no evento"}</TextoComIcone>
+              <TextoComIcone icone="entrar">{enviando ? textos.entrando : textos.entrarNoEvento}</TextoComIcone>
             </button>
             <button className="botao botao-secundario" type="button" onClick={onSair}>
-              <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
+              <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
             </button>
           </div>
         </form>
@@ -92,7 +100,7 @@ export function TelaEntrada({
           nome={nome}
           erro={erro}
           enviando={enviando}
-          textoEntrar="Entrar no evento"
+          textoEntrar={textos.entrarNoEvento}
           idPrefixo="evento"
           onTelefone={onTelefone}
           onNome={onNome}
@@ -100,9 +108,10 @@ export function TelaEntrada({
           onSubmit={onSubmit}
         />
       )}
+      <EscolhaIdioma />
       <p className="walkthrough-atalho">
         <Link href={hrefWalkthrough(`/e/${evento.id}`)}>
-          <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
+          <TextoComIcone icone="conhecer">{textos.comoFunciona}</TextoComIcone>
         </Link>
       </p>
     </>

@@ -3,12 +3,15 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import { FormularioCriarEvento } from "@/componentes/formulario-criar-evento";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
+import { traduzirErro } from "@/lib/traduzir-erro";
 import { walkthroughVisto } from "@/lib/walkthrough";
 
 type Sessao = {
@@ -17,11 +20,8 @@ type Sessao = {
   eventos: EventoResumo[];
 };
 
-function textoNovas(quantidade: number) {
-  return `${quantidade} ${quantidade === 1 ? "nova" : "novas"}`;
-}
-
 export default function PaginaInicial() {
+  const { idioma, textos } = useIdioma();
   const [carregando, setCarregando] = useState(true);
   const [autenticado, setAutenticado] = useState(false);
   const [nomeConta, setNomeConta] = useState("");
@@ -53,7 +53,7 @@ export default function PaginaInicial() {
         if (ativo) aplicarSessao(dados);
       })
       .catch(() => {
-        if (ativo) setErro("Não foi possível carregar a entrada. Tente de novo.");
+        if (ativo) setErro(textos.falhaEntrada);
       })
       .finally(() => {
         if (ativo) setCarregando(false);
@@ -61,7 +61,7 @@ export default function PaginaInicial() {
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [textos.falhaEntrada]);
 
   async function entrar(evento: FormEvent) {
     evento.preventDefault();
@@ -75,14 +75,14 @@ export default function PaginaInicial() {
       });
       const dados = (await resposta.json()) as Sessao & { erro?: string };
       if (!resposta.ok || !dados.autenticado) {
-        setErro(dados.erro ?? "Não foi possível entrar. Tente de novo.");
+        setErro(dados.erro ?? textos.falhaEntrar);
         return;
       }
       aplicarSessao(dados);
       setModoEntrada("entrar");
       setCriando(false);
     } catch {
-      setErro("Não foi possível entrar. Tente de novo.");
+      setErro(textos.falhaEntrar);
     } finally {
       setEnviando(false);
     }
@@ -101,29 +101,25 @@ export default function PaginaInicial() {
   }
 
   return (
-    <main className="pagina">
+    <main className={!carregando && !autenticado ? "pagina pagina-entrada" : "pagina"}>
       <p className="marca">
         <IconeClay nome="festa" tamanho="sm" />
-        DaGalera Eventos
+        {textos.marca}
       </p>
 
-      {carregando ? <p className="carregando">Carregando…</p> : null}
+      {carregando ? <p className="carregando">{textos.carregando}</p> : null}
 
       {!carregando && !autenticado ? (
         <div className="entra-tela">
-          <h1>Entrar</h1>
-          <p className="lead">
-            {modoEntrada === "cadastrar"
-              ? "Informe o telefone e o nome que deve aparecer na lista."
-              : "Entre com o telefone para ver seus eventos."}
-          </p>
+          <h1>{textos.entrar}</h1>
+          <p className="lead">{modoEntrada === "cadastrar" ? textos.entrarLeadCadastro : textos.entrarLead}</p>
           <FormularioEntrada
             modo={modoEntrada}
             telefone={telefone}
             nome={nome}
             erro={erro}
             enviando={enviando}
-            textoEntrar="Entrar"
+            textoEntrar={textos.entrar}
             idPrefixo="inicio"
             onTelefone={setTelefone}
             onNome={setNome}
@@ -133,9 +129,10 @@ export default function PaginaInicial() {
             }}
             onSubmit={entrar}
           />
+          <EscolhaIdioma />
           <p className="walkthrough-atalho">
             <Link href="/conhecer">
-              <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
+              <TextoComIcone icone="conhecer">{textos.comoFunciona}</TextoComIcone>
             </Link>
           </p>
         </div>
@@ -145,7 +142,7 @@ export default function PaginaInicial() {
         <div className="entra-tela">
           <div className="home-topo">
             <div className="home-topo-linha">
-              <h1>Seus eventos</h1>
+              <h1>{textos.seusEventos}</h1>
               {nomeConta ? (
                 <p className="quem-sou quem-sou-home">
                   <AvatarClay id={nomeConta} nome={nomeConta} tamanho="sm" />
@@ -153,12 +150,12 @@ export default function PaginaInicial() {
                 </p>
               ) : null}
             </div>
-            <p className="lead">Abra um evento ou crie um novo.</p>
+            <p className="lead">{textos.homeLead}</p>
           </div>
 
           {erro && !criando ? (
             <p className="erro" role="alert">
-              {erro}
+              {traduzirErro(erro, idioma)}
             </p>
           ) : null}
 
@@ -166,7 +163,7 @@ export default function PaginaInicial() {
             <section className="bloco lista-home">
               <ul className="lista lista-eventos">
                 {eventos.map((evento) => {
-                  const data = partesData(evento.data);
+                  const data = partesData(evento.data, idioma);
                   return (
                     <li key={evento.id}>
                       <Link className="cartao-evento" href={`/e/${evento.id}`}>
@@ -185,11 +182,11 @@ export default function PaginaInicial() {
                             <span className="cartao-evento-selos">
                               <SeloStatusEvento status={evento.status} />
                               {evento.naoLidas > 0 ? (
-                                <span className="selo-novas">{textoNovas(evento.naoLidas)}</span>
+                                <span className="selo-novas">{textos.novas(evento.naoLidas)}</span>
                               ) : null}
                             </span>
                           </span>
-                          {evento.hora ? <span className="cartao-evento-hora">às {evento.hora}</span> : null}
+                          {evento.hora ? <span className="cartao-evento-hora">{textos.horaAs(evento.hora)}</span> : null}
                           {evento.local ? <span className="cartao-evento-local">{evento.local}</span> : null}
                         </span>
                       </Link>
@@ -199,16 +196,16 @@ export default function PaginaInicial() {
               </ul>
             </section>
           ) : (
-            <p className="vazio">Você ainda não tem eventos.</p>
+            <p className="vazio">{textos.semEventos}</p>
           )}
 
           {!criando ? (
             <div className="acoes acoes-home">
               <button className="botao" type="button" onClick={() => setCriando(true)}>
-                <TextoComIcone icone="adicionar">Criar evento</TextoComIcone>
+                <TextoComIcone icone="adicionar">{textos.criarEvento}</TextoComIcone>
               </button>
               <button className="botao botao-secundario" type="button" onClick={() => void sair()}>
-                <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
+                <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
               </button>
             </div>
           ) : (
@@ -220,11 +217,14 @@ export default function PaginaInicial() {
             />
           )}
           {!criando ? (
-            <p className="walkthrough-atalho">
-              <Link href="/conhecer">
-                <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
-              </Link>
-            </p>
+            <>
+              <EscolhaIdioma />
+              <p className="walkthrough-atalho">
+                <Link href="/conhecer">
+                  <TextoComIcone icone="conhecer">{textos.comoFunciona}</TextoComIcone>
+                </Link>
+              </p>
+            </>
           ) : null}
         </div>
       ) : null}

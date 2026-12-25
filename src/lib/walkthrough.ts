@@ -1,4 +1,5 @@
 import type { NomeIconeClay } from "@/componentes/icone-clay";
+import type { Idioma } from "@/lib/idioma";
 
 export type CenaWalkthrough =
   | "boas-vindas"
@@ -134,6 +135,125 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     cena: "comecar",
   },
 ];
+
+const PASSOS_WALKTHROUGH_EN: PassoWalkthrough[] = [
+  {
+    id: "inicio",
+    icone: "festa",
+    titulo: "One event, one place",
+    texto:
+      "Attendance, barbecue, shopping, tasks and games stay together. The group plans in the app, without spreading the message around.",
+    como: [
+      "Open the app or the event link.",
+      "Sign in with your phone.",
+      "See what is missing and take what you can.",
+    ],
+    cena: "boas-vindas",
+  },
+  {
+    id: "entrar",
+    icone: "entrar",
+    titulo: "Sign in with your phone",
+    texto: "No password and no SMS. Whoever does not have an account yet uses Create account, with phone and name.",
+    como: [
+      "Type the phone with the area code.",
+      "If you already have an account, tap Sign in.",
+      "The first time, enter the name the group will see.",
+    ],
+    cena: "entrar",
+  },
+  {
+    id: "evento",
+    icone: "compartilhar",
+    titulo: "Create the event and call the group",
+    texto:
+      "After signing in, tap Create event. The name comes first. Date, time and place are optional. You can create now or choose what the event will have. Whoever creates it becomes the organizer.",
+    como: [
+      "Give it a name, like Sunday barbecue.",
+      "In Share, copy the link and send it to the group.",
+      "The organizer writes the rules in the notice at the top.",
+    ],
+    cena: "evento",
+  },
+  {
+    id: "presenca",
+    icone: "pessoas",
+    titulo: "Confirm who is coming",
+    texto:
+      "On the link, the person signs in and confirms attendance. The list shows only the names. Another person's phone does not appear.",
+    como: [
+      "Tap Join the event.",
+      "In My part, say if you are a child, if you do not eat meat and if you are bringing a guest.",
+      "If you are not coming, use I am not coming.",
+    ],
+    cena: "presenca",
+  },
+  {
+    id: "compras",
+    icone: "compras",
+    titulo: "Shopping and barbecue",
+    texto:
+      "The calculation uses the list: adult, child, who does not eat meat and guests. The total adds shopping items with the Barbecue tag. Whoever confirmed takes an item with I'll buy.",
+    como: [
+      "The organizer adds what still needs buying, with quantity and price when they want.",
+      "One tap on I'll buy puts your name on it.",
+      "In Shopping, mark the Barbecue tag on those items and save the receipt photo.",
+    ],
+    cena: "compras",
+  },
+  {
+    id: "tarefas",
+    icone: "tarefas",
+    titulo: "Tasks with an owner",
+    texto: "Picking up ice, setting the table or sorting what arrived goes in as a task. Whoever confirmed takes it with I'll do it.",
+    como: [
+      "The organizer adds the task and can set a due date.",
+      "Tap I'll do it to take it.",
+      "The top shows what is still with nobody.",
+    ],
+    cena: "tarefas",
+  },
+  {
+    id: "pagamento",
+    icone: "pagamento",
+    titulo: "Amount, cash box and Pix",
+    texto: "The organizer sets the amount per person, saves the Pix key and marks who already paid.",
+    como: [
+      "Copy the Pix key on the people screen.",
+      "Only the organizer sees the cash box and who already paid.",
+      "An exempt person stays out of the cash box.",
+    ],
+    cena: "pagamento",
+  },
+  {
+    id: "combinados",
+    icone: "brincadeiras",
+    titulo: "Games and notices",
+    texto: "Whoever confirmed pastes a link and votes on what the group wants to remember to play. The bell shows what changed.",
+    como: [
+      "Paste a YouTube, Instagram or other link.",
+      "Tap I want this to vote.",
+      "Copy the summary to send to the group.",
+    ],
+    cena: "combinados",
+  },
+  {
+    id: "comecar",
+    icone: "festa",
+    titulo: "You can start",
+    texto: "Sign in with your phone, open the event and plan with the group. If you want to review, How it works stays on the entrance.",
+    como: [
+      "Guest: confirm attendance and take what you can.",
+      "Organizer: set up the lists and follow what is missing.",
+      "Another person's phone stays hidden.",
+    ],
+    cena: "comecar",
+  },
+];
+
+export function passosWalkthrough(idioma: Idioma): PassoWalkthrough[] {
+  return idioma === "en" ? PASSOS_WALKTHROUGH_EN : PASSOS_WALKTHROUGH;
+}
 
 export function indiceDoPasso(id: string | null | undefined): number {
   if (!id) return 0;

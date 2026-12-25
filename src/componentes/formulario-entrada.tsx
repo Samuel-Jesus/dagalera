@@ -2,7 +2,9 @@
 
 import { FormEvent } from "react";
 import { CampoTelefone } from "@/componentes/campo-telefone";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { TextoComIcone } from "@/componentes/icone-clay";
+import { traduzirErro } from "@/lib/traduzir-erro";
 
 export function FormularioEntrada({
   modo,
@@ -29,23 +31,24 @@ export function FormularioEntrada({
   onModo: (modo: "entrar" | "cadastrar") => void;
   onSubmit: (evento: FormEvent) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   return (
     <form className="cartao" onSubmit={onSubmit}>
       {erro ? (
         <p className="erro" role="alert">
-          {erro}
+          {traduzirErro(erro, idioma)}
         </p>
       ) : null}
-      <CampoTelefone id={`${idPrefixo}-telefone`} label="Telefone" valor={telefone} onChange={onTelefone} />
+      <CampoTelefone id={`${idPrefixo}-telefone`} label={textos.telefone} valor={telefone} onChange={onTelefone} />
       {modo === "cadastrar" ? (
         <div className="campo">
-          <label htmlFor={`${idPrefixo}-nome`}>Nome</label>
+          <label htmlFor={`${idPrefixo}-nome`}>{textos.nome}</label>
           <input
             id={`${idPrefixo}-nome`}
             type="text"
             autoComplete="name"
             autoCapitalize="words"
-            placeholder="Como você quer aparecer na lista"
+            placeholder={textos.comoAparecer}
             value={nome}
             onChange={(evento) => onNome(evento.target.value)}
             required
@@ -53,11 +56,11 @@ export function FormularioEntrada({
           />
         </div>
       ) : null}
-      <p className="ajuda">Pode digitar com DDD. Não precisa de senha.</p>
+      <p className="ajuda">{textos.ajudaTelefone}</p>
       <div className="acoes">
         <button className="botao" type="submit" disabled={enviando}>
           <TextoComIcone icone={modo === "cadastrar" ? "cadastrar" : "entrar"}>
-            {enviando ? (modo === "cadastrar" ? "Cadastrando…" : "Entrando…") : modo === "cadastrar" ? "Cadastrar" : textoEntrar}
+            {enviando ? (modo === "cadastrar" ? textos.cadastrando : textos.entrando) : modo === "cadastrar" ? textos.cadastrar : textoEntrar}
           </TextoComIcone>
         </button>
         {modo === "entrar" ? (
@@ -66,11 +69,11 @@ export function FormularioEntrada({
             type="button"
             onClick={() => onModo("cadastrar")}
           >
-            <TextoComIcone icone="cadastrar">Cadastrar</TextoComIcone>
+            <TextoComIcone icone="cadastrar">{textos.cadastrar}</TextoComIcone>
           </button>
         ) : (
           <button className="botao botao-secundario" type="button" onClick={() => onModo("entrar")}>
-            <TextoComIcone icone="entrar">Já tenho conta</TextoComIcone>
+            <TextoComIcone icone="entrar">{textos.jaTenhoConta}</TextoComIcone>
           </button>
         )}
       </div>

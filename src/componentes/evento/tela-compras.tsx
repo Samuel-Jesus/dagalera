@@ -9,6 +9,7 @@ import { CamposTags, FiltroTags } from "@/componentes/evento/tags-item";
 import { ResumoLista } from "@/componentes/evento/resumo-lista";
 import { pesoItem } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { PrecosChurrasco } from "@/lib/churrasco";
 import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
 import { mesmaTag, TAG_CHURRASCO, tagsDaLista } from "@/lib/tags-item";
@@ -61,6 +62,7 @@ export function TelaCompras({
   onSalvarChurrasco: (pessoas: number, bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
   onLevarChurrascoParaLista: () => Promise<boolean>;
 }) {
+  const { textos } = useIdioma();
   const [adicionandoItem, setAdicionandoItem] = useState(false);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [observacaoAberta, setObservacaoAberta] = useState(false);
@@ -103,7 +105,7 @@ export function TelaCompras({
       <section className="cartao bloco" id="compras">
         <div className="secao-cabeca">
           <h2 className="titulo-secao">
-            <TituloComIcone icone="compras">Compras</TituloComIcone>
+            <TituloComIcone icone="compras">{textos.compras}</TituloComIcone>
           </h2>
           {podeOrganizar ? (
             <button
@@ -114,7 +116,7 @@ export function TelaCompras({
               onClick={() => setAdicionandoItem((atual) => !atual)}
             >
               <TextoComIcone icone={adicionandoItem ? "fechar" : "adicionar"}>
-                {adicionandoItem ? "Fechar" : "Adicionar item"}
+                {adicionandoItem ? textos.fechar : textos.adicionarItem}
               </TextoComIcone>
             </button>
           ) : null}
@@ -144,7 +146,7 @@ export function TelaCompras({
                   setObservacaoAberta(false);
                   setTagsItem([]);
                   setTagsAbertas(false);
-                  setAviso("Item adicionado.");
+                  setAviso(textos.itemAdicionado);
                 }
               } finally {
                 setAdicionandoOcupado(false);
@@ -152,7 +154,7 @@ export function TelaCompras({
             }}
           >
             <div className="campo">
-              <label htmlFor="nome-item">Nome do item</label>
+              <label htmlFor="nome-item">{textos.nomeItem}</label>
               <input
                 id="nome-item"
                 type="text"
@@ -160,23 +162,23 @@ export function TelaCompras({
                 onChange={(evento) => onNomeItem(evento.target.value)}
                 required
                 maxLength={80}
-                placeholder="Gelo"
+                placeholder={textos.placeholderGelo}
               />
             </div>
             <div className="form-item-principal">
               <div className="campo">
-                <label htmlFor="quantidade-item">Quantidade</label>
+                <label htmlFor="quantidade-item">{textos.quantidade}</label>
                 <input
                   id="quantidade-item"
                   type="text"
                   value={quantidadeItem}
                   onChange={(evento) => onQuantidadeItem(evento.target.value)}
                   maxLength={40}
-                  placeholder="2 kg"
+                  placeholder={textos.placeholderQuantidade}
                 />
               </div>
               <div className="campo">
-                <label htmlFor="preco-item">Preço da unidade</label>
+                <label htmlFor="preco-item">{textos.precoUnidade}</label>
                 <input
                   id="preco-item"
                   type="text"
@@ -187,17 +189,17 @@ export function TelaCompras({
                 />
               </div>
             </div>
-            <p className="ajuda">Com quantidade, o total da linha é preço × quantidade.</p>
+            <p className="ajuda">{textos.ajudaPreco}</p>
             {mostrarObservacao ? (
               <div className="campo">
-                <label htmlFor="observacao-item">Observação</label>
+                <label htmlFor="observacao-item">{textos.observacao}</label>
                 <input
                   id="observacao-item"
                   type="text"
                   value={observacaoItem}
                   onChange={(evento) => onObservacaoItem(evento.target.value)}
                   maxLength={140}
-                  placeholder="Marca, sabor ou recado"
+                  placeholder={textos.placeholderObsItem}
                   autoFocus={observacaoAberta}
                 />
               </div>
@@ -207,7 +209,7 @@ export function TelaCompras({
                 type="button"
                 onClick={() => setObservacaoAberta(true)}
               >
-                  Adicionar observação
+                  {textos.adicionarObservacao}
               </button>
             )}
             {mostrarTags ? (
@@ -223,11 +225,11 @@ export function TelaCompras({
                 type="button"
                 onClick={() => setTagsAbertas(true)}
               >
-                Adicionar tag
+                {textos.adicionarTag}
               </button>
             )}
             <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-              <TextoComIcone icone="adicionar">{adicionandoOcupado ? "Adicionando…" : "Adicionar item"}</TextoComIcone>
+              <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarItem}</TextoComIcone>
             </button>
           </form>
         ) : null}
@@ -235,21 +237,21 @@ export function TelaCompras({
         {calculoAntesDaLista ? blocoChurrasco : null}
 
         {dados.itens.length === 0 ? (
-          dados.churrasco.pessoas > 0 ? null : <p className="vazio">Nenhum item de compra ainda.</p>
+          dados.churrasco.pessoas > 0 ? null : <p className="vazio">{textos.semItensCompra}</p>
         ) : (
           <>
             <ResumoLista
               total={dados.itens.length}
-              totalUm="item"
-              totalVarios="itens"
+              totalUm={textos.item}
+              totalVarios={textos.itens}
               pendentes={dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length}
-              pendenteTexto="sem comprador"
+              pendenteTexto={textos.semComprador}
             />
             <div id="lista-compras">
               <FiltroTags tags={tagsDisponiveis} ativa={filtroTag} onAtiva={setFiltroTag} />
             </div>
             {itensVisiveis.length === 0 ? (
-              <p className="vazio">Nenhum item com essa tag.</p>
+              <p className="vazio">{textos.semEssaTag}</p>
             ) : (
             <div className="pilha">
               {itensVisiveis.map((item, indice, lista) => (
@@ -281,20 +283,20 @@ export function TelaCompras({
                         ? dados.participantes.find((atual) => atual.id === participanteId)
                         : null;
                       if (!ativo && participanteId) {
-                        setAviso(pessoa ? `${pessoa.nome} saiu de ${item.nome}.` : "Responsável removido.");
+                        setAviso(pessoa ? textos.saiuDe(pessoa.nome, item.nome) : textos.responsavelRemovido);
                       } else if (!ativo) {
-                        setAviso(`Você não vai mais comprar ${item.nome}.`);
+                        setAviso(textos.naoCompraMais(item.nome));
                       } else if (pessoa) {
-                        setAviso(`${pessoa.nome} vai comprar ${item.nome}.`);
+                        setAviso(textos.vaiComprar(pessoa.nome, item.nome));
                       } else {
-                        setAviso(`Você vai comprar ${item.nome}.`);
+                        setAviso(textos.voceCompra(item.nome));
                       }
                     }
                   }}
                   onFeito={async (feito) => {
                     const ok = Boolean(await enviar(`/api/eventos/${eventoId}/itens/${item.id}/feito`, "POST", { feito }));
                     if (ok) {
-                      setAviso(feito ? `Compra de ${item.nome} marcada como feita.` : `Compra de ${item.nome} reaberta.`);
+                      setAviso(feito ? textos.compraFeitaDe(item.nome) : textos.compraReaberta(item.nome));
                     }
                   }}
                   onSalvar={async (nome, quantidade, observacao, tags, preco) => {
@@ -307,12 +309,12 @@ export function TelaCompras({
                         preco,
                       }),
                     );
-                    if (ok) setAviso("Item atualizado.");
+                    if (ok) setAviso(textos.itemAtualizado);
                     return ok;
                   }}
                   onRemover={async () => {
                     const ok = Boolean(await enviar(`/api/eventos/${eventoId}/itens/${item.id}`, "DELETE"));
-                    if (ok) setAviso("Item removido.");
+                    if (ok) setAviso(textos.itemRemovido);
                   }}
                 />
               ))}
@@ -334,12 +336,12 @@ export function TelaCompras({
           corpo.set("nome", nomeNota);
           corpo.set("foto", fotoNota, "nota.jpg");
           const ok = Boolean(await enviarFormulario(`/api/eventos/${eventoId}/notas`, corpo));
-          if (ok) setAviso("Nota guardada.");
+          if (ok) setAviso(textos.notaGuardada);
           return ok;
         }}
         onRemover={async (notaId) => {
           const ok = Boolean(await enviar(`/api/eventos/${eventoId}/notas/${notaId}`, "DELETE"));
-          if (ok) setAviso("Nota tirada.");
+          if (ok) setAviso(textos.notaTirada);
         }}
       />
     </>

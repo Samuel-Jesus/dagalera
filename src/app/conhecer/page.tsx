@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Walkthrough } from "@/componentes/walkthrough";
+import { CHAVE_IDIOMA, idiomaDe } from "@/lib/idioma";
+import { textosDe } from "@/lib/textos";
 
-export const metadata: Metadata = {
-  title: "Como funciona · DaGalera Eventos",
-  description: "Veja o que o DaGalera Eventos faz e como usar presença, compras, tarefas, pagamento e brincadeiras.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const jar = await cookies();
+  const textos = textosDe(idiomaDe(jar.get(CHAVE_IDIOMA)?.value));
+  return {
+    title: textos.tituloConhecer,
+    description: textos.descricaoConhecer,
+  };
+}
 
 export default async function PaginaConhecer({
   searchParams,

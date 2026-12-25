@@ -6,9 +6,11 @@ import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
 import { CamposTags, ChipsTags } from "@/componentes/evento/tags-item";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro, totalDoItem } from "@/lib/churrasco";
 import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
 import { mesmaTag, TAG_CHURRASCO } from "@/lib/tags-item";
+import { nomeCalculoExibido, textoQuantidadeCalculo } from "@/lib/textos";
 import type { ItemPublico, PessoaPublica } from "@/lib/tipos";
 
 export function CartaoItem({
@@ -51,10 +53,12 @@ export function CartaoItem({
   ) => Promise<boolean>;
   onRemover: () => Promise<void>;
 }) {
+  const { idioma, textos } = useIdioma();
   const euCompro = item.compradores.some((pessoa) => pessoa.id === eu.id);
   const [ocupado, setOcupado] = useState(false);
   const [removendo, setRemovendo] = useState(false);
   const [editando, setEditando] = useState(false);
+  const obsOculta = item.observacao === textos.sugeridoCalculo || item.observacao === "Sugerido pelo cálculo do churrasco";
 
   async function correr(acao: () => Promise<void>) {
     if (ocupado) return;
@@ -77,9 +81,12 @@ export function CartaoItem({
     setNome(item.nome);
     setQuantidade(item.quantidade ?? "");
     setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
-    setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
+    setObservacao(obsOculta ? "" : (item.observacao ?? ""));
     setTags(item.tags ?? []);
-  }, [editando, item.nome, item.quantidade, item.preco, item.observacao, item.tags]);
+  }, [editando, item.nome, item.quantidade, item.preco, item.observacao, item.tags, obsOculta]);
+
+  const nomeExibido = nomeCalculoExibido(item.nome, idioma);
+  const quantidadeExibida = item.quantidade ? textoQuantidadeCalculo(item.quantidade, idioma) : "";
 
   if (editando) {
     return (
@@ -101,7 +108,7 @@ export function CartaoItem({
           }}
         >
           <div className="campo">
-            <label htmlFor={`editar-nome-${item.id}`}>Nome do item</label>
+            <label htmlFor={`editar-nome-${item.id}`}>{textos.nomeItem}</label>
             <input
               id={`editar-nome-${item.id}`}
               type="text"
@@ -113,7 +120,7 @@ export function CartaoItem({
           </div>
           <div className="form-item-principal">
             <div className="campo">
-              <label htmlFor={`editar-quantidade-${item.id}`}>Quantidade</label>
+              <label htmlFor={`editar-quantidade-${item.id}`}>{textos.quantidade}</label>
               <input
                 id={`editar-quantidade-${item.id}`}
                 type="text"
@@ -123,7 +130,7 @@ export function CartaoItem({
               />
             </div>
             <div className="campo">
-              <label htmlFor={`editar-preco-${item.id}`}>Preço da unidade</label>
+              <label htmlFor={`editar-preco-${item.id}`}>{textos.precoUnidade}</label>
               <input
                 id={`editar-preco-${item.id}`}
                 type="text"
@@ -135,7 +142,7 @@ export function CartaoItem({
             </div>
           </div>
           <div className="campo">
-            <label htmlFor={`editar-observacao-${item.id}`}>Observação</label>
+            <label htmlFor={`editar-observacao-${item.id}`}>{textos.observacao}</label>
             <input
               id={`editar-observacao-${item.id}`}
               type="text"
@@ -147,7 +154,7 @@ export function CartaoItem({
           <CamposTags id={`editar-tags-${item.id}`} tags={tags} sugestoes={sugestoesTags} onTags={setTags} />
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={ocupado}>
-              <TextoComIcone icone="salvar">{ocupado ? "Salvando…" : "Salvar item"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{ocupado ? textos.salvando : textos.salvarItem}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -157,11 +164,11 @@ export function CartaoItem({
                 setNome(item.nome);
                 setQuantidade(item.quantidade ?? "");
                 setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
-                setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
+                setObservacao(obsOculta ? "" : (item.observacao ?? ""));
                 setTags(item.tags ?? []);
               }}
             >
-              Cancelar
+              {textos.cancelar}
             </button>
           </div>
         </form>
@@ -173,46 +180,46 @@ export function CartaoItem({
     <article className={`item item-compra${item.compraFeita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
-          <h3>{item.nome}</h3>
-          {item.quantidade ? <p className="item-qtd">{item.quantidade}</p> : null}
+          <h3>{nomeExibido}</h3>
+          {quantidadeExibida ? <p className="item-qtd">{quantidadeExibida}</p> : null}
           {item.preco != null ? (
             <p className="item-preco">
               {formatarDinheiro(item.preco)}
               {item.quantidade ? ` · ${formatarDinheiro(totalDoItem(item.preco, item.quantidade))}` : ""}
             </p>
           ) : (item.tags ?? []).some((tag) => mesmaTag(tag, TAG_CHURRASCO)) ? (
-            <p className="item-sem-preco">Sem preço</p>
+            <p className="item-sem-preco">{textos.semPreco}</p>
           ) : null}
           {item.compraFeita ? (
             <p className="item-estado">
               <IconeClay nome="feito" tamanho="sm" />
-              Compra feita
+              {textos.compraFeita}
             </p>
           ) : item.compradores.length === 0 ? (
             <p className="pendente">
               <IconeClay nome="aviso" tamanho="sm" />
-              Quem vai?
+              {textos.quemVai}
             </p>
           ) : null}
           {item.compradores.map((pessoa) => (
             <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
               <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
-              <span>{pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}</span>
+              <span>{pessoa.id === eu.id ? textos.voceNome(pessoa.nome) : pessoa.nome}</span>
               {organizador && !item.compraFeita ? (
                 <button
                   className="item-quem-tirar"
                   type="button"
                   onClick={() => void correr(() => onPapel(false, pessoa.id))}
                   disabled={ocupado}
-                  aria-label={`Tirar ${pessoa.nome} da compra de ${item.nome}`}
+                  aria-label={textos.tirarDaCompra(pessoa.nome, item.nome)}
                 >
-                  Tirar
+                  {textos.tirar}
                 </button>
               ) : null}
             </span>
           ))}
           <ChipsTags tags={item.tags ?? []} />
-          {item.observacao && item.observacao !== "Sugerido pelo cálculo do churrasco" ? (
+          {item.observacao && !obsOculta ? (
             <p className="item-nota">{item.observacao}</p>
           ) : null}
         </div>
@@ -220,7 +227,7 @@ export function CartaoItem({
           <MenuMais
             aberto={menuAberto}
             acima={acima}
-            rotulo={`Opções de ${item.nome}`}
+            rotulo={textos.opcoesDe(item.nome)}
             onToggle={() => setMenuAberto(!menuAberto)}
           >
             <button
@@ -233,12 +240,12 @@ export function CartaoItem({
                 setNome(item.nome);
                 setQuantidade(item.quantidade ?? "");
                 setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
-                setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
+                setObservacao(obsOculta ? "" : (item.observacao ?? ""));
                 setTags(item.tags ?? []);
                 setEditando(true);
               }}
             >
-              <TextoComIcone icone="editar">Editar item</TextoComIcone>
+              <TextoComIcone icone="editar">{textos.editarItem}</TextoComIcone>
             </button>
             {item.compraFeita ? null : (
               <button
@@ -250,7 +257,7 @@ export function CartaoItem({
                   setEscolha(escolha === escolhaCompra ? null : escolhaCompra);
                 }}
               >
-                <TextoComIcone icone="cadastrar">Colocar alguém para comprar</TextoComIcone>
+                <TextoComIcone icone="cadastrar">{textos.colocarAlguemComprar}</TextoComIcone>
               </button>
             )}
             <button
@@ -264,7 +271,7 @@ export function CartaoItem({
                 setRemovendo(true);
               }}
             >
-              <TextoComIcone icone="remover">Remover item</TextoComIcone>
+              <TextoComIcone icone="remover">{textos.removerItem}</TextoComIcone>
             </button>
           </MenuMais>
         ) : null}
@@ -277,10 +284,10 @@ export function CartaoItem({
               type="button"
               onClick={() => void correr(() => onPapel(!euCompro))}
               disabled={ocupado}
-              aria-label={`${euCompro ? "Não vou comprar" : "Eu compro"} ${item.nome}`}
+              aria-label={`${euCompro ? textos.naoVouComprar : textos.euCompro} ${item.nome}`}
             >
               <TextoComIcone icone={euCompro ? "sair" : "compras"}>
-                {euCompro ? "Não vou comprar" : "Eu compro"}
+                {euCompro ? textos.naoVouComprar : textos.euCompro}
               </TextoComIcone>
             </button>
           )}
@@ -292,7 +299,7 @@ export function CartaoItem({
               disabled={ocupado}
             >
               <TextoComIcone icone={item.compraFeita ? "reabrir" : "feito"}>
-                {item.compraFeita ? "Reabrir" : "Feito"}
+                {item.compraFeita ? textos.reabrir : textos.feito}
               </TextoComIcone>
             </button>
           ) : null}
@@ -301,7 +308,7 @@ export function CartaoItem({
 
       {escolha === escolhaCompra && !item.compraFeita ? (
         <div className="item-escolha">
-          <p className="ajuda">Toque no nome de quem vai comprar.</p>
+          <p className="ajuda">{textos.toqueQuemCompra}</p>
           <EscolhaPessoas
             participantes={participantes}
             ocupados={item.compradores}
@@ -309,20 +316,20 @@ export function CartaoItem({
             onEscolher={(participanteId) => correr(() => onPapel(true, participanteId))}
           />
           <button className="botao-mini escolha-fechar" type="button" onClick={() => setEscolha(null)}>
-            <TextoComIcone icone="fechar">Fechar</TextoComIcone>
+            <TextoComIcone icone="fechar">{textos.fechar}</TextoComIcone>
           </button>
         </div>
       ) : null}
 
       {removendo ? (
         <div className="item-confirma">
-          <p className="ajuda">Esse item sai da lista de compras.</p>
+          <p className="ajuda">{textos.itemSai}</p>
           <div className="linha-acoes">
             <button className="botao-mini perigo" type="button" disabled={ocupado} onClick={() => void correr(() => onRemover())}>
-              <TextoComIcone icone="remover">{ocupado ? "Removendo…" : "Remover item"}</TextoComIcone>
+              <TextoComIcone icone="remover">{ocupado ? textos.removendo : textos.removerItem}</TextoComIcone>
             </button>
             <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
-              Manter item
+              {textos.manterItem}
             </button>
           </div>
         </div>

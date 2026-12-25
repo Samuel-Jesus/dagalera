@@ -4,6 +4,7 @@ import { useState } from "react";
 import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import { EditorRico } from "@/componentes/editor-rico";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { TextoMarkdown } from "@/componentes/texto-markdown";
 
 export function PainelRegras({
@@ -28,6 +29,7 @@ export function PainelRegras({
   onEditandoAviso: (valor: boolean) => void;
   onSalvar: () => Promise<void>;
 }) {
+  const { textos } = useIdioma();
   const [salvando, setSalvando] = useState(false);
 
   return (
@@ -48,13 +50,13 @@ export function PainelRegras({
         >
           <EditorRico
             id="aviso-evento"
-            rotulo="Regras e como será o evento"
+            rotulo={textos.regrasRotulo}
             valor={avisoTexto}
             onChange={onAvisoTexto}
           />
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={salvando}>
-              <TextoComIcone icone="salvar">{salvando ? "Salvando…" : "Salvar regras"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{salvando ? textos.salvando : textos.salvarRegras}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -64,7 +66,7 @@ export function PainelRegras({
                 onEditandoAviso(false);
               }}
             >
-              Cancelar
+              {textos.cancelar}
             </button>
           </div>
         </form>
@@ -80,13 +82,13 @@ export function PainelRegras({
                 onEditandoAviso(true);
               }}
             >
-              <TextoComIcone icone="editar">Editar regras</TextoComIcone>
+              <TextoComIcone icone="editar">{textos.editarRegras}</TextoComIcone>
             </button>
           ) : null}
         </>
       ) : (
         <>
-          <p className="vazio">Ainda não há regras. Escreva como será o evento.</p>
+          <p className="vazio">{textos.semRegras}</p>
           {podeOrganizar ? (
             <button
               className="botao botao-secundario"
@@ -96,7 +98,7 @@ export function PainelRegras({
                 onEditandoAviso(true);
               }}
             >
-              <TextoComIcone icone="editar">Escrever regras</TextoComIcone>
+              <TextoComIcone icone="editar">{textos.escreverRegras}</TextoComIcone>
             </button>
           ) : null}
         </>
@@ -107,15 +109,16 @@ export function PainelRegras({
 
 function TopoRegras() {
   const fechar = useFecharGaveta();
+  const { textos } = useIdioma();
   return (
     <div className="aviso-evento-topo">
       <h2 className="titulo-secao" id="titulo-regras-evento">
-        <TituloComIcone icone="aviso">Regras do evento</TituloComIcone>
+        <TituloComIcone icone="aviso">{textos.regrasEvento}</TituloComIcone>
       </h2>
       <button
         className="botao-mini botao-fechar-aviso"
         type="button"
-        aria-label="Fechar regras"
+        aria-label={textos.fecharRegras}
         onClick={fechar}
       >
         <IconeClay nome="fechar" tamanho="sm" />

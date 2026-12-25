@@ -11,16 +11,11 @@ import {
 } from "@/lib/areas-evento";
 import { CAMPOS_QUANDO_VAZIOS, CamposQuando, type CamposQuandoValor } from "@/componentes/campos-quando";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { PrecosChurrasco } from "@/lib/churrasco";
+import { nomeChurrasco } from "@/lib/textos";
 import type { EventoResumo } from "@/lib/tipos";
-
-const AREAS_ESCOLHA: { id: keyof AreasEvento; nome: string; ajuda: string }[] = [
-  { id: "pessoas", nome: "Pessoas", ajuda: "Quem vai e quem organiza." },
-  { id: "compras", nome: "Compras", ajuda: "O que precisa comprar." },
-  { id: "tarefas", nome: "Tarefas", ajuda: "O que alguém precisa fazer." },
-  { id: "brincadeiras", nome: "Brincadeiras", ajuda: "Links para o grupo votar." },
-  { id: "churrasco", nome: "Churrasco", ajuda: "Carnes, acompanhamentos e o cálculo." },
-];
+import { traduzirErro } from "@/lib/traduzir-erro";
 
 type Etapa = "nome" | "quando" | "caminho" | "areas" | "churrasco";
 
@@ -31,6 +26,7 @@ export function FormularioCriarEvento({
   onCancelar: () => void;
   onCriado: (evento: EventoResumo) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const [etapa, setEtapa] = useState<Etapa>("nome");
   const [nomeEvento, setNomeEvento] = useState("");
   const [quando, setQuando] = useState<CamposQuandoValor>(CAMPOS_QUANDO_VAZIOS);
@@ -46,6 +42,14 @@ export function FormularioCriarEvento({
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
 
+  const areasEscolha: { id: keyof AreasEvento; nome: string; ajuda: string }[] = [
+    { id: "pessoas", nome: textos.pessoas, ajuda: textos.ajudaPessoas },
+    { id: "compras", nome: textos.compras, ajuda: textos.ajudaCompras },
+    { id: "tarefas", nome: textos.tarefas, ajuda: textos.ajudaTarefas },
+    { id: "brincadeiras", nome: textos.brincadeiras, ajuda: textos.ajudaBrincadeiras },
+    { id: "churrasco", nome: textos.churrasco, ajuda: textos.ajudaChurrasco },
+  ];
+
   function marcarArea(id: keyof AreasEvento, ligada: boolean) {
     setAreas((atual) => {
       const proxima = { ...atual, [id]: ligada };
@@ -58,12 +62,12 @@ export function FormularioCriarEvento({
   async function criar(areasFinais: AreasEvento, comChurrasco: boolean) {
     const nome = nomeEvento.trim();
     if (!nome) {
-      setErro("Dê um nome ao evento.");
+      setErro(textos.deUmNome);
       setEtapa("nome");
       return;
     }
     if (!temAlgumaArea(areasFinais)) {
-      setErro("Escolha pelo menos uma parte do evento.");
+      setErro(textos.escolhaParte);
       return;
     }
     setErro("");
@@ -82,12 +86,12 @@ export function FormularioCriarEvento({
       });
       const dados = (await resposta.json()) as { erro?: string; evento?: EventoResumo };
       if (!resposta.ok || !dados.evento) {
-        setErro(dados.erro ?? "Não foi possível criar o evento.");
+        setErro(dados.erro ?? textos.falhaCriar);
         return;
       }
       onCriado(dados.evento);
     } catch {
-      setErro("Não foi possível criar o evento.");
+      setErro(textos.falhaCriar);
     } finally {
       setEnviando(false);
     }
@@ -96,7 +100,7 @@ export function FormularioCriarEvento({
   function seguirNome(evento: FormEvent) {
     evento.preventDefault();
     if (!nomeEvento.trim()) {
-      setErro("Dê um nome ao evento.");
+      setErro(textos.deUmNome);
       return;
     }
     setErro("");
@@ -105,14 +109,14 @@ export function FormularioCriarEvento({
 
   const titulo =
     etapa === "nome"
-      ? "Nome do evento"
+      ? textos.nomeEvento
       : etapa === "quando"
-        ? "Quando e onde"
+        ? textos.quandoEOnde
         : etapa === "caminho"
-          ? "Como criar"
+          ? textos.comoCriar
           : etapa === "areas"
-            ? "O que vai ter"
-            : "Churrasco";
+            ? textos.oQueVaiTer
+            : textos.churrasco;
   const passo = etapa === "nome" ? 1 : etapa === "quando" ? 2 : etapa === "caminho" ? 3 : etapa === "areas" ? 4 : 5;
 
   return (
@@ -124,7 +128,7 @@ export function FormularioCriarEvento({
         else if (etapa === "quando") setEtapa("caminho");
         else if (etapa === "areas") {
           if (!temAlgumaArea(areas)) {
-            setErro("Escolha pelo menos uma parte do evento.");
+            setErro(textos.escolhaParte);
             return;
           }
           setErro("");
@@ -132,7 +136,7 @@ export function FormularioCriarEvento({
           else void criar(areas, false);
         } else if (etapa === "churrasco") {
           if (itens.length === 0) {
-            setErro("Escolha pelo menos um item do churrasco.");
+            setErro(textos.escolhaItemChurrasco);
             return;
           }
           void criar(areas, true);
@@ -141,24 +145,24 @@ export function FormularioCriarEvento({
     >
       <h2 className="titulo-secao">
         <IconeClay nome="festa" tamanho="sm" />
-        Criar evento
+        {textos.criarEvento}
       </h2>
-      <p className="criar-evento-passo">Etapa {passo}</p>
+      <p className="criar-evento-passo">{textos.etapa(passo)}</p>
       {etapa === "nome" ? null : <h3 className="criar-evento-etapa">{titulo}</h3>}
       {erro ? (
         <p className="erro" role="alert">
-          {erro}
+          {traduzirErro(erro, idioma)}
         </p>
       ) : null}
 
       <div className="criar-evento-etapa-corpo" key={etapa}>
       {etapa === "nome" ? (
         <div className="campo">
-          <label htmlFor="nome-evento">Nome do evento</label>
+          <label htmlFor="nome-evento">{textos.nomeEvento}</label>
           <input
             id="nome-evento"
             type="text"
-            placeholder="Churrasco de domingo"
+            placeholder={textos.nomeEventoPlaceholder}
             value={nomeEvento}
             onChange={(evento) => setNomeEvento(evento.target.value)}
             maxLength={80}
@@ -169,32 +173,32 @@ export function FormularioCriarEvento({
       {etapa === "quando" ? (
         <>
           <CamposQuando idPrefixo="criar" valor={quando} onChange={setQuando} />
-          <p className="ajuda">Data, horário e local são opcionais.</p>
+          <p className="ajuda">{textos.quandoOpcional}</p>
         </>
       ) : null}
 
       {etapa === "caminho" ? (
         <div className="criar-evento-caminhos">
-          <p className="ajuda">Quem cria o evento vira o organizador. Dá para completar o resto depois.</p>
+          <p className="ajuda">{textos.ajudaCriar}</p>
           <button
             className="botao"
             type="button"
             disabled={enviando}
             onClick={() => void criar(AREAS_RAPIDAS, false)}
           >
-            <TextoComIcone icone="adicionar">{enviando ? "Criando…" : "Criar agora"}</TextoComIcone>
+            <TextoComIcone icone="adicionar">{enviando ? textos.criando : textos.criarAgora}</TextoComIcone>
           </button>
-          <p className="criar-evento-apoio">Cria só com Pessoas. O resto fica para depois.</p>
+          <p className="criar-evento-apoio">{textos.criarAgoraApoio}</p>
           <button className="criar-evento-escolha" type="button" onClick={() => setEtapa("areas")}>
-            <strong>Escolher o que vai ter</strong>
-            <span>Pessoas, compras, tarefas, brincadeiras ou churrasco.</span>
+            <strong>{textos.escolherOQueVaiTer}</strong>
+            <span>{textos.escolherOQueVaiTerAjuda}</span>
           </button>
         </div>
       ) : null}
 
       {etapa === "areas" ? (
         <div className="criar-evento-opcoes">
-          {AREAS_ESCOLHA.map((area) => (
+          {areasEscolha.map((area) => (
             <label key={area.id} className="opcao criar-evento-opcao">
               <input
                 type="checkbox"
@@ -212,7 +216,7 @@ export function FormularioCriarEvento({
 
       {etapa === "churrasco" ? (
         <>
-          <p className="ajuda">Marque o que entra na lista. A quantidade de pessoas pode ficar em branco.</p>
+          <p className="ajuda">{textos.marqueLista}</p>
           <div className="criar-evento-opcoes">
             {ITENS_CHURRASCO.map((chave) => (
               <label key={chave} className="opcao criar-evento-opcao">
@@ -225,19 +229,19 @@ export function FormularioCriarEvento({
                     )
                   }
                 />
-                <span>{nomeItemChurrasco(chave)}</span>
+                <span>{nomeChurrasco(chave, idioma, nomeItemChurrasco(chave))}</span>
               </label>
             ))}
           </div>
           <div className="campo">
-            <label htmlFor="churrasco-pessoas">Quantidade de pessoas</label>
+            <label htmlFor="churrasco-pessoas">{textos.quantidadePessoas}</label>
             <input
               id="churrasco-pessoas"
               type="number"
               inputMode="numeric"
               min={1}
               max={300}
-              placeholder="Opcional"
+              placeholder={textos.opcional}
               value={pessoas}
               onChange={(evento) => setPessoas(evento.target.value)}
             />
@@ -250,13 +254,13 @@ export function FormularioCriarEvento({
           <TextoComIcone icone="adicionar">
             {etapa === "areas" && !areas.churrasco
               ? enviando
-                ? "Criando…"
-                : "Criar evento"
+                ? textos.criando
+                : textos.criarEvento
               : etapa === "churrasco"
                 ? enviando
-                  ? "Criando…"
-                  : "Criar evento"
-                : "Continuar"}
+                  ? textos.criando
+                  : textos.criarEvento
+                : textos.continuar}
           </TextoComIcone>
         </button>
       ) : null}
@@ -281,13 +285,13 @@ export function FormularioCriarEvento({
               );
             }}
           >
-            Voltar
+            {textos.voltar}
           </button>
         ) : (
           <span />
         )}
         <button className="criar-evento-saida" type="button" onClick={onCancelar}>
-          Cancelar
+          {textos.cancelar}
         </button>
       </div>
     </form>

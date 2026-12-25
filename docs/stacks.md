@@ -19,6 +19,7 @@ A stack continua enxuta: Next.js, React, TypeScript e Postgres. O produto cresce
 - **React 19**.
 - **TypeScript** estrito.
 - **CSS próprio** em `src/app/globals.css`. Sem Tailwind, shadcn ou outra lib visual nesta versão.
+- **Idioma:** português ou inglês, guardado neste aparelho em `localStorage` e no cookie `dagalera-idioma`.
 - **Fontes:** Nunito nos títulos e no texto, via `next/font/google`.
 - **Ícones:** Font Awesome Free, sólidos e de marca, dentro dos blobs clay.
 
@@ -73,6 +74,7 @@ Regras de apoio:
 
 - `src/lib/telefone.ts` normaliza telefone, nome e textos opcionais.
 - `src/lib/sessao.ts` lê e grava o cookie `reveillon_telefone`.
+- `src/lib/idioma.ts` lê a escolha de idioma deste aparelho.
 - `src/lib/pessoas.ts` grava a conta da pessoa pelo telefone.
 - `src/lib/eventos.ts` consulta e grava eventos, itens, tarefas e brincadeiras.
 - `src/lib/brincadeiras.ts` valida o link e reconhece YouTube, Instagram ou outro.

@@ -5,9 +5,11 @@ import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { type AcaoGestao } from "@/componentes/evento/telas";
 import { CamposQuando, type CamposQuandoValor } from "@/componentes/campos-quando";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
-import { textoEventoFechado, type StatusEvento } from "@/lib/status-evento";
+import { type StatusEvento } from "@/lib/status-evento";
 import { temAlgumaArea, type AreasEvento } from "@/lib/areas-evento";
+import { textoEventoFechadoIdioma } from "@/lib/textos";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaAjustes({
@@ -40,6 +42,7 @@ export function TelaAjustes({
   onMudarStatus: (status: StatusEvento, mensagem: string) => Promise<void>;
   onDeletar: () => Promise<void>;
 }) {
+  const { idioma, textos } = useIdioma();
   const [salvandoNome, setSalvandoNome] = useState(false);
   const [salvandoQuando, setSalvandoQuando] = useState(false);
   const [mudandoStatus, setMudandoStatus] = useState(false);
@@ -60,10 +63,18 @@ export function TelaAjustes({
     }
   }
 
+  const areasRotulo: { id: keyof AreasEvento; nome: string }[] = [
+    { id: "pessoas", nome: textos.pessoas },
+    { id: "compras", nome: textos.compras },
+    { id: "tarefas", nome: textos.tarefas },
+    { id: "brincadeiras", nome: textos.brincadeiras },
+    { id: "churrasco", nome: textos.churrasco },
+  ];
+
   return (
     <section className="cartao bloco">
       <h2 className="titulo-secao">
-        <TituloComIcone icone="ajustes">Ajustes do evento</TituloComIcone>
+        <TituloComIcone icone="ajustes">{textos.ajustes}</TituloComIcone>
       </h2>
       <p className="status-evento-linha">
         <SeloStatusEvento status={dados.evento.status} />
@@ -71,31 +82,23 @@ export function TelaAjustes({
       {eventoAberto ? (
         <>
           <div className="criar-evento-opcoes">
-            <p className="ajuda">Ligue o que este evento vai ter. O que estiver desligado some das telas.</p>
-            {(
-              [
-                ["pessoas", "Pessoas"],
-                ["compras", "Compras"],
-                ["tarefas", "Tarefas"],
-                ["brincadeiras", "Brincadeiras"],
-                ["churrasco", "Churrasco"],
-              ] as const
-            ).map(([id, nome]) => (
-              <label key={id} className="opcao">
+            <p className="ajuda">{textos.ligueAreas}</p>
+            {areasRotulo.map((area) => (
+              <label key={area.id} className="opcao">
                 <input
                   type="checkbox"
-                  checked={areas[id]}
+                  checked={areas[area.id]}
                   onChange={(evento) => {
                     const ligada = evento.target.checked;
                     setAreas((atual) => {
-                      const proxima = { ...atual, [id]: ligada };
-                      if (id === "churrasco" && ligada) proxima.compras = true;
-                      if (id === "compras" && !ligada) proxima.churrasco = false;
+                      const proxima = { ...atual, [area.id]: ligada };
+                      if (area.id === "churrasco" && ligada) proxima.compras = true;
+                      if (area.id === "compras" && !ligada) proxima.churrasco = false;
                       return proxima;
                     });
                   }}
                 />
-                <span>{nome}</span>
+                <span>{area.nome}</span>
               </label>
             ))}
             <button
@@ -104,19 +107,19 @@ export function TelaAjustes({
               disabled={salvandoAreas}
               onClick={async () => {
                 if (!temAlgumaArea(areas)) {
-                  setAviso("Escolha pelo menos uma parte do evento.");
+                  setAviso(textos.escolhaParte);
                   return;
                 }
                 setSalvandoAreas(true);
                 try {
                   const ok = Boolean(await enviar(`/api/eventos/${eventoId}`, "PATCH", { areas }));
-                  if (ok) setAviso("Partes do evento atualizadas.");
+                  if (ok) setAviso(textos.partesAtualizadas);
                 } finally {
                   setSalvandoAreas(false);
                 }
               }}
             >
-              <TextoComIcone icone="salvar">{salvandoAreas ? "Salvando…" : "Salvar o que o evento tem"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{salvandoAreas ? textos.salvando : textos.salvarOQueTem}</TextoComIcone>
             </button>
           </div>
           <form
@@ -126,14 +129,14 @@ export function TelaAjustes({
               setSalvandoNome(true);
               try {
                 const ok = Boolean(await enviar(`/api/eventos/${eventoId}`, "PATCH", { nome: nomeEvento }));
-                if (ok) setAviso("Nome do evento atualizado.");
+                if (ok) setAviso(textos.nomeEventoAtualizado);
               } finally {
                 setSalvandoNome(false);
               }
             }}
           >
             <div className="campo">
-              <label htmlFor="nome-evento">Nome do evento</label>
+              <label htmlFor="nome-evento">{textos.nomeEvento}</label>
               <input
                 id="nome-evento"
                 type="text"
@@ -144,7 +147,7 @@ export function TelaAjustes({
               />
             </div>
             <button className="botao botao-secundario" type="submit" disabled={salvandoNome}>
-              <TextoComIcone icone="salvar">{salvandoNome ? "Salvando…" : "Salvar nome do evento"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{salvandoNome ? textos.salvando : textos.salvarNomeEvento}</TextoComIcone>
             </button>
           </form>
           <form
@@ -154,7 +157,7 @@ export function TelaAjustes({
               setSalvandoQuando(true);
               try {
                 const ok = Boolean(await enviar(`/api/eventos/${eventoId}`, "PATCH", quandoEvento));
-                if (ok) setAviso("Data, horário e local atualizados.");
+                if (ok) setAviso(textos.quandoAtualizado);
               } finally {
                 setSalvandoQuando(false);
               }
@@ -162,19 +165,19 @@ export function TelaAjustes({
           >
             <CamposQuando idPrefixo="evento" valor={quandoEvento} onChange={onQuandoEvento} />
             <button className="botao botao-secundario" type="submit" disabled={salvandoQuando}>
-              <TextoComIcone icone="salvar">{salvandoQuando ? "Salvando…" : "Salvar quando e onde"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{salvandoQuando ? textos.salvando : textos.salvarQuando}</TextoComIcone>
             </button>
           </form>
           <div className="acoes-status">
-            <p className="ajuda">Mude o status conforme o evento anda.</p>
+            <p className="ajuda">{textos.mudeStatus}</p>
             {dados.evento.status !== "planejando" ? (
               <button
                 className="botao botao-secundario"
                 type="button"
                 disabled={mudandoStatus}
-                onClick={() => void mudarStatus("planejando", "O evento voltou para planejamento.")}
+                onClick={() => void mudarStatus("planejando", textos.avisoPlanejando)}
               >
-                <TextoComIcone icone="reabrir">Marcar como planejando</TextoComIcone>
+                <TextoComIcone icone="reabrir">{textos.marcarPlanejando}</TextoComIcone>
               </button>
             ) : null}
             {dados.evento.status !== "acontecendo" ? (
@@ -182,73 +185,75 @@ export function TelaAjustes({
                 className="botao"
                 type="button"
                 disabled={mudandoStatus}
-                onClick={() => void mudarStatus("acontecendo", "O evento está acontecendo.")}
+                onClick={() => void mudarStatus("acontecendo", textos.avisoAcontecendo)}
               >
-                <TextoComIcone icone="feito">Marcar como acontecendo</TextoComIcone>
+                <TextoComIcone icone="feito">{textos.marcarAcontecendo}</TextoComIcone>
               </button>
             ) : null}
             {acaoGestao === "encerrar" ? (
               <>
-                <p className="ajuda">O evento fica finalizado. As listas ficam só para consulta.</p>
+                <p className="ajuda">{textos.eventoFinalizadoAjuda}</p>
                 <button
                   className="botao"
                   type="button"
                   disabled={mudandoStatus}
-                  onClick={() => void mudarStatus("finalizado", "O evento foi encerrado.")}
+                  onClick={() => void mudarStatus("finalizado", textos.avisoFinalizado)}
                 >
-                  <TextoComIcone icone="encerrar">{mudandoStatus ? "Encerrando…" : "Confirmar encerramento"}</TextoComIcone>
+                  <TextoComIcone icone="encerrar">{mudandoStatus ? textos.encerrando : textos.confirmarEncerramento}</TextoComIcone>
                 </button>
                 <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
-                  Manter o evento aberto
+                  {textos.manterAberto}
                 </button>
               </>
             ) : (
               <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao("encerrar")}>
-                <TextoComIcone icone="encerrar">Encerrar evento</TextoComIcone>
+                <TextoComIcone icone="encerrar">{textos.encerrarEvento}</TextoComIcone>
               </button>
             )}
             {acaoGestao === "cancelar" ? (
               <>
-                <p className="ajuda">O grupo vê que o evento foi cancelado. Dá para reabrir depois.</p>
+                <p className="ajuda">{textos.eventoCanceladoAjuda}</p>
                 <button
                   className="botao"
                   type="button"
                   disabled={mudandoStatus}
-                  onClick={() => void mudarStatus("cancelado", "O evento foi cancelado.")}
+                  onClick={() => void mudarStatus("cancelado", textos.avisoCancelado)}
                 >
-                  <TextoComIcone icone="fechar">{mudandoStatus ? "Cancelando…" : "Confirmar cancelamento"}</TextoComIcone>
+                  <TextoComIcone icone="fechar">{mudandoStatus ? textos.cancelando : textos.confirmarCancelamento}</TextoComIcone>
                 </button>
                 <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
-                  Manter o evento
+                  {textos.manterEvento}
                 </button>
               </>
             ) : (
               <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao("cancelar")}>
-                <TextoComIcone icone="fechar">Cancelar evento</TextoComIcone>
+                <TextoComIcone icone="fechar">{textos.cancelarEvento}</TextoComIcone>
               </button>
             )}
           </div>
         </>
       ) : (
         <div className="acoes-status">
-          <p className="ajuda">{textoEventoFechado(dados.evento.status)} Reabra se ainda precisar organizar.</p>
+          <p className="ajuda">
+            {textoEventoFechadoIdioma(dados.evento.status, idioma)} {textos.reabraSePrecisar}
+          </p>
           {acaoGestao === "reabrir" ? (
             <>
               <button
                 className="botao"
                 type="button"
                 disabled={mudandoStatus}
-                onClick={() => void mudarStatus("planejando", "O evento voltou para planejamento.")}
+                onClick={() => void mudarStatus("planejando", textos.avisoPlanejando)}
               >
-                <TextoComIcone icone="reabrir">{mudandoStatus ? "Reabrindo…" : "Confirmar reabertura"}</TextoComIcone>
+                <TextoComIcone icone="reabrir">{mudandoStatus ? textos.reabrindo : textos.confirmarReabertura}</TextoComIcone>
               </button>
               <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
-                Manter encerrado
+                {textos.manterEncerrado}
               </button>
             </>
           ) : (
             <button className="botao" type="button" onClick={() => onAcaoGestao("reabrir")}>
-              <TextoComIcone icone="reabrir">Reabrir evento</TextoComIcone>
+              <TextoComIcone icone="reabrir">{textos.reabrirEvento}</TextoComIcone>
             </button>
           )}
         </div>
@@ -256,7 +261,7 @@ export function TelaAjustes({
       <div className="acoes-status">
         {acaoGestao === "deletar" ? (
           <>
-            <p className="ajuda">O evento some da lista de todo mundo. Isso não tem volta.</p>
+            <p className="ajuda">{textos.eventoSome}</p>
             <button
               className="botao botao-perigo"
               type="button"
@@ -266,15 +271,15 @@ export function TelaAjustes({
                 void onDeletar().finally(() => setDeletando(false));
               }}
             >
-              <TextoComIcone icone="remover">{deletando ? "Deletando…" : "Confirmar exclusão"}</TextoComIcone>
+              <TextoComIcone icone="remover">{deletando ? textos.deletando : textos.confirmarExclusao}</TextoComIcone>
             </button>
             <button className="botao botao-secundario" type="button" onClick={() => onAcaoGestao(null)}>
-              Manter o evento
+              {textos.manterEvento}
             </button>
           </>
         ) : (
           <button className="botao botao-perigo" type="button" onClick={() => onAcaoGestao("deletar")}>
-            <TextoComIcone icone="remover">Deletar evento</TextoComIcone>
+            <TextoComIcone icone="remover">{textos.deletarEvento}</TextoComIcone>
           </button>
         )}
       </div>

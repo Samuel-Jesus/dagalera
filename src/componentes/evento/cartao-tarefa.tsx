@@ -5,6 +5,7 @@ import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { textoData } from "@/lib/quando";
 import type { PessoaPublica, TarefaPublica } from "@/lib/tipos";
 
@@ -40,6 +41,7 @@ export function CartaoTarefa({
   onSalvar: (titulo: string, prazo: string) => Promise<boolean>;
   onRemover: () => Promise<void>;
 }) {
+  const { textos } = useIdioma();
   const euFaco = tarefa.responsaveis.some((pessoa) => pessoa.id === eu.id);
   const [ocupado, setOcupado] = useState(false);
   const [removendo, setRemovendo] = useState(false);
@@ -80,7 +82,7 @@ export function CartaoTarefa({
           }}
         >
           <div className="campo">
-            <label htmlFor={`editar-tarefa-${tarefa.id}`}>O que fazer</label>
+            <label htmlFor={`editar-tarefa-${tarefa.id}`}>{textos.oQueFazer}</label>
             <input
               id={`editar-tarefa-${tarefa.id}`}
               type="text"
@@ -91,7 +93,7 @@ export function CartaoTarefa({
             />
           </div>
           <div className="campo">
-            <label htmlFor={`editar-prazo-${tarefa.id}`}>Prazo, se houver</label>
+            <label htmlFor={`editar-prazo-${tarefa.id}`}>{textos.prazoSeHouver}</label>
             <input
               id={`editar-prazo-${tarefa.id}`}
               type="date"
@@ -101,7 +103,7 @@ export function CartaoTarefa({
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={ocupado}>
-              <TextoComIcone icone="salvar">{ocupado ? "Salvando…" : "Salvar tarefa"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{ocupado ? textos.salvando : textos.salvarTarefa}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -112,7 +114,7 @@ export function CartaoTarefa({
                 setPrazo(tarefa.prazo ?? "");
               }}
             >
-              Cancelar
+              {textos.cancelar}
             </button>
           </div>
         </form>
@@ -130,37 +132,37 @@ export function CartaoTarefa({
               {prazoPassou ? (
                 <>
                   <IconeClay nome="aviso" tamanho="sm" />
-                  Prazo passou · {textoData(tarefa.prazo)}
+                  {textos.prazoPassou(textoData(tarefa.prazo))}
                 </>
               ) : (
-                <>Até {textoData(tarefa.prazo)}</>
+                <>{textos.ate(textoData(tarefa.prazo))}</>
               )}
             </p>
           ) : null}
           {tarefa.feita ? (
             <p className="item-estado">
               <IconeClay nome="feito" tamanho="sm" />
-              Feita
+              {textos.feita}
             </p>
           ) : tarefa.responsaveis.length === 0 ? (
             <p className="pendente">
               <IconeClay nome="aviso" tamanho="sm" />
-              Falta alguém fazer
+              {textos.faltaAlguem}
             </p>
           ) : null}
           {tarefa.responsaveis.map((pessoa) => (
             <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
               <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
-              <span>{pessoa.id === eu.id ? `Você · ${pessoa.nome}` : pessoa.nome}</span>
+              <span>{pessoa.id === eu.id ? textos.voceNome(pessoa.nome) : pessoa.nome}</span>
               {organizador && !tarefa.feita ? (
                 <button
                   className="item-quem-tirar"
                   type="button"
                   onClick={() => void correr(() => onPapel(false, pessoa.id))}
                   disabled={ocupado}
-                  aria-label={`Tirar ${pessoa.nome} da tarefa ${tarefa.titulo}`}
+                  aria-label={textos.tirarDaTarefa(pessoa.nome, tarefa.titulo)}
                 >
-                  Tirar
+                  {textos.tirar}
                 </button>
               ) : null}
             </span>
@@ -170,7 +172,7 @@ export function CartaoTarefa({
           <MenuMais
             aberto={menuAberto}
             acima={acima}
-            rotulo={`Opções de ${tarefa.titulo}`}
+            rotulo={textos.opcoesDe(tarefa.titulo)}
             onToggle={() => setMenuAberto(!menuAberto)}
           >
             <button
@@ -185,7 +187,7 @@ export function CartaoTarefa({
                 setEditando(true);
               }}
             >
-              <TextoComIcone icone="editar">Editar tarefa</TextoComIcone>
+              <TextoComIcone icone="editar">{textos.editarTarefa}</TextoComIcone>
             </button>
             {tarefa.feita ? null : (
               <button
@@ -197,7 +199,7 @@ export function CartaoTarefa({
                   setEscolha(escolha === escolhaId ? null : escolhaId);
                 }}
               >
-                <TextoComIcone icone="cadastrar">Colocar alguém</TextoComIcone>
+                <TextoComIcone icone="cadastrar">{textos.colocarAlguem}</TextoComIcone>
               </button>
             )}
             <button
@@ -211,7 +213,7 @@ export function CartaoTarefa({
                 setRemovendo(true);
               }}
             >
-              <TextoComIcone icone="remover">Remover tarefa</TextoComIcone>
+              <TextoComIcone icone="remover">{textos.removerTarefa}</TextoComIcone>
             </button>
           </MenuMais>
         ) : null}
@@ -223,11 +225,11 @@ export function CartaoTarefa({
               className={`botao-mini${euFaco ? " botao-mini-quiet" : " botao-assumir"}`}
               type="button"
               disabled={ocupado}
-              aria-label={`${euFaco ? "Não vou fazer" : "Eu faço"} ${tarefa.titulo}`}
+              aria-label={`${euFaco ? textos.naoVouFazer : textos.euFaco} ${tarefa.titulo}`}
               onClick={() => void correr(() => onPapel(!euFaco))}
             >
               <TextoComIcone icone={euFaco ? "sair" : "tarefas"}>
-                {euFaco ? "Não vou fazer" : "Eu faço"}
+                {euFaco ? textos.naoVouFazer : textos.euFaco}
               </TextoComIcone>
             </button>
           )}
@@ -239,7 +241,7 @@ export function CartaoTarefa({
               onClick={() => void correr(() => onFeito(!tarefa.feita))}
             >
               <TextoComIcone icone={tarefa.feita ? "reabrir" : "feito"}>
-                {tarefa.feita ? "Reabrir" : "Feita"}
+                {tarefa.feita ? textos.reabrir : textos.feita}
               </TextoComIcone>
             </button>
           ) : null}
@@ -247,7 +249,7 @@ export function CartaoTarefa({
       ) : null}
       {escolha === escolhaId && !tarefa.feita ? (
         <div className="item-escolha">
-          <p className="ajuda">Toque no nome de quem vai fazer.</p>
+          <p className="ajuda">{textos.toqueQuemFaz}</p>
           <EscolhaPessoas
             participantes={participantes}
             ocupados={tarefa.responsaveis}
@@ -255,19 +257,19 @@ export function CartaoTarefa({
             onEscolher={(participanteId) => correr(() => onPapel(true, participanteId))}
           />
           <button className="botao-mini escolha-fechar" type="button" onClick={() => setEscolha(null)}>
-            <TextoComIcone icone="fechar">Fechar</TextoComIcone>
+            <TextoComIcone icone="fechar">{textos.fechar}</TextoComIcone>
           </button>
         </div>
       ) : null}
       {removendo ? (
         <div className="item-confirma">
-          <p className="ajuda">Essa tarefa sai da lista.</p>
+          <p className="ajuda">{textos.tarefaSai}</p>
           <div className="linha-acoes">
             <button className="botao-mini perigo" type="button" disabled={ocupado} onClick={() => void correr(() => onRemover())}>
-              <TextoComIcone icone="remover">{ocupado ? "Removendo…" : "Remover tarefa"}</TextoComIcone>
+              <TextoComIcone icone="remover">{ocupado ? textos.removendo : textos.removerTarefa}</TextoComIcone>
             </button>
             <button className="botao-mini" type="button" onClick={() => setRemovendo(false)}>
-              Manter tarefa
+              {textos.manterTarefa}
             </button>
           </div>
         </div>

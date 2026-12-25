@@ -11,6 +11,9 @@ import {
 } from "@/lib/churrasco";
 import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
+import type { Idioma } from "@/lib/idioma";
+import { nomeCalculoExibido, nomeChurrasco, textoQuantidadeCalculo, type Textos } from "@/lib/textos";
 
 function textoDosPrecos(precos: PrecosChurrasco): Record<keyof PrecosChurrasco, string> {
   return Object.fromEntries(
@@ -18,71 +21,68 @@ function textoDosPrecos(precos: PrecosChurrasco): Record<keyof PrecosChurrasco, 
   ) as Record<keyof PrecosChurrasco, string>;
 }
 
-const GRUPOS: { id: PlanoChurrasco["itens"][number]["grupo"]; titulo: string }[] = [
-  { id: "carnes", titulo: "Carnes" },
-  { id: "acompanhamentos", titulo: "Acompanhamentos" },
-  { id: "bebidas", titulo: "Bebidas" },
-  { id: "apoio", titulo: "Carvão, gelo e sal" },
-];
-
-function partesDaConta(plano: PlanoChurrasco): string[] {
+function grupos(textos: Textos): { id: PlanoChurrasco["itens"][number]["grupo"]; titulo: string }[] {
   return [
-    plano.pessoas !== plano.pessoasLista
-      ? `${plano.pessoas} ${plano.pessoas === 1 ? "pessoa" : "pessoas"} · lista com ${plano.pessoasLista}`
-      : `${plano.pessoas} ${plano.pessoas === 1 ? "pessoa" : "pessoas"}`,
-    plano.criancas > 0 ? `${plano.criancas} ${plano.criancas === 1 ? "criança" : "crianças"}` : "",
-    plano.semCarne > 0 ? `${plano.semCarne} sem carne` : "",
-    plano.bebemCerveja > 0 ? `${plano.bebemCerveja}% bebem cerveja` : "sem cerveja",
-  ].filter(Boolean);
+    { id: "carnes", titulo: textos.carnes },
+    { id: "acompanhamentos", titulo: textos.acompanhamentos },
+    { id: "bebidas", titulo: textos.bebidas },
+    { id: "apoio", titulo: textos.apoioChurrasco },
+  ];
 }
 
-function textoSemPreco(quantidade: number): string {
-  return quantidade === 1 ? "1 item sem preço" : `${quantidade} itens sem preço`;
+function partesDaConta(plano: PlanoChurrasco, textos: Textos): string[] {
+  return [
+    plano.pessoas !== plano.pessoasLista
+      ? `${plano.pessoas} ${plano.pessoas === 1 ? textos.pessoa : textos.pessoasPlural} · ${textos.listaCom(plano.pessoasLista)}`
+      : `${plano.pessoas} ${plano.pessoas === 1 ? textos.pessoa : textos.pessoasPlural}`,
+    plano.criancas > 0 ? `${plano.criancas} ${plano.criancas === 1 ? textos.crianca : textos.criancas}` : "",
+    plano.semCarne > 0 ? `${plano.semCarne} ${textos.semCarne}` : "",
+    plano.bebemCerveja > 0 ? textos.bebemCerveja(plano.bebemCerveja) : textos.semCerveja,
+  ].filter(Boolean);
 }
 
 function textoPendencia(
   semTag: boolean,
   itensSemPreco: number,
   organizador: boolean,
+  textos: Textos,
 ): { titulo: string; detalhe: string } {
   if (semTag) {
     return {
-      titulo: "Nenhum item com a tag Churrasco",
-      detalhe: organizador ? "Toque para marcar a tag e o preço." : "Toque para ver a lista.",
+      titulo: textos.semTagChurrasco,
+      detalhe: organizador ? textos.toqueMarcarTag : textos.toqueVerLista,
     };
   }
   return {
-    titulo: textoSemPreco(itensSemPreco),
-    detalhe: organizador ? "Toque para colocar o preço na lista." : "Toque para ver os itens.",
+    titulo: textos.itensSemPreco(itensSemPreco),
+    detalhe: organizador ? textos.toqueColocarPreco : textos.toqueVerItens,
   };
 }
 
 function seloFechado(
   plano: PlanoChurrasco,
   listaVazia: boolean,
+  textos: Textos,
 ): { texto: string; tom: "pendente" | "total" } {
-  if (plano.pessoas === 0) return { texto: "Falta presença", tom: "pendente" };
+  if (plano.pessoas === 0) return { texto: textos.faltaPresenca, tom: "pendente" };
   if (listaVazia) return { texto: formatarDinheiro(plano.totalGeral), tom: "total" };
-  if (plano.itensMarcados === 0) return { texto: "Sem tag Churrasco", tom: "pendente" };
+  if (plano.itensMarcados === 0) return { texto: textos.semTagCurto, tom: "pendente" };
   if (plano.itensSemPreco === plano.itensMarcados) {
-    return {
-      texto: plano.itensSemPreco === 1 ? "1 sem preço" : `${plano.itensSemPreco} sem preço`,
-      tom: "pendente",
-    };
+    return { texto: textos.semPrecoN(plano.itensSemPreco), tom: "pendente" };
   }
   if (plano.itensSemPreco > 0) {
     return {
-      texto: `${formatarDinheiro(plano.totalGeral)} · ${plano.itensSemPreco} sem preço`,
+      texto: `${formatarDinheiro(plano.totalGeral)} · ${textos.semPrecoN(plano.itensSemPreco)}`,
       tom: "pendente",
     };
   }
   return { texto: formatarDinheiro(plano.totalGeral), tom: "total" };
 }
 
-function QuantidadesChurrasco({ plano }: { plano: PlanoChurrasco }) {
+function QuantidadesChurrasco({ plano, idioma, textos }: { plano: PlanoChurrasco; idioma: Idioma; textos: Textos }) {
   return (
     <div className="churrasco-quantidades">
-      {GRUPOS.map((grupo) => {
+      {grupos(textos).map((grupo) => {
         const itens = plano.itens.filter((item) => item.grupo === grupo.id);
         if (itens.length === 0) return null;
         return (
@@ -92,8 +92,8 @@ function QuantidadesChurrasco({ plano }: { plano: PlanoChurrasco }) {
               {itens.map((item) => (
                 <li key={item.chave}>
                   <div>
-                    <strong>{item.nome}</strong>
-                    <span>{item.quantidadeTexto}</span>
+                    <strong>{nomeCalculoExibido(item.nome, idioma)}</strong>
+                    <span>{textoQuantidadeCalculo(item.quantidadeTexto, idioma)}</span>
                   </div>
                 </li>
               ))}
@@ -120,6 +120,7 @@ export function BlocoChurrasco({
   onLevarParaLista: () => Promise<boolean>;
   onVerItensChurrasco?: () => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const [pessoas, setPessoas] = useState(String(plano.pessoas));
   const [bebemCerveja, setBebemCerveja] = useState(String(plano.bebemCerveja));
   const [precos, setPrecos] = useState<PrecosChurrasco>(plano.precos);
@@ -134,8 +135,8 @@ export function BlocoChurrasco({
   const todosSemPreco = plano.itensMarcados > 0 && plano.itensSemPreco === plano.itensMarcados;
   const mostrarTotal = listaVazia || (plano.itensMarcados > 0 && !todosSemPreco);
   const itensComPreco = plano.itensMarcados - plano.itensSemPreco;
-  const selo = seloFechado(plano, listaVazia);
-  const pendencia = textoPendencia(semTag, plano.itensSemPreco, organizador);
+  const selo = seloFechado(plano, listaVazia, textos);
+  const pendencia = textoPendencia(semTag, plano.itensSemPreco, organizador, textos);
   const mostrarPendencia = !listaVazia && (semTag || plano.itensSemPreco > 0);
 
   useEffect(() => {
@@ -155,6 +156,15 @@ export function BlocoChurrasco({
     }
   }
 
+  const rotuloPreco = (chave: keyof PrecosChurrasco) => {
+    if (idioma !== "en") return ROTULO_PRECO[chave];
+    if (ROTULO_PRECO[chave] === "unidade") return "unit";
+    if (ROTULO_PRECO[chave] === "lata") return "can";
+    if (ROTULO_PRECO[chave].startsWith("garrafa")) return ROTULO_PRECO[chave].replace("garrafa", "bottle").replace("1,5", "1.5");
+    if (ROTULO_PRECO[chave].startsWith("saco")) return ROTULO_PRECO[chave].replace("saco", "bag");
+    return ROTULO_PRECO[chave];
+  };
+
   return (
     <section
       className={`bloco-churrasco churrasco-interno${aberto ? "" : " churrasco-fechado"}`}
@@ -168,7 +178,7 @@ export function BlocoChurrasco({
           aria-controls="churrasco-conteudo"
           onClick={() => setAberto((atual) => !atual)}
         >
-          <TituloComIcone icone="churrasco">Cálculo do churrasco</TituloComIcone>
+          <TituloComIcone icone="churrasco">{textos.calculoChurrasco}</TituloComIcone>
           {aberto ? null : (
             <span className={`churrasco-selo churrasco-selo-${selo.tom}`}>{selo.texto}</span>
           )}
@@ -178,19 +188,16 @@ export function BlocoChurrasco({
       {aberto ? (
         <div id="churrasco-conteudo">
           {plano.pessoas === 0 ? (
-            <p className="vazio">Confirme presenças para calcular as compras.</p>
+            <p className="vazio">{textos.confirmePresencas}</p>
           ) : (
             <>
-              <p className="ajuda churrasco-contexto">{partesDaConta(plano).join(" · ")}</p>
+              <p className="ajuda churrasco-contexto">{partesDaConta(plano, textos).join(" · ")}</p>
 
               {mostrarSugestoes ? (
-                <p className="ajuda churrasco-fluxo">
-                  Estas quantidades ainda não estão na lista. Quem organiza coloca carnes e bebidas na lista
-                  de compras, com preço e a tag Churrasco.
-                </p>
+                <p className="ajuda churrasco-fluxo">{textos.quantidadesFora}</p>
               ) : null}
 
-              {mostrarSugestoes ? <QuantidadesChurrasco plano={plano} /> : null}
+              {mostrarSugestoes ? <QuantidadesChurrasco plano={plano} idioma={idioma} textos={textos} /> : null}
 
               {mostrarPendencia ? (
                 onVerItensChurrasco ? (
@@ -220,16 +227,16 @@ export function BlocoChurrasco({
                 <p className="total-geral">
                   <span className="total-rotulo">
                     {listaVazia
-                      ? "Estimativa das compras"
+                      ? textos.estimativa
                       : plano.itensSemPreco > 0
-                        ? "Total parcial"
-                        : "Total dos itens de churrasco"}
+                        ? textos.totalParcial
+                        : textos.totalChurrasco}
                   </span>
                   <strong>{formatarDinheiro(plano.totalGeral)}</strong>
                   <span>
-                    cerca de {formatarDinheiro(plano.totalPorPessoa)} por pessoa
+                    {textos.cercaDe(formatarDinheiro(plano.totalPorPessoa))}
                     {!listaVazia && itensComPreco > 0
-                      ? ` · ${itensComPreco} ${itensComPreco === 1 ? "item com preço" : "itens com preço"}`
+                      ? ` · ${itensComPreco} ${itensComPreco === 1 ? textos.itemComPreco : textos.itensComPreco}`
                       : ""}
                   </span>
                 </p>
@@ -237,9 +244,7 @@ export function BlocoChurrasco({
 
               {mostrarTotal ? (
                 <p className="ajuda churrasco-nota">
-                  {listaVazia
-                    ? "Valor aproximado, com preço de mercado. Não é o valor do caixa."
-                    : "Soma preço e quantidade dos itens com a tag Churrasco. Não é o valor do caixa."}
+                  {listaVazia ? textos.notaEstimativa : textos.notaSoma}
                 </p>
               ) : null}
 
@@ -254,23 +259,23 @@ export function BlocoChurrasco({
                   }}
                 >
                   <TextoComIcone icone="compras">
-                    {levandoLista ? "Colocando na lista…" : "Colocar carnes e bebidas na lista"}
+                    {levandoLista ? textos.colocandoLista : textos.colocarNaLista}
                   </TextoComIcone>
                 </button>
               ) : null}
 
               {!organizador && listaVazia ? (
-                <p className="ajuda">Quem organiza coloca essas quantidades nesta lista de compras.</p>
+                <p className="ajuda">{textos.organizaColoca}</p>
               ) : null}
             </>
           )}
 
           {organizador ? (
             <details className="recolhido">
-              <summary>Ajustar cálculo</summary>
+              <summary>{textos.ajustarCalculo}</summary>
               <form className="mini-form ajuste-churrasco" onSubmit={salvar}>
                 <div className="campo">
-                  <label htmlFor="churrasco-pessoas">Calcular para quantas pessoas</label>
+                  <label htmlFor="churrasco-pessoas">{textos.calcularPessoas}</label>
                   <input
                     id="churrasco-pessoas"
                     type="number"
@@ -281,13 +286,10 @@ export function BlocoChurrasco({
                     onChange={(evento) => setPessoas(evento.target.value)}
                     required
                   />
-                  <p className="ajuda">
-                    Se o número for o da lista, o cálculo acompanha quem confirmar depois. Pessoa a mais
-                    entra como adulto que come carne.
-                  </p>
+                  <p className="ajuda">{textos.ajudaCalculoPessoas}</p>
                 </div>
                 <div className="campo">
-                  <label htmlFor="churrasco-cerveja">Porcentagem dos adultos que bebem cerveja</label>
+                  <label htmlFor="churrasco-cerveja">{textos.porcentagemCerveja}</label>
                   <input
                     id="churrasco-cerveja"
                     type="number"
@@ -301,16 +303,13 @@ export function BlocoChurrasco({
                 </div>
                 {listaVazia ? (
                   <div className="precos-churrasco">
-                    <h3>Preços para a lista vazia</h3>
-                    <p className="ajuda">
-                      Estes valores entram nos itens só quando a lista ainda está vazia. Depois, o preço fica
-                      em cada item.
-                    </p>
+                    <h3>{textos.precosListaVazia}</h3>
+                    <p className="ajuda">{textos.ajudaPrecos}</p>
                     <div className="precos-grade">
                       {(Object.keys(PRECOS_PADRAO) as (keyof PrecosChurrasco)[]).map((chave) => (
                         <div className="campo" key={chave}>
                           <label htmlFor={`preco-${chave}`}>
-                            {NOME_PRECO[chave]} · {ROTULO_PRECO[chave]}
+                            {nomeChurrasco(chave, idioma, NOME_PRECO[chave])} · {rotuloPreco(chave)}
                           </label>
                           <input
                             id={`preco-${chave}`}
@@ -329,7 +328,7 @@ export function BlocoChurrasco({
                   </div>
                 ) : null}
                 <button className="botao botao-secundario" type="submit" disabled={salvandoCalculo}>
-                  <TextoComIcone icone="salvar">{salvandoCalculo ? "Atualizando…" : "Atualizar cálculo"}</TextoComIcone>
+                  <TextoComIcone icone="salvar">{salvandoCalculo ? textos.atualizando : textos.atualizarCalculo}</TextoComIcone>
                 </button>
               </form>
             </details>

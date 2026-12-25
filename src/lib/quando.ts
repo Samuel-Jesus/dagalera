@@ -1,3 +1,6 @@
+import { mesCurto } from "@/lib/textos";
+import type { Idioma } from "@/lib/idioma";
+
 export type DadosQuando = {
   data: string | null;
   hora: string | null;
@@ -60,8 +63,6 @@ export function lerDadosQuando(corpo: unknown): { ok: true; dados: DadosQuando }
   };
 }
 
-const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-
 export function textoData(data: string | null): string {
   if (!data) return "";
   const [ano, mes, dia] = data.split("-");
@@ -69,26 +70,31 @@ export function textoData(data: string | null): string {
   return `${dia}/${mes}/${ano}`;
 }
 
-export function partesData(data: string | null): { dia: string; mes: string; ano: string } | null {
+export function partesData(
+  data: string | null,
+  idioma: Idioma = "pt",
+): { dia: string; mes: string; ano: string } | null {
   if (!data) return null;
   const [ano, mes, dia] = data.split("-");
   const indice = Number(mes) - 1;
-  if (!ano || !dia || !MESES_CURTOS[indice]) return null;
-  return { dia, mes: MESES_CURTOS[indice], ano };
+  const mesTexto = mesCurto(indice, idioma);
+  if (!ano || !dia || !mesTexto) return null;
+  return { dia, mes: mesTexto, ano };
 }
 
-export function textoQuandoLocal(dados: DadosQuando): string {
+export function textoQuandoLocal(dados: DadosQuando, idioma: Idioma = "pt"): string {
   const partes = [
     dados.data ? textoData(dados.data) : "",
-    dados.hora ? `às ${dados.hora}` : "",
+    dados.hora ? (idioma === "en" ? `at ${dados.hora}` : `às ${dados.hora}`) : "",
     dados.local ?? "",
   ].filter(Boolean);
   return partes.join(" · ");
 }
 
-export function textoDataHora(dados: DadosQuando): string {
-  const partes = [dados.data ? textoData(dados.data) : "", dados.hora ? `às ${dados.hora}` : ""].filter(
-    Boolean,
-  );
+export function textoDataHora(dados: DadosQuando, idioma: Idioma = "pt"): string {
+  const partes = [
+    dados.data ? textoData(dados.data) : "",
+    dados.hora ? (idioma === "en" ? `at ${dados.hora}` : `às ${dados.hora}`) : "",
+  ].filter(Boolean);
   return partes.join(" · ");
 }

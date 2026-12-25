@@ -2,11 +2,14 @@
 
 import { FormEvent, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { textoQuandoLocal } from "@/lib/quando";
 import type { EventoAberto } from "@/lib/tipos";
+import { traduzirErro } from "@/lib/traduzir-erro";
 
 export function TelaNick({
   dados,
@@ -31,7 +34,9 @@ export function TelaNick({
   enviar: EnviarAcao;
   setAviso: (valor: string) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const [salvandoWhatsapp, setSalvandoWhatsapp] = useState(false);
+  const quando = textoQuandoLocal(dados.evento, idioma);
   return (
     <>
       <header className="topo-app">
@@ -39,27 +44,27 @@ export function TelaNick({
         <p className="status-evento-linha">
           <SeloStatusEvento status={dados.evento.status} />
         </p>
-        {textoQuandoLocal(dados.evento) ? (
+        {quando ? (
           <p className="quando">
             <IconeClay nome="calendario" tamanho="sm" />
-            {textoQuandoLocal(dados.evento)}
+            {quando}
           </p>
         ) : null}
       </header>
       <section className="cartao">
         <h2 className="titulo-secao">
           <AvatarClay id={dados.eu.id} nome={dados.eu.nome} />
-          Confirme seu nick
+          {textos.confirmeNick}
         </h2>
-        <p className="ajuda">Esse é o nome que aparece na lista. Você pode manter ou corrigir.</p>
+        <p className="ajuda">{textos.nickAjuda}</p>
         {erro ? (
           <p className="erro" role="alert">
-            {erro}
+            {traduzirErro(erro, idioma)}
           </p>
         ) : null}
         <form onSubmit={onSalvarNome}>
           <div className="campo">
-            <label htmlFor="nick-pendente">Nick</label>
+            <label htmlFor="nick-pendente">{textos.nick}</label>
             <input
               id="nick-pendente"
               type="text"
@@ -73,19 +78,17 @@ export function TelaNick({
           </div>
           <div className="acoes">
             <button className="botao" type="submit" disabled={enviando}>
-              <TextoComIcone icone="salvar">{enviando ? "Confirmando…" : "Confirmar nick"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{enviando ? textos.confirmando : textos.confirmarNick}</TextoComIcone>
             </button>
             <button className="botao botao-secundario" type="button" onClick={onSair}>
-              <TextoComIcone icone="entrar">Entrar com outro telefone</TextoComIcone>
+              <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
             </button>
           </div>
         </form>
         {dados.eu.temTelefone ? (
           <div className="acoes-status">
             <p className="ajuda">
-              {dados.eu.whatsappRecusado
-                ? "Você recusou as mensagens de WhatsApp deste evento."
-                : "Quem organiza pode mandar WhatsApp para cobrar a sua confirmação."}
+              {dados.eu.whatsappRecusado ? textos.whatsappRecusado : textos.whatsappConfirmacao}
             </p>
             <button
               className="botao botao-secundario"
@@ -99,11 +102,7 @@ export function TelaNick({
                     await enviar(`/api/eventos/${eventoId}/whatsapp/recusa`, "PATCH", { recusado }),
                   );
                   if (ok) {
-                    setAviso(
-                      recusado
-                        ? "Você não recebe mais WhatsApp deste evento."
-                        : "Você voltou a receber WhatsApp deste evento.",
-                    );
+                    setAviso(recusado ? textos.whatsappParou : textos.whatsappVoltou);
                   }
                 } finally {
                   setSalvandoWhatsapp(false);
@@ -111,12 +110,13 @@ export function TelaNick({
               }}
             >
               <TextoComIcone icone="whatsapp">
-                {dados.eu.whatsappRecusado ? "Voltar a receber WhatsApp" : "Não receber WhatsApp"}
+                {dados.eu.whatsappRecusado ? textos.voltarWhatsapp : textos.naoWhatsapp}
               </TextoComIcone>
             </button>
           </div>
         ) : null}
       </section>
+      <EscolhaIdioma />
     </>
   );
 }

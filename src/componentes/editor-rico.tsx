@@ -2,15 +2,19 @@
 
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { TextoComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { htmlParaMarkdown, markdownParaHtml } from "@/lib/markdown";
+import type { Textos } from "@/lib/textos";
 
-const ACOES: { rotulo: string; comando: string; valor?: string; icone: NomeIconeClay }[] = [
-  { rotulo: "Título", comando: "formatBlock", valor: "h3", icone: "titulo" },
-  { rotulo: "Negrito", comando: "bold", icone: "negrito" },
-  { rotulo: "Itálico", comando: "italic", icone: "italico" },
-  { rotulo: "Lista", comando: "insertUnorderedList", icone: "lista" },
-  { rotulo: "Números", comando: "insertOrderedList", icone: "numeros" },
-];
+function acoesEditor(textos: Textos): { rotulo: string; comando: string; valor?: string; icone: NomeIconeClay }[] {
+  return [
+    { rotulo: textos.titulo, comando: "formatBlock", valor: "h3", icone: "titulo" },
+    { rotulo: textos.negrito, comando: "bold", icone: "negrito" },
+    { rotulo: textos.italico, comando: "italic", icone: "italico" },
+    { rotulo: textos.lista, comando: "insertUnorderedList", icone: "lista" },
+    { rotulo: textos.numeros, comando: "insertOrderedList", icone: "numeros" },
+  ];
+}
 
 function headingDoNo(no: Node | null, limite: HTMLElement): HTMLElement | null {
   let atual: Node | null = no;
@@ -42,7 +46,9 @@ export function EditorRico({
   valor: string;
   onChange: (valor: string) => void;
 }) {
+  const { textos } = useIdioma();
   const area = useRef<HTMLDivElement>(null);
+  const acoes = acoesEditor(textos);
   const markdownAtual = useRef(valor);
 
   useEffect(() => {
@@ -81,7 +87,7 @@ export function EditorRico({
   }
 
   function colocarLink() {
-    const href = window.prompt("Cole o link, começando com https://");
+    const href = window.prompt(textos.coleLink);
     if (!href) return;
     aplicar("createLink", href.trim());
   }
@@ -118,8 +124,8 @@ export function EditorRico({
       <p className="editor-rotulo" id={`${id}-rotulo`}>
         {rotulo}
       </p>
-      <div className="editor-barra" role="toolbar" aria-label="Formatação do texto">
-        {ACOES.map((acao) => (
+      <div className="editor-barra" role="toolbar" aria-label={textos.formatacaoTexto}>
+        {acoes.map((acao) => (
           <button
             key={acao.rotulo}
             className="botao-mini"
@@ -136,7 +142,7 @@ export function EditorRico({
           onMouseDown={(evento) => evento.preventDefault()}
           onClick={colocarLink}
         >
-          <TextoComIcone icone="link">Link</TextoComIcone>
+          <TextoComIcone icone="link">{textos.link}</TextoComIcone>
         </button>
       </div>
       <div
@@ -147,7 +153,7 @@ export function EditorRico({
         role="textbox"
         aria-multiline="true"
         aria-labelledby={`${id}-rotulo`}
-        data-placeholder="Escreva as regras e como será o evento."
+        data-placeholder={textos.regrasPlaceholder}
         onInput={publicar}
         onKeyDown={sairDoTitulo}
         onClick={impedirLink}

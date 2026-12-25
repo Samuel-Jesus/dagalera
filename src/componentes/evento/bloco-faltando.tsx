@@ -2,12 +2,19 @@
 
 import { IconeClay, TituloComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
 import type { TelaEvento } from "@/componentes/evento/telas";
+import { useIdioma } from "@/componentes/provedor-idioma";
+import type { Idioma } from "@/lib/idioma";
+import { nomeCalculoExibido, textoQuantidadeCalculo } from "@/lib/textos";
 import type { ItemPublico, TarefaPublica } from "@/lib/tipos";
 
 const LIMITE_NOMES = 3;
 
-function nomesDosItens(itens: ItemPublico[]): string[] {
-  return itens.map((item) => (item.quantidade ? `${item.nome} · ${item.quantidade}` : item.nome));
+function nomesDosItens(itens: ItemPublico[], idioma: Idioma): string[] {
+  return itens.map((item) => {
+    const nome = nomeCalculoExibido(item.nome, idioma);
+    const quantidade = item.quantidade ? textoQuantidadeCalculo(item.quantidade, idioma) : "";
+    return quantidade ? `${nome} · ${quantidade}` : nome;
+  });
 }
 
 function LinhaFaltando({
@@ -19,6 +26,7 @@ function LinhaFaltando({
   nomes = [],
   caminho,
   onAbrir,
+  eMais,
 }: {
   icone: NomeIconeClay;
   tipo: string;
@@ -28,6 +36,7 @@ function LinhaFaltando({
   nomes?: string[];
   caminho: string;
   onAbrir: () => void;
+  eMais: (n: number) => string;
 }) {
   const visiveis = nomes.slice(0, LIMITE_NOMES);
   const resto = nomes.length - visiveis.length;
@@ -57,7 +66,7 @@ function LinhaFaltando({
                 {nome}
               </span>
             ))}
-            {resto > 0 ? <span className="linha-faltando-nome">e mais {resto}</span> : null}
+            {resto > 0 ? <span className="linha-faltando-nome">{eMais(resto)}</span> : null}
           </span>
         ) : null}
       </span>
@@ -76,11 +85,12 @@ export function BlocoFaltando({
   pagamentoDefinido: boolean;
   onIr: (tela: TelaEvento) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const vazio = faltando.compras.length === 0 && faltando.tarefas.length === 0 && faltaPagar === 0;
   if (vazio) {
     return (
       <p className="ok faixa-inicio" id="faltando">
-        {pagamentoDefinido ? "Compras, tarefas e pagamentos cobertos." : "Compras e tarefas cobertas."}
+        {pagamentoDefinido ? textos.cobertosPagamento : textos.cobertos}
       </p>
     );
   }
@@ -88,42 +98,45 @@ export function BlocoFaltando({
   return (
     <section className="cartao bloco cartao-inicio" id="faltando">
       <h2 className="titulo-secao">
-        <TituloComIcone icone="aviso">O que ainda falta</TituloComIcone>
+        <TituloComIcone icone="aviso">{textos.oQueAindaFalta}</TituloComIcone>
       </h2>
       <div className="faltando">
         {faltaPagar > 0 ? (
           <LinhaFaltando
             icone="pagamento"
-            tipo="Pagamento"
+            tipo={textos.pagamento}
             tom="pagamento"
             quantidade={faltaPagar}
-            falta={faltaPagar === 1 ? "pessoa ainda não pagou" : "pessoas ainda não pagaram"}
-            caminho="Abrir pessoas"
+            falta={faltaPagar === 1 ? textos.pessoaNaoPagou : textos.pessoasNaoPagaram}
+            caminho={textos.abrirPessoas}
             onAbrir={() => onIr("pessoas")}
+            eMais={textos.eMais}
           />
         ) : null}
         {faltando.compras.length > 0 ? (
           <LinhaFaltando
             icone="compras"
-            tipo="Compras"
+            tipo={textos.compras}
             tom="compras"
             quantidade={faltando.compras.length}
-            falta={faltando.compras.length === 1 ? "item sem comprador" : "itens sem comprador"}
-            nomes={nomesDosItens(faltando.compras)}
-            caminho="Abrir compras"
+            falta={faltando.compras.length === 1 ? textos.itemSemComprador : textos.itensSemComprador}
+            nomes={nomesDosItens(faltando.compras, idioma)}
+            caminho={textos.abrirCompras}
             onAbrir={() => onIr("compras")}
+            eMais={textos.eMais}
           />
         ) : null}
         {faltando.tarefas.length > 0 ? (
           <LinhaFaltando
             icone="tarefas"
-            tipo="Tarefas"
+            tipo={textos.tarefas}
             tom="tarefas"
             quantidade={faltando.tarefas.length}
-            falta={faltando.tarefas.length === 1 ? "tarefa sem ninguém" : "tarefas sem ninguém"}
+            falta={faltando.tarefas.length === 1 ? textos.tarefaSemNinguem : textos.tarefasSemNinguem}
             nomes={faltando.tarefas.map((tarefa) => tarefa.titulo)}
-            caminho="Abrir tarefas"
+            caminho={textos.abrirTarefas}
             onAbrir={() => onIr("tarefas")}
+            eMais={textos.eMais}
           />
         ) : null}
       </div>

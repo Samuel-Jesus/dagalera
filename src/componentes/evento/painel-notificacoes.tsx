@@ -3,7 +3,9 @@
 import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import { textoQuandoNotificacao } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import type { DestinoNotificacao, NotificacaoPublica } from "@/lib/tipos";
+import { traduzirNotificacao } from "@/lib/traduzir-notificacao";
 
 export function PainelNotificacoes({
   aberto,
@@ -18,19 +20,20 @@ export function PainelNotificacoes({
   onFechar: () => void;
   onAbrir: (destino: DestinoNotificacao) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   return (
     <GavetaEvento aberto={aberto} tituloId="titulo-notificacoes-evento" onFechar={onFechar}>
       <TopoNotificacoes />
       {notificacoes.length === 0 ? (
-        <p className="vazio">Nenhuma notificação ainda.</p>
+        <p className="vazio">{textos.semNotificacoes}</p>
       ) : (
         <ul className="lista lista-notificacoes">
           {notificacoes.map((item) => (
             <li key={item.id} className={notificacoesNovas.includes(item.id) ? "nova" : undefined}>
               <button className="link-evento" type="button" onClick={() => onAbrir(item.destino)}>
                 <span>
-                  {item.texto}
-                  <span className="notificacao-quando">{textoQuandoNotificacao(item.criadoEm)}</span>
+                  {traduzirNotificacao(item.texto, idioma)}
+                  <span className="notificacao-quando">{textoQuandoNotificacao(item.criadoEm, idioma)}</span>
                 </span>
               </button>
             </li>
@@ -43,15 +46,16 @@ export function PainelNotificacoes({
 
 function TopoNotificacoes() {
   const fechar = useFecharGaveta();
+  const { textos } = useIdioma();
   return (
     <div className="aviso-evento-topo">
       <h2 className="titulo-secao" id="titulo-notificacoes-evento">
-        <TituloComIcone icone="notificacao">Notificações</TituloComIcone>
+        <TituloComIcone icone="notificacao">{textos.notificacoes}</TituloComIcone>
       </h2>
       <button
         className="botao-mini botao-fechar-aviso"
         type="button"
-        aria-label="Fechar notificações"
+        aria-label={textos.fecharNotificacoes}
         onClick={fechar}
       >
         <IconeClay nome="fechar" tamanho="sm" />

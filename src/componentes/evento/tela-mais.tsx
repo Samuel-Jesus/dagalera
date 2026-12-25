@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import type { TelaEvento } from "@/componentes/evento/telas";
+import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaMais({
@@ -21,60 +23,63 @@ export function TelaMais({
   onIr: (tela: TelaEvento) => void;
   onFechar: () => void;
 }) {
+  const { textos } = useIdioma();
   return (
     <GavetaEvento aberto={aberto} tituloId="titulo-mais" onFechar={onFechar} lado="base">
       <TopoMais />
       <div className="lista-mais">
         <Link href="/">
           <IconeClay nome="inicio" />
-          Meus eventos
+          {textos.meusEventos}
         </Link>
         {brincadeiras ? (
           <button type="button" onClick={() => onIr("brincadeiras")}>
             <IconeClay nome="brincadeiras" />
-            Brincadeiras
+            {textos.brincadeiras}
           </button>
         ) : null}
         <button type="button" onClick={() => onIr("compartilhar")}>
           <IconeClay nome="compartilhar" />
-          Compartilhar
+          {textos.compartilhar}
         </button>
         {organizador ? (
           <button type="button" onClick={() => onIr("mensagens")}>
             <IconeClay nome="whatsapp" />
-            Mensagens
+            {textos.mensagens}
           </button>
         ) : null}
         {organizador ? (
           <button type="button" onClick={() => onIr("ajustes")}>
             <IconeClay nome="ajustes" />
-            Ajustes do evento
+            {textos.ajustes}
           </button>
         ) : null}
         <button type="button" onClick={() => onIr("eu")}>
           <IconeClay nome="eu" />
-          Minha participação
+          {textos.minhaParticipacao}
         </button>
         <Link href={hrefWalkthrough(`/e/${eventoId}`)}>
           <IconeClay nome="conhecer" />
-          Como funciona
+          {textos.comoFunciona}
         </Link>
       </div>
+      <EscolhaIdioma />
     </GavetaEvento>
   );
 }
 
 function TopoMais() {
   const fechar = useFecharGaveta();
+  const { textos } = useIdioma();
   return (
     <div className="aviso-evento-topo">
       <h2 className="titulo-secao" id="titulo-mais">
-        <TituloComIcone icone="mais">Mais</TituloComIcone>
+        <TituloComIcone icone="mais">{textos.mais}</TituloComIcone>
       </h2>
       <button
         className="botao-mini botao-fechar-aviso"
         type="button"
-        aria-label="Fechar mais"
+        aria-label={textos.fecharMais}
         onClick={fechar}
       >
         <IconeClay nome="fechar" tamanho="sm" />

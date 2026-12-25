@@ -46,7 +46,7 @@ O organizador deve conseguir montar o evento sem planilha, colocar alguém em um
 
 1. **Um evento, um lugar.** Presença, churrasco, compras, tarefas e brincadeiras ficam juntos.
 2. **Poucos passos.** Confirmar presença e pegar uma responsabilidade precisam ser óbvios.
-3. **Linguagem de evento, não de sistema.** Textos curtos, diretos e em português.
+3. **Linguagem de evento, não de sistema.** Textos curtos e diretos. O português é o padrão. A pessoa escolhe inglês neste aparelho.
 4. **Celular primeiro.** Listas legíveis e botões grandes.
 5. **Privacidade visível.** Telefones de outras pessoas não aparecem.
 6. **Visual forte, uso leve.** O estilo é claymorphism, com ícones Font Awesome; a interação continua simples.

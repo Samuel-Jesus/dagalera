@@ -31,10 +31,13 @@ import { BlocoBrincadeiras } from "@/componentes/bloco-brincadeiras";
 import { CAMPOS_PRESENCA_VAZIOS, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import { CAMPOS_QUANDO_VAZIOS, type CamposQuandoValor } from "@/componentes/campos-quando";
 import { IconeClay } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { type PrecosChurrasco } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
 import { montarResumoGrupo } from "@/lib/resumo-evento";
-import { eventoAceitaMudanca, textoEventoFechado, type StatusEvento } from "@/lib/status-evento";
+import { eventoAceitaMudanca, type StatusEvento } from "@/lib/status-evento";
+import { textoEventoFechadoIdioma } from "@/lib/textos";
+import { traduzirErro } from "@/lib/traduzir-erro";
 
 type Estado =
   | { fase: "carregando" }
@@ -49,6 +52,7 @@ async function pedirEvento(id: string): Promise<EventoAberto | EventoFechado | n
 }
 
 export default function PaginaEvento() {
+  const { idioma, textos } = useIdioma();
   const params = useParams<{ id: string }>();
   const eventoId = params.id;
   const [estado, setEstado] = useState<Estado>({ fase: "carregando" });
@@ -132,12 +136,12 @@ export default function PaginaEvento() {
     try {
       aplicar(await pedirEvento(eventoId), noEvento.current ? "silencioso" : "completo");
     } catch {
-      setErro("Não foi possível carregar o evento. Tente de novo.");
+      setErro(textos.falhaCarregarEvento);
       setEstado({
         fase: "entrada",
         evento: {
           id: eventoId,
-          nome: "Evento",
+          nome: textos.eventoFallback,
           data: null,
           hora: null,
           local: null,
@@ -147,7 +151,7 @@ export default function PaginaEvento() {
         nome: null,
       });
     }
-  }, [aplicar, eventoId]);
+  }, [aplicar, eventoId, textos.eventoFallback, textos.falhaCarregarEvento]);
 
   useEffect(() => {
     void carregar();
@@ -189,14 +193,14 @@ export default function PaginaEvento() {
         });
         const dados = (await resposta.json()) as EventoAberto & { erro?: string };
         if (!resposta.ok || !dados.autenticado) {
-          setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
+          setErro(dados.erro ?? textos.falhaConcluir);
           return null;
         }
         aplicar(dados);
         return dados;
       });
     } catch {
-      setErro("Não foi possível concluir. Tente de novo.");
+      setErro(textos.falhaConcluir);
       return null;
     } finally {
       terminarEnvio();
@@ -214,14 +218,14 @@ export default function PaginaEvento() {
         });
         const dados = (await resposta.json()) as EventoAberto & { erro?: string; primeiraVez?: boolean };
         if (!resposta.ok || !dados.autenticado) {
-          setErro(dados.erro ?? "Não foi possível concluir. Tente de novo.");
+          setErro(dados.erro ?? textos.falhaConcluir);
           return null;
         }
         aplicar(dados);
         return dados;
       });
     } catch {
-      setErro("Não foi possível concluir. Tente de novo.");
+      setErro(textos.falhaConcluir);
       return null;
     } finally {
       terminarEnvio();
@@ -243,7 +247,7 @@ export default function PaginaEvento() {
     if (dadosEntrada) {
       setModoEntrada("entrar");
       if (dadosEntrada.eu.nomeConfirmado) {
-        setAviso(dadosEntrada.primeiraVez === false ? "Você já está na lista." : "Presença confirmada.");
+        setAviso(dadosEntrada.primeiraVez === false ? textos.jaNaLista : textos.presencaConfirmada);
       }
     }
   }
@@ -253,7 +257,7 @@ export default function PaginaEvento() {
     const ok = Boolean(await enviar(`/api/eventos/${eventoId}/nome`, "PATCH", { nome: nomeCorrigido }));
     if (ok) {
       setEditandoNome(false);
-      setAviso(dados?.eu.nomeConfirmado === false ? "Nick confirmado." : "Nome atualizado.");
+      setAviso(dados?.eu.nomeConfirmado === false ? textos.nickConfirmado : textos.nomeAtualizado);
     }
   }
 
@@ -282,12 +286,12 @@ export default function PaginaEvento() {
       const resposta = await fetch(`/api/eventos/${eventoId}`, { method: "DELETE" });
       const dadosExclusao = (await resposta.json()) as { ok?: boolean; erro?: string };
       if (!resposta.ok || !dadosExclusao.ok) {
-        setErro(dadosExclusao.erro ?? "Não foi possível deletar o evento. Tente de novo.");
+        setErro(dadosExclusao.erro ?? textos.falhaDeletar);
         return;
       }
       window.location.href = "/";
     } catch {
-      setErro("Não foi possível deletar o evento. Tente de novo.");
+      setErro(textos.falhaDeletar);
     } finally {
       setEnviando(false);
     }
@@ -300,14 +304,14 @@ export default function PaginaEvento() {
       const resposta = await fetch(`/api/eventos/${eventoId}/presenca`, { method: "DELETE" });
       const dadosSaida = (await resposta.json()) as EventoFechado & { erro?: string };
       if (!resposta.ok || dadosSaida.autenticado !== false) {
-        setErro(dadosSaida.erro ?? "Não foi possível sair da lista. Tente de novo.");
+        setErro(dadosSaida.erro ?? textos.falhaSairLista);
         return;
       }
       setSaindoLista(false);
       setAviso("");
       aplicar(dadosSaida);
     } catch {
-      setErro("Não foi possível sair da lista. Tente de novo.");
+      setErro(textos.falhaSairLista);
     } finally {
       setEnviando(false);
     }
@@ -328,8 +332,9 @@ export default function PaginaEvento() {
       brincadeiras: dados.brincadeiras,
       churrasco: dados.churrasco,
       link: linkEvento.split("#")[0],
+      idioma,
     });
-  }, [dados, linkEvento]);
+  }, [dados, idioma, linkEvento]);
   const faltando = useMemo(() => {
     if (!dados) {
       return { compras: [] as ItemPublico[], tarefas: [] as TarefaPublica[] };
@@ -347,13 +352,13 @@ export default function PaginaEvento() {
         ? estado.dados.evento.nome
         : estado.fase === "entrada"
           ? estado.evento.nome
-          : "DaGalera Eventos";
+          : textos.marca;
     document.title = nome;
     const id = window.setTimeout(() => {
       document.title = nome;
     }, 0);
     return () => window.clearTimeout(id);
-  }, [estado]);
+  }, [estado, textos.marca]);
 
   useEffect(() => {
     const sincronizar = () => {
@@ -469,7 +474,7 @@ export default function PaginaEvento() {
       const atualizado = (await resposta.json()) as EventoAberto & { erro?: string };
       if (resposta.ok && atualizado.autenticado) aplicar(atualizado, "silencioso");
     } catch {
-      setErro("Não foi possível atualizar as notificações. Tente de novo.");
+      setErro(textos.falhaNotificacoes);
     }
   }
 
@@ -490,11 +495,11 @@ export default function PaginaEvento() {
       {dados && dados.eu.nomeConfirmado ? null : (
         <p className="marca marca-discreta">
           <IconeClay nome="festa" tamanho="sm" />
-          DaGalera Eventos
+          {textos.marca}
         </p>
       )}
 
-      {estado.fase === "carregando" ? <p className="carregando">Carregando…</p> : null}
+      {estado.fase === "carregando" ? <p className="carregando">{textos.carregando}</p> : null}
 
       {estado.fase === "ausente" ? (
         <div className="entra-tela">
@@ -586,13 +591,13 @@ export default function PaginaEvento() {
                   onEditandoAviso={setEditandoAviso}
                   onSalvar={async () => {
                     if (avisoTexto.length > 4000) {
-                      setErro("As regras precisam ter até 4000 caracteres.");
+                      setErro(textos.regrasLimite);
                       return;
                     }
                     const ok = Boolean(await enviar(`/api/eventos/${eventoId}`, "PATCH", { aviso: avisoTexto }));
                     if (ok) {
                       setEditandoAviso(false);
-                      setAviso("Regras do evento salvas.");
+                      setAviso(textos.regrasSalvas);
                     }
                   }}
                 />
@@ -601,7 +606,7 @@ export default function PaginaEvento() {
           />
           {erro ? (
             <p className="erro" role="alert">
-              {erro}
+              {traduzirErro(erro, idioma)}
             </p>
           ) : null}
           {aviso ? (
@@ -611,8 +616,8 @@ export default function PaginaEvento() {
           ) : null}
           {!eventoAberto ? (
             <p className={dados.evento.status === "cancelado" ? "erro aviso-status-evento" : "ok aviso-status-evento"} role="status">
-              {textoEventoFechado(dados.evento.status)} As listas ficam só para consulta.
-              {dados.organizador ? " Em Ajustes você pode reabrir ou deletar." : ""}
+              {textoEventoFechadoIdioma(dados.evento.status, idioma)} {textos.listasConsulta}
+              {dados.organizador ? ` ${textos.reabrirOuDeletar}` : ""}
             </p>
           ) : null}
 
@@ -680,12 +685,12 @@ export default function PaginaEvento() {
                   bebemCerveja,
                   precos,
                 }));
-                if (ok) setAviso("Cálculo do churrasco atualizado.");
+                if (ok) setAviso(textos.calculoAtualizado);
                 return ok;
               }}
               onLevarChurrascoParaLista={async () => {
                 const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco/lista`, "POST"));
-                if (ok) setAviso("Carnes e bebidas sugeridas colocadas na lista de compras.");
+                if (ok) setAviso(textos.carnesNaLista);
                 return ok;
               }}
             />
@@ -723,7 +728,7 @@ export default function PaginaEvento() {
                     url: urlBrincadeira,
                   }),
                 );
-                if (ok) setAviso("Brincadeira adicionada.");
+                if (ok) setAviso(textos.brincadeiraAdicionada);
                 return ok;
               }}
               onVotar={async (brincadeiraId, ativo) => {
@@ -733,11 +738,11 @@ export default function PaginaEvento() {
                     ativo ? "POST" : "DELETE",
                   ),
                 );
-                if (ok) setAviso(ativo ? "Voto registrado. Essa brincadeira fica para lembrar." : "Voto retirado.");
+                if (ok) setAviso(ativo ? textos.votoRegistrado : textos.votoRetirado);
               }}
               onRemover={async (brincadeiraId) => {
                 const ok = Boolean(await enviar(`/api/eventos/${eventoId}/brincadeiras/${brincadeiraId}`, "DELETE"));
-                if (ok) setAviso("Brincadeira removida.");
+                if (ok) setAviso(textos.brincadeiraRemovida);
               }}
             />
           ) : null}

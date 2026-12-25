@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
+import { traduzirErro } from "@/lib/traduzir-erro";
 
 const MAX_LADO = 1280;
 const MAX_BYTES = 600_000;
@@ -36,6 +38,7 @@ export function CampoFotoNota({
   valor: Blob | null;
   onChange: (valor: Blob | null) => void;
 }) {
+  const { idioma, textos } = useIdioma();
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [erro, setErro] = useState("");
@@ -83,7 +86,7 @@ export function CampoFotoNota({
   async function abrirCamera() {
     setErro("");
     if (!navigator.mediaDevices?.getUserMedia) {
-      setErro("Este aparelho não abriu a câmera. Tente de novo no celular.");
+      setErro(textos.semCamera);
       return;
     }
     setAbrindo(true);
@@ -97,7 +100,7 @@ export function CampoFotoNota({
       setCameraAberta(true);
     } catch {
       pararCamera();
-      setErro("Permita a câmera para fotografar a nota.");
+      setErro(textos.permitaCamera);
     } finally {
       setAbrindo(false);
     }
@@ -106,7 +109,7 @@ export function CampoFotoNota({
   async function capturar() {
     const video = videoRef.current;
     if (!video || video.videoWidth === 0 || video.videoHeight === 0) {
-      setErro("A câmera ainda não mostrou a nota. Espere um instante e capture de novo.");
+      setErro(textos.cameraSemNota);
       return;
     }
     try {
@@ -115,20 +118,20 @@ export function CampoFotoNota({
       pararCamera();
       setErro("");
     } catch {
-      setErro("Não deu para capturar a nota. Tente de novo.");
+      setErro(textos.falhaCaptura);
     }
   }
 
   return (
     <div className="campo campo-foto">
       <p className="campo-foto-rotulo" id={`${id}-rotulo`}>
-        Foto da nota
+        {textos.fotoDaNota}
       </p>
       {valor && previa && !cameraAberta ? (
         <div className="campo-foto-preview">
-          <img src={previa} alt="Prévia da foto da nota" />
+          <img src={previa} alt={textos.previaNota} />
           <button className="botao-mini" type="button" onClick={() => onChange(null)}>
-            <TextoComIcone icone="camera">Tirar de novo</TextoComIcone>
+            <TextoComIcone icone="camera">{textos.tirarDeNovo}</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -143,10 +146,10 @@ export function CampoFotoNota({
             aria-labelledby={`${id}-rotulo`}
           />
           <button className="botao" type="button" onClick={() => void capturar()}>
-            <TextoComIcone icone="camera">Capturar foto</TextoComIcone>
+            <TextoComIcone icone="camera">{textos.capturarFoto}</TextoComIcone>
           </button>
           <button className="botao botao-secundario" type="button" onClick={pararCamera}>
-            <TextoComIcone icone="fechar">Fechar câmera</TextoComIcone>
+            <TextoComIcone icone="fechar">{textos.fecharCamera}</TextoComIcone>
           </button>
         </div>
       ) : null}
@@ -158,20 +161,20 @@ export function CampoFotoNota({
           aria-labelledby={`${id}-rotulo`}
           onClick={() => void abrirCamera()}
         >
-          <TextoComIcone icone="camera">{abrindo ? "Abrindo câmera…" : "Tirar foto da nota"}</TextoComIcone>
+          <TextoComIcone icone="camera">{abrindo ? textos.abrindoCamera : textos.tirarFotoNota}</TextoComIcone>
         </button>
       ) : null}
       {valor && !cameraAberta ? (
         <button className="botao botao-secundario" type="button" disabled={abrindo} onClick={() => void abrirCamera()}>
-          <TextoComIcone icone="camera">{abrindo ? "Abrindo câmera…" : "Tirar outra foto"}</TextoComIcone>
+          <TextoComIcone icone="camera">{abrindo ? textos.abrindoCamera : textos.tirarOutraFoto}</TextoComIcone>
         </button>
       ) : null}
       {erro ? (
         <p className="ajuda" role="alert">
-          {erro}
+          {traduzirErro(erro, idioma)}
         </p>
       ) : (
-        <p className="ajuda">Aponte a câmera para o cupom, a nota fiscal ou o comprovante.</p>
+        <p className="ajuda">{textos.aponteCamera}</p>
       )}
     </div>
   );

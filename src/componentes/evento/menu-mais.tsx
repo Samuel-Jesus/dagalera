@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { CamadaAnimada } from "@/componentes/presenca-animada";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { IconeClay } from "@/componentes/icone-clay";
 
 export function MenuMais({
@@ -17,6 +18,7 @@ export function MenuMais({
   onToggle: () => void;
   children: ReactNode;
 }) {
+  const { textos } = useIdioma();
   return (
     <div className="menu-opcoes">
       <button
@@ -28,7 +30,7 @@ export function MenuMais({
         onClick={onToggle}
       >
         <IconeClay nome="mais" tamanho="sm" />
-        <span className="botao-opcoes-texto">Opções</span>
+        <span className="botao-opcoes-texto">{textos.opcoes}</span>
       </button>
       <CamadaAnimada aberto={aberto} className={`menu-dropdown${acima ? " acima" : ""}`} role="menu">
         {children}

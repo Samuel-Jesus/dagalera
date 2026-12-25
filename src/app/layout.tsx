@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { Nunito } from "next/font/google";
+import { ProvedorIdioma } from "@/componentes/provedor-idioma";
+import { CHAVE_IDIOMA, idiomaDe } from "@/lib/idioma";
+import { textosDe } from "@/lib/textos";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "./globals.css";
 
@@ -13,15 +17,24 @@ const fonte = Nunito({
   variable: "--fonte-corpo",
 });
 
-export const metadata: Metadata = {
-  title: "DaGalera Eventos",
-  description: "Crie o evento, confirme presença e combine compras, tarefas e brincadeiras.",
-  appleWebApp: {
-    capable: true,
-    title: "DaGalera Eventos",
-    statusBarStyle: "default",
-  },
-};
+async function idiomaDoServidor() {
+  const jar = await cookies();
+  return idiomaDe(jar.get(CHAVE_IDIOMA)?.value);
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const idioma = await idiomaDoServidor();
+  const textos = textosDe(idioma);
+  return {
+    title: textos.marca,
+    description: textos.descricaoApp,
+    appleWebApp: {
+      capable: true,
+      title: textos.marca,
+      statusBarStyle: "default",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -31,10 +44,13 @@ export const viewport: Viewport = {
   themeColor: "#f7f2fc",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const idioma = await idiomaDoServidor();
   return (
-    <html lang="pt-BR" className={fonte.variable}>
-      <body>{children}</body>
+    <html lang={idioma === "en" ? "en" : "pt-BR"} className={fonte.variable}>
+      <body>
+        <ProvedorIdioma idiomaInicial={idioma}>{children}</ProvedorIdioma>
+      </body>
     </html>
   );
 }

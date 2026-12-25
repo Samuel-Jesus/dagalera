@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
 import type { EventoAberto } from "@/lib/tipos";
@@ -27,6 +28,7 @@ export function BlocoPagamento({
   onSalvarPix: () => Promise<boolean>;
   onCopiarPix: () => Promise<void>;
 }) {
+  const { textos } = useIdioma();
   const custo = dados.pagamento.custoPorPessoa;
   const chavePix = dados.pagamento.chavePix;
   const [editando, setEditando] = useState(false);
@@ -50,14 +52,14 @@ export function BlocoPagamento({
   return (
     <div className="pagamento-resumo">
       {custo == null && !podeEditar ? (
-        <p className="pagamento-valor">O organizador ainda não definiu o valor por pessoa.</p>
+        <p className="pagamento-valor">{textos.valorNaoDefinido}</p>
       ) : null}
       {custo != null && !editando ? (
         mostraCaixa ? (
           <div className="caixa-evento">
             <div className="caixa-topo">
               <p className="caixa-linha">
-                <strong>{formatarDinheiro(custo)}</strong> por pessoa
+                <strong>{formatarDinheiro(custo)}</strong> {textos.porPessoa}
               </p>
               {podeEditar ? (
                 <button
@@ -68,31 +70,29 @@ export function BlocoPagamento({
                     setEditando(true);
                   }}
                 >
-                  <TextoComIcone icone="editar">Alterar valor</TextoComIcone>
+                  <TextoComIcone icone="editar">{textos.alterarValor}</TextoComIcone>
                 </button>
               ) : null}
             </div>
             <div className="caixa-grade">
               <div className="caixa-bloco caixa-total-bloco">
-                <p className="caixa-rotulo">Caixa</p>
+                <p className="caixa-rotulo">{textos.caixa}</p>
                 <p className="caixa-total">{formatarDinheiro(total)}</p>
-                <p className="caixa-progresso">
-                  {pagos} de {pessoas} {pessoas === 1 ? "pagou" : "pagaram"}
-                </p>
+                <p className="caixa-progresso">{textos.pagouDe(pagos, pessoas)}</p>
               </div>
               <div className="caixa-bloco caixa-entrou">
-                <p className="caixa-rotulo">Arrecadado</p>
+                <p className="caixa-rotulo">{textos.arrecadado}</p>
                 <p className="caixa-valor">{formatarDinheiro(recebido)}</p>
               </div>
               <div className={falta > 0 ? "caixa-bloco caixa-falta" : "caixa-bloco caixa-entrou"}>
-                <p className="caixa-rotulo">Falta</p>
+                <p className="caixa-rotulo">{textos.falta}</p>
                 <p className="caixa-valor">{formatarDinheiro(falta)}</p>
               </div>
             </div>
           </div>
         ) : (
           <p className="caixa-linha">
-            <strong>{formatarDinheiro(custo)}</strong> por pessoa
+            <strong>{formatarDinheiro(custo)}</strong> {textos.porPessoa}
           </p>
         )
       ) : null}
@@ -101,14 +101,14 @@ export function BlocoPagamento({
           <div className="pix-identidade">
             <IconeClay nome="pix" tamanho="sm" />
             <div>
-              <p className="pagamento-valor">Pix para pagar</p>
-              <p className="pix-valor">{chavePix ?? "Nenhuma chave cadastrada."}</p>
+              <p className="pagamento-valor">{textos.pixParaPagar}</p>
+              <p className="pix-valor">{chavePix ?? textos.semChave}</p>
             </div>
           </div>
           <div className="pix-acoes">
             {chavePix ? (
               <button className="botao-mini botao-pix-copiar" type="button" onClick={() => void onCopiarPix()}>
-                <TextoComIcone icone="copiar">Copiar chave</TextoComIcone>
+                <TextoComIcone icone="copiar">{textos.copiarChave}</TextoComIcone>
               </button>
             ) : null}
             {podeEditar ? (
@@ -121,7 +121,7 @@ export function BlocoPagamento({
                 }}
               >
                 <TextoComIcone icone={chavePix ? "editar" : "pix"}>
-                  {chavePix ? "Alterar Pix" : "Cadastrar Pix"}
+                  {chavePix ? textos.alterarPix : textos.cadastrarPix}
                 </TextoComIcone>
               </button>
             ) : null}
@@ -143,7 +143,7 @@ export function BlocoPagamento({
           }}
         >
           <div className="campo">
-            <label htmlFor="custo-pessoa">Valor por pessoa</label>
+            <label htmlFor="custo-pessoa">{textos.valorPorPessoa}</label>
             <input
               id="custo-pessoa"
               type="text"
@@ -155,7 +155,7 @@ export function BlocoPagamento({
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={salvandoCusto}>
-              <TextoComIcone icone="salvar">{salvandoCusto ? "Salvando…" : "Salvar valor"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{salvandoCusto ? textos.salvando : textos.salvarValor}</TextoComIcone>
             </button>
             {custo != null ? (
               <button
@@ -166,7 +166,7 @@ export function BlocoPagamento({
                   setEditando(false);
                 }}
               >
-                Cancelar
+                {textos.cancelar}
               </button>
             ) : null}
           </div>
@@ -187,7 +187,7 @@ export function BlocoPagamento({
           }}
         >
           <div className="campo">
-            <label htmlFor="chave-pix">Chave Pix</label>
+            <label htmlFor="chave-pix">{textos.chavePix}</label>
             <input
               id="chave-pix"
               type="text"
@@ -198,12 +198,12 @@ export function BlocoPagamento({
               value={chavePixTexto}
               onChange={(evento) => onChavePixTexto(evento.target.value)}
               maxLength={140}
-              placeholder="CPF, e-mail, telefone ou chave aleatória"
+              placeholder={textos.pixPlaceholder}
             />
           </div>
           <div className="acoes">
             <button className="botao botao-secundario" type="submit" disabled={salvandoPix}>
-              <TextoComIcone icone="salvar">{salvandoPix ? "Salvando…" : "Salvar chave"}</TextoComIcone>
+              <TextoComIcone icone="salvar">{salvandoPix ? textos.salvando : textos.salvarChave}</TextoComIcone>
             </button>
             <button
               className="botao botao-secundario"
@@ -213,7 +213,7 @@ export function BlocoPagamento({
                 setEditandoPix(false);
               }}
             >
-              Cancelar
+              {textos.cancelar}
             </button>
           </div>
         </form>

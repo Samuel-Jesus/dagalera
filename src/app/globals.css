@@ -973,11 +973,14 @@ textarea:focus {
 }
 
 .ajuda-brincadeiras,
-.vazio-brincadeiras .ajuda {
+.ajuda-notas,
+.vazio-brincadeiras .ajuda,
+.vazio-notas .ajuda {
   color: var(--tinta-suave);
 }
 
-.vazio-brincadeiras {
+.vazio-brincadeiras,
+.vazio-notas {
   margin: 0;
   padding: 0.85rem 0.9rem 0.95rem;
   border-radius: var(--raio-mini);
@@ -985,12 +988,14 @@ textarea:focus {
   box-shadow: var(--pouf-field);
 }
 
-.vazio-brincadeiras p {
+.vazio-brincadeiras p,
+.vazio-notas p {
   margin: 0;
   font-weight: 800;
 }
 
-.vazio-brincadeiras .ajuda {
+.vazio-brincadeiras .ajuda,
+.vazio-notas .ajuda {
   margin: 0.28rem 0 0;
   font-size: 0.9rem;
   font-weight: 700;
@@ -4445,22 +4450,30 @@ form > .botao + .botao,
 
 .nota-compra {
   display: grid;
-  gap: var(--espaco-2);
+  gap: 0.4rem;
+  padding: 0.7rem 0.75rem calc(0.7rem + 3px);
 }
 
 .nota-abrir {
   display: grid;
-  gap: var(--espaco-2);
+  gap: 0.45rem;
   width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--tinta);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 900;
+  line-height: 1.2;
   text-align: left;
   cursor: pointer;
+}
+
+.nota-quem {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.86rem;
 }
 
 .nota-abrir img {

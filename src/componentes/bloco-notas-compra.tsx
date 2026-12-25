@@ -74,11 +74,9 @@ export function BlocoNotasCompra({
           </button>
         )}
       </div>
-      <p className="ajuda">
-        {somenteLeitura
-          ? "As notas deste evento ficam só para consulta."
-          : "Guarde aqui a foto da nota do que foi comprado. Quem confirmou presença pode ver."}
-      </p>
+      {somenteLeitura ? (
+        <p className="ajuda ajuda-notas">As notas deste evento ficam só para consulta.</p>
+      ) : null}
       {somenteLeitura || !guardando ? null : (
         <form id="form-nota" className="mini-form" onSubmit={guardar}>
           <div className="campo">
@@ -100,79 +98,91 @@ export function BlocoNotasCompra({
       )}
 
       {notas.length === 0 ? (
-        <p className="vazio">Nenhuma nota guardada ainda.</p>
+        <div className="vazio-notas">
+          <p>Nenhuma nota guardada ainda.</p>
+          {somenteLeitura ? null : (
+            <p className="ajuda">Guarde a foto da nota do que foi comprado. Quem confirmou presença pode ver.</p>
+          )}
+        </div>
       ) : (
-        <div className="grade-notas">
-          {notas.map((nota) => {
-            const titulo = nota.nome ?? "Nota da compra";
-            const podeRemover = !somenteLeitura && (organizador || nota.criadaPor?.id === eu.id);
-            return (
-              <article key={nota.id} className="item nota-compra">
-                <button
-                  className="nota-abrir"
-                  type="button"
-                  onClick={() => {
-                    setAbertaId(nota.id);
-                    setRemovendoId(null);
-                  }}
-                >
-                  <img
-                    src={`/api/eventos/${eventoId}/notas/${nota.id}/foto?v=${encodeURIComponent(nota.criadoEm)}`}
-                    alt={`Foto da ${titulo}`}
-                  />
-                  <span>{titulo}</span>
-                </button>
-                {nota.criadaPor ? (
-                  <p className="ajuda quem-sou">
-                    <AvatarClay id={nota.criadaPor.id} nome={nota.criadaPor.nome} tamanho="sm" />
-                    Guardou: {nota.criadaPor.nome}
-                    {nota.criadaPor.id === eu.id ? " · você" : ""}
-                  </p>
-                ) : null}
-                {podeRemover ? (
-                  removendoId === nota.id ? (
-                    <div className="acoes">
-                      <p className="ajuda">Essa nota sai do evento.</p>
+        <>
+          <p className="lista-resumo">
+            <span className="lista-resumo-item">
+              <strong>{notas.length}</strong> {notas.length === 1 ? "nota" : "notas"}
+            </span>
+          </p>
+          <div className="grade-notas">
+            {notas.map((nota) => {
+              const titulo = nota.nome ?? "Nota da compra";
+              const podeRemover = !somenteLeitura && (organizador || nota.criadaPor?.id === eu.id);
+              return (
+                <article key={nota.id} className="item nota-compra">
+                  <button
+                    className="nota-abrir"
+                    type="button"
+                    onClick={() => {
+                      setAbertaId(nota.id);
+                      setRemovendoId(null);
+                    }}
+                  >
+                    <img
+                      src={`/api/eventos/${eventoId}/notas/${nota.id}/foto?v=${encodeURIComponent(nota.criadoEm)}`}
+                      alt={`Foto da ${titulo}`}
+                    />
+                    <span>{titulo}</span>
+                  </button>
+                  {nota.criadaPor ? (
+                    <p className="ajuda quem-sou nota-quem">
+                      <AvatarClay id={nota.criadaPor.id} nome={nota.criadaPor.nome} tamanho="sm" />
+                      Guardou: {nota.criadaPor.nome}
+                      {nota.criadaPor.id === eu.id ? " · você" : ""}
+                    </p>
+                  ) : null}
+                  {podeRemover ? (
+                    removendoId === nota.id ? (
+                      <div className="acoes">
+                        <p className="ajuda">Essa nota sai do evento.</p>
+                        <button
+                          className="botao"
+                          type="button"
+                          disabled={estaOcupado(nota.id)}
+                          onClick={async () => {
+                            setOcupados((atuais) => (atuais.includes(nota.id) ? atuais : [...atuais, nota.id]));
+                            try {
+                              await onRemover(nota.id);
+                              setRemovendoId(null);
+                              if (abertaId === nota.id) setAbertaId(null);
+                            } finally {
+                              setOcupados((atuais) => atuais.filter((atual) => atual !== nota.id));
+                            }
+                          }}
+                        >
+                          <TextoComIcone icone="remover">{estaOcupado(nota.id) ? "Tirando…" : "Tirar nota"}</TextoComIcone>
+                        </button>
+                        <button
+                          className="botao botao-secundario"
+                          type="button"
+                          onClick={() => setRemovendoId(null)}
+                        >
+                          Manter nota
+                        </button>
+                      </div>
+                    ) : (
                       <button
-                        className="botao"
+                        className="botao-mini botao-mini-quiet perigo"
                         type="button"
                         disabled={estaOcupado(nota.id)}
-                        onClick={async () => {
-                          setOcupados((atuais) => (atuais.includes(nota.id) ? atuais : [...atuais, nota.id]));
-                          try {
-                            await onRemover(nota.id);
-                            setRemovendoId(null);
-                            if (abertaId === nota.id) setAbertaId(null);
-                          } finally {
-                            setOcupados((atuais) => atuais.filter((atual) => atual !== nota.id));
-                          }
-                        }}
+                        onClick={() => setRemovendoId(nota.id)}
                       >
-                        <TextoComIcone icone="remover">{estaOcupado(nota.id) ? "Tirando…" : "Tirar nota"}</TextoComIcone>
+                        <TextoComIcone icone="remover">Tirar nota</TextoComIcone>
                       </button>
-                      <button
-                        className="botao botao-secundario"
-                        type="button"
-                        onClick={() => setRemovendoId(null)}
-                      >
-                        Manter nota
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      className="botao-mini perigo"
-                      type="button"
-                      disabled={estaOcupado(nota.id)}
-                      onClick={() => setRemovendoId(nota.id)}
-                    >
-                      <TextoComIcone icone="remover">Tirar nota</TextoComIcone>
-                    </button>
-                  )
-                ) : null}
-              </article>
-            );
-          })}
-        </div>
+                    )
+                  ) : null}
+                </article>
+              );
+            })}
+          </div>
+        </>
       )}
 
       {notaAberta ? (

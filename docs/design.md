@@ -118,7 +118,7 @@ Pendência usa texto claro, como “Quem vai?” ou “Falta alguém fazer”, e
 
 ### Notas das compras
 
-Na tela de compras, abaixo da lista e do cálculo do churrasco, o bloco **Notas das compras** guarda a foto do cupom ou da nota. **Tirar foto da nota** abre a câmera no próprio cartão. A pessoa captura, confere a prévia e guarda. Cada nota salva é um bloco rebaixado com a miniatura, o nome do lugar quando houver e quem guardou. Toque na miniatura abre a foto maior no próprio cartão.
+Na tela de compras, depois da lista e do cálculo do churrasco, o bloco **Notas das compras** guarda a foto do cupom ou da nota. **Guardar nota** fica ao lado do título e abre a câmera no próprio cartão. A pessoa captura, confere a prévia e guarda. Lista vazia fica no rebaixo, com a frase e o convite para guardar a foto. Com notas, o resumo diz quantas há. Cada nota salva é um bloco rebaixado com a miniatura, o nome do lugar quando houver e quem guardou, em texto de apoio. Toque na miniatura abre a foto maior no próprio cartão. **Tirar nota** fica quieto, abaixo.
 
 ### Brincadeira
 

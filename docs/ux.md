@@ -156,7 +156,7 @@ O organizador vê **Opções** no item, com Editar item, Colocar alguém para co
 
 Organizar ou separar um item não fica neste bloco. Isso entra como tarefa.
 
-Abaixo da lista, o bloco **Notas das compras** guarda a foto do cupom, da nota fiscal ou do comprovante. Qualquer pessoa confirmada toca em **Tirar foto da nota**, abre a câmera e captura a foto. O nome do lugar é opcional. Toque na miniatura abre a foto maior. Quem guardou, ou quem organiza, pode tirar a nota. A lista vazia diz que ainda não há nota guardada.
+Na tela de compras, depois da lista e do cálculo, o bloco **Notas das compras** guarda a foto do cupom, da nota fiscal ou do comprovante. Qualquer pessoa confirmada toca em **Guardar nota**, abre a câmera e captura a foto. O nome do lugar é opcional. Com notas, o resumo diz quantas há. Toque na miniatura abre a foto maior. Quem guardou, ou quem organiza, pode tirar a nota. A lista vazia diz que ainda não há nota guardada e convida a guardar a foto.
 
 ### Bloco de tarefas
 
@@ -228,7 +228,7 @@ Mostra que o app está abrindo o evento. O selo “Carregando…” fica no cent
 - Nenhum item de compra ainda.
 - Nenhuma tarefa ainda.
 - Nenhuma brincadeira ainda. Cole um link e vote nas que o grupo quer lembrar de fazer.
-- Nenhuma nota guardada ainda.
+- Nenhuma nota guardada ainda. Guarde a foto da nota do que foi comprado. Quem confirmou presença pode ver.
 - Você ainda não assumiu compra ou tarefa. O bloco leva a Compras e Tarefas.
 
 Lista vazia não some. A frase explica o estado.

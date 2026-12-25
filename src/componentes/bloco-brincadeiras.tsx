@@ -60,8 +60,12 @@ export function BlocoBrincadeiras({
     if (ok) {
       setNome("");
       setUrl("");
+      setAdicionando(false);
     }
   }
+
+  const semVoto = brincadeiras.filter((item) => item.votos === 0).length;
+  const totalVotos = brincadeiras.reduce((soma, item) => soma + item.votos, 0);
 
   return (
     <section className="cartao bloco" id="brincadeiras">
@@ -75,19 +79,18 @@ export function BlocoBrincadeiras({
             type="button"
             aria-expanded={adicionando}
             aria-controls="form-brincadeira"
+            aria-label={adicionando ? "Fechar" : "Adicionar brincadeira"}
             onClick={() => setAdicionando((atual) => !atual)}
           >
             <TextoComIcone icone={adicionando ? "fechar" : "adicionar"}>
-              {adicionando ? "Fechar" : "Adicionar brincadeira"}
+              {adicionando ? "Fechar" : "Adicionar"}
             </TextoComIcone>
           </button>
         )}
       </div>
-      <p className="ajuda">
-        {somenteLeitura
-          ? "As brincadeiras deste evento ficam só para consulta."
-          : "Cole um link e vote nas que o grupo quer lembrar de fazer."}
-      </p>
+      {somenteLeitura ? (
+        <p className="ajuda ajuda-brincadeiras">As brincadeiras deste evento ficam só para consulta.</p>
+      ) : null}
       {somenteLeitura || !adicionando ? null : (
         <form id="form-brincadeira" className="mini-form" onSubmit={adicionar}>
           <div className="campo">
@@ -125,102 +128,115 @@ export function BlocoBrincadeiras({
       )}
 
       {brincadeiras.length === 0 ? (
-        <p className="vazio">Nenhuma brincadeira ainda.</p>
-      ) : (
-        <div className="pilha">
-          {brincadeiras.map((brincadeira) => {
-            const lembrar = maisVotos > 0 && brincadeira.votos === maisVotos;
-            const podeRemover = !somenteLeitura && (organizador || brincadeira.criadaPor?.id === eu.id);
-            const votosTexto =
-              brincadeira.votos === 0
-                ? "Nenhum voto ainda"
-                : brincadeira.votos === 1
-                  ? "1 voto"
-                  : `${brincadeira.votos} votos`;
-
-            return (
-              <article key={brincadeira.id} className={lembrar ? "item item-lembrar" : "item"}>
-                <div className="brincadeira-topo">
-                  <h3>{brincadeira.nome}</h3>
-                  <IconeOrigem origem={brincadeira.origem} />
-                </div>
-                {lembrar ? <p className="lembrar">Mais votada · lembrar de fazer</p> : null}
-                {brincadeira.criadaPor ? (
-                  <p className="ajuda quem-sou">
-                    <AvatarClay id={brincadeira.criadaPor.id} nome={brincadeira.criadaPor.nome} tamanho="sm" />
-                    Colocou: {brincadeira.criadaPor.nome}
-                    {brincadeira.criadaPor.id === eu.id ? " · você" : ""}
-                  </p>
-                ) : null}
-                <p className="votos-brincadeira">
-                  {votosTexto}
-                  {brincadeira.votantes.length > 0
-                    ? ` · ${brincadeira.votantes.map((pessoa) => pessoa.nome).join(", ")}`
-                    : ""}
-                </p>
-                <div className="linha-acoes">
-                  <a
-                    className="botao-mini"
-                    href={brincadeira.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <TextoComIcone icone="abrirLink">Abrir link</TextoComIcone>
-                  </a>
-                  {somenteLeitura ? null : (
-                  <button
-                    className="botao-mini"
-                    type="button"
-                    disabled={estaOcupado(brincadeira.id)}
-                    onClick={() => void comBrincadeira(brincadeira.id, () => onVotar(brincadeira.id, !brincadeira.euVotei))}
-                  >
-                    <TextoComIcone icone={brincadeira.euVotei ? "sair" : "voto"}>
-                      {brincadeira.euVotei ? "Tirar meu voto" : "Quero essa"}
-                    </TextoComIcone>
-                  </button>
-                  )}
-                  {podeRemover ? (
-                    <button
-                      className="botao-mini perigo"
-                      type="button"
-                      disabled={estaOcupado(brincadeira.id)}
-                      onClick={() => setRemovendoId(brincadeira.id)}
-                    >
-                      <TextoComIcone icone="remover">Remover</TextoComIcone>
-                    </button>
-                  ) : null}
-                </div>
-                {removendoId === brincadeira.id ? (
-                  <div className="acoes">
-                    <p className="ajuda">Essa brincadeira sai da lista, junto com os votos.</p>
-                    <button
-                      className="botao"
-                      type="button"
-                      disabled={estaOcupado(brincadeira.id)}
-                      onClick={() =>
-                        void comBrincadeira(brincadeira.id, async () => {
-                          await onRemover(brincadeira.id);
-                          setRemovendoId(null);
-                        })
-                      }
-                    >
-                      <TextoComIcone icone="remover">
-                        {estaOcupado(brincadeira.id) ? "Removendo…" : "Remover brincadeira"}
-                      </TextoComIcone>
-                    </button>
-                    <button
-                      className="botao botao-secundario"
-                      type="button"
-                      onClick={() => setRemovendoId(null)}
-                    >
-                      Manter brincadeira
-                    </button>
-                  </div>
-                ) : null}
-              </article>
-            );
-          })}
+        <div className="vazio-brincadeiras">
+          <p>Nenhuma brincadeira ainda.</p>
+          {somenteLeitura ? null : (
+            <p className="ajuda">Cole um link e vote nas que o grupo quer lembrar de fazer.</p>
+          )}
         </div>
+      ) : (
+        <>
+          <p className="lista-resumo">
+            <span className="lista-resumo-item">
+              <strong>{brincadeiras.length}</strong> {brincadeiras.length === 1 ? "brincadeira" : "brincadeiras"}
+            </span>
+            <span className={`lista-resumo-item ${semVoto > 0 ? "lista-resumo-falta" : "lista-resumo-ok"}`}>
+              <strong>{semVoto > 0 ? semVoto : totalVotos}</strong>{" "}
+              {semVoto > 0 ? "sem voto" : totalVotos === 1 ? "voto" : "votos"}
+            </span>
+          </p>
+          <div className="pilha">
+            {brincadeiras.map((brincadeira) => {
+              const lembrar = maisVotos > 0 && brincadeira.votos === maisVotos;
+              const podeRemover = !somenteLeitura && (organizador || brincadeira.criadaPor?.id === eu.id);
+
+              return (
+                <article key={brincadeira.id} className={lembrar ? "item item-brincadeira item-lembrar" : "item item-brincadeira"}>
+                  <div className="brincadeira-topo">
+                    <h3>{brincadeira.nome}</h3>
+                    <IconeOrigem origem={brincadeira.origem} />
+                  </div>
+                  {lembrar ? <p className="brincadeira-lembrar">Mais votada · lembrar de fazer</p> : null}
+                  {brincadeira.criadaPor ? (
+                    <p className="ajuda quem-sou brincadeira-quem">
+                      <AvatarClay id={brincadeira.criadaPor.id} nome={brincadeira.criadaPor.nome} tamanho="sm" />
+                      Colocou: {brincadeira.criadaPor.nome}
+                      {brincadeira.criadaPor.id === eu.id ? " · você" : ""}
+                    </p>
+                  ) : null}
+                  <p className={brincadeira.votos === 0 ? "brincadeira-votos brincadeira-votos-falta" : "brincadeira-votos"}>
+                    <strong>{brincadeira.votos}</strong>{" "}
+                    {brincadeira.votos === 1 ? "voto" : "votos"}
+                    {brincadeira.votantes.length > 0 ? (
+                      <span className="brincadeira-votantes">
+                        {brincadeira.votantes.map((pessoa) => pessoa.nome).join(", ")}
+                      </span>
+                    ) : null}
+                  </p>
+                  <div className="linha-acoes">
+                    <a
+                      className="botao-mini"
+                      href={brincadeira.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <TextoComIcone icone="abrirLink">Abrir link</TextoComIcone>
+                    </a>
+                    {somenteLeitura ? null : (
+                      <button
+                        className={brincadeira.euVotei ? "botao-mini botao-mini-quiet" : "botao-mini botao-assumir"}
+                        type="button"
+                        disabled={estaOcupado(brincadeira.id)}
+                        onClick={() => void comBrincadeira(brincadeira.id, () => onVotar(brincadeira.id, !brincadeira.euVotei))}
+                      >
+                        <TextoComIcone icone={brincadeira.euVotei ? "sair" : "voto"}>
+                          {brincadeira.euVotei ? "Tirar meu voto" : "Quero essa"}
+                        </TextoComIcone>
+                      </button>
+                    )}
+                    {podeRemover ? (
+                      <button
+                        className="botao-mini botao-mini-quiet perigo"
+                        type="button"
+                        disabled={estaOcupado(brincadeira.id)}
+                        onClick={() => setRemovendoId(brincadeira.id)}
+                      >
+                        <TextoComIcone icone="remover">Remover</TextoComIcone>
+                      </button>
+                    ) : null}
+                  </div>
+                  {removendoId === brincadeira.id ? (
+                    <div className="acoes">
+                      <p className="ajuda">Essa brincadeira sai da lista, junto com os votos.</p>
+                      <button
+                        className="botao"
+                        type="button"
+                        disabled={estaOcupado(brincadeira.id)}
+                        onClick={() =>
+                          void comBrincadeira(brincadeira.id, async () => {
+                            await onRemover(brincadeira.id);
+                            setRemovendoId(null);
+                          })
+                        }
+                      >
+                        <TextoComIcone icone="remover">
+                          {estaOcupado(brincadeira.id) ? "Removendo…" : "Remover brincadeira"}
+                        </TextoComIcone>
+                      </button>
+                      <button
+                        className="botao botao-secundario"
+                        type="button"
+                        onClick={() => setRemovendoId(null)}
+                      >
+                        Manter brincadeira
+                      </button>
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
+        </div>
+        </>
       )}
     </section>
   );

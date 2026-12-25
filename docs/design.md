@@ -122,7 +122,7 @@ Na tela de compras, abaixo do cálculo do churrasco, o bloco **Notas das compras
 
 ### Brincadeira
 
-Cada brincadeira é um cartão com o nome, o blob Font Awesome da origem e o voto. YouTube usa rosa, Instagram usa lilás e outro link usa amarelo. O selo da origem fica chapado, sem lábio. O ícone sempre vem com o nome da origem, para não depender só do desenho. A mais votada ganha o bloco menta “Mais votada · lembrar de fazer”.
+Cada brincadeira é um bloco rebaixado com o nome, o blob Font Awesome da origem e o voto. YouTube usa rosa, Instagram usa lilás e outro link usa amarelo. O selo da origem fica chapado, sem lábio. O ícone sempre vem com o nome da origem, para não depender só do desenho. O resumo acima diz o total e, se ainda faltar voto, quantas estão sem voto em âmbar escuro. Quando todas já têm voto, o total de votos fica em menta escura. A contagem de votos vai no próprio texto, com o número maior. Sem voto, esse texto fica âmbar. A mais votada ganha o fundo menta suave e a frase “Mais votada · lembrar de fazer” em menta escura. Quem ainda não votou vê **Quero essa** em lilás. Lista vazia fica no rebaixo, com a frase e o convite para colar o link.
 
 ### Barra e grade
 

@@ -945,6 +945,31 @@ textarea:focus {
   font-weight: 800;
 }
 
+.ajuda-brincadeiras,
+.vazio-brincadeiras .ajuda {
+  color: var(--tinta-suave);
+}
+
+.vazio-brincadeiras {
+  margin: 0;
+  padding: 0.85rem 0.9rem 0.95rem;
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-field);
+}
+
+.vazio-brincadeiras p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.vazio-brincadeiras .ajuda {
+  margin: 0.28rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .carregando {
   position: fixed;
   top: 50%;
@@ -3076,17 +3101,66 @@ a.botao-mini {
   color: var(--tinta);
 }
 
+.item-brincadeira {
+  padding: 0.75rem 0.8rem calc(0.75rem + 3px);
+}
+
 .brincadeira-topo {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.55rem;
-  margin-bottom: 0.55rem;
+  gap: 0.45rem 0.55rem;
+  margin-bottom: 0.4rem;
 }
 
 .brincadeira-topo h3 {
   margin: 0;
+  min-width: 0;
+  flex: 1 1 8rem;
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+
+.brincadeira-lembrar {
+  margin: 0 0 0.35rem;
+  color: #1d7a58;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.brincadeira-quem {
+  margin-bottom: 0.4rem;
+  color: var(--tinta-suave);
+  font-size: 0.86rem;
+}
+
+.brincadeira-votos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.45rem;
+  margin: 0 0 0.65rem;
+  color: var(--tinta);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.brincadeira-votos strong {
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.brincadeira-votos-falta,
+.brincadeira-votos-falta strong {
+  color: #8a5a00;
+}
+
+.brincadeira-votantes {
+  color: var(--tinta-suave);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .origem {
@@ -3121,26 +3195,8 @@ a.botao-mini {
   background: var(--manteiga);
 }
 
-.lembrar,
-.votos-brincadeira {
-  margin: 0 0 0.55rem;
-  padding: 0.55rem 0.7rem calc(0.55rem + 3px);
-  border: 0;
-  border-radius: 16px;
-  font-weight: 800;
-  box-shadow: var(--pouf-control);
-}
-
-.lembrar {
-  background: var(--menta);
-}
-
-.votos-brincadeira {
-  background: var(--ceu);
-}
-
 .item-lembrar {
-  background: var(--menta);
+  background: var(--menta-suave);
 }
 
 .item-feito {
@@ -3388,8 +3444,6 @@ a.botao {
   .resumo,
   .resumo-grupo,
   .link-copiado,
-  .lembrar,
-  .votos-brincadeira,
   .total-linha,
   .total-geral,
   .ok,
@@ -3422,7 +3476,7 @@ a.botao {
 }
 
 .cartao .item-lembrar {
-  background: var(--menta);
+  background: var(--menta-suave);
 }
 
 .cartao .item.item-feito {

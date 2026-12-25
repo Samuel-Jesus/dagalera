@@ -8,12 +8,14 @@ export function CampoTelefone({
   valor,
   onChange,
   obrigatorio = true,
+  autoComplete = "tel",
 }: {
   id: string;
   label: string;
   valor: string;
   onChange: (valor: string) => void;
   obrigatorio?: boolean;
+  autoComplete?: string;
 }) {
   return (
     <div className="campo">
@@ -22,7 +24,7 @@ export function CampoTelefone({
         id={id}
         type="tel"
         inputMode="tel"
-        autoComplete="tel"
+        autoComplete={autoComplete}
         placeholder="(11) 98765-4321"
         value={valor}
         onChange={(evento) => onChange(mascaraTelefone(evento.target.value))}

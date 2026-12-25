@@ -46,6 +46,8 @@ export function CamposQuando({
         <input
           id={`${idPrefixo}-local`}
           type="text"
+          autoComplete="street-address"
+          autoCapitalize="sentences"
           value={valor.local}
           onChange={(evento) => onChange({ ...valor, local: evento.target.value })}
           maxLength={120}

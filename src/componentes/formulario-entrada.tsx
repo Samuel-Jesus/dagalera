@@ -44,6 +44,7 @@ export function FormularioEntrada({
             id={`${idPrefixo}-nome`}
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
             placeholder="Como você quer aparecer na lista"
             value={nome}
             onChange={(evento) => onNome(evento.target.value)}

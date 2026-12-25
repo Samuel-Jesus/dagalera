@@ -108,6 +108,9 @@ export function BlocoBrincadeiras({
               id="url-brincadeira"
               type="text"
               inputMode="url"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               value={url}
               onChange={(evento) => setUrl(evento.target.value)}
               required

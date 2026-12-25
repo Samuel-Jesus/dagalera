@@ -186,6 +186,8 @@ export function TelaPessoas({
               <input
                 id="nome-pessoa"
                 type="text"
+                autoComplete="off"
+                autoCapitalize="words"
                 value={nomePessoa}
                 onChange={(evento) => onNomePessoa(evento.target.value)}
                 required
@@ -202,6 +204,7 @@ export function TelaPessoas({
                 if (valor.trim() === "") onOrganizaPessoa(false);
               }}
               obrigatorio={false}
+              autoComplete="off"
             />
             <label className="opcao" htmlFor="pessoa-isenta">
               <input

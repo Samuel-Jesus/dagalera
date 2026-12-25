@@ -36,7 +36,11 @@ export function TopoEvento({
 
   return (
     <header className="topo-app">
-      <div className={`topo-barra${temQuando ? "" : " topo-barra-sem-data"}`}>
+      <div
+        className={`topo-barra${temQuando ? "" : " topo-barra-sem-data"}${
+          telaComVoltar(tela) ? " topo-barra-interna" : ""
+        }`}
+      >
         <div className="topo-navegacao">
           <Link className="voltar-tela" href="/">
             <IconeClay nome="inicio" tamanho="sm" />

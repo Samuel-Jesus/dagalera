@@ -336,7 +336,10 @@ Evitar:
 
 - Uma coluna.
 - Blocos empilhados: presenças, compras com o cálculo do churrasco, tarefas, brincadeiras.
-- Ações de assumir com área de toque de pelo menos 48px. O texto de ajuda fica perto do campo, e o botão ganha folga depois da ajuda.
+- No celular, título, botão e campo ficam um pouco menores. Ações de assumir continuam fáceis de tocar, sem ocupar a tela. O texto de ajuda fica perto do campo, e o botão ganha folga depois da ajuda.
+- Nome da pessoa, selos e ações da lista cabem sem apertar o polegar. A chave Pix e o caixa também quebram em linhas no celular.
+- Campo focado permanece visível acima da barra e do teclado. O toque no campo não amplia a página.
+- A página respeita o recorte da câmera e a barra de gestos do aparelho.
 - Organizador adiciona item ou tarefa sem sair do evento.
 - Ação rara, como trocar telefone, fica longe do botão principal.
 

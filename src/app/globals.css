@@ -70,15 +70,33 @@ html,
 body {
   margin: 0;
   min-height: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
   background: var(--papel);
   color: var(--tinta);
   font-family: var(--fonte-corpo), "Segoe UI", sans-serif;
   font-weight: 700;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html {
+  scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
+}
+
+button,
+a,
+summary,
+.opcao {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .pagina {
@@ -540,14 +558,22 @@ input[type="time"],
 input[type="number"],
 textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   min-height: 3.5rem;
   padding: 0.7rem 1rem 0.9rem;
   border: 0;
   border-radius: var(--raio-mini);
   background: var(--rebaixo);
   color: var(--tinta);
+  font-size: 1rem;
   font-weight: 800;
   box-shadow: var(--pouf-field);
+}
+
+input[type="date"],
+input[type="time"] {
+  display: block;
 }
 
 textarea {
@@ -2011,6 +2037,7 @@ button.link-evento {
   box-shadow: var(--pouf-field);
   color: var(--tinta);
   font: inherit;
+  font-size: 1rem;
 }
 
 .campo-tags-nova button {
@@ -2742,7 +2769,7 @@ a.botao {
   right: 0;
   z-index: 13;
   width: min(22.5rem, calc(100vw - 2rem));
-  max-height: min(28rem, calc(100dvh - 8rem));
+  max-height: min(28rem, calc(100dvh - 8rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
   margin: 0;
   overflow: auto;
   transform-origin: top right;
@@ -2871,6 +2898,7 @@ a.botao {
   background: var(--rebaixo);
   box-shadow: var(--pouf-field);
   color: var(--tinta);
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.45;
 }
@@ -3033,6 +3061,60 @@ form > .botao + .botao,
 }
 
 @media (max-width: 28rem) {
+  h1 {
+    font-size: clamp(1.55rem, 6.5vw, 1.9rem);
+  }
+
+  h2,
+  .titulo-secao {
+    gap: 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .botao {
+    min-height: 2.7rem;
+    padding: 0.58rem 0.85rem 0.78rem;
+    font-size: 0.95rem;
+  }
+
+  input[type="tel"],
+  input[type="text"],
+  input[type="date"],
+  input[type="time"],
+  input[type="number"],
+  textarea {
+    min-height: 3.1rem;
+    padding: 0.55rem 0.85rem 0.7rem;
+  }
+
+  .botao-mini {
+    min-height: 2.5rem;
+    padding: 0.34rem 0.7rem 0.46rem;
+    font-size: 0.8rem;
+  }
+
+  .botao-aviso {
+    width: 2.6rem;
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+  }
+
+  .grade-telas button {
+    min-height: 5.2rem;
+    padding: 0.62rem 0.68rem calc(0.62rem + 3px);
+    font-size: 0.92rem;
+  }
+
+  .grade-telas .icone-clay-lg {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 1.12rem;
+  }
+
+  .lista li {
+    font-size: 0.98rem;
+  }
+
   .pagina {
     padding:
       max(1rem, env(safe-area-inset-top, 0px))
@@ -3123,7 +3205,7 @@ form > .botao + .botao,
   }
 
   .item .linha-acoes .botao-mini {
-    min-height: var(--toque);
+    min-height: 2.5rem;
   }
 
   .item .item-acoes-compactas .botao-mini {
@@ -3160,14 +3242,6 @@ form > .botao + .botao,
     white-space: nowrap;
   }
 
-  .pessoa-linha {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .pessoa-acoes {
-    justify-content: flex-end;
-  }
-
   .barra-app {
     right: 8px;
     left: 8px;
@@ -3191,9 +3265,82 @@ form > .botao + .botao,
   }
 
   .voltar-tela {
-    min-height: var(--toque);
-    padding: 0.4rem 0.75rem 0.55rem;
-    font-size: 0.86rem;
+    min-height: 2.55rem;
+    padding: 0.32rem 0.68rem 0.46rem;
+    font-size: 0.82rem;
+  }
+
+  .topo-navegacao {
+    min-width: 0;
+  }
+
+  .topo-barra-interna .voltar-tela {
+    padding-inline: 0.62rem;
+    font-size: 0.82rem;
+  }
+
+  .quando-evento {
+    max-width: 100%;
+  }
+
+  .quando-evento-local {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .pessoa-linha {
+    grid-template-columns: 1fr;
+  }
+
+  .pessoa-acoes {
+    justify-content: flex-start;
+  }
+
+  .pix-chave {
+    grid-template-columns: 1fr;
+  }
+
+  .pix-acoes {
+    justify-content: stretch;
+  }
+
+  .pix-acoes .botao-mini {
+    flex: 1 1 8.5rem;
+  }
+
+  .caixa-grade {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .caixa-grade > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .item-tarefa .item-acoes-compactas .botao-assumir {
+    flex: 1 1 100%;
+  }
+
+  .linha-faltando-cabeca {
+    flex-wrap: wrap;
+  }
+
+  .barra-app button.ativa {
+    transform: scale(1.08);
+  }
+
+  .gaveta-evento:not(.gaveta-mais) {
+    width: min(22.5rem, calc(100vw - 16px));
+    max-height: min(28rem, calc(100dvh - 7rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  }
+
+  .campo-foto-video {
+    max-height: min(22rem, 52dvh);
+  }
+
+  .secao-cabeca .titulo-secao {
+    flex: 1 1 10rem;
   }
 }
 

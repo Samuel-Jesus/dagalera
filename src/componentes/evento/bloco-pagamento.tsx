@@ -176,6 +176,10 @@ export function BlocoPagamento({
             <input
               id="chave-pix"
               type="text"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              autoComplete="off"
               value={chavePixTexto}
               onChange={(evento) => onChavePixTexto(evento.target.value)}
               maxLength={140}

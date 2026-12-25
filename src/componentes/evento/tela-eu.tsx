@@ -125,6 +125,8 @@ export function TelaEu({
             <input
               id="nome-corrigido"
               type="text"
+              autoComplete="nickname"
+              autoCapitalize="words"
               value={nomeCorrigido}
               onChange={(evento) => onNomeCorrigido(evento.target.value)}
               required

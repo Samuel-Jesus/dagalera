@@ -55,6 +55,8 @@ export function TelaNick({
             <input
               id="nick-pendente"
               type="text"
+              autoComplete="nickname"
+              autoCapitalize="words"
               value={nomeCorrigido}
               onChange={(evento) => onNomeCorrigido(evento.target.value)}
               required

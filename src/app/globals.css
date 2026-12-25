@@ -116,7 +116,7 @@ summary,
 }
 
 .pagina-app {
-  padding-bottom: calc(9.1rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(10.4rem + env(safe-area-inset-bottom, 0px));
 }
 
 .topo-app {
@@ -1229,11 +1229,26 @@ button.link-evento {
 
 @media (max-width: 40rem) {
   .topo-barra {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "nav icones"
+      "quando quando";
+  }
+
+  .topo-barra-sem-data {
+    grid-template-areas: "nav icones";
+  }
+
+  .topo-navegacao {
+    grid-area: nav;
+  }
+
+  .topo-icones {
+    grid-area: icones;
   }
 
   .topo-barra .quando-evento {
-    grid-column: 1 / -1;
+    grid-area: quando;
     justify-self: center;
   }
 }
@@ -3180,7 +3195,7 @@ form > .botao + .botao,
   }
 
   .pagina-app {
-    padding-bottom: calc(8.85rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(10.4rem + env(safe-area-inset-bottom, 0px));
   }
 
   .pagina-app .marca {
@@ -3378,8 +3393,18 @@ form > .botao + .botao,
     grid-column: 1 / -1;
   }
 
+  .secao-cabeca .botao-mini {
+    width: 100%;
+    margin-left: 0;
+  }
+
   .item-tarefa .item-acoes-compactas .botao-assumir {
-    flex: 1 1 100%;
+    flex: 1 1 8.5rem;
+  }
+
+  .item-tarefa .item-acoes-compactas .botao-mini-feito,
+  .item-tarefa .item-acoes-compactas .botao-mini-apoio {
+    margin-left: 0;
   }
 
   .linha-faltando-cabeca {

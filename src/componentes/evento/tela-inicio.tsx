@@ -29,7 +29,7 @@ export function TelaInicio({
     dados.churrasco.pessoasLista === dados.participantes.length
       ? `${dados.participantes.length} ${dados.participantes.length === 1 ? "presença" : "presenças"}`
       : `${dados.participantes.length} presenças · ${dados.churrasco.pessoasLista} pessoas`;
-  const vePagamento = dados.organizador;
+  const vePagamento = dados.organizador && dados.areas.pessoas;
   const faltaPagar =
     !vePagamento || dados.pagamento.custoPorPessoa == null
       ? 0
@@ -56,17 +56,31 @@ export function TelaInicio({
         {minhasCompras.length === 0 && minhasTarefas.length === 0 ? (
           <div className="vazio-seu">
             <p>Você ainda não assumiu compra ou tarefa.</p>
-            <p className="ajuda">Pegue um item em Compras ou uma tarefa em Tarefas para acompanhar aqui.</p>
-            <div className="vazio-seu-acoes">
-              <button type="button" onClick={() => onIr("compras")}>
-                <IconeClay nome="compras" tamanho="sm" />
-                Abrir compras
-              </button>
-              <button type="button" onClick={() => onIr("tarefas")}>
-                <IconeClay nome="tarefas" tamanho="sm" />
-                Abrir tarefas
-              </button>
-            </div>
+            <p className="ajuda">
+              {dados.areas.compras && dados.areas.tarefas
+                ? "Pegue um item em Compras ou uma tarefa em Tarefas para acompanhar aqui."
+                : dados.areas.compras
+                  ? "Pegue um item em Compras para acompanhar aqui."
+                  : dados.areas.tarefas
+                    ? "Pegue uma tarefa em Tarefas para acompanhar aqui."
+                    : "Quando o evento tiver compras ou tarefas, o que for seu aparece aqui."}
+            </p>
+            {dados.areas.compras || dados.areas.tarefas ? (
+              <div className="vazio-seu-acoes">
+                {dados.areas.compras ? (
+                  <button type="button" onClick={() => onIr("compras")}>
+                    <IconeClay nome="compras" tamanho="sm" />
+                    Abrir compras
+                  </button>
+                ) : null}
+                {dados.areas.tarefas ? (
+                  <button type="button" onClick={() => onIr("tarefas")}>
+                    <IconeClay nome="tarefas" tamanho="sm" />
+                    Abrir tarefas
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : (
           <div className="lista-seu">
@@ -162,6 +176,7 @@ export function TelaInicio({
           <TituloComIcone icone="inicio">Abrir</TituloComIcone>
         </h2>
         <div className="grade-telas">
+          {dados.areas.pessoas ? (
           <button className="grade-pessoas" type="button" onClick={() => onIr("pessoas")}>
             <IconeClay nome="pessoas" tamanho="lg" />
             Pessoas
@@ -176,6 +191,8 @@ export function TelaInicio({
               )}
             </span>
           </button>
+          ) : null}
+          {dados.areas.compras ? (
           <button className="grade-compras" type="button" onClick={() => onIr("compras")}>
             <IconeClay nome="compras" tamanho="lg" />
             Compras
@@ -195,6 +212,8 @@ export function TelaInicio({
               )}
             </span>
           </button>
+          ) : null}
+          {dados.areas.tarefas ? (
           <button className="grade-tarefas" type="button" onClick={() => onIr("tarefas")}>
             <IconeClay nome="tarefas" tamanho="lg" />
             Tarefas
@@ -210,6 +229,8 @@ export function TelaInicio({
               )}
             </span>
           </button>
+          ) : null}
+          {dados.areas.brincadeiras ? (
           <button className="grade-brincadeiras" type="button" onClick={() => onIr("brincadeiras")}>
             <IconeClay nome="brincadeiras" tamanho="lg" />
             Brincadeiras
@@ -219,6 +240,7 @@ export function TelaInicio({
                 : `${dados.brincadeiras.length} ${dados.brincadeiras.length === 1 ? "link" : "links"}`}
             </span>
           </button>
+          ) : null}
           <button className="grade-compartilhar" type="button" onClick={() => onIr("compartilhar")}>
             <IconeClay nome="compartilhar" tamanho="lg" />
             Compartilhar

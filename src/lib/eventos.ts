@@ -1,8 +1,11 @@
+import { areasDe, type AreasEvento } from "@/lib/areas-evento";
 import { origemValida, type OrigemBrincadeira } from "@/lib/brincadeiras";
 import {
   calcularChurrasco,
   composicaoDaLista,
   lerPrecosSalvos,
+  NOME_PRECO,
+  PRECOS_PADRAO,
   precoDoItem,
   totalDaComposicao,
   totaisDaListaChurrasco,
@@ -43,11 +46,17 @@ type EventoLinha = {
   status: string | null;
   whatsapp_ativo: boolean;
   whatsapp_tom: string | null;
+  area_pessoas: boolean;
+  area_compras: boolean;
+  area_tarefas: boolean;
+  area_brincadeiras: boolean;
+  area_churrasco: boolean;
 };
 
 const COLUNAS_EVENTO = `id, nome, organizador_telefone, quando_data, quando_hora, local_evento,
   churrasco_pessoas, churrasco_bebem_cerveja, churrasco_precos, churrasco_lista_assinatura,
-  custo_por_pessoa, chave_pix, aviso, status, whatsapp_ativo, whatsapp_tom`;
+  custo_por_pessoa, chave_pix, aviso, status, whatsapp_ativo, whatsapp_tom,
+  area_pessoas, area_compras, area_tarefas, area_brincadeiras, area_churrasco`;
 
 export function eventoPublico(evento: EventoLinha): EventoResumo {
   return {
@@ -312,14 +321,41 @@ export async function criarEvento(
   telefone: string,
   nomePessoa: string,
   quando: DadosQuando = { data: null, hora: null, local: null },
+  areas: AreasEvento = {
+    pessoas: true,
+    compras: true,
+    tarefas: true,
+    brincadeiras: true,
+    churrasco: true,
+  },
+  churrasco?: { itens: (keyof PrecosChurrasco)[]; pessoas: number | null },
 ): Promise<EventoResumo> {
   const id = novoId();
   await sql(
-    `insert into eventos (id, nome, organizador_telefone, quando_data, quando_hora, local_evento, status)
-     values ($1, $2, $3, $4, $5, $6, 'planejando')`,
-    [id, nomeEvento, telefone, quando.data, quando.hora, quando.local],
+    `insert into eventos (
+       id, nome, organizador_telefone, quando_data, quando_hora, local_evento, status,
+       area_pessoas, area_compras, area_tarefas, area_brincadeiras, area_churrasco, churrasco_pessoas
+     )
+     values ($1, $2, $3, $4, $5, $6, 'planejando', $7, $8, $9, $10, $11, $12)`,
+    [
+      id,
+      nomeEvento,
+      telefone,
+      quando.data,
+      quando.hora,
+      quando.local,
+      areas.pessoas,
+      areas.compras,
+      areas.tarefas,
+      areas.brincadeiras,
+      areas.churrasco,
+      areas.churrasco ? (churrasco?.pessoas ?? null) : null,
+    ],
   );
   await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
+  if (areas.churrasco && churrasco && churrasco.itens.length > 0) {
+    await montarListaDoChurrasco(id, churrasco.itens, churrasco.pessoas);
+  }
   return {
     id,
     nome: nomeEvento,
@@ -342,6 +378,49 @@ export async function atualizarQuandoEvento(eventoId: string, quando: DadosQuand
 
 export async function atualizarNomeEvento(eventoId: string, nome: string): Promise<void> {
   await sql("update eventos set nome = $1 where id = $2", [nome, eventoId]);
+}
+
+export async function atualizarAreasEvento(eventoId: string, areas: AreasEvento): Promise<void> {
+  await sql(
+    `update eventos
+     set area_pessoas = $1,
+         area_compras = $2,
+         area_tarefas = $3,
+         area_brincadeiras = $4,
+         area_churrasco = $5
+     where id = $6`,
+    [areas.pessoas, areas.compras, areas.tarefas, areas.brincadeiras, areas.churrasco, eventoId],
+  );
+}
+
+export async function montarListaDoChurrasco(
+  eventoId: string,
+  chaves: (keyof PrecosChurrasco)[],
+  pessoas: number | null,
+): Promise<void> {
+  const plano =
+    pessoas == null
+      ? null
+      : calcularChurrasco({
+          composicao: {
+            adultosCarne: 0,
+            adultosSemCarne: 0,
+            criancasCarne: 0,
+            criancasSemCarne: 0,
+          },
+          pessoas,
+        });
+  for (const chave of chaves) {
+    const calculado = plano?.itens.find((item) => item.chave === chave);
+    await criarItem(
+      eventoId,
+      NOME_PRECO[chave],
+      calculado?.quantidadeTexto ?? null,
+      null,
+      [TAG_CHURRASCO],
+      calculado?.precoUnitario ?? PRECOS_PADRAO[chave],
+    );
+  }
 }
 
 export async function atualizarStatusEvento(eventoId: string, status: StatusEvento): Promise<void> {
@@ -688,6 +767,7 @@ export async function montarEventoAberto(
     whatsapp: participanteEhOrganizador(participante)
       ? { ativo: whatsappAtivoDe(evento), tom: tomWhatsappDoEvento(evento) }
       : null,
+    areas: areasDe(evento),
     churrasco: {
       ...plano,
       totalGeral: itens.length === 0 ? plano.totalGeral : totais.totalGeral,

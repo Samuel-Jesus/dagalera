@@ -1,3 +1,4 @@
+import { AREAS_TODAS, areasDoCorpo, itensChurrascoDoCorpo, pessoasChurrascoDoCorpo, temAlgumaArea } from "@/lib/areas-evento";
 import { criarEvento } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { buscarOuRecuperarPessoa, cadastrarPessoaSeFaltar } from "@/lib/pessoas";
@@ -22,7 +23,14 @@ export async function POST(request: Request) {
   const identidade = await identidadeParaCriar(corpo);
   if ("resposta" in identidade) return identidade.resposta;
 
-  const evento = await criarEvento(nomeEvento, identidade.telefone, identidade.nome, quando.dados);
+  const areas = areasDoCorpo(corpo) ?? AREAS_TODAS;
+  if (!temAlgumaArea(areas)) {
+    return erro("Escolha pelo menos uma parte do evento.", 400);
+  }
+  const evento = await criarEvento(nomeEvento, identidade.telefone, identidade.nome, quando.dados, areas, {
+    itens: areas.churrasco ? itensChurrascoDoCorpo(corpo) : [],
+    pessoas: areas.churrasco ? pessoasChurrascoDoCorpo(corpo) : null,
+  });
   await abrirSessao(identidade.telefone);
   return json({ evento, nome: identidade.nome });
 }

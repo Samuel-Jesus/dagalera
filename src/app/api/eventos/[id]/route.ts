@@ -1,6 +1,7 @@
 import { contextoDoOrganizador, contextoDoOrganizadorGestao } from "@/lib/acesso";
 import {
   apagarEvento,
+  atualizarAreasEvento,
   atualizarAvisoEvento,
   atualizarNomeEvento,
   atualizarQuandoEvento,
@@ -9,6 +10,7 @@ import {
   eventoPublico,
   montarEventoAberto,
 } from "@/lib/eventos";
+import { areasDoCorpo, temAlgumaArea } from "@/lib/areas-evento";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { notificarConfirmados } from "@/lib/notificacoes";
 import { lerDadosQuando } from "@/lib/quando";
@@ -48,14 +50,23 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
   const bruto = typeof corpo === "object" && corpo !== null ? (corpo as Record<string, unknown>) : {};
   const atualizaQuando = "data" in bruto || "hora" in bruto || "local" in bruto;
   const atualizaAviso = "aviso" in bruto;
+  const atualizaAreas = "areas" in bruto;
   const nomeBruto = textoDoCampo(corpo, "nome");
 
   if (nomeBruto !== "") {
     const nome = normalizarNome(nomeBruto);
     if (!nome) return erro("Dê um nome ao evento, com até 80 caracteres.", 400);
     await atualizarNomeEvento(id, nome);
-  } else if (!atualizaQuando && !atualizaAviso) {
+  } else if (!atualizaQuando && !atualizaAviso && !atualizaAreas) {
     return erro("Dê um nome ao evento, com até 80 caracteres.", 400);
+  }
+
+  if (atualizaAreas) {
+    const areas = areasDoCorpo(corpo);
+    if (!areas || !temAlgumaArea(areas)) {
+      return erro("Escolha pelo menos uma parte do evento.", 400);
+    }
+    await atualizarAreasEvento(id, areas);
   }
 
   if (atualizaQuando) {

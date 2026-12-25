@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { type AcaoGestao } from "@/componentes/evento/telas";
 import { CamposQuando, type CamposQuandoValor } from "@/componentes/campos-quando";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { textoEventoFechado, type StatusEvento } from "@/lib/status-evento";
+import { temAlgumaArea, type AreasEvento } from "@/lib/areas-evento";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaAjustes({
@@ -43,6 +44,12 @@ export function TelaAjustes({
   const [salvandoQuando, setSalvandoQuando] = useState(false);
   const [mudandoStatus, setMudandoStatus] = useState(false);
   const [deletando, setDeletando] = useState(false);
+  const [areas, setAreas] = useState<AreasEvento>(dados.areas);
+  const [salvandoAreas, setSalvandoAreas] = useState(false);
+
+  useEffect(() => {
+    setAreas(dados.areas);
+  }, [dados.areas]);
 
   async function mudarStatus(status: StatusEvento, mensagem: string) {
     setMudandoStatus(true);
@@ -63,6 +70,55 @@ export function TelaAjustes({
       </p>
       {eventoAberto ? (
         <>
+          <div className="criar-evento-opcoes">
+            <p className="ajuda">Ligue o que este evento vai ter. O que estiver desligado some das telas.</p>
+            {(
+              [
+                ["pessoas", "Pessoas"],
+                ["compras", "Compras"],
+                ["tarefas", "Tarefas"],
+                ["brincadeiras", "Brincadeiras"],
+                ["churrasco", "Churrasco"],
+              ] as const
+            ).map(([id, nome]) => (
+              <label key={id} className="opcao">
+                <input
+                  type="checkbox"
+                  checked={areas[id]}
+                  onChange={(evento) => {
+                    const ligada = evento.target.checked;
+                    setAreas((atual) => {
+                      const proxima = { ...atual, [id]: ligada };
+                      if (id === "churrasco" && ligada) proxima.compras = true;
+                      if (id === "compras" && !ligada) proxima.churrasco = false;
+                      return proxima;
+                    });
+                  }}
+                />
+                <span>{nome}</span>
+              </label>
+            ))}
+            <button
+              className="botao botao-secundario"
+              type="button"
+              disabled={salvandoAreas}
+              onClick={async () => {
+                if (!temAlgumaArea(areas)) {
+                  setAviso("Escolha pelo menos uma parte do evento.");
+                  return;
+                }
+                setSalvandoAreas(true);
+                try {
+                  const ok = Boolean(await enviar(`/api/eventos/${eventoId}`, "PATCH", { areas }));
+                  if (ok) setAviso("Partes do evento atualizadas.");
+                } finally {
+                  setSalvandoAreas(false);
+                }
+              }}
+            >
+              <TextoComIcone icone="salvar">{salvandoAreas ? "Salvando…" : "Salvar o que o evento tem"}</TextoComIcone>
+            </button>
+          </div>
           <form
             className="mini-form"
             onSubmit={async (evento) => {

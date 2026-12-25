@@ -64,7 +64,8 @@ Regras:
 - Cartão branco, redondo e com lábio clay.
 - Fundo lilás claro e liso, para o cartão branco se destacar.
 - Uma almofada por bloco. Peça dentro de cartão usa o rebaixo, sem segunda caixa flutuante.
-- Blocos empilhados: presenças, compras com o cálculo do churrasco, tarefas e brincadeiras.
+- Blocos empilhados: presenças, compras com o cálculo do churrasco, tarefas e brincadeiras. No evento, só entram os blocos das partes ligadas.
+- A criação do evento usa o mesmo cartão, uma etapa por vez. O passo fica abaixo do título do cartão. Na etapa do nome, o rótulo do campo basta. Nas outras etapas, o título da etapa vem em seguida. **Criar agora** é o botão lilás. **Escolher o que vai ter** fica no rebaixo, como segunda opção. Voltar e Cancelar ficam quietos, na linha de baixo. As escolhas do que vai ter e dos alimentos do churrasco usam a opção clay de marcar.
 
 No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece centralizado: o app é de combinados rápidos, não de painel largo. A página cobre a área segura do aparelho. Campo focado não fica atrás da barra de baixo, e o teclado empurra o conteúdo em vez de tapar o botão. Enquanto a coluna for estreita, o caixa empilha o total e a chave Pix deixa os botões embaixo. O topo fica compacto: marca à esquerda, nome à direita, data à esquerda da linha seguinte. Ao rolar, a marca, o nome, a data e os ícones de aviso e notificação ficam fixos no alto, numa almofada de vidro claro no mesmo recuo e canto da barra de baixo, com pouco fosco, e o conteúdo passa por trás ainda visível. O título do evento sobe com a página e some com um fade curto assim que encontra o header do topo. Ao voltar, o nome aparece de novo com o mesmo efeito.
 
@@ -72,7 +73,7 @@ No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece ce
 
 ### Marca
 
-Na home, selo rosa em cápsula, com o blob clay da festa e o nome curto do evento. No evento, a marca fica discreta: só o ícone e o texto, sem cápsula, para não competir com o título.
+Na home, a marca fica centralizada, só com o ícone e o nome curto do evento, sem cápsula e sem volume clay. **Seus eventos** fica menor, à esquerda, e o nome de quem entrou fica à direita, com o avatar. A frase de apoio fica abaixo, mais quieta. No evento, a marca fica discreta: só o ícone e o texto, sem cápsula, para não competir com o título.
 
 No evento, a marca fica no canto superior esquerdo, e o nome de quem entrou fica no canto superior direito, com o avatar. Abaixo, a data com horário e local fica à esquerda, no lugar em que estava **Meus eventos**. O aviso e o sino ficam à direita dessa linha. Abaixo, com folga depois da faixa fixa, o nome do evento e o selo do status ficam lado a lado e centralizados, com o título menor e o selo alinhado ao meio do título. Ao rolar, esse nome some com um fade curto assim que encontra o header do topo, e reaparece do mesmo jeito ao voltar. O ícone amarelo de aviso abre as regras e o sino azul abre as notificações. O painel sai do ícone clicado e fica logo abaixo, como uma gaveta. O fundo fica desfocado. Toque fora, no X ou Escape fecha. O selo rosa no sino mostra quantas ainda não foram lidas. A notificação nova fica lilás clara. **Meus eventos** fica na gaveta **Mais** e volta à lista, sem tirar a pessoa da festa. Nas telas internas, **Voltar** fica na mesma barra da data e também permanece no alto ao rolar, na mesma almofada de vidro claro. A data usa o mesmo mostrador azul da home, com mês, dia e ano.
 

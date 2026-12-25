@@ -6,17 +6,29 @@ import { ABAS_APP, abaDaTela, type TelaEvento } from "@/componentes/evento/telas
 export function BarraApp({
   tela,
   maisAberto,
+  areas,
   onIr,
   onMais,
 }: {
   tela: TelaEvento;
   maisAberto: boolean;
+  areas: { pessoas: boolean; compras: boolean; tarefas: boolean };
   onIr: (tela: TelaEvento) => void;
   onMais: () => void;
 }) {
+  const abas = ABAS_APP.filter((aba) => {
+    if (aba.id === "pessoas") return areas.pessoas;
+    if (aba.id === "compras") return areas.compras;
+    if (aba.id === "tarefas") return areas.tarefas;
+    return true;
+  });
   return (
-    <nav className={`barra-app${maisAberto ? " acima" : ""}`} aria-label="Telas do evento">
-      {ABAS_APP.map((aba) => {
+    <nav
+      className={`barra-app${maisAberto ? " acima" : ""}`}
+      aria-label="Telas do evento"
+      style={{ gridTemplateColumns: `repeat(${abas.length}, 1fr)` }}
+    >
+      {abas.map((aba) => {
         const ativa = maisAberto ? aba.id === "mais" : abaDaTela(tela) === aba.id;
         const ehMais = aba.id === "mais";
         return (

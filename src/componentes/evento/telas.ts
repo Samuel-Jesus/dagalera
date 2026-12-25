@@ -58,6 +58,17 @@ export function abaDaTela(tela: TelaEvento): TelaEvento {
   return tela;
 }
 
+export function telaPermitida(
+  tela: TelaEvento,
+  areas: { pessoas: boolean; compras: boolean; tarefas: boolean; brincadeiras: boolean },
+): boolean {
+  if (tela === "pessoas") return areas.pessoas;
+  if (tela === "compras" || tela === "churrasco") return areas.compras;
+  if (tela === "tarefas") return areas.tarefas;
+  if (tela === "brincadeiras") return areas.brincadeiras;
+  return true;
+}
+
 export function telaComVoltar(tela: TelaEvento): boolean {
   return abaDaTela(tela) === "mais" && tela !== "mais";
 }

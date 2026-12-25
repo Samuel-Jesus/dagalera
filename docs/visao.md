@@ -59,7 +59,8 @@ Inclui:
 - Vários eventos, cada um com link e listas próprias.
 - Data, horário e local do evento, visíveis no link.
 - Entrar com telefone brasileiro. Quem ainda não tem conta se cadastra com telefone e nome.
-- Ver os próprios eventos e criar evento depois de entrar.
+- Ver os próprios eventos e criar evento depois de entrar, em etapas, com modo rápido.
+- Mostrar no evento só as partes escolhidas, como pessoas, compras, tarefas, brincadeiras e churrasco.
 - Sair da lista quando a pessoa não vai mais.
 - Copiar um resumo do evento para o grupo.
 - Quem cria o evento vira organizador, com o mesmo telefone da entrada.

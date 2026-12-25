@@ -84,7 +84,7 @@ export function TelaCompras({
   }, [filtroTag, tagsDisponiveis]);
 
   const calculoAntesDaLista = dados.itens.length === 0;
-  const blocoChurrasco = (
+  const blocoChurrasco = dados.areas.churrasco ? (
     <BlocoChurrasco
       plano={dados.churrasco}
       organizador={podeOrganizar}
@@ -96,7 +96,7 @@ export function TelaCompras({
         document.getElementById("lista-compras")?.scrollIntoView({ block: "start" });
       }}
     />
-  );
+  ) : null;
 
   return (
     <>

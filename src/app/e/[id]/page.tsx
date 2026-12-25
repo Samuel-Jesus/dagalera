@@ -25,7 +25,7 @@ import { TelaMensagens } from "@/componentes/evento/tela-mensagens";
 import { TelaNick } from "@/componentes/evento/tela-nick";
 import { TelaPessoas } from "@/componentes/evento/tela-pessoas";
 import { TelaTarefas } from "@/componentes/evento/tela-tarefas";
-import { telaDoHash, type AcaoGestao, type TelaEvento } from "@/componentes/evento/telas";
+import { telaDoHash, telaPermitida, type AcaoGestao, type TelaEvento } from "@/componentes/evento/telas";
 import { TopoEvento } from "@/componentes/evento/topo-evento";
 import { BlocoBrincadeiras } from "@/componentes/bloco-brincadeiras";
 import { CAMPOS_PRESENCA_VAZIOS, type CamposPresencaValor } from "@/componentes/campos-presenca";
@@ -335,8 +335,10 @@ export default function PaginaEvento() {
       return { compras: [] as ItemPublico[], tarefas: [] as TarefaPublica[] };
     }
     return {
-      compras: dados.itens.filter((item) => item.compradores.length === 0),
-      tarefas: dados.tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0),
+      compras: dados.areas.compras ? dados.itens.filter((item) => item.compradores.length === 0) : [],
+      tarefas: dados.areas.tarefas
+        ? dados.tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0)
+        : [],
     };
   }, [dados]);
   useEffect(() => {
@@ -428,7 +430,9 @@ export default function PaginaEvento() {
   }, [menuAberto]);
 
   function irPara(proxima: TelaEvento) {
-    const destino = proxima === "churrasco" ? "compras" : proxima;
+    const destinoBruto = proxima === "churrasco" ? "compras" : proxima;
+    const destino =
+      estado.fase === "evento" && !telaPermitida(destinoBruto, estado.dados.areas) ? "inicio" : destinoBruto;
     const url = destino === "inicio" ? window.location.pathname : `${window.location.pathname}#${destino}`;
     window.history.pushState(null, "", url);
     setTela(destino === "mais" ? "inicio" : destino);
@@ -612,11 +616,11 @@ export default function PaginaEvento() {
           ) : null}
 
           <div className="entra-tela" key={tela}>
-          {tela === "inicio" ? (
+          {tela === "inicio" || !telaPermitida(tela, dados.areas) ? (
             <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
           ) : null}
 
-          {tela === "pessoas" ? (
+          {tela === "pessoas" && dados.areas.pessoas ? (
             <TelaPessoas
               dados={dados}
               eventoId={eventoId}
@@ -647,7 +651,7 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {tela === "compras" ? (
+          {tela === "compras" && dados.areas.compras ? (
             <TelaCompras
               dados={dados}
               eventoId={eventoId}
@@ -686,7 +690,7 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {tela === "tarefas" ? (
+          {tela === "tarefas" && dados.areas.tarefas ? (
             <TelaTarefas
               dados={dados}
               eventoId={eventoId}
@@ -704,7 +708,7 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {tela === "brincadeiras" ? (
+          {tela === "brincadeiras" && dados.areas.brincadeiras ? (
             <BlocoBrincadeiras
               brincadeiras={dados.brincadeiras}
               eu={dados.eu}
@@ -804,13 +808,14 @@ export default function PaginaEvento() {
           {maisAberto ? (
             <TelaMais
               organizador={dados.organizador}
+              brincadeiras={dados.areas.brincadeiras}
               eventoId={eventoId}
               onIr={irPara}
               onFechar={() => setMaisAberto(false)}
             />
           ) : null}
 
-          <BarraApp tela={tela} maisAberto={maisAberto} onIr={irPara} onMais={alternarMais} />
+          <BarraApp tela={tela} maisAberto={maisAberto} areas={dados.areas} onIr={irPara} onMais={alternarMais} />
         </>
       ) : null}
     </main>

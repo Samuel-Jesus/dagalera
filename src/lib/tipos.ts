@@ -116,6 +116,13 @@ export type EventoAberto = {
     ativo: boolean;
     tom: "rustico" | "brincadeira" | "cordial";
   } | null;
+  areas: {
+    pessoas: boolean;
+    compras: boolean;
+    tarefas: boolean;
+    brincadeiras: boolean;
+    churrasco: boolean;
+  };
 };
 
 export type EventoFechado = {

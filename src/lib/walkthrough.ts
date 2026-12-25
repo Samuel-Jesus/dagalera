@@ -51,7 +51,7 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     icone: "compartilhar",
     titulo: "Crie o evento e chame o grupo",
     texto:
-      "Depois de entrar, toque em Criar evento. Data, horário e local são opcionais. Quem cria vira o organizador.",
+      "Depois de entrar, toque em Criar evento. O nome vem primeiro. Data, horário e local são opcionais. Você pode criar agora ou escolher o que o evento vai ter. Quem cria vira o organizador.",
     como: [
       "Dê um nome, como Churrasco de domingo.",
       "Em Compartilhar, copie o link e mande no grupo.",

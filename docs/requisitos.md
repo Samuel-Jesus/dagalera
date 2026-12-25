@@ -168,7 +168,7 @@ O organizador cria um evento com nome. Data, horário e local são opcionais. Ca
 ### RF-44 — Criar o evento em etapas
 
 **Prioridade:** P1  
-**Status:** Planejado
+**Status:** Feito
 
 Durante a criação, a pessoa preenche o evento em etapas e indica o que ele terá. Exemplos: vai ter churrasco, vai ter brincadeiras, vai ter tarefas. As áreas já existentes — pessoas, compras, tarefas, brincadeiras e o cálculo do churrasco — ficam habilitadas e aparecem conforme essas escolhas.
 

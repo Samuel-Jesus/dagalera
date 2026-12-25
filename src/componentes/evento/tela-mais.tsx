@@ -8,11 +8,13 @@ import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaMais({
   organizador,
+  brincadeiras,
   eventoId,
   onIr,
   onFechar,
 }: {
   organizador: boolean;
+  brincadeiras: boolean;
   eventoId: string;
   onIr: (tela: TelaEvento) => void;
   onFechar: () => void;
@@ -37,10 +39,12 @@ export function TelaMais({
           <IconeClay nome="inicio" />
           Meus eventos
         </Link>
-        <button type="button" onClick={() => onIr("brincadeiras")}>
-          <IconeClay nome="brincadeiras" />
-          Brincadeiras
-        </button>
+        {brincadeiras ? (
+          <button type="button" onClick={() => onIr("brincadeiras")}>
+            <IconeClay nome="brincadeiras" />
+            Brincadeiras
+          </button>
+        ) : null}
         <button type="button" onClick={() => onIr("compartilhar")}>
           <IconeClay nome="compartilhar" />
           Compartilhar

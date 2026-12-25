@@ -2,12 +2,8 @@
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import {
-  CAMPOS_QUANDO_VAZIOS,
-  CamposQuando,
-  type CamposQuandoValor,
-} from "@/componentes/campos-quando";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { FormularioCriarEvento } from "@/componentes/formulario-criar-evento";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
@@ -30,8 +26,6 @@ export default function PaginaInicial() {
   const [autenticado, setAutenticado] = useState(false);
   const [nomeConta, setNomeConta] = useState("");
   const [eventos, setEventos] = useState<EventoResumo[]>([]);
-  const [nomeEvento, setNomeEvento] = useState("");
-  const [quando, setQuando] = useState<CamposQuandoValor>(CAMPOS_QUANDO_VAZIOS);
   const [telefone, setTelefone] = useState("");
   const [nome, setNome] = useState("");
   const [erro, setErro] = useState("");
@@ -94,29 +88,6 @@ export default function PaginaInicial() {
     }
   }
 
-  async function criar(evento: FormEvent) {
-    evento.preventDefault();
-    setErro("");
-    setEnviando(true);
-    try {
-      const resposta = await fetch("/api/eventos", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ nomeEvento, ...quando }),
-      });
-      const dados = (await resposta.json()) as { erro?: string; evento?: EventoResumo };
-      if (!resposta.ok || !dados.evento) {
-        setErro(dados.erro ?? "Não foi possível criar o evento.");
-        return;
-      }
-      window.location.href = `/e/${dados.evento.id}`;
-    } catch {
-      setErro("Não foi possível criar o evento.");
-    } finally {
-      setEnviando(false);
-    }
-  }
-
   async function sair() {
     setErro("");
     await fetch("/api/sair", { method: "POST" });
@@ -127,8 +98,6 @@ export default function PaginaInicial() {
     setNome("");
     setModoEntrada("entrar");
     setCriando(false);
-    setNomeEvento("");
-    setQuando(CAMPOS_QUANDO_VAZIOS);
   }
 
   return (
@@ -174,14 +143,18 @@ export default function PaginaInicial() {
 
       {!carregando && autenticado ? (
         <div className="entra-tela">
-          <h1>Seus eventos</h1>
-          {nomeConta ? (
-            <p className="quem-sou quem-sou-home">
-              <AvatarClay id={nomeConta} nome={nomeConta} tamanho="sm" />
-              <span>{nomeConta}</span>
-            </p>
-          ) : null}
-          <p className="lead">Abra um evento ou crie um novo. Cada parte da festa fica na sua tela.</p>
+          <div className="home-topo">
+            <div className="home-topo-linha">
+              <h1>Seus eventos</h1>
+              {nomeConta ? (
+                <p className="quem-sou quem-sou-home">
+                  <AvatarClay id={nomeConta} nome={nomeConta} tamanho="sm" />
+                  <span>{nomeConta}</span>
+                </p>
+              ) : null}
+            </div>
+            <p className="lead">Abra um evento ou crie um novo.</p>
+          </div>
 
           {erro && !criando ? (
             <p className="erro" role="alert">
@@ -239,37 +212,12 @@ export default function PaginaInicial() {
               </button>
             </div>
           ) : (
-            <form className="cartao" onSubmit={criar}>
-              <h2 className="titulo-secao">
-                <IconeClay nome="festa" tamanho="sm" />
-                Criar evento
-              </h2>
-              {erro ? (
-                <p className="erro" role="alert">
-                  {erro}
-                </p>
-              ) : null}
-              <div className="campo">
-                <label htmlFor="nome-evento">Nome do evento</label>
-                <input
-                  id="nome-evento"
-                  type="text"
-                  placeholder="Churrasco de domingo"
-                  value={nomeEvento}
-                  onChange={(evento) => setNomeEvento(evento.target.value)}
-                  required
-                  maxLength={80}
-                />
-              </div>
-              <CamposQuando idPrefixo="criar" valor={quando} onChange={setQuando} />
-              <p className="ajuda">Quem cria o evento vira o organizador.</p>
-              <button className="botao" type="submit" disabled={enviando}>
-                <TextoComIcone icone="adicionar">{enviando ? "Criando…" : "Criar evento"}</TextoComIcone>
-              </button>
-              <button className="botao botao-secundario" type="button" onClick={() => setCriando(false)}>
-                Cancelar
-              </button>
-            </form>
+            <FormularioCriarEvento
+              onCancelar={() => setCriando(false)}
+              onCriado={(evento) => {
+                window.location.href = `/e/${evento.id}`;
+              }}
+            />
           )}
           {!criando ? (
             <p className="walkthrough-atalho">

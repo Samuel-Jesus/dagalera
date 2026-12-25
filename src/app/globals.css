@@ -100,7 +100,8 @@ select {
 button,
 a,
 summary,
-.opcao {
+.opcao,
+.tom-whatsapp {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -946,8 +947,26 @@ textarea:focus {
 
 .bloco-whatsapp {
   display: grid;
+  gap: var(--espaco-4);
+}
+
+.bloco-whatsapp > .ajuda,
+.disparos-whatsapp > .ajuda,
+.historico-whatsapp > .ajuda {
+  margin: 0;
+}
+
+.acoes-whatsapp,
+.disparos-whatsapp,
+.historico-whatsapp {
+  display: grid;
   gap: var(--espaco-3);
-  margin-top: var(--espaco-4);
+}
+
+.disparos-whatsapp .titulo-secao,
+.historico-whatsapp .titulo-secao {
+  margin: 0;
+  font-size: 1.05rem;
 }
 
 .tons-whatsapp {
@@ -956,20 +975,97 @@ textarea:focus {
   margin: 0;
   padding: 0;
   border: 0;
+  min-inline-size: 0;
+}
+
+.tons-whatsapp legend {
+  display: block;
+  width: 100%;
+  margin: 0 0 var(--espaco-2);
+  padding: 0;
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.92rem;
+  font-weight: 900;
 }
 
 .tom-whatsapp {
   display: flex;
-  gap: var(--espaco-3);
-  align-items: flex-start;
-  padding: var(--espaco-3);
+  gap: 0.75rem;
+  align-items: center;
+  min-height: var(--toque);
+  margin: 0;
+  padding: 0.7rem 0.85rem calc(0.7rem + 3px);
   border-radius: var(--raio-mini);
   background: var(--rebaixo);
+  cursor: pointer;
 }
 
-.tom-whatsapp span {
+.tom-whatsapp:has(input:checked) {
+  background: var(--lilas-suave);
+}
+
+.tom-whatsapp .icone-clay {
+  flex: 0 0 auto;
+}
+
+.tom-whatsapp input[type="radio"] {
+  order: 3;
+  appearance: none;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cartao);
+  box-shadow: var(--pouf-field);
+  cursor: pointer;
+}
+
+.tom-whatsapp input[type="radio"]:checked {
+  background-color: var(--lilas);
+  background-image: radial-gradient(circle, var(--tinta) 0 0.28rem, transparent 0.3rem);
+  box-shadow: var(--pouf-control);
+}
+
+.tom-whatsapp input[type="radio"]:focus {
+  outline: none;
+}
+
+.tom-whatsapp input[type="radio"]:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+}
+
+.tom-whatsapp input[type="radio"]:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.tom-whatsapp:active input[type="radio"]:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.tom-whatsapp-texto {
   display: grid;
-  gap: 0.15rem;
+  flex: 1 1 auto;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.tom-whatsapp-texto strong {
+  font-family: var(--fonte-titulo), sans-serif;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.tom-whatsapp .ajuda {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .disparo-whatsapp {
@@ -977,9 +1073,10 @@ textarea:focus {
   gap: var(--espaco-2);
 }
 
-.historico-whatsapp {
-  display: grid;
-  gap: var(--espaco-3);
+.disparo-whatsapp .botao {
+  white-space: normal;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .lista-historico-whatsapp {
@@ -1007,6 +1104,16 @@ textarea:focus {
 
 .item-historico-whatsapp p {
   margin: 0;
+}
+
+.item-historico-whatsapp .ok,
+.item-historico-whatsapp .vazio {
+  justify-self: start;
+  margin: 0;
+  padding: 0.2rem 0.55rem 0.28rem;
+  border-radius: 999px;
+  box-shadow: none;
+  font-size: 0.82rem;
 }
 
 .acoes-status .botao-perigo {

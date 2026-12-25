@@ -702,6 +702,7 @@ O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pesso
 - A função usa a Evolution API para enviar alertas e mensagens de WhatsApp aos membros do evento.
 - Quem organiza liga ou desliga o envio. Sem ativar, nenhum membro recebe mensagem por esse caminho.
 - Quem organiza dispara cada tipo de mensagem. O sistema não envia sozinho.
+- Quem organiza abre a área **Mensagens** para ligar o envio, escolher o tom e disparar.
 - Com a função ligada, quem organiza pode cobrar pessoas que ainda não pagaram.
 - Com a função ligada, quem organiza pode avisar sobre tarefas pendentes de preenchimento.
 - Com a função ligada, quem organiza pode avisar sobre tarefas que têm limite de data para execução.
@@ -732,7 +733,7 @@ Cada membro pode recusar, por conta própria, as mensagens de WhatsApp. A recusa
 **Aceite:**
 
 - Cada envio de WhatsApp fica registrado com a mensagem, o destinatário e o horário.
-- Quem organiza consegue consultar esse histórico no evento.
+- Quem organiza consegue consultar esse histórico na área **Mensagens**.
 - O histórico mostra o bastante para conferir se uma cobrança ou um aviso foi enviado.
 - Cada membro pode escolher não receber mensagens por WhatsApp.
 - A recusa de um membro não desliga o envio para o evento inteiro.

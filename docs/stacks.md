@@ -250,7 +250,7 @@ Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env
 
 Copie `.env.example` para `.env`. `DATABASE_URL` é a conexão pooled do app. `DATABASE_URL_UNPOOLED` é a conexão direta das migrações.
 
-O envio de WhatsApp usa a Evolution API. `EVOLUTION_API_URL` é o endereço do servidor. `EVOLUTION_API_KEY` é a chave. `EVOLUTION_INSTANCE` é o nome da instância conectada. Sem essas três variáveis, quem organiza vê que a API ainda não está configurada e nenhuma mensagem sai.
+O envio de WhatsApp usa a Evolution API. `EVOLUTION_API_URL` é o endereço do servidor. `EVOLUTION_API_KEY` é a chave. `EVOLUTION_INSTANCE` é o nome da instância conectada. Sem essas três variáveis, quem organiza vê que o WhatsApp ainda não está pronto e nenhuma mensagem sai.
 
 `cursor-app.json` declara `"database": "postgres"`.
 

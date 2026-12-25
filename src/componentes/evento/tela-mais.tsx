@@ -46,6 +46,12 @@ export function TelaMais({
           Compartilhar
         </button>
         {organizador ? (
+          <button type="button" onClick={() => onIr("mensagens")}>
+            <IconeClay nome="whatsapp" />
+            Mensagens
+          </button>
+        ) : null}
+        {organizador ? (
           <button type="button" onClick={() => onIr("ajustes")}>
             <IconeClay nome="ajustes" />
             Ajustes do evento

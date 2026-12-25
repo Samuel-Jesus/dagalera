@@ -21,6 +21,7 @@ import { TelaEntrada } from "@/componentes/evento/tela-entrada";
 import { TelaEu } from "@/componentes/evento/tela-eu";
 import { TelaInicio } from "@/componentes/evento/tela-inicio";
 import { TelaMais } from "@/componentes/evento/tela-mais";
+import { TelaMensagens } from "@/componentes/evento/tela-mensagens";
 import { TelaNick } from "@/componentes/evento/tela-nick";
 import { TelaPessoas } from "@/componentes/evento/tela-pessoas";
 import { TelaTarefas } from "@/componentes/evento/tela-tarefas";
@@ -743,6 +744,14 @@ export default function PaginaEvento() {
               setAviso={setAviso}
               setErro={setErro}
             />
+          ) : null}
+
+          {tela === "mensagens" && dados.organizador ? (
+            <TelaMensagens dados={dados} eventoId={eventoId} enviar={enviar} setAviso={setAviso} />
+          ) : null}
+
+          {tela === "mensagens" && !dados.organizador ? (
+            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
           ) : null}
 
           {tela === "ajustes" && dados.organizador ? (

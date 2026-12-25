@@ -11,6 +11,7 @@ export type TelaEvento =
   | "mais"
   | "compartilhar"
   | "ajustes"
+  | "mensagens"
   | "eu";
 
 export type AcaoGestao = "encerrar" | "cancelar" | "deletar" | "reabrir" | null;
@@ -25,6 +26,7 @@ export const TELAS_EVENTO: TelaEvento[] = [
   "mais",
   "compartilhar",
   "ajustes",
+  "mensagens",
   "eu",
 ];
 
@@ -44,7 +46,13 @@ export function telaDoHash(hash: string): TelaEvento {
 
 export function abaDaTela(tela: TelaEvento): TelaEvento {
   if (tela === "churrasco") return "compras";
-  if (tela === "brincadeiras" || tela === "compartilhar" || tela === "ajustes" || tela === "eu") {
+  if (
+    tela === "brincadeiras" ||
+    tela === "compartilhar" ||
+    tela === "ajustes" ||
+    tela === "mensagens" ||
+    tela === "eu"
+  ) {
     return "mais";
   }
   return tela;

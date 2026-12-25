@@ -144,6 +144,8 @@ O walkthrough usa a mesma coluna da entrada. Cada passo é um cartão clay, com 
 O movimento é curto e físico:
 
 - Botão e linha afundam 2px no toque.
+- A tela e os blocos entram com um fade curto e uma subida leve. Os primeiros blocos entram um pouco depois do anterior.
+- Formulário aberto no bloco também entra com esse fade curto.
 - Sem fade longo, bounce ou parallax.
 
 Se a pessoa preferir menos movimento, o app ainda precisa funcionar só com cor, volume e texto.

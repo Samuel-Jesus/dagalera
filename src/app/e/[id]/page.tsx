@@ -490,38 +490,46 @@ export default function PaginaEvento() {
 
       {estado.fase === "carregando" ? <p className="carregando">Carregando…</p> : null}
 
-      {estado.fase === "ausente" ? <EventoAusente /> : null}
+      {estado.fase === "ausente" ? (
+        <div className="entra-tela">
+          <EventoAusente />
+        </div>
+      ) : null}
 
       {estado.fase === "entrada" ? (
-        <TelaEntrada
-          evento={estado.evento}
-          nomeSalvo={estado.nome}
-          modoEntrada={modoEntrada}
-          telefone={telefone}
-          nome={nome}
-          erro={erro}
-          enviando={enviando}
-          onTelefone={setTelefone}
-          onNome={setNome}
-          onModo={(modo) => {
-            setErro("");
-            setModoEntrada(modo);
-          }}
-          onSubmit={entrar}
-          onSair={() => void sair()}
-        />
+        <div className="entra-tela">
+          <TelaEntrada
+            evento={estado.evento}
+            nomeSalvo={estado.nome}
+            modoEntrada={modoEntrada}
+            telefone={telefone}
+            nome={nome}
+            erro={erro}
+            enviando={enviando}
+            onTelefone={setTelefone}
+            onNome={setNome}
+            onModo={(modo) => {
+              setErro("");
+              setModoEntrada(modo);
+            }}
+            onSubmit={entrar}
+            onSair={() => void sair()}
+          />
+        </div>
       ) : null}
 
       {dados && !dados.eu.nomeConfirmado ? (
-        <TelaNick
-          dados={dados}
-          erro={erro}
-          nomeCorrigido={nomeCorrigido}
-          enviando={enviando}
-          onNomeCorrigido={setNomeCorrigido}
-          onSalvarNome={salvarNome}
-          onSair={() => void sair()}
-        />
+        <div className="entra-tela">
+          <TelaNick
+            dados={dados}
+            erro={erro}
+            nomeCorrigido={nomeCorrigido}
+            enviando={enviando}
+            onNomeCorrigido={setNomeCorrigido}
+            onSalvarNome={salvarNome}
+            onSair={() => void sair()}
+          />
+        </div>
       ) : null}
 
       {dados && dados.eu.nomeConfirmado ? (
@@ -598,6 +606,7 @@ export default function PaginaEvento() {
             </p>
           ) : null}
 
+          <div className="entra-tela" key={tela}>
           {tela === "inicio" ? (
             <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
           ) : null}
@@ -721,15 +730,6 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {maisAberto ? (
-            <TelaMais
-              organizador={dados.organizador}
-              eventoId={eventoId}
-              onIr={irPara}
-              onFechar={() => setMaisAberto(false)}
-            />
-          ) : null}
-
           {tela === "compartilhar" ? (
             <TelaCompartilhar
               linkEvento={linkEvento}
@@ -782,6 +782,16 @@ export default function PaginaEvento() {
               onSalvarNome={salvarNome}
               onSairDaLista={sairDaLista}
               onSair={() => void sair()}
+            />
+          ) : null}
+          </div>
+
+          {maisAberto ? (
+            <TelaMais
+              organizador={dados.organizador}
+              eventoId={eventoId}
+              onIr={irPara}
+              onFechar={() => setMaisAberto(false)}
             />
           ) : null}
 

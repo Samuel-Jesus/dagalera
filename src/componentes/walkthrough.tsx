@@ -358,6 +358,7 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
       </div>
 
       <article
+        key={passo.id}
         className="cartao walkthrough-cartao"
         onTouchStart={(evento) => {
           toqueX.current = evento.changedTouches[0]?.clientX ?? null;

@@ -141,7 +141,7 @@ export default function PaginaInicial() {
       {carregando ? <p className="carregando">Carregando…</p> : null}
 
       {!carregando && !autenticado ? (
-        <>
+        <div className="entra-tela">
           <h1>Entrar</h1>
           <p className="lead">
             {modoEntrada === "cadastrar"
@@ -169,11 +169,11 @@ export default function PaginaInicial() {
               <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
             </Link>
           </p>
-        </>
+        </div>
       ) : null}
 
       {!carregando && autenticado ? (
-        <>
+        <div className="entra-tela">
           <h1>Seus eventos</h1>
           {nomeConta ? (
             <p className="quem-sou quem-sou-home">
@@ -278,7 +278,7 @@ export default function PaginaInicial() {
               </Link>
             </p>
           ) : null}
-        </>
+        </div>
       ) : null}
     </main>
   );

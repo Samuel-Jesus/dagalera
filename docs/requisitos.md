@@ -37,6 +37,22 @@ A entrada pede só o telefone. Se o número já tem conta, a pessoa entra. Se ai
 - No link do evento, quem já entrou confirma presença sem repetir o telefone.
 - O telefone não aparece para os outros.
 
+### RF-43 — Ver o walkthrough do app
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Qualquer pessoa abre `/conhecer` e vê o que o app faz e como usar cada parte. A entrada, a home e o link do evento levam a esse caminho. O walkthrough não pede telefone.
+
+**Aceite:**
+
+- `/conhecer` abre sem sessão.
+- Cada passo mostra a funcionalidade, um exemplo e como usar.
+- Dá para avançar, voltar, saltar pelo progresso ou pular para entrar.
+- No último passo, quem não entrou vê Entrar. Quem já entrou vê Ver seus eventos.
+- A entrada, a home e o link do evento mostram Como funciona.
+- Textos em português, no mesmo visual clay do app.
+
 ### RF-02 — Aceitar telefone brasileiro em formatos comuns
 
 **Prioridade:** P0  

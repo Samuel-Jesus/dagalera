@@ -66,7 +66,7 @@ Regras:
 - Uma almofada por bloco. Peça dentro de cartão usa o rebaixo, sem segunda caixa flutuante.
 - Blocos empilhados: presenças, compras com o cálculo do churrasco, tarefas e brincadeiras.
 
-No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece centralizado: o app é de combinados rápidos, não de painel largo. A página cobre a área segura do aparelho. Campo focado não fica atrás da barra de baixo, e o teclado empurra o conteúdo em vez de tapar o botão.
+No celular, a coluna ocupa a largura útil. No desktop, o conteúdo permanece centralizado: o app é de combinados rápidos, não de painel largo. A página cobre a área segura do aparelho. Campo focado não fica atrás da barra de baixo, e o teclado empurra o conteúdo em vez de tapar o botão. Enquanto a coluna for estreita, a data desce para baixo de **Meus eventos**, o caixa empilha o total e a chave Pix deixa os botões embaixo.
 
 ## Componentes
 
@@ -127,6 +127,10 @@ Cada brincadeira é um cartão com o nome, o blob Font Awesome da origem e o vot
 ### Barra e grade
 
 A barra inferior é uma almofada branca flutuante. A ordem é Início, Pessoas, Mais, Compras e Tarefas. **Mais** fica no centro, um pouco maior que as outras abas, com metade do blob para fora da barra e o rótulo logo abaixo do ícone, no mesmo espaço das outras abas. A aba ativa fica sem fundo: o rótulo ganha a cor lilás e o conjunto cresce um pouco. **Mais** abre uma gaveta acima da barra, na mesma largura dela, com Brincadeiras, Compartilhar, Ajustes e Minha participação. No celular a gaveta ocupa a largura útil, os itens ficam com área de toque confortável e a página de trás não rola. O fundo fica desfocado. Toque fora, no X ou Escape fecha. A grade “Abrir” usa o blob clay da tela junto do rótulo. Os atalhos da grade ficam com espaço entre si, e o conteúdo do evento termina acima da barra.
+
+### Walkthrough
+
+O walkthrough usa a mesma coluna da entrada. Cada passo é um cartão clay, com o blob da tela, o título, a frase de uso e um exemplo rebaixado. O exemplo mostra peças do app: mostrador da data, selo de status, item com pendência, caixa e chave Pix. Os passos numerados ficam em linhas rebaixadas. Os pontos do progresso saltam para o passo, e o ponto atual fica lilás e mais largo. Continuar é o botão lilás. Voltar é amarelo. Pular e entrar fica quieto, abaixo.
 
 ### Mensagens
 

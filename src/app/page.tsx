@@ -157,6 +157,11 @@ export default function PaginaInicial() {
             }}
             onSubmit={entrar}
           />
+          <p className="walkthrough-atalho">
+            <Link href="/conhecer">
+              <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
+            </Link>
+          </p>
         </>
       ) : null}
 
@@ -259,6 +264,13 @@ export default function PaginaInicial() {
               </button>
             </form>
           )}
+          {!criando ? (
+            <p className="walkthrough-atalho">
+              <Link href="/conhecer">
+                <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
+              </Link>
+            </p>
+          ) : null}
         </>
       ) : null}
     </main>

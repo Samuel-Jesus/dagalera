@@ -99,6 +99,11 @@ export function TelaEntrada({
           onSubmit={onSubmit}
         />
       )}
+      <p className="walkthrough-atalho">
+        <Link href="/conhecer">
+          <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
+        </Link>
+      </p>
     </>
   );
 }

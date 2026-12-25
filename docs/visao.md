@@ -82,6 +82,7 @@ Inclui:
 - Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou e marcar quem está isento.
 - Quem confirmou cadastrar brincadeira com link, ver se veio do YouTube, Instagram ou outro lugar, e votar para lembrar de fazer.
 - Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados.
+- Qualquer pessoa vê, no walkthrough, o que o app faz e como usar cada parte.
 
 Fica de fora, por enquanto:
 

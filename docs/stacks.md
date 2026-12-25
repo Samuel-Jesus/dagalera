@@ -27,6 +27,7 @@ A navegação atual é:
 | Rota | Quem usa | Função |
 | --- | --- | --- |
 | `/` | Qualquer pessoa | Entrar com telefone; depois ver e criar eventos |
+| `/conhecer` | Qualquer pessoa | Walkthrough das funcionalidades e de como usar o app |
 | `/e/[id]` | Convidado e organizador | Entrar e ver presença, churrasco, compras, tarefas e brincadeiras |
 
 A página do evento é o centro. Evitamos um painel largo e várias etapas.

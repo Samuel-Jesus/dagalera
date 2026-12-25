@@ -21,6 +21,8 @@ O app organiza um evento sem espalhar combinados no grupo. A pessoa confirma pre
 ```text
 Abrir o app
     │
+    ├─ Como funciona ──► walkthrough ──► Entrar
+    │
     ├─ sessão válida ──► seus eventos ──► criar evento ou abrir um link
     │
     └─ sem sessão ──► telefone ──► seus eventos
@@ -80,7 +82,11 @@ Ordem:
 4. Botão principal: Entrar.
 5. Botão de apoio: Cadastrar, que pede telefone e nome.
 
-Depois de entrar, a home mostra o nome da pessoa, os eventos — cada um com nome, status, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. Trocar telefone fica abaixo, como ação de apoio. Eventos em Acontecendo sobem primeiro; Cancelado fica por último.
+Abaixo do formulário, **Como funciona** abre o walkthrough. Depois de entrar, a home mostra o nome da pessoa, os eventos — cada um com nome, status, data, horário e local — e o botão Criar evento. Criar não pede telefone de novo. Trocar telefone fica abaixo, como ação de apoio. **Como funciona** continua disponível. Eventos em Acontecendo sobem primeiro; Cancelado fica por último.
+
+### Walkthrough
+
+O walkthrough apresenta o app em passos curtos. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A pessoa avança, volta ou pula para entrar. No último passo, entra ou vê seus eventos. O mesmo caminho abre pelo link do evento, antes de confirmar presença.
 
 ### Entrada do evento
 
@@ -93,6 +99,7 @@ Ordem:
 5. Telefone, se ainda não houver sessão.
 6. Botão principal: Entrar no evento.
 7. Botão de apoio: Cadastrar, que pede telefone e nome.
+8. **Como funciona**, para abrir o walkthrough antes de entrar.
 
 Se o evento estiver Finalizado ou Cancelado, quem ainda não está na lista vê o status e não entra. Quem já estava na lista abre o evento só para consulta.
 
@@ -256,6 +263,9 @@ Tom: próximo, curto, de combinado. Sem termo interno.
 | Entrada do evento | Entrar no evento |
 | Cadastro | Cadastrar |
 | Apoio na entrada | Entre com o telefone para ver seus eventos. |
+| Abrir o walkthrough | Como funciona |
+| Avançar o walkthrough | Continuar |
+| Pular o walkthrough | Pular e entrar |
 | Apoio no cadastro | Informe o telefone e o nome que deve aparecer na lista. |
 | Já entrou no link | Você entra como Ana. |
 | Ajuda do telefone | Pode digitar com DDD. Não precisa de senha. |

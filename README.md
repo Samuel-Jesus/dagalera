@@ -24,7 +24,7 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 ## Como usar
 
-Abra `/` para entrar com o telefone. Depois de entrar, a home mostra seus eventos e o botão **Criar evento**. O link `/e/[id]` é o que o grupo abre para confirmar presença e ver o evento.
+Abra `/` para entrar com o telefone. **Como funciona** abre o walkthrough em `/conhecer`, com as funcionalidades e o jeito de usar cada parte. Depois de entrar, a home mostra seus eventos e o botão **Criar evento**. O link `/e/[id]` é o que o grupo abre para confirmar presença e ver o evento.
 
 Quem organiza monta o evento, pode chamar outra pessoa para organizar junto, compartilha o link, acompanha o que ainda falta cobrir e marca pagamentos. O convidado confirma presença, vê o evento e, se quiser, assume uma compra ou uma tarefa.
 

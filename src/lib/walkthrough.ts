@@ -1,0 +1,142 @@
+import type { NomeIconeClay } from "@/componentes/icone-clay";
+
+export type CenaWalkthrough =
+  | "boas-vindas"
+  | "entrar"
+  | "evento"
+  | "presenca"
+  | "compras"
+  | "tarefas"
+  | "pagamento"
+  | "combinados"
+  | "comecar";
+
+export type PassoWalkthrough = {
+  id: string;
+  icone: NomeIconeClay;
+  titulo: string;
+  texto: string;
+  como: string[];
+  cena: CenaWalkthrough;
+};
+
+export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
+  {
+    id: "inicio",
+    icone: "festa",
+    titulo: "Um evento, um lugar",
+    texto:
+      "Presença, churrasco, compras, tarefas e brincadeiras ficam juntos. O grupo combina no app, sem espalhar o recado.",
+    como: [
+      "Abra o app ou o link do evento.",
+      "Entre com o telefone.",
+      "Veja o que falta e assuma o que puder.",
+    ],
+    cena: "boas-vindas",
+  },
+  {
+    id: "entrar",
+    icone: "entrar",
+    titulo: "Entre com o telefone",
+    texto: "Não precisa de senha nem de SMS. Quem ainda não tem conta usa Cadastrar, com telefone e nome.",
+    como: [
+      "Digite o telefone com DDD.",
+      "Se já tem conta, toque em Entrar.",
+      "Na primeira vez, informe o nome que o grupo vai ver.",
+    ],
+    cena: "entrar",
+  },
+  {
+    id: "evento",
+    icone: "compartilhar",
+    titulo: "Crie o evento e chame o grupo",
+    texto:
+      "Depois de entrar, toque em Criar evento. Data, horário e local são opcionais. Quem cria vira o organizador.",
+    como: [
+      "Dê um nome, como Churrasco de domingo.",
+      "Em Compartilhar, copie o link e mande no grupo.",
+      "Quem organiza escreve as regras no aviso do topo.",
+    ],
+    cena: "evento",
+  },
+  {
+    id: "presenca",
+    icone: "pessoas",
+    titulo: "Confirme quem vai",
+    texto:
+      "No link, a pessoa entra e confirma presença. A lista mostra só os nomes. O telefone de outra pessoa não aparece.",
+    como: [
+      "Toque em Entrar no evento.",
+      "Em Minha participação, diga se é criança, se não come carne e se leva acompanhante.",
+      "Se não for mais, use Não vou mais.",
+    ],
+    cena: "presenca",
+  },
+  {
+    id: "compras",
+    icone: "compras",
+    titulo: "Compras e churrasco",
+    texto:
+      "O cálculo usa a lista: adulto, criança, quem não come carne e acompanhante. Quem confirmou pega um item com Eu compro.",
+    como: [
+      "Quem organiza cadastra o que falta comprar.",
+      "Um toque em Eu compro coloca o seu nome.",
+      "Em Compras, veja o total aproximado e guarde a foto da nota.",
+    ],
+    cena: "compras",
+  },
+  {
+    id: "tarefas",
+    icone: "tarefas",
+    titulo: "Tarefas com dono",
+    texto: "Buscar gelo, montar a mesa ou separar o que chegou entra como tarefa. Quem confirmou assume com Eu faço.",
+    como: [
+      "Quem organiza adiciona a tarefa.",
+      "Toque em Eu faço para ficar com ela.",
+      "O topo mostra o que ainda está sem ninguém.",
+    ],
+    cena: "tarefas",
+  },
+  {
+    id: "pagamento",
+    icone: "pagamento",
+    titulo: "Valor, caixa e Pix",
+    texto: "Quem organiza define o valor por pessoa, cadastra a chave Pix e marca quem já pagou.",
+    como: [
+      "Copie a chave Pix na tela de pessoas.",
+      "Pago fica em destaque, e falta pagar também aparece escrito.",
+      "Quem está isento fica de fora do caixa.",
+    ],
+    cena: "pagamento",
+  },
+  {
+    id: "combinados",
+    icone: "brincadeiras",
+    titulo: "Brincadeiras e avisos",
+    texto: "Quem confirmou cola um link e vota no que o grupo quer lembrar de fazer. O sino mostra o que mudou.",
+    como: [
+      "Cole o link do YouTube, Instagram ou outro lugar.",
+      "Toque em Quero essa para votar.",
+      "Copie o resumo para mandar no grupo.",
+    ],
+    cena: "combinados",
+  },
+  {
+    id: "comecar",
+    icone: "festa",
+    titulo: "Pode começar",
+    texto: "Entre com o telefone, abra o evento e combine com o grupo. Se quiser rever, Como funciona continua na entrada.",
+    como: [
+      "Convidado: confirme presença e assuma o que puder.",
+      "Organizador: monte as listas e acompanhe o que falta.",
+      "O telefone de outra pessoa continua oculto.",
+    ],
+    cena: "comecar",
+  },
+];
+
+export function indiceDoPasso(id: string | null | undefined): number {
+  if (!id) return 0;
+  const indice = PASSOS_WALKTHROUGH.findIndex((passo) => passo.id === id);
+  return indice >= 0 ? indice : 0;
+}

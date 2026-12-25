@@ -11,6 +11,7 @@ import { faCalendarDays } from "@fortawesome/free-solid-svg-icons/faCalendarDays
 import { faCamera } from "@fortawesome/free-solid-svg-icons/faCamera";
 import { faChampagneGlasses } from "@fortawesome/free-solid-svg-icons/faChampagneGlasses";
 import { faCheck } from "@fortawesome/free-solid-svg-icons/faCheck";
+import { faCircleQuestion } from "@fortawesome/free-solid-svg-icons/faCircleQuestion";
 import { faCoins } from "@fortawesome/free-solid-svg-icons/faCoins";
 import { faCopy } from "@fortawesome/free-solid-svg-icons/faCopy";
 import { faDrumstickBite } from "@fortawesome/free-solid-svg-icons/faDrumstickBite";
@@ -85,7 +86,8 @@ export type NomeIconeClay =
   | "negrito"
   | "italico"
   | "lista"
-  | "numeros";
+  | "numeros"
+  | "conhecer";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
@@ -133,6 +135,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   italico: "purple",
   lista: "blue",
   numeros: "blue",
+  conhecer: "purple",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -178,6 +181,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   italico: faItalic,
   lista: faListUl,
   numeros: faListOl,
+  conhecer: faCircleQuestion,
 };
 
 export function IconeClay({

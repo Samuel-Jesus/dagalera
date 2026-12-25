@@ -81,6 +81,7 @@ body {
 }
 
 html {
+  scroll-padding-top: calc(7.2rem + env(safe-area-inset-top, 0px));
   scroll-padding-bottom: calc(8.1rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -116,13 +117,36 @@ summary,
 }
 
 .pagina-app {
+  padding-top: 0;
   padding-bottom: calc(10.4rem + env(safe-area-inset-bottom, 0px));
 }
 
 .topo-app {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.45rem;
   margin-bottom: 0;
+}
+
+.topo-fixo {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 6;
+  display: grid;
+  gap: 0.55rem;
+  width: min(36rem, 100%);
+  margin: 0 auto;
+  padding:
+    max(0.7rem, env(safe-area-inset-top, 0px))
+    max(1rem, env(safe-area-inset-right, 0px))
+    0.35rem
+    max(1rem, env(safe-area-inset-left, 0px));
+  background: transparent;
+}
+
+.topo-fixo-espaco {
+  height: var(--topo-fixo-altura, calc(6.4rem + env(safe-area-inset-top, 0px)));
 }
 
 .topo-marca {
@@ -1011,19 +1035,19 @@ textarea:focus {
   min-width: 0;
 }
 
-.topo-app .mostrador-data {
+.topo-fixo .mostrador-data {
   width: 2.45rem;
   min-height: 2.55rem;
   padding: 0.16rem 0.14rem 0.24rem;
   border-radius: 11px;
 }
 
-.topo-app .mostrador-data-mes,
-.topo-app .mostrador-data-ano {
+.topo-fixo .mostrador-data-mes,
+.topo-fixo .mostrador-data-ano {
   font-size: 0.5rem;
 }
 
-.topo-app .mostrador-data-dia {
+.topo-fixo .mostrador-data-dia {
   margin: 0.04rem 0 0.02rem;
   font-size: 0.98rem;
 }
@@ -1259,6 +1283,16 @@ button.link-evento {
 @media (max-width: 40rem) {
   .topo-app {
     gap: 0.4rem;
+  }
+
+  .topo-fixo {
+    gap: 0.4rem;
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+    padding-bottom: 0.4rem;
+  }
+
+  .topo-fixo-espaco {
+    height: var(--topo-fixo-altura, calc(5.8rem + env(safe-area-inset-top, 0px)));
   }
 
   .topo-marca {
@@ -3238,6 +3272,7 @@ form > .botao + .botao,
   }
 
   .pagina-app {
+    padding-top: 0;
     padding-bottom: calc(10.4rem + env(safe-area-inset-bottom, 0px));
   }
 
@@ -3271,12 +3306,12 @@ form > .botao + .botao,
     font-size: 1.25rem;
   }
 
-  .topo-app .mostrador-data {
+  .topo-fixo .mostrador-data {
     width: 2.35rem;
     min-height: 2.45rem;
   }
 
-  .topo-app .mostrador-data-dia {
+  .topo-fixo .mostrador-data-dia {
     font-size: 0.94rem;
   }
 

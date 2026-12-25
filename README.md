@@ -12,7 +12,7 @@ Cada pessoa entra com o telefone. Quem ainda não tem conta se cadastra com tele
 
 **Compras e tarefas.** O organizador cadastra, edita e remove itens e tarefas. Quantidade do item é opcional. Quem confirmou pode se colocar para comprar ou fazer, com um toque. Organizar ou separar o que chegou entra como tarefa. O organizador também pode colocar ou tirar outra pessoa. Um item ou uma tarefa pode ter várias pessoas. O topo do evento mostra o que ainda está sem responsável.
 
-**Pagamento.** O organizador define o valor por pessoa, cadastra a chave Pix e marca quem já pagou. Quem confirmou vê o valor, o caixa (total, o que já entrou e o que falta) e pode copiar a chave. Quem está isento fica de fora dessa conta.
+**Pagamento.** O organizador define o valor por pessoa, cadastra a chave Pix e marca quem já pagou. Quem confirmou vê o valor, o caixa (total, o arrecadado e o que falta) e pode copiar a chave. Quem está isento fica de fora dessa conta.
 
 **Brincadeiras.** Quem confirmou cola um link do YouTube, Instagram ou outro lugar e vota nas que o grupo quer lembrar de fazer. A mais votada aparece para lembrar de fazer. Quem colocou o link, ou o organizador, pode removê-la.
 

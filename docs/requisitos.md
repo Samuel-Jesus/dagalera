@@ -577,7 +577,7 @@ O organizador coloca uma pessoa no evento com nome. O telefone é opcional. Com 
 **Prioridade:** P0  
 **Status:** Feito
 
-Com o valor por pessoa definido, a tela de pessoas mostra o caixa: total, quanto já entrou e quanto falta.
+Com o valor por pessoa definido, a tela de pessoas mostra o caixa: total, o arrecadado e quanto falta.
 
 **Aceite:**
 
@@ -742,7 +742,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 29. O topo do evento lista o que ainda está sem responsável.
 30. O organizador define o valor por pessoa e marca quem já pagou.
 31. O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-32. Com valor definido, o caixa soma o total, o que já entrou e o que falta. Quem está isento fica de fora dessa conta.
+32. Com valor definido, o caixa soma o total, o arrecadado e o que falta. Quem está isento fica de fora dessa conta.
 33. O organizador cadastra a chave Pix do evento para o grupo copiar.
 34. O organizador pode marcar uma pessoa como isenta.
 35. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.

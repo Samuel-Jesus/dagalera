@@ -175,7 +175,7 @@ function CenaPagamento() {
           <p className="caixa-total">R$ 240</p>
         </div>
         <div className="caixa-bloco caixa-entrou">
-          <p className="caixa-rotulo">Já entrou</p>
+          <p className="caixa-rotulo">Arrecadado</p>
           <p className="caixa-valor">R$ 160</p>
         </div>
         <div className="caixa-bloco caixa-falta">

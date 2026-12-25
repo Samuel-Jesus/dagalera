@@ -54,7 +54,9 @@ export function BlocoPagamento({
       {custo != null && !editando ? (
         <div className="caixa-evento">
           <div className="caixa-topo">
-            <p className="caixa-linha">{formatarDinheiro(custo)} por pessoa</p>
+            <p className="caixa-linha">
+              <strong>{formatarDinheiro(custo)}</strong> por pessoa
+            </p>
             {podeEditar ? (
               <button
                 className="botao-mini"
@@ -72,9 +74,12 @@ export function BlocoPagamento({
             <div className="caixa-bloco caixa-total-bloco">
               <p className="caixa-rotulo">Caixa</p>
               <p className="caixa-total">{formatarDinheiro(total)}</p>
+              <p className="caixa-progresso">
+                {pagos} de {pessoas} {pessoas === 1 ? "pagou" : "pagaram"}
+              </p>
             </div>
             <div className="caixa-bloco caixa-entrou">
-              <p className="caixa-rotulo">Já entrou</p>
+              <p className="caixa-rotulo">Arrecadado</p>
               <p className="caixa-valor">{formatarDinheiro(recebido)}</p>
             </div>
             <div className={falta > 0 ? "caixa-bloco caixa-falta" : "caixa-bloco caixa-entrou"}>
@@ -95,7 +100,7 @@ export function BlocoPagamento({
           </div>
           <div className="pix-acoes">
             {chavePix ? (
-              <button className="botao-mini" type="button" onClick={() => void onCopiarPix()}>
+              <button className="botao-mini botao-pix-copiar" type="button" onClick={() => void onCopiarPix()}>
                 <TextoComIcone icone="copiar">Copiar chave</TextoComIcone>
               </button>
             ) : null}

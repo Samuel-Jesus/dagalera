@@ -1930,7 +1930,25 @@ button.link-evento {
 
 .caixa-linha {
   margin: 0;
-  font-size: 0.86rem;
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+}
+
+.caixa-linha strong {
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.caixa-progresso {
+  margin: 0.12rem 0 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.botao-pix-copiar {
+  background: var(--lilas);
 }
 
 .pix-valor {
@@ -3754,6 +3772,33 @@ form > .botao + .botao,
   .secao-cabeca .botao-mini {
     width: 100%;
     margin-left: 0;
+  }
+
+  .pessoas-cabeca .secao-cabeca {
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+
+  .pessoas-cabeca .secao-cabeca .titulo-secao {
+    flex: 1 1 auto;
+  }
+
+  .pessoas-cabeca .secao-cabeca .botao-mini {
+    width: auto;
+    margin-left: auto;
+    padding-inline: 0.62rem;
+  }
+
+  .caixa-total {
+    font-size: 1.18rem;
+  }
+
+  .caixa-valor {
+    font-size: 0.96rem;
+  }
+
+  .pix-valor {
+    font-size: 0.92rem;
   }
 
   .item-tarefa .item-acoes-compactas .botao-assumir {

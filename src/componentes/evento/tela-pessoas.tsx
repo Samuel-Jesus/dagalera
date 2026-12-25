@@ -239,21 +239,35 @@ export function TelaPessoas({
       {dados.participantes.length === 0 ? (
         <p className="vazio">Ninguém confirmou ainda.</p>
       ) : (
-        <ul className="lista">
+        <ul className="lista lista-pessoas">
           {dados.participantes.map((pessoa, indice) => {
             const detalhe = textoDaPresenca(pessoa);
-            const apoio = [
-              pessoa.id === dados.eu.id ? "você" : "",
-              pessoa.nomeConfirmado ? "" : "falta confirmar",
-              detalhe,
-            ]
-              .filter(Boolean)
-              .join(" · ");
+            const faltaConfirmar = !pessoa.nomeConfirmado;
+            const compras = dados.itens.filter((item) =>
+              item.compradores.some((comprador) => comprador.id === pessoa.id),
+            ).length;
+            const tarefas = dados.tarefas.filter((tarefa) =>
+              tarefa.responsaveis.some((responsavel) => responsavel.id === pessoa.id),
+            ).length;
             const podeTirar = podeOrganizar && pessoa.id !== dados.eu.id;
             const podeMarcar = podeOrganizar && dados.pagamento.custoPorPessoa != null && !pessoa.isento;
             const totalOrganizadores = dados.participantes.filter((item) => item.organizador).length;
             const podeTornarOrganizador = podeOrganizar && pessoa.temTelefone && !pessoa.organizador;
             const podeTirarOrganizacao = podeOrganizar && pessoa.organizador && totalOrganizadores > 1;
+            const mostraEstado =
+              pessoa.organizador || pessoa.isento || dados.pagamento.custoPorPessoa != null;
+            const selos = (
+              <>
+                {pessoa.organizador ? <span className="selo-organiza">Organiza</span> : null}
+                {pessoa.isento ? (
+                  <span className="selo-isento">Isento</span>
+                ) : dados.pagamento.custoPorPessoa != null ? (
+                  <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
+                    {pessoa.pago ? "Pago" : "Falta pagar"}
+                  </span>
+                ) : null}
+              </>
+            );
             return (
               <li
                 key={pessoa.id}
@@ -263,40 +277,35 @@ export function TelaPessoas({
                   <span className="pessoa-identidade">
                     <AvatarClay id={pessoa.id} nome={pessoa.nome} />
                     <span className="pessoa-nome">
-                      <span>{pessoa.nome}</span>
-                      {apoio ? <span className="pessoa-apoio">{apoio}</span> : null}
+                      <span className="pessoa-nome-linha">
+                        <span className="pessoa-nome-texto">{pessoa.nome}</span>
+                        {pessoa.id === dados.eu.id ? <span className="selo-voce">você</span> : null}
+                      </span>
+                      {faltaConfirmar || detalhe ? (
+                        <span className="pessoa-apoio">
+                          {faltaConfirmar ? <span className="selo-confirmar">falta confirmar</span> : null}
+                          {faltaConfirmar && detalhe ? " · " : null}
+                          {detalhe}
+                        </span>
+                      ) : null}
+                      {compras > 0 || tarefas > 0 ? (
+                        <span className="pessoa-pegou">
+                          {compras > 0 ? (
+                            <span className="pessoa-pegou-compras">
+                              {compras} {compras === 1 ? "compra" : "compras"}
+                            </span>
+                          ) : null}
+                          {tarefas > 0 ? (
+                            <span className="pessoa-pegou-tarefas">
+                              {tarefas} {tarefas === 1 ? "tarefa" : "tarefas"}
+                            </span>
+                          ) : null}
+                        </span>
+                      ) : null}
                     </span>
                   </span>
-                  <div className="pessoa-acoes">
-                    {pessoa.organizador ? <span className="selo-organiza">Organiza</span> : null}
-                    {pessoa.isento ? (
-                      <span className="selo-isento">Isento</span>
-                    ) : dados.pagamento.custoPorPessoa != null ? (
-                      <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
-                        {pessoa.pago ? "Pago" : "Falta pagar"}
-                      </span>
-                    ) : null}
-                    {podeMarcar ? (
-                      <button
-                        className={pessoa.pago ? "botao-mini botao-pagar botao-mini-apoio" : "botao-mini botao-pagar botao-mini-feito"}
-                        type="button"
-                        disabled={estaOcupado(pessoa.id)}
-                        aria-label={
-                          pessoa.pago ? `Desfazer pagamento de ${pessoa.nome}` : `Marcar ${pessoa.nome} como pago`
-                        }
-                        onClick={() =>
-                          void comPessoa(pessoa.id, async () => {
-                            await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                              pago: !pessoa.pago,
-                            });
-                          })
-                        }
-                      >
-                        <TextoComIcone icone={pessoa.pago ? "reabrir" : "feito"}>
-                          {pessoa.pago ? "Desfazer" : "Marcar pago"}
-                        </TextoComIcone>
-                      </button>
-                    ) : null}
+                  <div className="pessoa-lado">
+                    {!podeOrganizar && mostraEstado ? <div className="pessoa-selos">{selos}</div> : null}
                     {podeOrganizar ? (
                       <div className="pessoa-menu">
                         <button
@@ -390,6 +399,32 @@ export function TelaPessoas({
                       </div>
                     ) : null}
                   </div>
+                  {podeOrganizar && (mostraEstado || podeMarcar) ? (
+                    <div className="pessoa-acoes">
+                      {mostraEstado ? <div className="pessoa-selos">{selos}</div> : null}
+                      {podeMarcar ? (
+                        <button
+                          className={pessoa.pago ? "botao-mini botao-pagar botao-mini-apoio" : "botao-mini botao-pagar botao-mini-feito"}
+                          type="button"
+                          disabled={estaOcupado(pessoa.id)}
+                          aria-label={
+                            pessoa.pago ? `Desfazer pagamento de ${pessoa.nome}` : `Marcar ${pessoa.nome} como pago`
+                          }
+                          onClick={() =>
+                            void comPessoa(pessoa.id, async () => {
+                              await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                pago: !pessoa.pago,
+                              });
+                            })
+                          }
+                        >
+                          <TextoComIcone icone={pessoa.pago ? "reabrir" : "feito"}>
+                            {pessoa.pago ? "Desfazer" : "Marcar pago"}
+                          </TextoComIcone>
+                        </button>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
                 {tirandoId === pessoa.id ? (
                   <div className="acoes">

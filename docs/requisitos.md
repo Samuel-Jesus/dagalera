@@ -83,13 +83,14 @@ Depois de entrar, o mesmo aparelho reabre o evento sem pedir telefone de novo, e
 **Prioridade:** P0  
 **Status:** Feito
 
-Quem entrou vê os nomes de quem vai ao evento, na ordem de confirmação.
+Quem entrou vê os nomes de quem vai ao evento, na ordem de confirmação. A lista também mostra quantas compras e quantas tarefas cada pessoa pegou.
 
 **Aceite:**
 
-- Só nomes aparecem.
 - Lista vazia tem mensagem própria.
 - A pessoa autenticada reconhece o próprio nome na lista.
+- Quem pegou compra ou tarefa mostra a quantidade ao lado do nome.
+- A conta inclui o que a pessoa ainda vai fazer e o que já foi feito.
 
 ### RF-05 — Corrigir o próprio nome
 

@@ -31,9 +31,9 @@ export const TELAS_EVENTO: TelaEvento[] = [
 export const ABAS_APP: { id: TelaEvento; rotulo: string; icone: NomeIconeClay }[] = [
   { id: "inicio", rotulo: "Início", icone: "inicio" },
   { id: "pessoas", rotulo: "Pessoas", icone: "pessoas" },
+  { id: "mais", rotulo: "Mais", icone: "mais" },
   { id: "compras", rotulo: "Compras", icone: "compras" },
   { id: "tarefas", rotulo: "Tarefas", icone: "tarefas" },
-  { id: "mais", rotulo: "Mais", icone: "mais" },
 ];
 
 export function telaDoHash(hash: string): TelaEvento {

@@ -81,7 +81,7 @@ body {
 }
 
 html {
-  scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(8.1rem + env(safe-area-inset-bottom, 0px));
 }
 
 button,
@@ -116,7 +116,7 @@ summary,
 }
 
 .pagina-app {
-  padding-bottom: calc(8.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(9.1rem + env(safe-area-inset-bottom, 0px));
 }
 
 .topo-app {
@@ -1124,6 +1124,9 @@ button.link-evento {
 }
 
 .barra-app {
+  --barra-recuo-topo: 8px;
+  --barra-recuo-lado: 8px;
+  --barra-recuo-baixo: 13px;
   position: fixed;
   z-index: 5;
   right: 12px;
@@ -1131,10 +1134,12 @@ button.link-evento {
   left: 12px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
+  align-items: end;
   gap: 6px;
   width: min(36rem, calc(100% - 24px));
   margin: 0 auto;
-  padding: 8px 8px 13px;
+  padding: var(--barra-recuo-topo) var(--barra-recuo-lado) var(--barra-recuo-baixo);
+  overflow: visible;
   border: 0;
   border-radius: var(--raio);
   background: var(--cartao);
@@ -1184,6 +1189,30 @@ button.link-evento {
 .barra-app button.ativa span {
   color: color-mix(in srgb, var(--lilas) 28%, var(--tinta));
   font-weight: 900;
+}
+
+.barra-app .botao-mais {
+  --mais-icone: 2.55rem;
+  position: relative;
+  z-index: 2;
+  align-content: start;
+  align-self: end;
+  margin-top: calc(-1 * (var(--barra-recuo-topo) + var(--mais-icone) / 2));
+  min-height: calc(52px + var(--barra-recuo-topo) + var(--mais-icone) / 2);
+  padding-top: 0;
+  font-size: 0.78rem;
+}
+
+.barra-app .botao-mais .icone-clay-sm {
+  width: var(--mais-icone);
+  height: var(--mais-icone);
+  font-size: 1.02rem;
+  border-radius: 15px;
+}
+
+.barra-app .botao-mais.ativa {
+  z-index: 2;
+  transform: scale(1.06);
 }
 
 .pagina > .botao {
@@ -2795,7 +2824,7 @@ a.botao {
   position: fixed;
   top: auto;
   right: 12px;
-  bottom: calc(5.7rem + env(safe-area-inset-bottom, 0px));
+  bottom: calc(7.3rem + env(safe-area-inset-bottom, 0px));
   left: 12px;
   width: min(36rem, calc(100% - 24px));
   max-height: min(32rem, calc(100dvh - 8.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
@@ -3135,7 +3164,7 @@ form > .botao + .botao,
   }
 
   .pagina-app {
-    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(8.85rem + env(safe-area-inset-bottom, 0px));
   }
 
   .pagina-app .marca {
@@ -3254,18 +3283,20 @@ form > .botao + .botao,
   }
 
   .barra-app {
+    --barra-recuo-topo: 6px;
+    --barra-recuo-lado: 6px;
+    --barra-recuo-baixo: 10px;
     right: 8px;
     left: 8px;
     width: calc(100% - 16px);
     gap: 4px;
-    padding: 6px 6px 10px;
     border-radius: 26px;
   }
 
   .gaveta-evento.gaveta-mais {
     right: 8px;
     left: 8px;
-    bottom: calc(5.35rem + env(safe-area-inset-bottom, 0px));
+    bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
     width: calc(100% - 16px);
     max-height: calc(100dvh - 7.6rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   }
@@ -3339,6 +3370,21 @@ form > .botao + .botao,
 
   .barra-app button.ativa {
     transform: scale(1.08);
+  }
+
+  .barra-app .botao-mais {
+    --mais-icone: 2.4rem;
+    font-size: 0.74rem;
+  }
+
+  .barra-app .botao-mais.ativa {
+    z-index: 2;
+    transform: scale(1.04);
+  }
+
+  .barra-app .botao-mais .icone-clay-sm {
+    font-size: 0.96rem;
+    border-radius: 14px;
   }
 
   .gaveta-evento:not(.gaveta-mais) {

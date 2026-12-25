@@ -49,9 +49,9 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos/[id]/entrar` | `POST` | Confirma presença. Com sessão, usa a conta. Sem sessão, entra com telefone ou cadastra com telefone e nome |
 | `/api/eventos/[id]/nome` | `PATCH` | Atualiza o nome da pessoa autenticada |
 | `/api/eventos/[id]/perfil` | `PATCH` | Atualiza criança, carne e acompanhantes da pessoa |
-| `/api/eventos/[id]/churrasco` | `PATCH` | Organizador ajusta pessoas, cerveja e preços |
-| `/api/eventos/[id]/churrasco/lista` | `POST` | Organizador coloca o cálculo na lista de compras |
-| `/api/eventos/[id]/itens` | `POST` | Organizador cria item; quantidade, observação e tags são opcionais |
+| `/api/eventos/[id]/churrasco` | `PATCH` | Organizador ajusta pessoas, cerveja e preços das sugestões |
+| `/api/eventos/[id]/churrasco/lista` | `POST` | Organizador coloca as sugestões na lista de compras, só se ela estiver vazia |
+| `/api/eventos/[id]/itens` | `POST` | Organizador cria item; quantidade, preço, observação e tags são opcionais |
 | `/api/eventos/[id]/itens/[itemId]` | `PATCH` `DELETE` | Organizador edita ou remove item |
 | `/api/eventos/[id]/itens/[itemId]/papel` | `POST` `DELETE` | Assume, larga ou, se organizador, atribui a compra |
 | `/api/eventos/[id]/itens/[itemId]/feito` | `POST` | Marca a compra como feita |
@@ -74,7 +74,7 @@ Regras de apoio:
 - `src/lib/pessoas.ts` grava a conta da pessoa pelo telefone.
 - `src/lib/eventos.ts` consulta e grava eventos, itens, tarefas e brincadeiras.
 - `src/lib/brincadeiras.ts` valida o link e reconhece YouTube, Instagram ou outro.
-- `src/lib/churrasco.ts` calcula quantidades, preços aproximados e totais.
+- `src/lib/churrasco.ts` calcula quantidades sugeridas e soma o total pelos itens da lista com a tag Churrasco.
 - `src/lib/acesso.ts` exige presença confirmada ou papel de quem organiza.
 - `src/lib/db.ts` escolhe Postgres ou PGlite.
 
@@ -150,6 +150,7 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem no
 | `evento_id` | Evento |
 | `nome` | O que comprar |
 | `quantidade` | Opcional; o item vale mesmo sem ela |
+| `preco` | Preço da unidade, opcional. Com quantidade, o total da linha é preço × quantidade |
 | `observacao` | Opcional |
 | `tags` | Lista JSON de tags do item; vazia no padrão |
 | `compra_feita` | Compra concluída |
@@ -215,7 +216,7 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 | `tarefa_id` | Tarefa |
 | `participante_id` | Pessoa confirmada |
 
-A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento. A migração `014_organizar_vira_tarefa.sql` tira o papel de organizar do item de compra e leva o que já estava atribuído para a lista de tarefas. A migração `015_foto_item.sql` guarda a foto opcional do produto. A migração `016_remover_foto_item.sql` tira essa foto do item. A migração `017_notas_compra.sql` guarda as fotos das notas do que foi comprado. A migração `018_notificacoes.sql` guarda as notificações de cada pessoa no evento. A migração `019_status_evento.sql` guarda o status do evento. A migração `020_tags_item.sql` guarda as tags do item de compra.
+A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento. A migração `014_organizar_vira_tarefa.sql` tira o papel de organizar do item de compra e leva o que já estava atribuído para a lista de tarefas. A migração `015_foto_item.sql` guarda a foto opcional do produto. A migração `016_remover_foto_item.sql` tira essa foto do item. A migração `017_notas_compra.sql` guarda as fotos das notas do que foi comprado. A migração `018_notificacoes.sql` guarda as notificações de cada pessoa no evento. A migração `019_status_evento.sql` guarda o status do evento. A migração `020_tags_item.sql` guarda as tags do item de compra. A migração `021_preco_item.sql` guarda o preço da unidade do item.
 
 Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env` e `.env.local`, aplica o que ainda não rodou quando existe `DATABASE_URL` e usa `DATABASE_URL_UNPOOLED` na conexão direta. Sem `DATABASE_URL`, o PGlite aplica as migrações ao abrir o banco.
 

@@ -62,6 +62,7 @@ export default function PaginaEvento() {
   const [nomeCorrigido, setNomeCorrigido] = useState("");
   const [nomeItem, setNomeItem] = useState("");
   const [quantidadeItem, setQuantidadeItem] = useState("");
+  const [precoItem, setPrecoItem] = useState("");
   const [observacaoItem, setObservacaoItem] = useState("");
   const [tituloTarefa, setTituloTarefa] = useState("");
   const [escolha, setEscolha] = useState<string | null>(null);
@@ -651,11 +652,13 @@ export default function PaginaEvento() {
               enviando={enviando}
               nomeItem={nomeItem}
               quantidadeItem={quantidadeItem}
+              precoItem={precoItem}
               observacaoItem={observacaoItem}
               escolha={escolha}
               menuAberto={menuAberto}
               onNomeItem={setNomeItem}
               onQuantidadeItem={setQuantidadeItem}
+              onPrecoItem={setPrecoItem}
               onObservacaoItem={setObservacaoItem}
               onEscolha={setEscolha}
               onMenuAberto={setMenuAberto}
@@ -673,7 +676,7 @@ export default function PaginaEvento() {
               }}
               onLevarChurrascoParaLista={async () => {
                 const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco/lista`, "POST"));
-                if (ok) setAviso("Itens do churrasco colocados na lista de compras.");
+                if (ok) setAviso("Carnes e bebidas sugeridas colocadas na lista de compras.");
                 return ok;
               }}
             />

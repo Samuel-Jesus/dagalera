@@ -58,8 +58,9 @@ Entrar com telefone
     ├─ compartilhar o link
     ├─ copiar o resumo para o grupo
     ├─ corrigir o nome do evento
-    ├─ ajustar pessoas e preços do churrasco
-    ├─ colocar o cálculo na lista de compras
+    ├─ ajustar pessoas e cerveja do churrasco
+    ├─ colocar as sugestões na lista de compras, se ela estiver vazia
+    ├─ colocar preço e a tag Churrasco nos itens da lista
     ├─ cadastrar itens de compra
     ├─ cadastrar tarefas
     ├─ colocar alguém como responsável, se precisar
@@ -120,27 +121,25 @@ A correção do próprio nome, a saída da lista e a troca de telefone ficam com
 
 ### Cálculo do churrasco
 
-O cálculo fica na tela de compras, junto da lista. Se a lista ainda estiver vazia, o cálculo aparece primeiro. Parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
+O cálculo fica dentro do cartão de Compras. Se a lista ainda estiver vazia, o cálculo aparece primeiro e mostra as quantidades sugeridas. Parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
 
-As quantidades para comprar aparecem primeiro. O toque no título recolhe o cálculo e abre de novo. Fechado, o cartão ainda mostra a estimativa. A estimativa vem depois das quantidades e diz que não é o valor do caixa. Os preços ficam recolhidos em “Ver preços”. O ajuste de pessoas, cerveja e preços fica recolhido em “Ajustar cálculo e preços”. Quem organiza coloca as quantidades na lista de compras. Depois disso, a compra segue na lista, com a tag Churrasco. Se a lista ficou para trás, o bloco avisa e o organizador atualiza as quantidades. Link antigo com `#churrasco` abre Compras.
+O toque no título recolhe o cálculo e abre de novo. Fechado, o cartão fica numa linha: o total ou a pendência, como **8 sem preço**, fica ao lado do título. Se a lista já tiver itens, o bloco não monta uma lista paralela: o total soma preço e quantidade dos itens marcados. Qualquer item com essa tag atualiza a conta. Item de Churrasco sem preço aparece com o selo **Sem preço** e fica de fora da soma. Sem nenhum preço, o bloco mostra essa pendência e não destaca R$ 0,00. O toque na faixa amarela filtra a lista. O ajuste de pessoas e cerveja fica recolhido em “Ajustar cálculo”. Com a lista vazia, quem organiza coloca as carnes e bebidas sugeridas na lista de compras, com preço e a tag Churrasco. Com a lista já organizada, essa ação não mexe nos itens. Link antigo com `#churrasco` abre Compras.
 
 O bloco mostra:
 
-- carnes, acompanhamentos, carvão, gelo e sal, cada um com quantidade;
-- bebidas com quantidade;
-- se essas quantidades já estão na lista de compras;
-- estimativa das compras e o valor aproximado por pessoa, separado do caixa.
+- as quantidades sugeridas, só enquanto a lista estiver vazia;
+- a pendência, quando falta tag ou preço;
+- o total dos itens de churrasco e o valor aproximado por pessoa, separado do caixa, quando já houver preço.
 
-Os preços e o total das bebidas ficam em “Ver preços”.
-
-O organizador pode calcular para outro número de pessoas, dizer quantos bebem cerveja e corrigir os preços da região. Também pode colocar os itens calculados na lista de compras. O convidado só lê o resultado.
+O organizador pode calcular para outro número de pessoas e dizer quantos bebem cerveja. O preço fica em cada item da lista. O convidado só lê o resultado.
 
 ### Bloco de compras
 
 Cada item mostra:
 
 - nome do item;
-- quantidade e pendência na mesma linha do nome;
+- quantidade, preço e pendência na mesma linha do nome;
+- selo **Sem preço**, quando o item tem a tag Churrasco e ainda não tem preço;
 - tags discretas, se houver, como Churrasco;
 - observação, se houver;
 - quem compra, no lugar de “Quem vai?” quando alguém assume;
@@ -152,7 +151,7 @@ Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo 
 
 Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. Se houver tags, uma fileira discreta filtra a lista. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
 
-O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade, observação e tags no próprio bloco. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Dá para buscar o nome. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
+O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade, preço, observação e tags no próprio bloco. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Dá para buscar o nome. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
 Organizar ou separar um item não fica neste bloco. Isso entra como tarefa.
 
@@ -199,7 +198,7 @@ No mesmo evento, o organizador vê ações extras:
 - Reabrir o evento
 - Deletar o evento
 - Ajustar o churrasco
-- Colocar o cálculo na lista de compras
+- Colocar as sugestões na lista de compras, se ela estiver vazia
 - Adicionar item
 - Adicionar tarefa
 - Remover qualquer brincadeira

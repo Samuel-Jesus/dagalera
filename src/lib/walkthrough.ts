@@ -77,11 +77,11 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     icone: "compras",
     titulo: "Compras e churrasco",
     texto:
-      "O cálculo usa a lista: adulto, criança, quem não come carne e acompanhante. Quem confirmou pega um item com Eu compro.",
+      "O cálculo usa a lista: adulto, criança, quem não come carne e acompanhante. O total soma os itens de compra com a tag Churrasco. Quem confirmou pega um item com Eu compro.",
     como: [
-      "Quem organiza cadastra o que falta comprar.",
+      "Quem organiza cadastra o que falta comprar, com quantidade e preço quando quiser.",
       "Um toque em Eu compro coloca o seu nome.",
-      "Em Compras, veja as quantidades do churrasco, a estimativa e guarde a foto da nota.",
+      "Em Compras, marque a tag Churrasco nos itens dessa conta e guarde a foto da nota.",
     ],
     cena: "compras",
   },

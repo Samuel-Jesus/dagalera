@@ -11,7 +11,7 @@ Um app web para vários eventos. Cada evento tem:
 - data, horário e local;
 - status: Planejando, Acontecendo, Finalizado ou Cancelado;
 - lista de presença;
-- cálculo do churrasco, com quantidade, preço aproximado e total;
+- cálculo do churrasco, com quantidades sugeridas e total pelos itens da lista de compras;
 - itens para compra;
 - fotos das notas do que foi comprado;
 - tarefas a fazer;
@@ -21,7 +21,7 @@ Um app web para vários eventos. Cada evento tem:
 - resumo para colar no grupo;
 - notificações do que mudou no evento.
 
-Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade do item é opcional. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
+Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade e preço do item são opcionais. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
 
 A entrada continua simples: o telefone, sem senha e sem SMS. Quem ainda não tem conta se cadastra com telefone e nome. Criar evento vem depois de entrar.
 
@@ -65,7 +65,7 @@ Inclui:
 - Quem cria o evento vira organizador, com o mesmo telefone da entrada.
 - Organizador colocar outra pessoa com telefone para organizar o mesmo evento.
 - Organizador criar, editar e remover itens de compra e tarefas.
-- Item de compra com nome obrigatório e quantidade opcional.
+- Item de compra com nome obrigatório, e quantidade e preço opcionais.
 - Item de compra com responsáveis por comprar.
 - Quem confirmou fotografa a nota da compra com a câmera e guarda no bloco da tela de compras.
 - Tarefa com um ou mais responsáveis. Organizar ou separar o que chegou entra como tarefa.
@@ -73,8 +73,8 @@ Inclui:
 - Organizador colocar ou tirar outra pessoa de uma responsabilidade.
 - Várias pessoas no mesmo item ou na mesma tarefa.
 - Mostrar o que ainda está sem responsável.
-- Calcular as compras do churrasco pela lista de presença, com adulto, criança, quem não come carne, acompanhante, bebidas, preço aproximado e total.
-- Organizador ajustar pessoas, porcentagem de cerveja e preços do churrasco.
+- Calcular as compras do churrasco pela lista de presença, com adulto, criança, quem não come carne, acompanhante e bebidas. O total soma preço e quantidade dos itens da lista de compras com a tag Churrasco.
+- Organizador ajustar pessoas e porcentagem de cerveja do churrasco, e o preço de cada item.
 - Organizador informar ou corrigir data, horário e local.
 - Organizador corrigir o nome do evento e tirar alguém da lista.
 - Organizador escrever as regras e como será o evento. Quem confirmou lê esse aviso no topo.

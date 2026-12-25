@@ -1,10 +1,11 @@
 import { origemValida, type OrigemBrincadeira } from "@/lib/brincadeiras";
 import {
-  assinaturaDoPlano,
   calcularChurrasco,
   composicaoDaLista,
   lerPrecosSalvos,
+  precoDoItem,
   totalDaComposicao,
+  totaisDaListaChurrasco,
   type PrecosChurrasco,
 } from "@/lib/churrasco";
 import { sql } from "@/lib/db";
@@ -12,6 +13,7 @@ import { novoId } from "@/lib/ids";
 import { PRESENCA_PADRAO, type DadosPresenca, type PerfilPresenca } from "@/lib/presenca";
 import type { DadosQuando } from "@/lib/quando";
 import { statusEventoDe, type StatusEvento } from "@/lib/status-evento";
+import { lerTagsSalvas, mesmaTag, TAG_CHURRASCO, tagsParaSalvar } from "@/lib/tags-item";
 import type {
   BrincadeiraPublica,
   EventoAberto,
@@ -23,7 +25,6 @@ import type {
   TarefaPublica,
 } from "@/lib/tipos";
 import { listarNotificacoes } from "@/lib/notificacoes";
-import { lerTagsSalvas, tagsParaSalvar } from "@/lib/tags-item";
 
 type EventoLinha = {
   id: string;
@@ -463,11 +464,12 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     id: string;
     nome: string;
     quantidade: string | null;
+    preco: string | number | null;
     observacao: string | null;
     tags: unknown;
     compra_feita: boolean;
   }>(
-    `select id, nome, quantidade, observacao, tags, compra_feita
+    `select id, nome, quantidade, preco, observacao, tags, compra_feita
      from itens
      where evento_id = $1
      order by criado_em asc, nome asc`,
@@ -492,6 +494,7 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     id: item.id,
     nome: item.nome,
     quantidade: item.quantidade,
+    preco: precoDoItem(item.preco),
     observacao: item.observacao,
     tags: lerTagsSalvas(item.tags),
     compraFeita: item.compra_feita,
@@ -625,6 +628,16 @@ export async function montarEventoAberto(
     listarNotificacoes(participante.id),
   ]);
 
+  const plano = calcularChurrasco({
+    composicao: composicaoDaLista(participantes),
+    pessoas: evento.churrasco_pessoas == null ? null : Number(evento.churrasco_pessoas),
+    bebemCerveja: evento.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja),
+    precos: lerPrecosSalvos(evento.churrasco_precos),
+  });
+  const totais = totaisDaListaChurrasco(itens, plano.pessoas || plano.pessoasLista, (tags) =>
+    tags.some((tag) => mesmaTag(tag, TAG_CHURRASCO)),
+  );
+
   return {
     autenticado: true,
     organizador: participanteEhOrganizador(participante),
@@ -638,21 +651,30 @@ export async function montarEventoAberto(
     tarefas,
     brincadeiras,
     pagamento: { custoPorPessoa: custoPorPessoaDe(evento), chavePix: chavePixDe(evento) },
-    churrasco: (() => {
-      const plano = calcularChurrasco({
-        composicao: composicaoDaLista(participantes),
-        pessoas: evento.churrasco_pessoas == null ? null : Number(evento.churrasco_pessoas),
-        bebemCerveja: evento.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja),
-        precos: lerPrecosSalvos(evento.churrasco_precos),
-      });
-      const assinatura = evento.churrasco_lista_assinatura;
-      return {
-        ...plano,
-        listaMontada: Boolean(assinatura),
-        listaDesatualizada: Boolean(assinatura) && assinatura !== assinaturaDoPlano(plano),
-      };
-    })(),
+    churrasco: {
+      ...plano,
+      totalGeral: itens.length === 0 ? plano.totalGeral : totais.totalGeral,
+      totalPorPessoa: itens.length === 0 ? plano.totalPorPessoa : totais.totalPorPessoa,
+      listaMontada: totais.itensMarcados > 0,
+      listaDesatualizada: false,
+      itensMarcados: totais.itensMarcados,
+      itensSemPreco: totais.itensSemPreco,
+    },
   };
+}
+
+export async function completarItensDoCalculo(
+  eventoId: string,
+  itens: { nome: string; quantidadeTexto: string; precoUnitario: number }[],
+): Promise<number> {
+  let adicionados = 0;
+  for (const item of itens) {
+    const existente = await buscarItemPorNome(eventoId, item.nome);
+    if (existente) continue;
+    await criarItem(eventoId, item.nome, item.quantidadeTexto, null, [TAG_CHURRASCO], item.precoUnitario);
+    adicionados += 1;
+  }
+  return adicionados;
 }
 
 export async function salvarAssinaturaLista(eventoId: string, assinatura: string): Promise<void> {
@@ -692,10 +714,13 @@ export async function buscarItem(eventoId: string, itemId: string) {
     id: string;
     evento_id: string;
     nome: string;
+    quantidade: string | null;
+    observacao: string | null;
     compra_feita: boolean;
     tags: unknown;
+    preco: string | number | null;
   }>(
-    "select id, evento_id, nome, compra_feita, tags from itens where id = $1 and evento_id = $2",
+    "select id, evento_id, nome, quantidade, observacao, compra_feita, tags, preco from itens where id = $1 and evento_id = $2",
     [itemId, eventoId],
   );
   const item = linhas[0];
@@ -704,8 +729,11 @@ export async function buscarItem(eventoId: string, itemId: string) {
         id: item.id,
         evento_id: item.evento_id,
         nome: item.nome,
+        quantidade: item.quantidade,
+        observacao: item.observacao,
         compra_feita: item.compra_feita,
         tags: lerTagsSalvas(item.tags),
+        preco: precoDoItem(item.preco),
       }
     : null;
 }
@@ -724,11 +752,12 @@ export async function criarItem(
   quantidade: string | null,
   observacao: string | null,
   tags: string[] = [],
+  preco: number | null = null,
 ): Promise<void> {
   await sql(
-    `insert into itens (id, evento_id, nome, quantidade, observacao, tags)
-     values ($1, $2, $3, $4, $5, $6)`,
-    [novoId(), eventoId, nome, quantidade, observacao, tagsParaSalvar(tags)],
+    `insert into itens (id, evento_id, nome, quantidade, observacao, tags, preco)
+     values ($1, $2, $3, $4, $5, $6, $7)`,
+    [novoId(), eventoId, nome, quantidade, observacao, tagsParaSalvar(tags), preco],
   );
 }
 
@@ -738,12 +767,13 @@ export async function atualizarItem(
   quantidade: string | null,
   observacao: string | null,
   tags: string[],
+  preco: number | null = null,
 ): Promise<void> {
   await sql(
     `update itens
-     set nome = $1, quantidade = $2, observacao = $3, tags = $4
-     where id = $5`,
-    [nome, quantidade, observacao, tagsParaSalvar(tags), itemId],
+     set nome = $1, quantidade = $2, observacao = $3, tags = $4, preco = $5
+     where id = $6`,
+    [nome, quantidade, observacao, tagsParaSalvar(tags), preco, itemId],
   );
 }
 

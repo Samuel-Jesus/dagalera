@@ -2619,7 +2619,9 @@ button.link-evento {
   min-width: 0;
 }
 
-.item-qtd {
+.item-qtd,
+.item-preco,
+.item-sem-preco {
   display: inline-flex;
   align-items: center;
   margin: 0.38rem 0 0;
@@ -2629,6 +2631,14 @@ button.link-evento {
   font-family: var(--fonte-titulo), sans-serif;
   font-size: 0.78rem;
   font-weight: 900;
+}
+
+.item-preco {
+  background: color-mix(in srgb, var(--pessego) 55%, var(--ceu));
+}
+
+.item-sem-preco {
+  background: var(--manteiga);
 }
 
 .item-compra,
@@ -2663,6 +2673,8 @@ button.link-evento {
 }
 
 .item.item-compra .item-qtd,
+.item.item-compra .item-preco,
+.item.item-compra .item-sem-preco,
 .item.item-compra .item-estado,
 .item.item-compra .pendente,
 .item.item-tarefa .item-estado,
@@ -3328,15 +3340,38 @@ a.botao {
   gap: 0.2rem;
 }
 
+.churrasco-interno {
+  margin: var(--espaco-4) 0 0;
+  padding: 0.85rem 0.85rem 0.95rem;
+  border-radius: var(--raio-mini);
+  background: color-mix(in srgb, var(--pessego) 22%, var(--rebaixo));
+  box-shadow: var(--pouf-field);
+}
+
+#compras > .secao-cabeca + .churrasco-interno,
+#compras > form + .churrasco-interno {
+  margin-top: var(--espaco-3);
+  margin-bottom: var(--espaco-4);
+}
+
 .bloco-churrasco .titulo-secao {
   margin-bottom: 0.55rem;
+  font-size: 1.08rem;
+}
+
+.churrasco-fechado {
+  padding-bottom: 0.75rem;
+}
+
+.churrasco-fechado .titulo-secao {
+  margin-bottom: 0;
 }
 
 .churrasco-cabeca {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.7rem;
+  gap: 0.55rem;
   width: 100%;
   min-height: var(--toque);
   margin: 0;
@@ -3347,6 +3382,32 @@ a.botao {
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+
+.churrasco-cabeca .titulo-com-icone {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.churrasco-selo {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-height: 1.55rem;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.churrasco-selo-pendente {
+  background: var(--manteiga);
+}
+
+.churrasco-selo-total {
+  background: var(--rosa);
 }
 
 .churrasco-cabeca::after {
@@ -3371,15 +3432,50 @@ a.botao {
   border-radius: 12px;
 }
 
-.churrasco-resumo-fechado {
-  margin: 0;
-}
-
 .churrasco-contexto,
 .churrasco-fluxo,
 .churrasco-nota {
   margin-bottom: 0.75rem;
   text-wrap: pretty;
+}
+
+.churrasco-pendencia {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin: 0 0 0.75rem;
+  text-align: left;
+}
+
+button.churrasco-pendencia {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.churrasco-pendencia:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+}
+
+.churrasco-pendencia .icone-clay {
+  flex: 0 0 auto;
+}
+
+.churrasco-pendencia strong,
+.churrasco-pendencia-detalhe {
+  display: block;
+}
+
+.churrasco-pendencia-detalhe {
+  margin-top: 0.12rem;
+  font-weight: 700;
+}
+
+.churrasco-interno .botao {
+  margin-bottom: 0.75rem;
 }
 
 .churrasco-quantidades {
@@ -3650,7 +3746,9 @@ a.botao {
 
 .cartao .item .pendente,
 .cartao .item .item-estado,
-.cartao .item .item-qtd {
+.cartao .item .item-qtd,
+.cartao .item .item-preco,
+.cartao .item .item-sem-preco {
   box-shadow: none;
 }
 
@@ -4180,6 +4278,8 @@ form > .botao + .botao,
 
   .item.item-compra .pendente,
   .item.item-compra .item-qtd,
+  .item.item-compra .item-preco,
+  .item.item-compra .item-sem-preco,
   .item.item-compra .item-estado,
   .item.item-tarefa .pendente,
   .item.item-tarefa .item-estado {

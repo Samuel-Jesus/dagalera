@@ -11,6 +11,7 @@ Status:
 - **Feito:** já existe no app.
 - **Parcial:** existe, mas ainda não atende o critério de UX ou o novo escopo.
 - **Planejado:** ainda não implementado.
+- **Pendente de verificação pelo usuário:** o texto já está escrito e ainda precisa da conferência da pessoa.
 
 ## Papéis
 
@@ -164,6 +165,39 @@ O organizador cria um evento com nome. Data, horário e local são opcionais. Ca
 - O link abre direto aquele evento.
 - O organizador consegue voltar aos eventos que criou.
 
+### RF-44 — Criar o evento em etapas
+
+**Prioridade:** P1  
+**Status:** Planejado
+
+Durante a criação, a pessoa preenche o evento em etapas e indica o que ele terá. Exemplos: vai ter churrasco, vai ter brincadeiras, vai ter tarefas. As áreas já existentes — pessoas, compras, tarefas, brincadeiras e o cálculo do churrasco — ficam habilitadas e aparecem conforme essas escolhas.
+
+Quando a pessoa marca churrasco, o fluxo pede indicações de alimentos padrão. Alguns itens já vêm disponíveis, como algumas carnes e alguns nomes de itens. Também pede a quantidade de pessoas. Informar esse número ajuda; deixar em branco também vale.
+
+Com essas respostas, o sistema gera uma lista de compras pré-preenchida. Se o churrasco já ficou confirmado na criação, o cálculo do churrasco entra como consequência desse fluxo: cada item com a tag Churrasco soma preço da unidade vezes a quantidade, e o total usa só esses itens.
+
+A criação tem um modo rápido, para o fluxo não ficar longo. Nesse modo, a pessoa pula as perguntas opcionais, como churrasco, brincadeiras e tarefas, e cria o evento com o mínimo de informações. As áreas podem ser habilitadas depois, se ela quiser. As etapas opcionais só aparecem quando a pessoa opta por configurar algo específico. O fluxo é progressivo: começa simples e só aprofunda quando a pessoa escolhe.
+
+**Aceite:**
+
+- A criação do evento acontece em etapas, e não num único formulário.
+- O modo rápido permite pular as perguntas opcionais, como churrasco, brincadeiras e tarefas.
+- No modo rápido, o evento nasce com o mínimo de informações, e as áreas podem ser habilitadas depois.
+- Etapa opcional só aparece quando a pessoa opta por configurar algo específico.
+- Pergunta opcional não bloqueia a criação do evento.
+- O fluxo começa simples e só aprofunda quando a pessoa escolhe configurar.
+- Em uma das etapas, a pessoa indica o que o evento terá, como churrasco, brincadeiras e tarefas.
+- Pessoas, compras, tarefas, brincadeiras e o cálculo do churrasco aparecem no evento conforme o que foi selecionado.
+- Área que não foi escolhida não aparece como parte daquele evento.
+- Ao marcar churrasco, o fluxo mostra alimentos padrão, com itens pré-disponibilizados, como algumas carnes e alguns nomes de itens.
+- A pessoa pode escolher entre esses itens e seguir com a criação.
+- O fluxo pergunta a quantidade de pessoas. Com o número informado, a lista usa essa quantidade. Sem o número, a criação continua.
+- Depois das escolhas do churrasco, a lista de compras nasce pré-preenchida com os itens escolhidos.
+- Os itens gerados para o churrasco entram com a tag Churrasco.
+- Com o churrasco confirmado na criação, o cálculo usa preço da unidade vezes a quantidade de cada item com a tag Churrasco.
+- O total do churrasco soma só os itens com essa tag.
+- Item de Churrasco sem preço continua fora da soma, como no cálculo já descrito em RF-22.
+
 ### RF-41 — Mostrar e mudar o status do evento
 
 **Prioridade:** P0  
@@ -216,16 +250,18 @@ Quem cria o evento vira o organizador. A identificação usa o mesmo telefone da
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador adiciona itens que precisam ser comprados para o evento. Cada item tem nome obrigatório. Quantidade, observação e tags são opcionais.
+O organizador adiciona itens que precisam ser comprados para o evento. Cada item tem nome obrigatório. Quantidade, preço da unidade, observação e tags são opcionais.
 
 **Aceite:**
 
 - Item novo aparece na lista de compras.
 - Item sem quantidade continua válido.
+- Item sem preço continua válido.
 - Item sem responsável fica marcado como pendente.
 - Só o organizador cria, edita ou remove item.
 - O organizador pode marcar o item com tags, como Churrasco ou outra coisa.
-- Item colocado pelo cálculo entra com a tag Churrasco.
+- Item colocado pelo cálculo entra com quantidade, preço da unidade e a tag Churrasco.
+- Com quantidade, o total da linha é preço × quantidade. Sem quantidade, o preço vale como total da linha.
 - A lista pode ser filtrada pela tag.
 
 ### RF-13b — Guardar fotos das notas de compra
@@ -355,32 +391,34 @@ Além do “pegar para si”, o organizador pode colocar outra pessoa confirmada
 **Prioridade:** P0  
 **Status:** Feito
 
-O evento calcula quanto comprar de carne, acompanhamento, bebida, carvão, gelo e sal a partir da lista de presença. Adulto e criança entram com quantidades diferentes. Quem não come carne fica de fora da carne. Acompanhante também entra na conta.
+O evento calcula quanto comprar de carne, acompanhamento, bebida, carvão, gelo e sal a partir da lista de presença. Adulto e criança entram com quantidades diferentes. Quem não come carne fica de fora da carne. Acompanhante também entra na conta. O total do churrasco soma os itens da lista de compras com a tag Churrasco.
 
 **Aceite:**
 
 - A conta usa a lista de presença, com adulto, criança, quem não come carne e acompanhante.
-- Cada item mostra quantidade para comprar.
-- As bebidas mostram quantidade. Preço aproximado e total da linha ficam em Ver preços.
-- O bloco mostra a estimativa das compras e o valor aproximado por pessoa, separado do caixa.
-- Quando as quantidades já estão na lista, o bloco diz isso em vez de repetir a compra.
+- Se a lista de compras ainda estiver vazia, o bloco mostra as quantidades sugeridas.
+- Se a lista já tiver itens, o cálculo não monta uma lista paralela e não altera o que já está organizado.
+- O total soma preço e quantidade dos itens com a tag Churrasco. Qualquer item com essa tag entra na conta.
+- Item de Churrasco sem preço fica de fora da soma. O bloco avisa, e o item mostra o selo Sem preço.
+- Sem nenhum preço, o bloco não destaca o total zerado.
+- O bloco mostra o total dos itens de churrasco e o valor aproximado por pessoa, separado do caixa.
 - Sem presença, o cálculo pede confirmação em vez de inventar quantidade.
-- Se a lista de compras foi montada e o cálculo mudou, o evento avisa que as quantidades estão desatualizadas.
-- O cálculo aparece na tela de compras, junto da lista. Link antigo com `#churrasco` abre essa tela.
+- O cálculo aparece dentro do cartão de Compras. Link antigo com `#churrasco` abre essa tela.
 
-### RF-23 — Organizador ajusta pessoas e preços do churrasco
+### RF-23 — Organizador ajusta pessoas e cerveja do churrasco
 
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador pode calcular para outro número de pessoas, informar quantos bebem cerveja e corrigir os preços aproximados da região.
+O organizador pode calcular para outro número de pessoas, informar quantos bebem cerveja e, se a lista ainda estiver vazia, ajustar os preços que entram nos itens sugeridos.
 
 **Aceite:**
 
 - Convidado vê o cálculo e não altera pessoas nem preços.
 - Só o organizador grava o ajuste.
-- Os preços continuam aproximados e podem ser editados.
-- O organizador pode colocar os itens calculados na lista de compras, com a quantidade e a tag Churrasco.
+- O preço do churrasco fica em cada item da lista de compras.
+- Com a lista vazia, o organizador pode colocar as carnes e bebidas sugeridas na lista de compras, com quantidade, preço da unidade e a tag Churrasco.
+- Com a lista já preenchida, essa ação não altera os itens existentes.
 
 ### RF-24 — Mostrar data, horário e local
 
@@ -642,6 +680,61 @@ Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A
 - Telefone de outra pessoa não aparece na notificação.
 - Lista vazia diz que ainda não há notificação.
 
+### RF-45 — Enviar alertas pelo WhatsApp
+
+**Prioridade:** P2  
+**Status:** Pendente de verificação pelo usuário
+
+O evento pode usar uma API de WhatsApp para enviar alertas e mensagens aos membros. A função é opcional: quem organiza escolhe se as mensagens ficam ativas. Com a função desligada, o evento segue só com os avisos de dentro do app.
+
+Quem organiza também escolhe o tom das mensagens, entre três opções pré-definidas. Rústico é direto e sem cerimônia. Brincadeira usa humor leve. Cordial é mais educado e organizado, adequado para cobranças sem soar agressivo. O tom escolhido vale para os envios daquele evento.
+
+Por enquanto, os tipos de mensagem são estes: pessoas que ainda não pagaram; tarefas que ainda faltam preencher; tarefas com limite de data para execução; lembrete da data e do local para quem confirmou presença; cobrança de confirmação para quem ainda não respondeu o convite; resumo de gastos depois do evento, com a divisão por pessoa. Exemplos de uso: cobrar quem ainda não pagou, avisar sobre tarefa pendente de preenchimento, avisar sobre tarefa com data limite, lembrar data e local, pedir a confirmação de quem ainda não respondeu e mandar o resumo de gastos.
+
+O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pessoa. Cada disparo tem custo. Por isso, aviso de atribuição de tarefa, quando alguém se voluntaria, não sai pelo WhatsApp e fica só dentro do app.
+
+**Aceite:**
+
+- A função usa uma API de WhatsApp para enviar alertas e mensagens aos membros do evento.
+- Quem organiza liga ou desliga o envio. Sem ativar, nenhum membro recebe mensagem por esse caminho.
+- Com a função ligada, o sistema pode cobrar pessoas que ainda não pagaram.
+- Com a função ligada, o sistema pode avisar sobre tarefas pendentes de preenchimento.
+- Com a função ligada, o sistema pode avisar sobre tarefas que têm limite de data para execução.
+- Com a função ligada, o sistema pode lembrar a data e o local do evento para quem confirmou presença.
+- Com a função ligada, o sistema pode cobrar a confirmação de quem ainda não respondeu o convite.
+- Com a função ligada, o sistema pode enviar, depois do evento, o resumo de gastos com a divisão por pessoa.
+- Os tipos de mensagem, por enquanto, ficam nesses seis: falta de pagamento, tarefa ainda sem preenchimento, tarefa com limite de data, lembrete de data e local, cobrança de confirmação e resumo de gastos.
+- O WhatsApp fica reservado para cobranças e prazos.
+- Aviso de atribuição de tarefa, quando alguém se voluntaria, não sai pelo WhatsApp e fica só dentro do app, porque cada disparo tem custo.
+- Quem organiza escolhe o tom entre três opções: Rústico, Brincadeira e Cordial.
+- Rústico é direto e sem cerimônia.
+- Brincadeira usa humor leve.
+- Cordial é mais educado e organizado, adequado para cobranças sem soar agressivo.
+- A mensagem sai no tom escolhido para aquele evento.
+- Pessoa sem telefone não recebe a mensagem pelo WhatsApp.
+- O telefone de outra pessoa continua oculto nas listas e nas telas do evento.
+- Este requisito ainda está pendente de verificação pelo usuário.
+
+### RF-46 — Histórico e recusa das mensagens de WhatsApp
+
+**Prioridade:** P2  
+**Status:** Planejado
+
+A comunicação por WhatsApp guarda o histórico de cada envio: qual mensagem foi enviada, para quem e quando. Esse registro evita discussão posterior sobre cobrança ou aviso.
+
+Cada membro pode recusar, por conta própria, as mensagens de WhatsApp. A recusa vale só para essa pessoa. A comunicação do evento continua ativa, e os demais membros seguem recebendo normalmente.
+
+**Aceite:**
+
+- Cada envio de WhatsApp fica registrado com a mensagem, o destinatário e o horário.
+- Quem organiza consegue consultar esse histórico no evento.
+- O histórico mostra o bastante para conferir se uma cobrança ou um aviso foi enviado.
+- Cada membro pode escolher não receber mensagens por WhatsApp.
+- A recusa de um membro não desliga o envio para o evento inteiro.
+- Quem não recusou continua recebendo as mensagens normalmente.
+- A pessoa que recusou pode voltar a receber, se quiser.
+- O telefone de outra pessoa continua oculto nas listas e no histórico visível aos demais membros.
+
 ## Requisitos não funcionais
 
 ### RNF-01 — Uso principal no celular
@@ -731,12 +824,12 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 13. O mesmo item ou tarefa pode ter vários responsáveis.
 14. Assumir ou atribuir um papel não tira os outros responsáveis.
 15. Item ou tarefa sem responsável permanece pendente e visível.
-16. Nome do item é obrigatório. Quantidade é opcional.
+16. Nome do item é obrigatório. Quantidade e preço são opcionais.
 16b. Quem confirmou pode guardar a foto da nota do que foi comprado.
 17. Telefone de outra pessoa nunca entra nas listas.
 18. O churrasco usa a lista de presença para calcular as compras. Adulto, criança, quem não come carne e acompanhante entram com regras diferentes.
-19. Só o organizador ajusta pessoas, porcentagem de cerveja e preços do churrasco.
-20. Preço do churrasco é aproximado e pode ser corrigido.
+19. Só o organizador ajusta pessoas e porcentagem de cerveja do churrasco, e o preço de cada item.
+20. O total do churrasco soma preço e quantidade dos itens com a tag Churrasco.
 21. Data, horário e local do evento são opcionais e aparecem no link.
 22. Quem sai da lista deixa de contar no churrasco e perde as responsabilidades daquele evento.
 23. O resumo do grupo mostra nomes, compras, totais e brincadeiras, sem telefone.
@@ -768,9 +861,9 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - Um item ou tarefa pode ter vários responsáveis.
 - A própria pessoa pode pegar o item ou a tarefa para si.
 - O organizador também pode colocar outra pessoa como responsável.
-- Quantidade do item é opcional.
-- O churrasco calcula compras pela lista de presença, com bebidas, preço aproximado e total.
-- O organizador pode ajustar pessoas e preços do churrasco.
+- Quantidade e preço do item são opcionais.
+- O churrasco sugere quantidades pela lista de presença. O total soma os itens da lista de compras com a tag Churrasco.
+- O organizador pode ajustar pessoas e a porcentagem de cerveja do churrasco.
 - O evento pode ter data, horário e local.
 - Quem confirmou pode sair da lista e copiar o resumo para o grupo.
 - Quem confirmou pode cadastrar brincadeira com link e votar nas que o grupo quer fazer.

@@ -30,30 +30,24 @@ export function montarResumoGrupo(entrada: {
     }
   }
 
-  const compras =
-    entrada.itens.length > 0
-      ? entrada.itens.map((item) => {
-          const quantidade = item.quantidade ? ` · ${item.quantidade}` : "";
-          const tags = item.tags?.length ? ` · ${item.tags.join(", ")}` : "";
-          return `- ${item.nome}${quantidade}${tags}`;
-        })
-      : entrada.churrasco.itens.map((item) => `- ${item.nome} · ${item.quantidadeTexto}`);
+  const compras = entrada.itens.map((item) => {
+    const quantidade = item.quantidade ? ` · ${item.quantidade}` : "";
+    const preco = item.preco != null ? ` · ${formatarDinheiro(item.preco)}` : "";
+    const tags = item.tags?.length ? ` · ${item.tags.join(", ")}` : "";
+    return `- ${item.nome}${quantidade}${preco}${tags}`;
+  });
 
   if (compras.length > 0) {
     linhas.push("", "O que comprar:");
     linhas.push(...compras);
   }
 
-  if (entrada.churrasco.pessoas > 0) {
+  if (entrada.churrasco.itensMarcados > 0) {
     linhas.push(
       "",
-      `Total aproximado: ${formatarDinheiro(entrada.churrasco.totalGeral)}`,
+      `Total dos itens de churrasco: ${formatarDinheiro(entrada.churrasco.totalGeral)}`,
       `${formatarDinheiro(entrada.churrasco.totalPorPessoa)} por pessoa`,
     );
-  }
-
-  if (entrada.churrasco.listaDesatualizada) {
-    linhas.push("", "A lista de compras pode estar desatualizada.");
   }
 
   if (entrada.brincadeiras.length > 0) {

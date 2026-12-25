@@ -25,6 +25,7 @@ export type ItemPublico = {
   id: string;
   nome: string;
   quantidade: string | null;
+  preco: number | null;
   observacao: string | null;
   tags: string[];
   compraFeita: boolean;

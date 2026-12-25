@@ -6,6 +6,9 @@ import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { MenuMais } from "@/componentes/evento/menu-mais";
 import { CamposTags, ChipsTags } from "@/componentes/evento/tags-item";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
+import { formatarDinheiro, totalDoItem } from "@/lib/churrasco";
+import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
+import { mesmaTag, TAG_CHURRASCO } from "@/lib/tags-item";
 import type { ItemPublico, PessoaPublica } from "@/lib/tipos";
 
 export function CartaoItem({
@@ -39,7 +42,13 @@ export function CartaoItem({
   onPapel: (ativo: boolean, participanteId?: string) => Promise<void>;
   onFeito: (feito: boolean) => Promise<void>;
   sugestoesTags: string[];
-  onSalvar: (nome: string, quantidade: string, observacao: string, tags: string[]) => Promise<boolean>;
+  onSalvar: (
+    nome: string,
+    quantidade: string,
+    observacao: string,
+    tags: string[],
+    preco: number | null,
+  ) => Promise<boolean>;
   onRemover: () => Promise<void>;
 }) {
   const euCompro = item.compradores.some((pessoa) => pessoa.id === eu.id);
@@ -58,6 +67,7 @@ export function CartaoItem({
   }
   const [nome, setNome] = useState(item.nome);
   const [quantidade, setQuantidade] = useState(item.quantidade ?? "");
+  const [precoTexto, setPrecoTexto] = useState(item.preco == null ? "" : mascaraDinheiro(item.preco));
   const [observacao, setObservacao] = useState(item.observacao ?? "");
   const [tags, setTags] = useState(item.tags ?? []);
   const escolhaCompra = `comprar-${item.id}`;
@@ -66,9 +76,10 @@ export function CartaoItem({
     if (editando) return;
     setNome(item.nome);
     setQuantidade(item.quantidade ?? "");
+    setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
     setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
     setTags(item.tags ?? []);
-  }, [editando, item.nome, item.quantidade, item.observacao, item.tags]);
+  }, [editando, item.nome, item.quantidade, item.preco, item.observacao, item.tags]);
 
   if (editando) {
     return (
@@ -78,7 +89,13 @@ export function CartaoItem({
           onSubmit={(evento) => {
             evento.preventDefault();
             void correr(async () => {
-              const ok = await onSalvar(nome, quantidade, observacao, tags);
+              const ok = await onSalvar(
+                nome,
+                quantidade,
+                observacao,
+                tags,
+                precoTexto.trim() === "" ? null : dinheiroDaMascara(precoTexto),
+              );
               if (ok) setEditando(false);
             });
           }}
@@ -94,15 +111,28 @@ export function CartaoItem({
               maxLength={80}
             />
           </div>
-          <div className="campo">
-            <label htmlFor={`editar-quantidade-${item.id}`}>Quantidade</label>
-            <input
-              id={`editar-quantidade-${item.id}`}
-              type="text"
-              value={quantidade}
-              onChange={(evento) => setQuantidade(evento.target.value)}
-              maxLength={40}
-            />
+          <div className="form-item-principal">
+            <div className="campo">
+              <label htmlFor={`editar-quantidade-${item.id}`}>Quantidade</label>
+              <input
+                id={`editar-quantidade-${item.id}`}
+                type="text"
+                value={quantidade}
+                onChange={(evento) => setQuantidade(evento.target.value)}
+                maxLength={40}
+              />
+            </div>
+            <div className="campo">
+              <label htmlFor={`editar-preco-${item.id}`}>Preço da unidade</label>
+              <input
+                id={`editar-preco-${item.id}`}
+                type="text"
+                inputMode="decimal"
+                value={precoTexto}
+                onChange={(evento) => setPrecoTexto(mascaraDinheiro(evento.target.value))}
+                placeholder="0,00"
+              />
+            </div>
           </div>
           <div className="campo">
             <label htmlFor={`editar-observacao-${item.id}`}>Observação</label>
@@ -126,6 +156,7 @@ export function CartaoItem({
                 setEditando(false);
                 setNome(item.nome);
                 setQuantidade(item.quantidade ?? "");
+                setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
                 setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
                 setTags(item.tags ?? []);
               }}
@@ -144,6 +175,14 @@ export function CartaoItem({
         <div className="item-titulo">
           <h3>{item.nome}</h3>
           {item.quantidade ? <p className="item-qtd">{item.quantidade}</p> : null}
+          {item.preco != null ? (
+            <p className="item-preco">
+              {formatarDinheiro(item.preco)}
+              {item.quantidade ? ` · ${formatarDinheiro(totalDoItem(item.preco, item.quantidade))}` : ""}
+            </p>
+          ) : (item.tags ?? []).some((tag) => mesmaTag(tag, TAG_CHURRASCO)) ? (
+            <p className="item-sem-preco">Sem preço</p>
+          ) : null}
           {item.compraFeita ? (
             <p className="item-estado">
               <IconeClay nome="feito" tamanho="sm" />
@@ -193,6 +232,7 @@ export function CartaoItem({
                 setRemovendo(false);
                 setNome(item.nome);
                 setQuantidade(item.quantidade ?? "");
+                setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
                 setObservacao(item.observacao === "Sugerido pelo cálculo do churrasco" ? "" : (item.observacao ?? ""));
                 setTags(item.tags ?? []);
                 setEditando(true);

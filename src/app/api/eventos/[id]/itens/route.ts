@@ -1,4 +1,5 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
+import { precoDoCorpo } from "@/lib/churrasco";
 import { criarItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { notificarConfirmados } from "@/lib/notificacoes";
@@ -34,7 +35,12 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
     return erro("Use até 6 tags, cada uma com até 24 caracteres.", 400);
   }
 
-  await criarItem(id, nome, quantidade, observacao, tags);
+  const preco = precoDoCorpo(corpo);
+  if (preco === false) {
+    return erro("Informe um preço válido, ou deixe o campo vazio.", 400);
+  }
+
+  await criarItem(id, nome, quantidade, observacao, tags, preco);
   await notificarConfirmados(id, `Novo item para comprar: ${nome}.`, "compras", acesso.participante.id);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);

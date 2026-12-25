@@ -1,15 +1,8 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
 import { assinaturaDoPlano } from "@/lib/churrasco";
-import {
-  atualizarItem,
-  buscarItemPorNome,
-  criarItem,
-  montarEventoAberto,
-  salvarAssinaturaLista,
-} from "@/lib/eventos";
-import { json } from "@/lib/http";
+import { completarItensDoCalculo, montarEventoAberto, salvarAssinaturaLista } from "@/lib/eventos";
+import { erro, json } from "@/lib/http";
 import { notificarConfirmados } from "@/lib/notificacoes";
-import { mesclarTag, TAG_CHURRASCO } from "@/lib/tags-item";
 
 export const dynamic = "force-dynamic";
 
@@ -19,26 +12,15 @@ export async function POST(_request: Request, contexto: { params: Promise<{ id: 
   if ("resposta" in acesso) return acesso.resposta;
 
   const eventoAtual = await montarEventoAberto(acesso.evento, acesso.participante);
-
-  for (const item of eventoAtual.churrasco.itens) {
-    const existente = await buscarItemPorNome(id, item.nome);
-    if (existente) {
-      await atualizarItem(
-        existente.id,
-        item.nome,
-        item.quantidadeTexto,
-        existente.observacao,
-        mesclarTag(existente.tags, TAG_CHURRASCO),
-      );
-      continue;
-    }
-    await criarItem(id, item.nome, item.quantidadeTexto, null, [TAG_CHURRASCO]);
+  if (eventoAtual.itens.length > 0) {
+    return erro("A lista de compras já tem itens. Marque a tag Churrasco e o preço nos itens que quiser somar.", 409);
   }
 
+  await completarItensDoCalculo(id, eventoAtual.churrasco.itens);
   await salvarAssinaturaLista(id, assinaturaDoPlano(eventoAtual.churrasco));
   await notificarConfirmados(
     id,
-    "A lista de compras do churrasco foi atualizada.",
+    "As carnes e bebidas sugeridas entraram na lista de compras.",
     "compras",
     acesso.participante.id,
   );

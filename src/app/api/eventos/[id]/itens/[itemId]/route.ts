@@ -1,4 +1,5 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
+import { precoDoCorpo } from "@/lib/churrasco";
 import { atualizarItem, buscarItem, removerItem } from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { tagsDoCorpo } from "@/lib/tags-item";
@@ -38,7 +39,13 @@ export async function PATCH(request: Request, contexto: Params) {
     return erro("Use até 6 tags, cada uma com até 24 caracteres.", 400);
   }
 
-  await atualizarItem(itemId, nome, quantidade, observacao, tags);
+  const precoInformado = typeof corpo === "object" && corpo !== null && "preco" in corpo;
+  const preco = precoInformado ? precoDoCorpo(corpo) : item.preco;
+  if (preco === false) {
+    return erro("Informe um preço válido, ou deixe o campo vazio.", 400);
+  }
+
+  await atualizarItem(itemId, nome, quantidade, observacao, tags, preco);
   const evento = await respostaDoEvento(id);
   return evento instanceof Response ? evento : json(evento);
 }

@@ -46,6 +46,8 @@ export type PlanoChurrasco = {
   totalPorPessoa: number;
   listaMontada: boolean;
   listaDesatualizada: boolean;
+  itensMarcados: number;
+  itensSemPreco: number;
 };
 
 export function totalDaComposicao(composicao: ComposicaoChurrasco): number {
@@ -212,6 +214,8 @@ export function calcularChurrasco(entrada: {
   precos?: PrecosChurrasco;
   listaMontada?: boolean;
   listaDesatualizada?: boolean;
+  itensMarcados?: number;
+  itensSemPreco?: number;
 }): PlanoChurrasco {
   const composicao = { ...entrada.composicao };
   const pessoasLista = totalDaComposicao(composicao);
@@ -227,6 +231,8 @@ export function calcularChurrasco(entrada: {
   const precos = entrada.precos ?? { ...PRECOS_PADRAO };
   const listaMontada = Boolean(entrada.listaMontada);
   const listaDesatualizada = Boolean(entrada.listaDesatualizada);
+  const itensMarcados = Math.max(0, Math.floor(entrada.itensMarcados ?? 0));
+  const itensSemPreco = Math.max(0, Math.floor(entrada.itensSemPreco ?? 0));
 
   if (pessoas === 0) {
     return {
@@ -243,6 +249,8 @@ export function calcularChurrasco(entrada: {
       totalPorPessoa: 0,
       listaMontada,
       listaDesatualizada,
+      itensMarcados,
+      itensSemPreco,
     };
   }
 
@@ -316,9 +324,63 @@ export function calcularChurrasco(entrada: {
     totalPorPessoa: Math.round((totalGeral / pessoas) * 100) / 100,
     listaMontada,
     listaDesatualizada,
+    itensMarcados,
+    itensSemPreco,
   };
 }
 
 export function formatarDinheiro(valor: number): string {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+export function quantidadeNumerica(texto: string | null | undefined): number | null {
+  if (!texto) return null;
+  const encontrado = texto.trim().match(/(\d+(?:[.,]\d+)?)/);
+  if (!encontrado) return null;
+  const valor = Number(encontrado[1].replace(",", "."));
+  return Number.isFinite(valor) && valor > 0 ? valor : null;
+}
+
+export function precoDoItem(valor: unknown): number | null {
+  if (valor == null || valor === "") return null;
+  if (typeof valor === "string") {
+    const texto = valor.trim();
+    if (texto === "") return null;
+    const normalizado = texto.includes(",") ? texto.replace(/\./g, "").replace(",", ".") : texto;
+    const numero = Number(normalizado);
+    if (!Number.isFinite(numero) || numero < 0 || numero > 99999) return null;
+    return Math.round(numero * 100) / 100;
+  }
+  const numero = typeof valor === "number" ? valor : Number(valor);
+  if (!Number.isFinite(numero) || numero < 0 || numero > 99999) return null;
+  return Math.round(numero * 100) / 100;
+}
+
+export function precoDoCorpo(corpo: unknown): number | null | false {
+  if (typeof corpo !== "object" || corpo === null || !("preco" in corpo)) return null;
+  const bruto = (corpo as { preco: unknown }).preco;
+  if (bruto == null || bruto === "") return null;
+  const preco = precoDoItem(bruto);
+  return preco == null ? false : preco;
+}
+
+export function totalDoItem(preco: number | null, quantidade: string | null): number {
+  if (preco == null) return 0;
+  const quantidadeNumero = quantidadeNumerica(quantidade);
+  return Math.round((quantidadeNumero == null ? preco : preco * quantidadeNumero) * 100) / 100;
+}
+
+export function totaisDaListaChurrasco(
+  itens: { tags: string[]; preco: number | null; quantidade: string | null }[],
+  pessoas: number,
+  ehChurrasco: (tags: string[]) => boolean,
+): { totalGeral: number; totalPorPessoa: number; itensMarcados: number; itensSemPreco: number } {
+  const marcados = itens.filter((item) => ehChurrasco(item.tags));
+  const totalGeral = Math.round(marcados.reduce((soma, item) => soma + totalDoItem(item.preco, item.quantidade), 0) * 100) / 100;
+  return {
+    totalGeral,
+    totalPorPessoa: pessoas > 0 ? Math.round((totalGeral / pessoas) * 100) / 100 : 0,
+    itensMarcados: marcados.length,
+    itensSemPreco: marcados.filter((item) => item.preco == null).length,
+  };
 }

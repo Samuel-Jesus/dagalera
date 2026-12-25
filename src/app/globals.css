@@ -3327,10 +3327,64 @@ a.botao {
   margin-bottom: 0.55rem;
 }
 
+.churrasco-cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: var(--toque);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.churrasco-cabeca::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.52rem;
+  height: 0.52rem;
+  margin-top: -0.18rem;
+  border-right: 3px solid var(--tinta);
+  border-bottom: 3px solid var(--tinta);
+  transform: rotate(45deg);
+}
+
+.churrasco-cabeca[aria-expanded="true"]::after {
+  margin-top: 0.18rem;
+  transform: rotate(-135deg);
+}
+
+.churrasco-cabeca:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+.churrasco-resumo-fechado {
+  margin: 0;
+}
+
 .churrasco-contexto,
+.churrasco-fluxo,
 .churrasco-nota {
   margin-bottom: 0.75rem;
   text-wrap: pretty;
+}
+
+.churrasco-quantidades {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0 0 0.85rem;
+}
+
+.churrasco-quantidades .conta-lista li {
+  padding: 0.58rem 0.75rem calc(0.58rem + 3px);
 }
 
 .churrasco-nota {
@@ -3538,6 +3592,7 @@ a.botao {
   .item,
   .recolhido,
   .conta-lista li,
+  .churrasco-quantidades .conta-lista li,
   .vazio,
   .pendente,
   .opcao,
@@ -3562,7 +3617,8 @@ a.botao {
   .lista-mais a,
   .item,
   .recolhido,
-  .conta-lista li
+  .conta-lista li,
+  .churrasco-quantidades .conta-lista li
 ) {
   background: var(--rebaixo);
 }

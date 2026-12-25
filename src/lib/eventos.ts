@@ -648,6 +648,7 @@ export async function montarEventoAberto(
       const assinatura = evento.churrasco_lista_assinatura;
       return {
         ...plano,
+        listaMontada: Boolean(assinatura),
         listaDesatualizada: Boolean(assinatura) && assinatura !== assinaturaDoPlano(plano),
       };
     })(),

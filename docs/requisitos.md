@@ -361,8 +361,9 @@ O evento calcula quanto comprar de carne, acompanhamento, bebida, carvão, gelo 
 
 - A conta usa a lista de presença, com adulto, criança, quem não come carne e acompanhante.
 - Cada item mostra quantidade para comprar.
-- As bebidas mostram quantidade, preço aproximado e total da linha.
-- O bloco mostra o total das bebidas, o total geral e o valor por pessoa.
+- As bebidas mostram quantidade. Preço aproximado e total da linha ficam em Ver preços.
+- O bloco mostra a estimativa das compras e o valor aproximado por pessoa, separado do caixa.
+- Quando as quantidades já estão na lista, o bloco diz isso em vez de repetir a compra.
 - Sem presença, o cálculo pede confirmação em vez de inventar quantidade.
 - Se a lista de compras foi montada e o cálculo mudou, o evento avisa que as quantidades estão desatualizadas.
 - O cálculo aparece na tela de compras, junto da lista. Link antigo com `#churrasco` abre essa tela.

@@ -78,8 +78,19 @@ export function TelaCompras({
     }
   }, [filtroTag, tagsDisponiveis]);
 
+  const calculoAntesDaLista = dados.itens.length === 0;
+  const blocoChurrasco = (
+    <BlocoChurrasco
+      plano={dados.churrasco}
+      organizador={podeOrganizar}
+      onSalvar={onSalvarChurrasco}
+      onLevarParaLista={onLevarChurrascoParaLista}
+    />
+  );
+
   return (
     <>
+      {calculoAntesDaLista ? blocoChurrasco : null}
       <section className="cartao bloco" id="compras">
         <div className="secao-cabeca">
           <h2 className="titulo-secao">
@@ -282,12 +293,7 @@ export function TelaCompras({
           </>
         )}
       </section>
-      <BlocoChurrasco
-        plano={dados.churrasco}
-        organizador={podeOrganizar}
-        onSalvar={onSalvarChurrasco}
-        onLevarParaLista={onLevarChurrascoParaLista}
-      />
+      {calculoAntesDaLista ? null : blocoChurrasco}
       <BlocoNotasCompra
         eventoId={eventoId}
         notas={dados.notas ?? []}

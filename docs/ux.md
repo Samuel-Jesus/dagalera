@@ -120,16 +120,18 @@ A correção do próprio nome, a saída da lista e a troca de telefone ficam com
 
 ### Cálculo do churrasco
 
-O cálculo fica na tela de compras, depois da lista. Parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
+O cálculo fica na tela de compras, junto da lista. Se a lista ainda estiver vazia, o cálculo aparece primeiro. Parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
 
-O total aparece primeiro. A conta, com quantidade, preço e total de cada item, fica recolhida em “Ver a conta”. O ajuste de pessoas, cerveja e preços fica recolhido em “Ajustar cálculo e preços”. Se a lista de compras ficou para trás, o bloco avisa e o organizador atualiza as quantidades. Link antigo com `#churrasco` abre Compras.
+As quantidades para comprar aparecem primeiro. O toque no título recolhe o cálculo e abre de novo. Fechado, o cartão ainda mostra a estimativa. A estimativa vem depois das quantidades e diz que não é o valor do caixa. Os preços ficam recolhidos em “Ver preços”. O ajuste de pessoas, cerveja e preços fica recolhido em “Ajustar cálculo e preços”. Quem organiza coloca as quantidades na lista de compras. Depois disso, a compra segue na lista, com a tag Churrasco. Se a lista ficou para trás, o bloco avisa e o organizador atualiza as quantidades. Link antigo com `#churrasco` abre Compras.
 
 O bloco mostra:
 
 - carnes, acompanhamentos, carvão, gelo e sal, cada um com quantidade;
-- bebidas com quantidade, preço aproximado e total da linha;
-- total das bebidas;
-- total aproximado e valor por pessoa.
+- bebidas com quantidade;
+- se essas quantidades já estão na lista de compras;
+- estimativa das compras e o valor aproximado por pessoa, separado do caixa.
+
+Os preços e o total das bebidas ficam em “Ver preços”.
 
 O organizador pode calcular para outro número de pessoas, dizer quantos bebem cerveja e corrigir os preços da região. Também pode colocar os itens calculados na lista de compras. O convidado só lê o resultado.
 

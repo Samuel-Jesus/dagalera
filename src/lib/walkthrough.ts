@@ -81,7 +81,7 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     como: [
       "Quem organiza cadastra o que falta comprar.",
       "Um toque em Eu compro coloca o seu nome.",
-      "Em Compras, veja o total aproximado e guarde a foto da nota.",
+      "Em Compras, veja as quantidades do churrasco, a estimativa e guarde a foto da nota.",
     ],
     cena: "compras",
   },

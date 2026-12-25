@@ -44,6 +44,7 @@ export type PlanoChurrasco = {
   totalBebidas: number;
   totalGeral: number;
   totalPorPessoa: number;
+  listaMontada: boolean;
   listaDesatualizada: boolean;
 };
 
@@ -209,6 +210,7 @@ export function calcularChurrasco(entrada: {
   pessoas?: number | null;
   bebemCerveja?: number | null;
   precos?: PrecosChurrasco;
+  listaMontada?: boolean;
   listaDesatualizada?: boolean;
 }): PlanoChurrasco {
   const composicao = { ...entrada.composicao };
@@ -223,6 +225,7 @@ export function calcularChurrasco(entrada: {
   const pessoas = adultos + criancas;
   const bebemCerveja = Math.min(100, Math.max(0, Math.floor(entrada.bebemCerveja ?? 70)));
   const precos = entrada.precos ?? { ...PRECOS_PADRAO };
+  const listaMontada = Boolean(entrada.listaMontada);
   const listaDesatualizada = Boolean(entrada.listaDesatualizada);
 
   if (pessoas === 0) {
@@ -238,6 +241,7 @@ export function calcularChurrasco(entrada: {
       totalBebidas: 0,
       totalGeral: 0,
       totalPorPessoa: 0,
+      listaMontada,
       listaDesatualizada,
     };
   }
@@ -310,6 +314,7 @@ export function calcularChurrasco(entrada: {
     totalBebidas: Math.round(totalBebidas * 100) / 100,
     totalGeral: Math.round(totalGeral * 100) / 100,
     totalPorPessoa: Math.round((totalGeral / pessoas) * 100) / 100,
+    listaMontada,
     listaDesatualizada,
   };
 }

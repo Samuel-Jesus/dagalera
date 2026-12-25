@@ -1079,7 +1079,9 @@ button.link-evento {
 }
 
 .grade-telas button,
-.lista-mais button {
+.grade-telas a,
+.lista-mais button,
+.lista-mais a {
   display: grid;
   gap: 0.3rem;
   width: 100%;
@@ -1093,10 +1095,12 @@ button.link-evento {
   font-size: 1rem;
   font-weight: 900;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.grade-telas button {
+.grade-telas button,
+.grade-telas a {
   justify-items: start;
   min-height: 6.3rem;
   padding: 0.8rem 0.8rem calc(0.8rem + 3px);
@@ -1104,14 +1108,17 @@ button.link-evento {
 }
 
 .grade-telas button:active,
+.grade-telas a:active,
 .lista-mais button:active,
+.lista-mais a:active,
 .link-evento:active,
 .voltar-tela:active {
   transform: translateY(2px);
   box-shadow: var(--pouf-control-active);
 }
 
-.lista-mais button {
+.lista-mais button,
+.lista-mais a {
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 0.7rem;
@@ -1251,7 +1258,9 @@ button.link-evento {
 @media (prefers-reduced-motion: reduce) {
   .botao:active:not(:disabled),
   .grade-telas button:active,
+  .grade-telas a:active,
   .lista-mais button:active,
+  .lista-mais a:active,
   .link-evento:active,
   .cartao-evento:active,
   .voltar-tela:active,
@@ -2709,7 +2718,9 @@ a.botao {
   .lista li,
   .link-evento,
   .grade-telas button,
+  .grade-telas a,
   .lista-mais button,
+  .lista-mais a,
   .item,
   .recolhido,
   .conta-lista li,
@@ -2734,7 +2745,9 @@ a.botao {
   .lista li,
   .link-evento,
   .grade-telas button,
+  .grade-telas a,
   .lista-mais button,
+  .lista-mais a,
   .item,
   .recolhido,
   .conta-lista li
@@ -2786,7 +2799,7 @@ a.botao {
   background: var(--lilas-suave);
 }
 
-.cartao :is(.grade-telas button, .lista-mais button, .link-evento, .linha-faltando):active {
+.cartao :is(.grade-telas button, .grade-telas a, .lista-mais button, .lista-mais a, .link-evento, .linha-faltando):active {
   box-shadow: var(--pouf-field-focus);
 }
 
@@ -2843,7 +2856,8 @@ a.botao {
   gap: 0.45rem;
 }
 
-.gaveta-mais .lista-mais button {
+.gaveta-mais .lista-mais button,
+.gaveta-mais .lista-mais a {
   min-height: var(--toque);
   padding: 0.55rem 0.7rem calc(0.55rem + 3px);
 }
@@ -3140,7 +3154,8 @@ form > .botao + .botao,
     min-height: 2.6rem;
   }
 
-  .grade-telas button {
+  .grade-telas button,
+  .grade-telas a {
     min-height: 5.2rem;
     padding: 0.62rem 0.68rem calc(0.62rem + 3px);
     font-size: 0.92rem;

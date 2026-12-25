@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { BlocoFaltando } from "@/componentes/evento/bloco-faltando";
 import type { TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
 import { formatarDinheiro } from "@/lib/churrasco";
 import type { EventoAberto, ItemPublico, TarefaPublica } from "@/lib/tipos";
+import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaInicio({
   dados,
@@ -94,6 +96,11 @@ export function TelaInicio({
             Compartilhar
             <span>Link e resumo</span>
           </button>
+          <Link href={hrefWalkthrough(`/e/${dados.evento.id}`)}>
+            <IconeClay nome="conhecer" tamanho="lg" />
+            Como funciona
+            <span>O que o app faz e como usar</span>
+          </Link>
         </div>
       </section>
       <section className="cartao bloco cartao-inicio">

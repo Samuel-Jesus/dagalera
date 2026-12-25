@@ -720,7 +720,12 @@ export default function PaginaEvento() {
           ) : null}
 
           {maisAberto ? (
-            <TelaMais organizador={dados.organizador} onIr={irPara} onFechar={() => setMaisAberto(false)} />
+            <TelaMais
+              organizador={dados.organizador}
+              eventoId={eventoId}
+              onIr={irPara}
+              onFechar={() => setMaisAberto(false)}
+            />
           ) : null}
 
           {tela === "compartilhar" ? (

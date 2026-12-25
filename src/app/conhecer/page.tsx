@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default async function PaginaConhecer({
   searchParams,
 }: {
-  searchParams: Promise<{ passo?: string }>;
+  searchParams: Promise<{ passo?: string; voltar?: string }>;
 }) {
   const params = await searchParams;
-  return <Walkthrough passoInicial={params.passo} />;
+  return <Walkthrough passoInicial={params.passo} voltar={params.voltar} />;
 }

@@ -1,15 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { GavetaEvento } from "@/componentes/evento/gaveta-evento";
 import type { TelaEvento } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
+import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaMais({
   organizador,
+  eventoId,
   onIr,
   onFechar,
 }: {
   organizador: boolean;
+  eventoId: string;
   onIr: (tela: TelaEvento) => void;
   onFechar: () => void;
 }) {
@@ -47,6 +51,10 @@ export function TelaMais({
           <IconeClay nome="eu" />
           Minha participação
         </button>
+        <Link href={hrefWalkthrough(`/e/${eventoId}`)}>
+          <IconeClay nome="conhecer" />
+          Como funciona
+        </Link>
       </div>
     </GavetaEvento>
   );

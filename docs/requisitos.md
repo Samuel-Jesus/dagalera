@@ -49,8 +49,9 @@ Qualquer pessoa abre `/conhecer` e vê o que o app faz e como usar cada parte. A
 - `/conhecer` abre sem sessão.
 - Cada passo mostra a funcionalidade, um exemplo e como usar.
 - Dá para avançar, voltar, saltar pelo progresso ou pular para entrar.
-- No último passo, quem não entrou vê Entrar. Quem já entrou vê Ver seus eventos.
-- A entrada, a home e o link do evento mostram Como funciona.
+- No último passo, quem não entrou vê Entrar. Quem já entrou vê Ver seus eventos. Quem veio do evento volta ao evento.
+- A primeira abertura da home mostra o walkthrough, mesmo com conta já existente.
+- A entrada, a home, o início do evento e o menu Mais mostram Como funciona.
 - Textos em português, no mesmo visual clay do app.
 
 ### RF-02 — Aceitar telefone brasileiro em formatos comuns

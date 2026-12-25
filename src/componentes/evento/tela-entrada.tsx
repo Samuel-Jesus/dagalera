@@ -8,6 +8,7 @@ import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { textoQuandoLocal } from "@/lib/quando";
 import { eventoAceitaMudanca, textoEventoFechado } from "@/lib/status-evento";
 import type { EventoResumo } from "@/lib/tipos";
+import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaEntrada({
   evento,
@@ -100,7 +101,7 @@ export function TelaEntrada({
         />
       )}
       <p className="walkthrough-atalho">
-        <Link href="/conhecer">
+        <Link href={hrefWalkthrough(`/e/${evento.id}`)}>
           <TextoComIcone icone="conhecer">Como funciona</TextoComIcone>
         </Link>
       </p>

@@ -140,3 +140,33 @@ export function indiceDoPasso(id: string | null | undefined): number {
   const indice = PASSOS_WALKTHROUGH.findIndex((passo) => passo.id === id);
   return indice >= 0 ? indice : 0;
 }
+
+const CHAVE_WALKTHROUGH = "organiza-walkthrough-visto";
+
+export function walkthroughVisto(): boolean {
+  try {
+    return window.localStorage.getItem(CHAVE_WALKTHROUGH) === "1";
+  } catch {
+    return true;
+  }
+}
+
+export function marcarWalkthroughVisto() {
+  try {
+    window.localStorage.setItem(CHAVE_WALKTHROUGH, "1");
+  } catch {
+    /* O walkthrough continua disponível pelo atalho. */
+  }
+}
+
+export function destinoWalkthrough(voltar?: string | null): string {
+  if (voltar && voltar.startsWith("/") && !voltar.startsWith("//") && !voltar.startsWith("/conhecer")) {
+    return voltar;
+  }
+  return "/";
+}
+
+export function hrefWalkthrough(voltar?: string | null): string {
+  const destino = destinoWalkthrough(voltar);
+  return destino === "/" ? "/conhecer" : `/conhecer?voltar=${encodeURIComponent(destino)}`;
+}

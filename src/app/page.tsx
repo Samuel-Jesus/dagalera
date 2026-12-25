@@ -13,6 +13,7 @@ import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
+import { walkthroughVisto } from "@/lib/walkthrough";
 
 type Sessao = {
   autenticado: boolean;
@@ -43,6 +44,12 @@ export default function PaginaInicial() {
     setNomeConta(dados.nome ?? "");
     setEventos(dados.eventos ?? []);
   }
+
+  useEffect(() => {
+    if (!walkthroughVisto()) {
+      window.location.replace("/conhecer");
+    }
+  }, []);
 
   useEffect(() => {
     let ativo = true;

@@ -5,7 +5,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { IconeClay, TextoComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
-import { indiceDoPasso, PASSOS_WALKTHROUGH, type CenaWalkthrough } from "@/lib/walkthrough";
+import {
+  destinoWalkthrough,
+  indiceDoPasso,
+  marcarWalkthroughVisto,
+  PASSOS_WALKTHROUGH,
+  type CenaWalkthrough,
+} from "@/lib/walkthrough";
 
 function pecaComo(indice: number) {
   return String(indice + 1);
@@ -250,7 +256,7 @@ function Cena({ cena }: { cena: CenaWalkthrough }) {
   );
 }
 
-export function Walkthrough({ passoInicial }: { passoInicial?: string }) {
+export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; voltar?: string }) {
   const [indice, setIndice] = useState(() => indiceDoPasso(passoInicial));
   const [autenticado, setAutenticado] = useState(false);
   const tituloRef = useRef<HTMLHeadingElement>(null);
@@ -258,14 +264,26 @@ export function Walkthrough({ passoInicial }: { passoInicial?: string }) {
   const primeiroPasso = useRef(true);
   const passo = PASSOS_WALKTHROUGH[indice];
   const ultimo = indice === PASSOS_WALKTHROUGH.length - 1;
-  const textoFinal = autenticado ? "Ver seus eventos" : "Entrar";
+  const destinoFinal = destinoWalkthrough(voltar);
+  const textoFinal = destinoFinal !== "/" ? "Voltar ao evento" : autenticado ? "Ver seus eventos" : "Entrar";
+  const textoPular = destinoFinal !== "/" ? "Pular e voltar" : "Pular e entrar";
 
-  const irPara = useCallback((proximo: number) => {
-    const limite = Math.min(Math.max(proximo, 0), PASSOS_WALKTHROUGH.length - 1);
-    setIndice(limite);
-    const id = PASSOS_WALKTHROUGH[limite].id;
-    const url = limite === 0 ? "/conhecer" : `/conhecer?passo=${id}`;
-    window.history.replaceState(null, "", url);
+  const irPara = useCallback(
+    (proximo: number) => {
+      const limite = Math.min(Math.max(proximo, 0), PASSOS_WALKTHROUGH.length - 1);
+      setIndice(limite);
+      const id = PASSOS_WALKTHROUGH[limite].id;
+      const params = new URLSearchParams();
+      if (limite > 0) params.set("passo", id);
+      if (voltar) params.set("voltar", voltar);
+      const query = params.toString();
+      window.history.replaceState(null, "", query ? `/conhecer?${query}` : "/conhecer");
+    },
+    [voltar],
+  );
+
+  useEffect(() => {
+    marcarWalkthroughVisto();
   }, []);
 
   useEffect(() => {
@@ -316,7 +334,7 @@ export function Walkthrough({ passoInicial }: { passoInicial?: string }) {
 
   return (
     <main className="pagina pagina-walkthrough">
-      <Link className="marca" href="/">
+      <Link className="marca" href={destinoFinal}>
         <IconeClay nome="festa" tamanho="sm" />
         Organiza Eventos
       </Link>
@@ -383,8 +401,10 @@ export function Walkthrough({ passoInicial }: { passoInicial?: string }) {
           </button>
         ) : null}
         {ultimo ? (
-          <Link className="botao" href="/">
-            <TextoComIcone icone={autenticado ? "inicio" : "entrar"}>{textoFinal}</TextoComIcone>
+          <Link className="botao" href={destinoFinal}>
+            <TextoComIcone icone={destinoFinal !== "/" ? "voltar" : autenticado ? "inicio" : "entrar"}>
+              {textoFinal}
+            </TextoComIcone>
           </Link>
         ) : (
           <button className="botao" type="button" onClick={() => irPara(indice + 1)}>
@@ -394,8 +414,8 @@ export function Walkthrough({ passoInicial }: { passoInicial?: string }) {
       </div>
 
       {ultimo ? null : (
-        <Link className="walkthrough-pular" href="/">
-          Pular e entrar
+        <Link className="walkthrough-pular" href={destinoFinal}>
+          {textoPular}
         </Link>
       )}
     </main>

@@ -4426,9 +4426,30 @@ button.churrasco-pendencia:focus-visible {
   width: min(22.5rem, calc(100vw - 2rem));
   max-height: min(28rem, calc(100dvh - 8rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
   margin: 0;
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   transform-origin: top right;
   animation: gaveta-evento-sair 0.18s var(--curva-clay);
+}
+
+.gaveta-evento-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.gaveta-evento:not(.gaveta-mais).cartao {
+  padding-bottom: calc(var(--lip) + 0.28rem);
+}
+
+.gaveta-evento.gaveta-notificacoes.cartao {
+  padding-bottom: var(--lip);
+}
+
+.gaveta-notificacoes .lista-notificacoes {
+  margin-bottom: 0;
 }
 
 .gaveta-evento.saindo {
@@ -4937,6 +4958,14 @@ form > .botao + .botao,
   .cartao {
     padding: 1rem 0.85rem calc(1rem + 5px);
     border-radius: 26px;
+  }
+
+  .gaveta-evento:not(.gaveta-mais).cartao {
+    padding-bottom: calc(var(--lip) + 0.01rem);
+  }
+
+  .gaveta-evento.gaveta-notificacoes.cartao {
+    padding-bottom: var(--lip);
   }
 
   .item {

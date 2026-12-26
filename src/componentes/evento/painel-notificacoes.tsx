@@ -22,7 +22,12 @@ export function PainelNotificacoes({
 }) {
   const { idioma, textos } = useIdioma();
   return (
-    <GavetaEvento aberto={aberto} tituloId="titulo-notificacoes-evento" onFechar={onFechar}>
+    <GavetaEvento
+      aberto={aberto}
+      tituloId="titulo-notificacoes-evento"
+      className="gaveta-notificacoes"
+      onFechar={onFechar}
+    >
       <TopoNotificacoes />
       {notificacoes.length === 0 ? (
         <p className="vazio">{textos.semNotificacoes}</p>

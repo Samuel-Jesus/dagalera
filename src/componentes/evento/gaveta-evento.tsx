@@ -16,12 +16,14 @@ export function GavetaEvento({
   tituloId,
   onFechar,
   lado = "topo",
+  className,
   children,
 }: {
   aberto?: boolean;
   tituloId: string;
   onFechar: () => void;
   lado?: "topo" | "base";
+  className?: string;
   children: ReactNode;
 }) {
   const { montado, saindo } = usePresencaAnimada(aberto);
@@ -69,12 +71,12 @@ export function GavetaEvento({
     <FecharGaveta.Provider value={pedirFechar}>
       <div className={`gaveta-evento-fundo${saindo ? " saindo" : ""}`} aria-hidden="true" />
       <section
-        className={`cartao bloco aviso-evento gaveta-evento${lado === "base" ? " gaveta-mais" : ""}${saindo ? " saindo" : ""}`}
+        className={`cartao bloco aviso-evento gaveta-evento${lado === "base" ? " gaveta-mais" : ""}${className ? ` ${className}` : ""}${saindo ? " saindo" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={tituloId}
       >
-        {children}
+        <div className="gaveta-evento-corpo">{children}</div>
       </section>
     </FecharGaveta.Provider>
   );

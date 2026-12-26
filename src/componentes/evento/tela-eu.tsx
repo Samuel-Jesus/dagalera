@@ -56,24 +56,36 @@ export function TelaEu({
   const [saindo, setSaindo] = useState(false);
 
   return (
-    <section className="cartao bloco">
+    <section className="cartao bloco tela-eu">
       <h2 className="titulo-secao">
         <TituloComIcone icone="eu">{textos.minhaParticipacao}</TituloComIcone>
       </h2>
-      <p className="quem-sou">
+      <div className="eu-identidade">
         <AvatarClay id={dados.eu.id} nome={dados.eu.nome} />
-        {dados.eu.nome}
-      </p>
-      {dados.organizador ? <p className="ok">{textos.organizaEste}</p> : null}
-      {dados.eu.isento ? (
-        <p className="ok">{textos.isentoEste}</p>
-      ) : dados.pagamento.custoPorPessoa != null ? (
-        <p className={dados.eu.pago ? "ok" : "vazio"}>
-          {dados.eu.pago
-            ? textos.pagamentoOk(formatarDinheiro(dados.pagamento.custoPorPessoa))
-            : textos.faltaPagarValor(formatarDinheiro(dados.pagamento.custoPorPessoa))}
-        </p>
-      ) : null}
+        <div className="eu-identidade-texto">
+          <p className="eu-nome">{dados.eu.nome}</p>
+          <div className="eu-estados">
+            {dados.organizador || dados.eu.isento || dados.pagamento.custoPorPessoa != null ? (
+              <p className="eu-estado">
+                {dados.organizador ? <span className="eu-estado-ok">{textos.organizaCurto}</span> : null}
+                {dados.organizador && (dados.eu.isento || dados.pagamento.custoPorPessoa != null) ? (
+                  <span className="eu-ponto" aria-hidden="true">
+                    ·
+                  </span>
+                ) : null}
+                {dados.eu.isento ? (
+                  <span className="eu-estado-ok">{textos.isentoCurto}</span>
+                ) : dados.pagamento.custoPorPessoa != null ? (
+                  <span className={dados.eu.pago ? "eu-pagamento eu-estado-ok" : "eu-pagamento eu-estado-falta"}>
+                    <span>{dados.eu.pago ? textos.pagamentoOkCurto : textos.faltaPagarCurto}</span>
+                    <strong>{formatarDinheiro(dados.pagamento.custoPorPessoa)}</strong>
+                  </span>
+                ) : null}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      </div>
       {dados.pagamento.chavePix && !dados.eu.pago && !dados.eu.isento ? (
         <div className="pix-chave">
           <div className="pix-identidade">
@@ -97,10 +109,12 @@ export function TelaEu({
         </div>
       ) : null}
       {dados.eu.temTelefone ? (
-        <div className="acoes-status">
-          <p className="ajuda">{dados.eu.whatsappRecusado ? textos.whatsappRecusado : textos.whatsappRecebe}</p>
+        <div className="eu-whatsapp">
+          <p className="eu-whatsapp-texto">
+            {dados.eu.whatsappRecusado ? textos.whatsappRecusadoCurto : textos.whatsappRecebeCurto}
+          </p>
           <button
-            className="botao botao-secundario"
+            className={dados.eu.whatsappRecusado ? "botao-eu botao-eu-whatsapp-voltar" : "botao-eu botao-eu-whatsapp-recusar"}
             type="button"
             disabled={salvandoWhatsapp}
             onClick={async () => {
@@ -121,6 +135,10 @@ export function TelaEu({
             <TextoComIcone icone="whatsapp">
               {dados.eu.whatsappRecusado ? textos.voltarWhatsapp : textos.naoWhatsapp}
             </TextoComIcone>
+            <span
+              className={dados.eu.whatsappRecusado ? "eu-toggle" : "eu-toggle eu-toggle-ligado"}
+              aria-hidden="true"
+            />
           </button>
         </div>
       ) : null}
@@ -184,9 +202,9 @@ export function TelaEu({
           </div>
         </form>
       ) : (
-        <div className="acoes">
+        <div className="acoes eu-acoes">
           {eventoAberto ? (
-            <button className="botao botao-secundario" type="button" onClick={() => onEditandoNome(true)}>
+            <button className="botao-eu botao-eu-nome" type="button" onClick={() => onEditandoNome(true)}>
               <TextoComIcone icone="editar">{textos.corrigirMeuNome}</TextoComIcone>
             </button>
           ) : null}
@@ -195,7 +213,7 @@ export function TelaEu({
               {dados.organizador && dados.participantes.filter((pessoa) => pessoa.organizador).length <= 1 ? (
                 <>
                   <p className="ajuda">{textos.antesDeSair}</p>
-                  <button className="botao botao-secundario" type="button" onClick={() => onSaindoLista(false)}>
+                  <button className="botao-eu" type="button" onClick={() => onSaindoLista(false)}>
                     {textos.continuarNaLista}
                   </button>
                 </>
@@ -213,21 +231,21 @@ export function TelaEu({
                   >
                     <TextoComIcone icone="sair">{saindo ? textos.saindo : textos.sairDaLista}</TextoComIcone>
                   </button>
-                  <button className="botao botao-secundario" type="button" onClick={() => onSaindoLista(false)}>
+                  <button className="botao-eu" type="button" onClick={() => onSaindoLista(false)}>
                     {textos.continuarNaLista}
                   </button>
                 </>
               )}
             </>
           ) : (
-            <button className="botao botao-secundario" type="button" onClick={() => onSaindoLista(true)}>
+            <button className="botao-eu botao-eu-sair" type="button" onClick={() => onSaindoLista(true)}>
               <TextoComIcone icone="sair">{textos.naoVouMais}</TextoComIcone>
             </button>
           )}
-          <button className="botao botao-secundario" type="button" onClick={onSair}>
+          <button className="botao-eu botao-eu-telefone" type="button" onClick={onSair}>
             <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
           </button>
-          <Link className="botao botao-secundario" href="/">
+          <Link className="botao-eu botao-eu-eventos" href="/">
             <TextoComIcone icone="inicio">{textos.meusEventos}</TextoComIcone>
           </Link>
         </div>

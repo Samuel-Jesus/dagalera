@@ -98,7 +98,7 @@ Fundo lilás, texto escuro, peso 900. Toque afunda 2px e reduz o lábio. Desabil
 
 ### Botão secundário
 
-Mesma estrutura, fundo amarelo. Usado em ações de apoio: corrigir nome, cancelar, trocar telefone.
+Mesma estrutura, fundo amarelo. Usado em ações de apoio, como cancelar. Em Minha participação, as ações da conta usam o botão clay, cada uma com a cor da ação.
 
 ### Avatar
 
@@ -111,6 +111,10 @@ Na home, cada evento é uma almofada branca. O nome fica em destaque e o status 
 ### Mensagens
 
 A tela **Mensagens** fica no mesmo cartão das outras áreas. Ligar e desligar o WhatsApp usam o botão clay. Com o WhatsApp desligado, a tela mostra só o convite para ligar. Ligado, os três tons aparecem em linhas rebaixadas, cada um com um rosto clay, o nome e uma frase curta. Rústico usa o rosto neutro, Brincadeira usa o rosto rindo e Cordial usa o sorriso. O tom escolhido ganha o fundo lilás claro e a marca clay. **Disparar** leva o ícone clay de envio no título. Cada disparo fica numa linha rebaixada, com o ícone clay do tipo, o nome, quantas pessoas recebem e o botão **Enviar**, com o ícone do WhatsApp ao lado do texto. Sem destinatário, a linha diz o motivo e mostra o selo **Sem envio**. A confirmação abre na própria linha, diz quantas pessoas recebem e não mostra telefone. Se o envio ainda não estiver pronto, o aviso fica no bloco amarelo. O histórico fica abaixo, com o ícone clay de histórico no título. Cada envio fica numa linha rebaixada, com o nome, o tipo, o horário, o texto e se a mensagem saiu. Sem envio, o histórico fica no rebaixo, com o mesmo ícone, a frase curta e o convite para disparar. Em Minha participação, a pessoa recusa o WhatsApp ou volta a receber, sem ver telefone de ninguém.
+
+### Minha participação
+
+O nome fica maior, ao lado do avatar, num bloco rebaixado. Organiza, isento e o pagamento ficam numa linha menor, com o valor ao lado. Pagamento em dia e isenção usam menta escura. Falta pagar usa âmbar escuro, e a chave Pix fica logo abaixo. O WhatsApp fica num bloco rebaixado, com uma frase curta e um botão compacto, mais baixo que os outros botões. **Não receber WhatsApp** usa rosa suave, e **Voltar a receber WhatsApp** usa menta suave. No fim do botão, um símbolo de toggle mostra se as mensagens estão ligadas. **Meus dados no churrasco** continua recolhido, no mesmo rebaixo. As ações da conta ficam abaixo, com mais folga. Corrigir o nome fica em céu, **Não vou mais** em rosa, trocar o telefone em lilás e **Meus eventos** em amarelo. O texto continua escuro, e o botão afunda no toque. **Não vou mais** pede confirmação antes de tirar a pessoa da lista, e **Sair da lista** usa o botão principal.
 
 ### Cálculo do churrasco
 

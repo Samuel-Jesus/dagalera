@@ -43,6 +43,29 @@ const PADROES: { re: RegExp; en: (partes: RegExpMatchArray) => string }[] = [
   { re: /^A tarefa (.+) foi reaberta\.$/, en: (m) => `The task ${m[1]} was reopened.` },
 ];
 
+const ACOES_DA_PESSOA = [
+  " não vai mais comprar ",
+  " guardou a nota das compras.",
+  " guardou a nota de ",
+  " ficou com a tarefa ",
+  " saiu da tarefa ",
+  " ficou com a compra de ",
+  " saiu da compra de ",
+  " entrou na lista.",
+  " saiu da lista.",
+  " vai comprar ",
+  " will no longer buy ",
+  " saved the shopping receipt.",
+  " saved the receipt from ",
+  " took the task ",
+  " left the task ",
+  " took the purchase of ",
+  " left the purchase of ",
+  " joined the list.",
+  " left the list.",
+  " will buy ",
+];
+
 export function traduzirNotificacao(texto: string, idioma: Idioma): string {
   if (idioma !== "en") return texto;
   if (FIXOS[texto]) return FIXOS[texto];
@@ -51,4 +74,16 @@ export function traduzirNotificacao(texto: string, idioma: Idioma): string {
     if (partes) return padrao.en(partes);
   }
   return texto;
+}
+
+export function partesNotificacao(texto: string): { pessoa: string | null; mensagem: string } {
+  for (const acao of ACOES_DA_PESSOA) {
+    const indice = texto.indexOf(acao);
+    if (indice > 0) {
+      return { pessoa: texto.slice(0, indice), mensagem: texto.slice(indice + 1) };
+    }
+  }
+  if (texto.startsWith("Você ")) return { pessoa: "Você", mensagem: texto.slice(5) };
+  if (texto.startsWith("You ")) return { pessoa: "You", mensagem: texto.slice(4) };
+  return { pessoa: null, mensagem: texto };
 }

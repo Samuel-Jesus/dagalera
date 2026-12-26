@@ -5,7 +5,7 @@ import { textoQuandoNotificacao } from "@/componentes/evento/telas";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import type { DestinoNotificacao, NotificacaoPublica } from "@/lib/tipos";
-import { traduzirNotificacao } from "@/lib/traduzir-notificacao";
+import { partesNotificacao, traduzirNotificacao } from "@/lib/traduzir-notificacao";
 
 export function PainelNotificacoes({
   aberto,
@@ -33,16 +33,26 @@ export function PainelNotificacoes({
         <p className="vazio">{textos.semNotificacoes}</p>
       ) : (
         <ul className="lista lista-notificacoes">
-          {notificacoes.map((item) => (
-            <li key={item.id} className={notificacoesNovas.includes(item.id) ? "nova" : undefined}>
-              <button className="link-evento" type="button" onClick={() => onAbrir(item.destino)}>
-                <span>
-                  {traduzirNotificacao(item.texto, idioma)}
-                  <span className="notificacao-quando">{textoQuandoNotificacao(item.criadoEm, idioma)}</span>
-                </span>
-              </button>
-            </li>
-          ))}
+          {notificacoes.map((item) => {
+            const partes = partesNotificacao(traduzirNotificacao(item.texto, idioma));
+            return (
+              <li key={item.id} className={notificacoesNovas.includes(item.id) ? "nova" : undefined}>
+                <button className="link-evento" type="button" onClick={() => onAbrir(item.destino)}>
+                  <span className="notificacao-texto">
+                    {partes.pessoa ? (
+                      <>
+                        <strong className="notificacao-pessoa">{partes.pessoa}</strong>{" "}
+                        <span className="notificacao-mensagem">{partes.mensagem}</span>
+                      </>
+                    ) : (
+                      partes.mensagem
+                    )}
+                    <span className="notificacao-quando">{textoQuandoNotificacao(item.criadoEm, idioma)}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       )}
     </GavetaEvento>

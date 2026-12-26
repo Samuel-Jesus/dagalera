@@ -369,6 +369,16 @@ summary,
   font-weight: 700;
 }
 
+.lista-notificacoes .notificacao-pessoa {
+  color: var(--tinta);
+  font-weight: 900;
+}
+
+.lista-notificacoes .notificacao-mensagem {
+  color: var(--tinta-suave);
+  font-weight: 700;
+}
+
 .lista-notificacoes li:has(.link-evento),
 .cartao .lista-notificacoes li:has(.link-evento) {
   padding: 0;

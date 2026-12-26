@@ -105,7 +105,8 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     texto: "Quem organiza define o valor por pessoa, cadastra a chave Pix e marca quem já pagou.",
     como: [
       "Copie a chave Pix na tela de pessoas.",
-      "Só quem organiza vê o caixa e quem já pagou.",
+      "Só quem organiza vê o caixa, o que já gastou e quem já pagou.",
+      "O caixa mostra o arrecadado menos as compras já feitas.",
       "Quem está isento fica de fora do caixa.",
     ],
     cena: "pagamento",
@@ -220,7 +221,8 @@ const PASSOS_WALKTHROUGH_EN: PassoWalkthrough[] = [
     texto: "The organizer sets the amount per person, saves the Pix key and marks who already paid.",
     como: [
       "Copy the Pix key on the people screen.",
-      "Only the organizer sees the cash box and who already paid.",
+      "Only the organizer sees the cash box, what was already spent and who already paid.",
+      "The cash box shows what was collected minus the purchases already made.",
       "An exempt person stays out of the cash box.",
     ],
     cena: "pagamento",

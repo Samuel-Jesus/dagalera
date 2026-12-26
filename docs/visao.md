@@ -16,7 +16,7 @@ Um app web para vários eventos. Cada evento tem:
 - fotos das notas do que foi comprado;
 - tarefas a fazer;
 - brincadeiras com link do YouTube, Instagram ou outro lugar;
-- valor por pessoa e chave Pix para o grupo; caixa com a soma e quem já pagou, visíveis para quem organiza;
+- valor por pessoa e chave Pix para o grupo; caixa com a soma, o já gastou e o que ainda tem, visíveis para quem organiza;
 - chave Pix do evento para copiar na hora de pagar;
 - resumo para colar no grupo;
 - notificações do que mudou no evento.
@@ -80,7 +80,7 @@ Inclui:
 - Organizador corrigir o nome do evento e tirar alguém da lista.
 - Organizador escrever as regras e como será o evento. Quem confirmou lê esse aviso no topo.
 - Organizador adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-- Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou e marcar quem está isento.
+- Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou e marcar quem está isento. O caixa mostra o arrecadado, o já gastou nas compras feitas e o que ainda tem no caixa.
 - Quem confirmou cadastrar brincadeira com link, ver se veio do YouTube, Instagram ou outro lugar, e votar para lembrar de fazer.
 - Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados.
 - Quem organiza pode ligar o WhatsApp do evento, escolher o tom e disparar cobranças e lembretes pela Evolution API.

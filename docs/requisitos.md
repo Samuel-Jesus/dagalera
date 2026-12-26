@@ -620,7 +620,7 @@ O organizador coloca uma pessoa no evento com nome. O telefone é opcional. Com 
 **Prioridade:** P0  
 **Status:** Feito
 
-Com o valor por pessoa definido, só quem organiza vê o caixa: total, quantas pessoas já pagaram, o arrecadado e quanto falta.
+Com o valor por pessoa definido, só quem organiza vê o caixa: total, quantas pessoas já pagaram, o arrecadado, quanto falta, quanto já gastou e quanto ainda tem no caixa.
 
 **Aceite:**
 
@@ -628,6 +628,9 @@ Com o valor por pessoa definido, só quem organiza vê o caixa: total, quantas p
 - O convidado vê o valor por pessoa e a chave Pix, sem o caixa.
 - O total é o valor por pessoa vezes o número de pessoas que não estão isentas.
 - O valor recebido usa só quem está marcado como pago.
+- O já gastou soma preço e quantidade dos itens com a compra marcada como feita. Com quantidade, o total da linha é preço × quantidade. Sem quantidade, o preço vale como total da linha.
+- Compra feita sem preço fica de fora do gasto. O caixa avisa quantas compras ficaram de fora.
+- O valor no caixa é o arrecadado menos o já gastou. Esse valor pode ficar negativo.
 - Sem valor definido, o caixa não aparece.
 
 ### RF-37 — Cadastrar chave Pix do evento
@@ -1163,7 +1166,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 29. O topo do evento lista o que ainda está sem responsável.
 30. O organizador define o valor por pessoa e marca quem já pagou.
 31. O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-32. Com valor definido, só quem organiza vê o caixa: total, o arrecadado e o que falta. Quem está isento fica de fora dessa conta.
+32. Com valor definido, só quem organiza vê o caixa: total, o arrecadado, o que falta, o já gastou e o que ainda tem no caixa. O já gastou soma as compras feitas com preço. Quem está isento fica de fora dessa conta.
 33. O organizador cadastra a chave Pix do evento para o grupo copiar.
 34. O organizador pode marcar uma pessoa como isenta.
 35. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.
@@ -1195,7 +1198,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - O organizador pode corrigir o nome do evento e tirar outra pessoa da lista.
 - O organizador define o valor por pessoa e marca quem já pagou.
 - O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-- O caixa mostra a soma dos pagamentos. Quem está isento não entra nessa soma.
+- O caixa mostra a soma dos pagamentos, o já gastou nas compras feitas e o que ainda tem no caixa. Quem está isento não entra nessa soma.
 - O organizador cadastra a chave Pix do evento.
 - O organizador pode marcar uma pessoa como isenta.
 - Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.

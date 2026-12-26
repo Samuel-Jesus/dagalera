@@ -3,7 +3,9 @@ import { faInstagram } from "@fortawesome/free-brands-svg-icons/faInstagram";
 import { faPix } from "@fortawesome/free-brands-svg-icons/faPix";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons/faWhatsapp";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons/faYoutube";
+import { faArrowDown } from "@fortawesome/free-solid-svg-icons/faArrowDown";
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons/faArrowLeft";
+import { faArrowUp } from "@fortawesome/free-solid-svg-icons/faArrowUp";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons/faArrowUpRightFromSquare";
 import { faBasketShopping } from "@fortawesome/free-solid-svg-icons/faBasketShopping";
 import { faBell } from "@fortawesome/free-solid-svg-icons/faBell";
@@ -27,6 +29,7 @@ import { faGear } from "@fortawesome/free-solid-svg-icons/faGear";
 import { faHeading } from "@fortawesome/free-solid-svg-icons/faHeading";
 import { faHistory } from "@fortawesome/free-solid-svg-icons/faHistory";
 import { faHeart } from "@fortawesome/free-solid-svg-icons/faHeart";
+import { faHourglassHalf } from "@fortawesome/free-solid-svg-icons/faHourglassHalf";
 import { faHouse } from "@fortawesome/free-solid-svg-icons/faHouse";
 import { faItalic } from "@fortawesome/free-solid-svg-icons/faItalic";
 import { faKey } from "@fortawesome/free-solid-svg-icons/faKey";
@@ -101,7 +104,10 @@ export type NomeIconeClay =
   | "tomBrincadeira"
   | "tomCordial"
   | "historico"
-  | "disparar";
+  | "disparar"
+  | "entradaCaixa"
+  | "saidaCaixa"
+  | "faltaCaixa";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
@@ -157,6 +163,9 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   tomCordial: "mint",
   historico: "blue",
   disparar: "mint",
+  entradaCaixa: "mint",
+  saidaCaixa: "pink",
+  faltaCaixa: "yellow",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -210,6 +219,9 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   tomCordial: faFaceSmile,
   historico: faHistory,
   disparar: faPaperPlane,
+  entradaCaixa: faArrowDown,
+  saidaCaixa: faArrowUp,
+  faltaCaixa: faHourglassHalf,
 };
 
 export function IconeClay({

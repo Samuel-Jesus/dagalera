@@ -223,6 +223,12 @@ const pt = {
   pagouDe: (pagos: number, pessoas: number) => `${pagos} de ${pessoas} ${pessoas === 1 ? "pagou" : "pagaram"}`,
   arrecadado: "Arrecadado",
   falta: "Falta",
+  jaGastou: "Já gastou",
+  noCaixa: "No caixa",
+  comprasFeitasSemPreco: (n: number) =>
+    n === 1
+      ? "1 compra feita sem preço ficou de fora do gasto."
+      : `${n} compras feitas sem preço ficaram de fora do gasto.`,
   pixParaPagar: "Pix para pagar",
   semChave: "Nenhuma chave cadastrada.",
   copiarChave: "Copiar chave",
@@ -797,6 +803,12 @@ const en: Textos = {
   pagouDe: (pagos, pessoas) => `${pagos} of ${pessoas} paid`,
   arrecadado: "Collected",
   falta: "Missing",
+  jaGastou: "Already spent",
+  noCaixa: "In the cash box",
+  comprasFeitasSemPreco: (n) =>
+    n === 1
+      ? "1 completed purchase without a price stayed out of the spend."
+      : `${n} completed purchases without a price stayed out of the spend.`,
   pixParaPagar: "Pix to pay",
   semChave: "No key saved yet.",
   copiarChave: "Copy key",

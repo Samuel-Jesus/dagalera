@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
+import { contasDoCaixa } from "@/lib/caixa";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
 import type { EventoAberto } from "@/lib/tipos";
@@ -38,12 +39,8 @@ export function BlocoPagamento({
   const podeEditar = dados.organizador && !somenteLeitura;
   const mostraCaixa = dados.organizador;
   const mostrarFormulario = podeEditar && (custo == null || editando);
-  const pagantes = dados.participantes.filter((pessoa) => !pessoa.isento);
-  const pagos = pagantes.filter((pessoa) => pessoa.pago).length;
-  const pessoas = pagantes.length;
-  const total = custo == null ? 0 : custo * pessoas;
-  const recebido = custo == null ? 0 : custo * pagos;
-  const falta = total - recebido;
+  const contas = contasDoCaixa(custo, dados.participantes, dados.itens);
+  const { pessoas, pagos, arrecadado, falta, gastou, noCaixa, comprasFeitasSemPreco } = contas;
 
   function valorAtual() {
     return custo == null ? "" : mascaraDinheiro(custo);
@@ -74,21 +71,31 @@ export function BlocoPagamento({
                 </button>
               ) : null}
             </div>
-            <div className="caixa-grade">
-              <div className="caixa-bloco caixa-total-bloco">
-                <p className="caixa-rotulo">{textos.caixa}</p>
-                <p className="caixa-total">{formatarDinheiro(total)}</p>
-                <p className="caixa-progresso">{textos.pagouDe(pagos, pessoas)}</p>
+            <div className={noCaixa < 0 ? "caixa-unico caixa-unico-alerta" : "caixa-unico"}>
+              <div className="caixa-unico-topo">
+                <p className="caixa-rotulo">{textos.noCaixa}</p>
+                <p className="caixa-chip caixa-chip-entrada" aria-label={`${textos.arrecadado}: ${formatarDinheiro(arrecadado)}`}>
+                  <IconeClay nome="entradaCaixa" tamanho="sm" />
+                  <span className="sr-only">{textos.arrecadado}</span>
+                  <span>{formatarDinheiro(arrecadado)}</span>
+                </p>
               </div>
-              <div className="caixa-bloco caixa-entrou">
-                <p className="caixa-rotulo">{textos.arrecadado}</p>
-                <p className="caixa-valor">{formatarDinheiro(recebido)}</p>
-              </div>
-              <div className={falta > 0 ? "caixa-bloco caixa-falta" : "caixa-bloco caixa-entrou"}>
-                <p className="caixa-rotulo">{textos.falta}</p>
-                <p className="caixa-valor">{formatarDinheiro(falta)}</p>
-              </div>
+              <p className="caixa-total">{formatarDinheiro(noCaixa)}</p>
+              <p className="caixa-progresso">{textos.pagouDe(pagos, pessoas)}</p>
+              <p className="caixa-chip caixa-chip-gasto">
+                <IconeClay nome="saidaCaixa" tamanho="sm" />
+                <span>{textos.jaGastou}</span>
+                <span>{formatarDinheiro(gastou)}</span>
+              </p>
+              <p className="caixa-chip caixa-chip-falta">
+                <IconeClay nome="faltaCaixa" tamanho="sm" />
+                <span>{textos.falta}</span>
+                <span>{formatarDinheiro(falta)}</span>
+              </p>
             </div>
+            {comprasFeitasSemPreco > 0 ? (
+              <p className="caixa-aviso">{textos.comprasFeitasSemPreco(comprasFeitasSemPreco)}</p>
+            ) : null}
           </div>
         ) : (
           <p className="caixa-linha">

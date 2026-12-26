@@ -14,6 +14,7 @@
   --menta-suave: #d7f6ea;
   --manteiga: #ffe07a;
   --pessego: #ffb68e;
+  --vermelho: #ff9a9a;
   --erro-fundo: var(--rosa);
   --ok-fundo: var(--menta);
   --raio: 32px;
@@ -2905,29 +2906,97 @@ button.link-evento {
   box-shadow: none;
 }
 
-.caixa-grade {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: 0.45rem;
-}
-
-.caixa-bloco {
-  min-width: 0;
-  padding: 0.65rem 0.7rem calc(0.65rem + 3px);
+.caixa-unico {
+  position: relative;
+  min-height: 4.55rem;
+  padding: 1rem 1rem calc(0.5rem + 3px);
   border-radius: 16px;
+  background: var(--menta-suave);
   box-shadow: var(--pouf-field);
 }
 
-.caixa-total-bloco {
-  background: var(--lilas);
-}
-
-.caixa-entrou {
-  background: var(--menta);
-}
-
-.caixa-falta {
+.caixa-unico-alerta {
   background: var(--manteiga);
+}
+
+.caixa-unico .caixa-total {
+  margin: 0.5rem 0 0;
+  font-size: 1.38rem;
+  line-height: 1.15;
+}
+
+.caixa-unico .caixa-progresso {
+  margin: 0.5rem 0 0;
+}
+
+.caixa-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin: 0;
+  padding: 0.18rem 0.48rem 0.18rem 0.28rem;
+  border-radius: 999px;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.76rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.caixa-unico-topo {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+.caixa-unico .caixa-chip-gasto {
+  position: absolute;
+  left: 50%;
+  bottom: 1.64rem;
+  transform: translateX(-50%);
+}
+
+.caixa-unico .caixa-chip-falta {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.64rem;
+}
+
+@media (max-width: 28rem) {
+  .caixa-unico .caixa-chip-gasto {
+    left: auto;
+    right: 7.6rem;
+    transform: none;
+  }
+}
+
+.caixa-chip-entrada {
+  background: color-mix(in srgb, var(--menta) 42%, #1f8a58);
+  color: var(--tinta);
+}
+
+.caixa-chip-gasto {
+  background: var(--vermelho);
+}
+
+.caixa-chip-falta {
+  background: var(--manteiga);
+}
+
+.caixa-unico .icone-clay-sm {
+  width: 1.12rem;
+  height: 1.12rem;
+  border-radius: 7px;
+  background: var(--cartao);
+  font-size: 0.58rem;
+}
+
+.caixa-aviso {
+  margin: 0.45rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 16px;
+  background: var(--manteiga);
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
 .pix-chave {
@@ -2974,7 +3043,7 @@ button.link-evento {
 }
 
 .caixa-total {
-  font-size: 1.28rem;
+  font-size: 1.55rem;
 }
 
 .caixa-valor {
@@ -3008,16 +3077,6 @@ button.link-evento {
   margin: 0.1rem 0 0;
   overflow-wrap: anywhere;
   font-weight: 800;
-}
-
-@media (max-width: 22rem) {
-  .caixa-grade {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .caixa-grade > div:first-child {
-    grid-column: 1 / -1;
-  }
 }
 
 .pagamento-resumo .acoes {
@@ -5340,14 +5399,6 @@ form > .botao + .botao,
     width: 100%;
   }
 
-  .caixa-grade {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .caixa-grade > div:first-child {
-    grid-column: 1 / -1;
-  }
-
   .secao-cabeca {
     flex-wrap: nowrap;
     align-items: center;
@@ -5364,7 +5415,11 @@ form > .botao + .botao,
   }
 
   .caixa-total {
-    font-size: 1.18rem;
+    font-size: 1.38rem;
+  }
+
+  .caixa-unico .caixa-total {
+    font-size: 1.28rem;
   }
 
   .caixa-valor {

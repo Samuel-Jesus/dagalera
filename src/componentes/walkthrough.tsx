@@ -172,19 +172,27 @@ function CenaTarefas({ textos }: { textos: Textos }) {
 function CenaPagamento({ textos }: { textos: Textos }) {
   return (
     <>
-      <div className="caixa-grade">
-        <div className="caixa-bloco caixa-total-bloco">
-          <p className="caixa-rotulo">{textos.total}</p>
-          <p className="caixa-total">R$ 240</p>
+      <div className="caixa-unico">
+        <div className="caixa-unico-topo">
+          <p className="caixa-rotulo">{textos.noCaixa}</p>
+          <p className="caixa-chip caixa-chip-entrada" aria-label={`${textos.arrecadado}: R$ 160`}>
+            <IconeClay nome="entradaCaixa" tamanho="sm" />
+            <span className="sr-only">{textos.arrecadado}</span>
+            <span>R$ 160</span>
+          </p>
         </div>
-        <div className="caixa-bloco caixa-entrou">
-          <p className="caixa-rotulo">{textos.arrecadado}</p>
-          <p className="caixa-valor">R$ 160</p>
-        </div>
-        <div className="caixa-bloco caixa-falta">
-          <p className="caixa-rotulo">{textos.falta}</p>
-          <p className="caixa-valor">R$ 80</p>
-        </div>
+        <p className="caixa-total">R$ 70</p>
+        <p className="caixa-progresso">{textos.pagouDe(4, 6)}</p>
+        <p className="caixa-chip caixa-chip-gasto">
+          <IconeClay nome="saidaCaixa" tamanho="sm" />
+          <span>{textos.jaGastou}</span>
+          <span>R$ 90</span>
+        </p>
+        <p className="caixa-chip caixa-chip-falta">
+          <IconeClay nome="faltaCaixa" tamanho="sm" />
+          <span>{textos.falta}</span>
+          <span>R$ 80</span>
+        </p>
       </div>
       <p className="walkthrough-pix">
         <IconeClay nome="pix" tamanho="sm" />

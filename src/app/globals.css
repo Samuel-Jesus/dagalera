@@ -363,10 +363,17 @@ summary,
 
 .lista-notificacoes .notificacao-quando {
   display: block;
-  margin-top: 0.15rem;
+  margin-top: 0.20rem;
   color: var(--tinta-suave);
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.62rem;
+  font-weight: 200;
+  line-height: 1;
+  text-align: right;
+  text-wrap: nowrap;
+}
+
+.lista-notificacoes .notificacao-texto {
+ width: 100%;
 }
 
 .lista-notificacoes .notificacao-pessoa {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import type { TelaEvento } from "@/componentes/evento/telas";
 import { EscolhaIdioma } from "@/componentes/escolha-idioma";
+import { InstalarApp } from "@/componentes/instalar-app";
 import { IconeClay, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { hrefWalkthrough } from "@/lib/walkthrough";
@@ -62,6 +63,7 @@ export function TelaMais({
           <IconeClay nome="conhecer" />
           {textos.comoFunciona}
         </Link>
+        <InstalarApp modo="mais" />
       </div>
       <EscolhaIdioma />
     </GavetaEvento>

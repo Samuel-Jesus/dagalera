@@ -34,7 +34,7 @@ A entrada continua simples: o telefone, sem senha e sem SMS. Quem ainda não tem
 
 No celular, a pessoa deve conseguir:
 
-1. Abrir o app ou o link do evento.
+1. Abrir o app, o ícone da tela inicial ou o link do evento.
 2. Entrar com o telefone. Quem ainda não tem conta se cadastra com telefone e nome.
 3. Ver quem vai, quanto comprar para o churrasco, o que falta comprar, quais tarefas estão abertas e quais brincadeiras o grupo quer fazer.
 4. Assumir um item ou uma tarefa com um toque.
@@ -86,13 +86,14 @@ Inclui:
 - Quem organiza pode ligar o WhatsApp do evento, escolher o tom e disparar cobranças e lembretes pela Evolution API.
 - O evento guarda o histórico dos envios. Cada pessoa pode recusar o WhatsApp e depois voltar a receber.
 - Qualquer pessoa vê, no walkthrough, o que o app faz e como usar cada parte.
+- Qualquer pessoa pode instalar o app na tela inicial deste aparelho.
 
 Fica de fora, por enquanto:
 
 - Senha, SMS, e-mail ou login social.
 - Cobrança automática ou vaquinha no app. O pagamento registra o valor, a chave Pix para copiar e quem já pagou.
 - Chat, mapa ou cardápio.
-- App nativo.
+- App nativo nas lojas.
 - Convidado criar item ou tarefa.
 
 ## Sucesso

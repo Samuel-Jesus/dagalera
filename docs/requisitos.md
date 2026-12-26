@@ -921,6 +921,28 @@ Se a pessoa corrigir o perfil, quem a tirou lê o valor novo. Evento Finalizado 
 - Visitante sem sessão não abre o perfil de ninguém.
 - Com o evento Finalizado ou Cancelado, o perfil daquele evento fica só para consulta no amigo secreto. A conta ainda pode corrigir o perfil para os próximos eventos.
 
+### RF-51 — Instalar o app neste aparelho
+
+**Prioridade:** P1  
+**Status:** Feito
+
+Qualquer pessoa pode colocar o DaGalera na tela inicial deste aparelho. O app continua sendo o mesmo site. O link do evento segue funcionando no navegador. Instalar é escolha da pessoa: o app não pede isso na primeira abertura e não bloqueia a entrada.
+
+No Android e no computador, **Instalar o app** abre o pedido do navegador quando ele estiver disponível. No iPhone, a pessoa usa Compartilhar e Adicionar à Tela de Início. O app explica esse passo. Com o ícone na tela inicial, o DaGalera abre em tela cheia, sem a barra do navegador.
+
+O app precisa de internet para abrir o evento. Sem conexão, a tela diz isso e deixa tentar de novo. Listas, sessão e dados continuam no servidor.
+
+**Aceite:**
+
+- A entrada, a home, o link do evento e a gaveta Mais mostram **Instalar o app**, quando o app ainda não está instalado neste aparelho.
+- Com o app já aberto pela tela inicial, **Instalar o app** some.
+- No Android e no computador, o toque pede a instalação quando o navegador permite.
+- No iPhone, o toque explica Compartilhar e Adicionar à Tela de Início.
+- Instalar não é obrigatório para entrar, confirmar presença ou usar o evento.
+- O ícone, o nome curto e a tela cheia aparecem depois da instalação.
+- Sem internet, o app instalado mostra que precisa de conexão e oferece tentar de novo.
+- Textos no idioma escolhido neste aparelho.
+
 ## Requisitos não funcionais
 
 ### RNF-01 — Uso principal no celular

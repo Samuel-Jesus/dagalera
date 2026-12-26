@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import { Nunito } from "next/font/google";
 import { ProvedorIdioma } from "@/componentes/provedor-idioma";
+import { RegistroPwa } from "@/componentes/registro-pwa";
 import { CHAVE_IDIOMA, idiomaDe } from "@/lib/idioma";
 import { textosDe } from "@/lib/textos";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -33,6 +34,9 @@ export async function generateMetadata(): Promise<Metadata> {
       title: textos.marca,
       statusBarStyle: "default",
     },
+    other: {
+      "apple-mobile-web-app-capable": "yes",
+    },
   };
 }
 
@@ -49,6 +53,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={idioma === "en" ? "en" : "pt-BR"} className={fonte.variable}>
       <body>
+        <RegistroPwa />
         <ProvedorIdioma idiomaInicial={idioma}>{children}</ProvedorIdioma>
       </body>
     </html>

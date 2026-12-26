@@ -25,4 +25,6 @@ O app já entra com telefone e deixa escolher português ou inglês neste aparel
 
 Quem abre o app também pode ver o walkthrough em `/conhecer`, com o que o app faz e como usar cada parte. A entrada, a home e o link do evento levam a esse caminho.
 
+O DaGalera também pode ser instalado na tela inicial deste aparelho. A entrada, a home, o link do evento e a gaveta Mais mostram **Instalar o app**. No iPhone, a pessoa usa Compartilhar e Adicionar à Tela de Início.
+
 Pendências menores de UX continuam marcadas como parciais em [requisitos.md](./requisitos.md).

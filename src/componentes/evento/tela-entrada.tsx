@@ -4,6 +4,7 @@ import { FormEvent } from "react";
 import Link from "next/link";
 import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
+import { InstalarApp } from "@/componentes/instalar-app";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
@@ -114,6 +115,7 @@ export function TelaEntrada({
           <TextoComIcone icone="conhecer">{textos.comoFunciona}</TextoComIcone>
         </Link>
       </p>
+      <InstalarApp />
     </>
   );
 }

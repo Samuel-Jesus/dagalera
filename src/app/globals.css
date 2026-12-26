@@ -5601,6 +5601,33 @@ a.marca {
   width: 100%;
 }
 
+.instalar-atalho {
+  margin: var(--espaco-2) 0 0;
+  text-align: center;
+}
+
+.instalar-atalho .walkthrough-atalho-link {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.instalar-ajuda {
+  margin: var(--espaco-2) 0 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+  color: var(--tinta);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.gaveta-mais .instalar-ajuda {
+  margin-top: 0;
+}
+
 .pagina-walkthrough {
   padding-bottom: 2.4rem;
 }

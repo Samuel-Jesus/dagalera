@@ -7,6 +7,7 @@ A stack continua enxuta: Next.js, React, TypeScript e Postgres. O produto cresce
 | Camada | Tecnologia | Uso |
 | --- | --- | --- |
 | Interface | Next.js 15, React 19, TypeScript | Eventos, presença, churrasco, compras, tarefas e brincadeiras |
+| Instalação | Manifesto, ícones e service worker | PWA na tela inicial, sem app nativo |
 | Estilo | CSS global + `next/font` + Font Awesome | Claymorphism 1st-Pouf, ícones Font Awesome, sem biblioteca de UI |
 | Dados | PostgreSQL | Eventos, pessoas, itens, notas de compra, tarefas, responsáveis, brincadeiras e votos |
 | Local | PGlite | Postgres embutido em `.pglite/` quando `DATABASE_URL` está vazio |
@@ -22,6 +23,7 @@ A stack continua enxuta: Next.js, React, TypeScript e Postgres. O produto cresce
 - **Idioma:** português ou inglês, guardado neste aparelho em `localStorage` e no cookie `dagalera-idioma`.
 - **Fontes:** Nunito nos títulos e no texto, via `next/font/google`.
 - **Ícones:** Font Awesome Free, sólidos e de marca, dentro dos blobs clay.
+- **PWA:** `src/app/manifest.ts`, ícones em `public/` e `src/app/`, service worker em `public/sw.js`. A instalação abre o app em tela cheia. Os dados continuam no servidor.
 
 A navegação atual é:
 
@@ -276,7 +278,7 @@ O `dev` padrão usa a porta `3000` em `127.0.0.1`.
 - Gerenciador global de estado.
 - Autenticação com senha, OAuth ou SMS.
 - ORM.
-- App mobile nativo.
+- App mobile nativo nas lojas.
 - Fila, cache externo ou microserviços.
 - Gateway de pagamento.
 

@@ -6,6 +6,7 @@ import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaIdioma } from "@/componentes/escolha-idioma";
 import { FormularioCriarEvento } from "@/componentes/formulario-criar-evento";
 import { FormularioEntrada } from "@/componentes/formulario-entrada";
+import { InstalarApp } from "@/componentes/instalar-app";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
@@ -135,6 +136,7 @@ export default function PaginaInicial() {
               <TextoComIcone icone="conhecer">{textos.comoFunciona}</TextoComIcone>
             </Link>
           </p>
+          <InstalarApp />
         </div>
       ) : null}
 
@@ -224,6 +226,7 @@ export default function PaginaInicial() {
                   <TextoComIcone icone="conhecer">{textos.comoFunciona}</TextoComIcone>
                 </Link>
               </p>
+              <InstalarApp />
             </>
           ) : null}
         </div>

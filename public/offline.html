@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f2fc" />
+    <title>DaGalera Eventos</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --papel: #f7f2fc;
+        --tinta: #2f2548;
+        --tinta-suave: #5b4e74;
+        --cartao: #ffffff;
+        --lilas: #c4a3f7;
+        --raio: 32px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: var(--papel);
+        color: var(--tinta);
+        font-family: Nunito, "Segoe UI", sans-serif;
+      }
+      main {
+        width: min(28rem, 100%);
+        padding: 1.4rem 1.2rem 1.6rem;
+        border-radius: var(--raio);
+        background: var(--cartao);
+        box-shadow:
+          inset 0 -10px 0 color-mix(in srgb, var(--lilas) 38%, transparent),
+          inset 0 6px 0 rgba(255, 255, 255, 0.9),
+          0 20px 40px color-mix(in srgb, var(--tinta) 16%, transparent);
+      }
+      h1 {
+        margin: 0 0 0.6rem;
+        font-size: 1.6rem;
+        font-weight: 900;
+      }
+      p {
+        margin: 0 0 1.1rem;
+        color: var(--tinta-suave);
+        font-weight: 700;
+        line-height: 1.45;
+      }
+      button {
+        width: 100%;
+        min-height: 3rem;
+        border: 0;
+        border-radius: 20px;
+        background: var(--lilas);
+        color: var(--tinta);
+        font: inherit;
+        font-weight: 900;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="titulo">Sem internet</h1>
+      <p id="ajuda">O DaGalera precisa de conexão para abrir o evento. Tente de novo quando a internet voltar.</p>
+      <button id="tentar" type="button">Tentar de novo</button>
+    </main>
+    <script>
+      const ingles = (() => {
+        try {
+          return localStorage.getItem("dagalera-idioma") === "en";
+        } catch {
+          return false;
+        }
+      })();
+      if (ingles) {
+        document.documentElement.lang = "en";
+        document.getElementById("titulo").textContent = "No internet";
+        document.getElementById("ajuda").textContent =
+          "DaGalera needs a connection to open the event. Try again when you are back online.";
+        document.getElementById("tentar").textContent = "Try again";
+      }
+      document.getElementById("tentar").addEventListener("click", () => {
+        window.location.reload();
+      });
+    </script>
+  </body>
+</html>

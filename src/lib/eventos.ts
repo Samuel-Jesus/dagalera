@@ -83,6 +83,7 @@ type ParticipanteLinha = {
   acompanhantes_criancas: number;
   acompanhantes_sem_carne: number;
   pago: boolean;
+  valor_pago: string | number | null;
   isento: boolean;
   nome_confirmado: boolean;
   organizador: boolean;
@@ -90,7 +91,7 @@ type ParticipanteLinha = {
 };
 
 const COLUNAS_PARTICIPANTE = `id, evento_id, telefone, nome, perfil, come_carne,
-  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, isento, nome_confirmado, organizador,
+  acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, valor_pago, isento, nome_confirmado, organizador,
   whatsapp_recusado`;
 
 function perfilDe(valor: string): PerfilPresenca {
@@ -107,6 +108,7 @@ function presencaPublica(linha: ParticipanteLinha): PresencaPublica {
     acompanhantesCriancas: Number(linha.acompanhantes_criancas ?? 0),
     acompanhantesSemCarne: Number(linha.acompanhantes_sem_carne ?? 0),
     pago: Boolean(linha.pago),
+    valorPago: valorPagoDe(linha.valor_pago),
     isento: Boolean(linha.isento),
     nomeConfirmado: linha.nome_confirmado !== false,
     organizador: Boolean(linha.organizador),
@@ -123,6 +125,13 @@ export function custoPorPessoaDe(evento: EventoLinha): number | null {
   if (evento.custo_por_pessoa == null || evento.custo_por_pessoa === "") return null;
   const valor = Number(evento.custo_por_pessoa);
   return Number.isFinite(valor) ? valor : null;
+}
+
+export function valorPagoDe(valor: string | number | null | undefined): number | null {
+  if (valor == null || valor === "") return null;
+  const numero = Number(valor);
+  if (!Number.isFinite(numero) || numero <= 0) return null;
+  return Math.round(numero * 100) / 100;
 }
 
 export async function buscarEvento(eventoId: string): Promise<EventoLinha | null> {
@@ -262,6 +271,7 @@ export async function entrarOuAtualizarParticipante(
       acompanhantes_criancas: presenca.acompanhantesCriancas,
       acompanhantes_sem_carne: presenca.acompanhantesSemCarne,
       pago: false,
+      valor_pago: null,
       isento: false,
       nome_confirmado: true,
       organizador: organiza,
@@ -311,6 +321,7 @@ export async function adicionarParticipantePendente(
     acompanhantes_criancas: PRESENCA_PADRAO.acompanhantesCriancas,
     acompanhantes_sem_carne: PRESENCA_PADRAO.acompanhantesSemCarne,
     pago: false,
+    valor_pago: null,
     isento,
     nome_confirmado: nomeConfirmado,
     organizador: organiza,
@@ -482,19 +493,29 @@ export function chavePixDe(evento: EventoLinha): string | null {
   return chave === "" ? null : chave;
 }
 
-export async function atualizarPagamentoParticipante(participanteId: string, pago: boolean): Promise<void> {
+export async function atualizarPagamentoParticipante(
+  participanteId: string,
+  pago: boolean,
+  valorPago: number | null = null,
+): Promise<void> {
   await sql(
     `update participantes
-     set pago = $1, isento = case when $1 then false else isento end, atualizado_em = now()
-     where id = $2`,
-    [pago, participanteId],
+     set pago = $1,
+         valor_pago = $2,
+         isento = case when $1 then false else isento end,
+         atualizado_em = now()
+     where id = $3`,
+    [pago, pago ? valorPago : null, participanteId],
   );
 }
 
 export async function atualizarIsentoParticipante(participanteId: string, isento: boolean): Promise<void> {
   await sql(
     `update participantes
-     set isento = $1, pago = case when $1 then false else pago end, atualizado_em = now()
+     set isento = $1,
+         pago = case when $1 then false else pago end,
+         valor_pago = case when $1 then null else valor_pago end,
+         atualizado_em = now()
      where id = $2`,
     [isento, participanteId],
   );
@@ -745,6 +766,13 @@ export async function montarEventoAberto(
     listarNotificacoes(participante.id),
   ]);
 
+  const organiza = participanteEhOrganizador(participante);
+  const participantesVisiveis = organiza
+    ? participantes
+    : participantes.map((pessoa) =>
+        pessoa.id === participante.id ? pessoa : { ...pessoa, valorPago: null },
+      );
+
   const plano = calcularChurrasco({
     composicao: composicaoDaLista(participantes),
     pessoas: evento.churrasco_pessoas == null ? null : Number(evento.churrasco_pessoas),
@@ -757,20 +785,18 @@ export async function montarEventoAberto(
 
   return {
     autenticado: true,
-    organizador: participanteEhOrganizador(participante),
+    organizador: organiza,
     eu: presencaPublica(participante),
     evento: eventoPublico(evento),
     aviso: avisoDe(evento),
     notificacoes,
-    participantes,
+    participantes: participantesVisiveis,
     itens,
     notas,
     tarefas,
     brincadeiras,
     pagamento: { custoPorPessoa: custoPorPessoaDe(evento), chavePix: chavePixDe(evento) },
-    whatsapp: participanteEhOrganizador(participante)
-      ? { ativo: whatsappAtivoDe(evento), tom: tomWhatsappDoEvento(evento) }
-      : null,
+    whatsapp: organiza ? { ativo: whatsappAtivoDe(evento), tom: tomWhatsappDoEvento(evento) } : null,
     areas: areasDe(evento),
     churrasco: {
       ...plano,

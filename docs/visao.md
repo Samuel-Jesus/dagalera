@@ -27,7 +27,7 @@ A entrada continua simples: o telefone, sem senha e sem SMS. Quem ainda não tem
 
 ## Público
 
-- **Organizador:** cria o evento com o próprio telefone, adiciona pessoa pelo nome, com telefone se houver, coloca outra pessoa para organizar, cadastra itens e tarefas, coloca responsáveis, define o valor por pessoa, marca quem já pagou ou está isento e acompanha o que ainda está sem ninguém. Um evento pode ter mais de uma pessoa organizando.
+- **Organizador:** cria o evento com o próprio telefone, adiciona pessoa pelo nome, com telefone se houver, coloca outra pessoa para organizar, cadastra itens e tarefas, coloca responsáveis, define o valor por pessoa, marca quem já pagou, coloca o valor real de cada pagamento ou marca isento e acompanha o que ainda está sem ninguém. Um evento pode ter mais de uma pessoa organizando.
 - **Convidado:** confirma presença, vê o evento, pega para si uma compra ou uma tarefa, e pode colocar e votar em brincadeiras.
 
 ## Objetivo de uso
@@ -80,7 +80,7 @@ Inclui:
 - Organizador corrigir o nome do evento e tirar alguém da lista.
 - Organizador escrever as regras e como será o evento. Quem confirmou lê esse aviso no topo.
 - Organizador adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-- Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou e marcar quem está isento. O caixa mostra o arrecadado, o já gastou nas compras feitas e o que ainda tem no caixa.
+- Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou, colocar o valor real de cada pagamento e marcar quem está isento. O caixa mostra o arrecadado, o já gastou nas compras feitas e o que ainda tem no caixa.
 - Quem confirmou cadastrar brincadeira com link, ver se veio do YouTube, Instagram ou outro lugar, e votar para lembrar de fazer.
 - Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados.
 - Quem organiza pode ligar o WhatsApp do evento, escolher o tom e disparar cobranças e lembretes pela Evolution API.
@@ -91,7 +91,7 @@ Inclui:
 Fica de fora, por enquanto:
 
 - Senha, SMS, e-mail ou login social.
-- Cobrança automática ou vaquinha no app. O pagamento registra o valor, a chave Pix para copiar e quem já pagou.
+- Cobrança automática ou vaquinha no app. O pagamento registra o valor por pessoa, o valor real de cada pagamento, a chave Pix para copiar e quem já pagou.
 - Chat, mapa ou cardápio.
 - App nativo nas lojas.
 - Convidado criar item ou tarefa.

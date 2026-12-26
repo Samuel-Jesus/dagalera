@@ -8,8 +8,16 @@ export type ItemDoCaixa = {
 
 export type PessoaDoCaixa = {
   pago: boolean;
+  valorPago?: number | null;
   isento: boolean;
 };
+
+export function valorRecebidoDaPessoa(pessoa: PessoaDoCaixa, custo: number | null): number {
+  if (pessoa.isento) return 0;
+  if (pessoa.valorPago != null && pessoa.valorPago > 0) return arredondar(pessoa.valorPago);
+  if (pessoa.pago && custo != null) return custo;
+  return 0;
+}
 
 export type ContasDoCaixa = {
   pessoas: number;
@@ -50,16 +58,17 @@ export function contasDoCaixa(
   itens: ItemDoCaixa[],
 ): ContasDoCaixa {
   const pagantes = pessoas.filter((pessoa) => !pessoa.isento);
-  const pagos = pagantes.filter((pessoa) => pessoa.pago).length;
+  const recebidos = pagantes.map((pessoa) => valorRecebidoDaPessoa(pessoa, custo));
+  const pagos = recebidos.filter((valor) => valor > 0).length;
   const total = custo == null ? 0 : arredondar(custo * pagantes.length);
-  const arrecadado = custo == null ? 0 : arredondar(custo * pagos);
+  const arrecadado = arredondar(recebidos.reduce((soma, valor) => soma + valor, 0));
   const gasto = gastoDasCompras(itens);
   return {
     pessoas: pagantes.length,
     pagos,
     total,
     arrecadado,
-    falta: arredondar(total - arrecadado),
+    falta: arredondar(Math.max(0, total - arrecadado)),
     gastou: gasto.gastou,
     noCaixa: arredondar(arrecadado - gasto.gastou),
     comprasFeitas: gasto.comprasFeitas,

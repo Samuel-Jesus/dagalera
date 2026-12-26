@@ -584,14 +584,15 @@ O evento pode ter um custo por pessoa confirmada. Só o organizador define ou co
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador marca quem já pagou. Só quem organiza vê, na lista, pago, falta pagar ou isento.
+O organizador marca quem já pagou e pode colocar o valor real que a pessoa pagou. Só quem organiza vê, na lista, pago, falta pagar ou isento.
 
 **Aceite:**
 
 - Só o organizador marca ou desmarca o pagamento.
-- A pessoa vê o próprio estado em Minha participação.
-- Com o valor definido, só quem organiza vê em cada nome se a pessoa já pagou, se falta pagar ou se está isenta.
-- O convidado não vê quem pagou ou deixou de pagar.
+- Marcar pago registra o valor por pessoa. Quem organiza pode alterar esse valor depois, se a pessoa pagou a mais ou a menos, tocando no selo Pago.
+- A pessoa vê o próprio estado em Minha participação, com o valor pago quando o pagamento estiver marcado.
+- Com o valor definido, só quem organiza vê em cada nome se a pessoa já pagou, o valor pago, se falta pagar ou se está isenta.
+- O convidado não vê quem pagou ou deixou de pagar, nem o valor pago de outra pessoa.
 - Sem valor definido, ninguém é marcado como pago.
 - Quem está isento não entra no caixa e não aparece como falta pagar.
 - Só o organizador marca ou tira o isento.
@@ -627,7 +628,8 @@ Com o valor por pessoa definido, só quem organiza vê o caixa: total, quantas p
 - Só o organizador vê o caixa.
 - O convidado vê o valor por pessoa e a chave Pix, sem o caixa.
 - O total é o valor por pessoa vezes o número de pessoas que não estão isentas.
-- O valor recebido usa só quem está marcado como pago.
+- O valor recebido soma o valor real de cada pessoa marcada como pago.
+- Se a pessoa pagou a mais ou a menos, o arrecadado e o que falta usam esse valor real.
 - O já gastou soma preço e quantidade dos itens com a compra marcada como feita. Com quantidade, o total da linha é preço × quantidade. Sem quantidade, o preço vale como total da linha.
 - Compra feita sem preço fica de fora do gasto. O caixa avisa quantas compras ficaram de fora.
 - O valor no caixa é o arrecadado menos o já gastou. Esse valor pode ficar negativo.
@@ -1164,7 +1166,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 27. Quem colocou o link ou o organizador pode remover a brincadeira.
 28. O organizador pode corrigir o nome do evento e tirar outra pessoa da lista.
 29. O topo do evento lista o que ainda está sem responsável.
-30. O organizador define o valor por pessoa e marca quem já pagou.
+30. O organizador define o valor por pessoa, marca quem já pagou e pode colocar o valor real de cada pagamento.
 31. O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
 32. Com valor definido, só quem organiza vê o caixa: total, o arrecadado, o que falta, o já gastou e o que ainda tem no caixa. O já gastou soma as compras feitas com preço. Quem está isento fica de fora dessa conta.
 33. O organizador cadastra a chave Pix do evento para o grupo copiar.
@@ -1196,9 +1198,9 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - Quem confirmou pode sair da lista e copiar o resumo para o grupo.
 - Quem confirmou pode cadastrar brincadeira com link e votar nas que o grupo quer fazer.
 - O organizador pode corrigir o nome do evento e tirar outra pessoa da lista.
-- O organizador define o valor por pessoa e marca quem já pagou.
+- O organizador define o valor por pessoa, marca quem já pagou e pode colocar o valor real de cada pagamento.
 - O organizador pode adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
-- O caixa mostra a soma dos pagamentos, o já gastou nas compras feitas e o que ainda tem no caixa. Quem está isento não entra nessa soma.
+- O caixa mostra a soma dos valores pagos, o já gastou nas compras feitas e o que ainda tem no caixa. Quem está isento não entra nessa soma.
 - O organizador cadastra a chave Pix do evento.
 - O organizador pode marcar uma pessoa como isenta.
 - Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento.

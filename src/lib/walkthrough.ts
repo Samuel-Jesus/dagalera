@@ -106,7 +106,8 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
     como: [
       "Copie a chave Pix na tela de pessoas.",
       "Só quem organiza vê o caixa, o que já gastou e quem já pagou.",
-      "O caixa mostra o arrecadado menos as compras já feitas.",
+      "Marcar pago já registra o valor por pessoa. Toque no selo Pago para colocar o valor real, se a pessoa pagou a mais ou a menos.",
+      "O caixa soma o valor real de cada pagamento e tira as compras já feitas.",
       "Quem está isento fica de fora do caixa.",
     ],
     cena: "pagamento",
@@ -222,7 +223,8 @@ const PASSOS_WALKTHROUGH_EN: PassoWalkthrough[] = [
     como: [
       "Copy the Pix key on the people screen.",
       "Only the organizer sees the cash box, what was already spent and who already paid.",
-      "The cash box shows what was collected minus the purchases already made.",
+      "Mark paid already records the amount per person. Tap the Paid badge to enter the real amount if the person paid more or less.",
+      "The cash box adds the real amount of each payment and subtracts the purchases already made.",
       "An exempt person stays out of the cash box.",
     ],
     cena: "pagamento",

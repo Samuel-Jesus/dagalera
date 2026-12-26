@@ -15,6 +15,7 @@ export type PresencaPublica = PessoaPublica & {
   acompanhantesCriancas: number;
   acompanhantesSemCarne: number;
   pago: boolean;
+  valorPago: number | null;
   isento: boolean;
   nomeConfirmado: boolean;
   organizador: boolean;

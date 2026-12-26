@@ -9,6 +9,7 @@ import {
   custoPorPessoaDe,
   participanteEhOrganizador,
   removerParticipante,
+  valorPagoDe,
 } from "@/lib/eventos";
 import { erro, json, lerJson } from "@/lib/http";
 import { notificarOrganizadores, notificarPessoa } from "@/lib/notificacoes";
@@ -61,13 +62,14 @@ export async function PATCH(
   const corpo = await lerJson(request);
   const bruto =
     typeof corpo === "object" && corpo !== null
-      ? (corpo as { pago?: unknown; isento?: unknown; organizador?: unknown })
+      ? (corpo as { pago?: unknown; valorPago?: unknown; isento?: unknown; organizador?: unknown })
       : {};
   const temPago = "pago" in bruto;
+  const temValorPago = "valorPago" in bruto;
   const temIsento = "isento" in bruto;
   const temOrganizador = "organizador" in bruto;
 
-  if (!temPago && !temIsento && !temOrganizador) {
+  if (!temPago && !temValorPago && !temIsento && !temOrganizador) {
     return erro("Diga se a pessoa já pagou, se está isenta ou se organiza o evento.", 400);
   }
   if (temPago && typeof bruto.pago !== "boolean") {
@@ -117,20 +119,51 @@ export async function PATCH(
     }
   }
 
-  if (temPago) {
-    if (custoPorPessoaDe(eventoAtual) == null) {
+  if (temPago || temValorPago) {
+    const custo = custoPorPessoaDe(eventoAtual);
+    if (custo == null) {
       return erro("Defina o valor por pessoa antes de marcar quem pagou.", 400);
     }
-    if (bruto.pago === true && participante.isento && !(temIsento && bruto.isento === false)) {
+    if (participante.isento && !(temIsento && bruto.isento === false)) {
       return erro("Tire o isento antes de marcar o pagamento.", 400);
     }
-    const pago = bruto.pago === true;
-    await atualizarPagamentoParticipante(participante.id, pago);
-    if (pago !== Boolean(participante.pago)) {
+
+    const desfazer = temPago && bruto.pago === false;
+    let valorPago: number | null = null;
+    if (!desfazer) {
+      if (temValorPago) {
+        const brutoValor =
+          typeof bruto.valorPago === "number"
+            ? bruto.valorPago
+            : typeof bruto.valorPago === "string"
+              ? Number(bruto.valorPago.replace(",", "."))
+              : Number.NaN;
+        if (!Number.isFinite(brutoValor) || brutoValor <= 0 || brutoValor > 100000) {
+          return erro("Informe o valor que a pessoa pagou.", 400);
+        }
+        valorPago = Math.round(brutoValor * 100) / 100;
+      } else {
+        valorPago = custo;
+      }
+    }
+
+    const pago = !desfazer;
+    await atualizarPagamentoParticipante(participante.id, pago, valorPago);
+    const valorAnterior = valorPagoDe(participante.valor_pago);
+    const estavaPago = Boolean(participante.pago);
+    if (pago !== estavaPago) {
       await notificarPessoa(
         id,
         participante.id,
         pago ? "Seu pagamento foi marcado." : "Seu pagamento foi desmarcado.",
+        "eu",
+        acesso.participante.id,
+      );
+    } else if (pago && valorPago !== valorAnterior) {
+      await notificarPessoa(
+        id,
+        participante.id,
+        "O valor do seu pagamento foi atualizado.",
         "eu",
         acesso.participante.id,
       );

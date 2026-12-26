@@ -50,6 +50,7 @@ const ERROS_EN: Record<string, string> = {
   "Quem está isento não entra como pago.": "An exempt person cannot be marked as paid.",
   "Para organizar o evento, a pessoa precisa de telefone.": "To organize the event, the person needs a phone.",
   "Defina o valor por pessoa antes de marcar quem pagou.": "Set the amount per person before marking who paid.",
+  "Informe o valor que a pessoa pagou.": "Enter the amount the person paid.",
   "Tire o isento antes de marcar o pagamento.": "Remove the exemption before marking the payment.",
   "Você já está na lista.": "You are already on the list.",
   "Essa pessoa já está na lista.": "This person is already on the list.",

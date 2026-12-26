@@ -2602,6 +2602,71 @@ button.link-evento {
   margin-left: auto;
 }
 
+.pessoa-pagamento-form {
+  display: grid;
+  gap: 0.32rem;
+  margin: 0.36rem 0 0;
+}
+
+.pessoa-pagamento-form .campo {
+  margin-bottom: 0;
+}
+
+.pessoa-pagamento-form label {
+  margin-bottom: 0.22rem;
+  font-size: 0.78rem;
+}
+
+.pessoa-pagamento-form input[type="text"] {
+  min-height: 2.45rem;
+  padding: 0.38rem 0.7rem 0.48rem;
+  border-radius: 14px;
+}
+
+.pessoa-pagamento-form .ajuda {
+  margin: 0.28rem 0 0;
+  font-size: 0.74rem;
+}
+
+.pessoa-pagamento-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.pessoa-pagamento-acoes .botao-mini {
+  min-height: 2.15rem;
+  padding: 0.16rem 0.62rem 0.26rem;
+  border-radius: 12px;
+  font-size: 0.76rem;
+}
+
+.pessoa-pagamento-acoes .botao-mini-quiet {
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-quiet);
+}
+
+.lista li.eu .pessoa-pagamento-acoes .botao-mini-quiet {
+  background: var(--cartao);
+}
+
+button.selo-pago {
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+button.selo-pago:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+button.selo-pago:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
+}
+
 .lista li.pessoa-item .selo-pago,
 .lista li.pessoa-item .selo-falta,
 .lista li.pessoa-item .selo-isento,
@@ -5104,6 +5169,11 @@ form > .botao + .botao,
   textarea {
     min-height: 3.1rem;
     padding: 0.55rem 0.85rem 0.7rem;
+  }
+
+  .pessoa-pagamento-form input[type="text"] {
+    min-height: 2.45rem;
+    padding: 0.38rem 0.7rem 0.48rem;
   }
 
   .escolha-busca input {

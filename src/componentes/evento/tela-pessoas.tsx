@@ -8,10 +8,11 @@ import { CampoTelefone } from "@/componentes/campo-telefone";
 import { CamadaAnimada } from "@/componentes/presenca-animada";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
+import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
-import { dinheiroDaMascara } from "@/lib/dinheiro";
+import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
 import { textoPresenca } from "@/lib/textos";
-import type { EventoAberto } from "@/lib/tipos";
+import type { EventoAberto, PresencaPublica } from "@/lib/tipos";
 
 export function TelaPessoas({
   dados,
@@ -70,6 +71,14 @@ export function TelaPessoas({
   const { idioma, textos } = useIdioma();
   const [ocupados, setOcupados] = useState<string[]>([]);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
+  const [valorPagoId, setValorPagoId] = useState<string | null>(null);
+  const [valorPagoTexto, setValorPagoTexto] = useState("");
+
+  function abrirValorPago(pessoa: PresencaPublica) {
+    const atual = pessoa.valorPago ?? dados.pagamento.custoPorPessoa;
+    setValorPagoId(pessoa.id);
+    setValorPagoTexto(atual == null ? "" : mascaraDinheiro(atual));
+  }
 
   function estaOcupado(id: string) {
     return ocupados.includes(id);
@@ -266,9 +275,26 @@ export function TelaPessoas({
                 {vePagamento && pessoa.isento ? (
                   <span className="selo-isento">{textos.isento}</span>
                 ) : vePagamento && dados.pagamento.custoPorPessoa != null ? (
-                  <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
-                    {pessoa.pago ? textos.pago : textos.faltaPagar}
-                  </span>
+                  pessoa.pago && podeMarcar ? (
+                    <button
+                      className="selo-pago"
+                      type="button"
+                      disabled={estaOcupado(pessoa.id)}
+                      aria-label={textos.alterarValorPagoDe(pessoa.nome)}
+                      onClick={() => {
+                        if (valorPagoId === pessoa.id) setValorPagoId(null);
+                        else abrirValorPago(pessoa);
+                      }}
+                    >
+                      {`${textos.pago} · ${formatarDinheiro(pessoa.valorPago ?? dados.pagamento.custoPorPessoa ?? 0)}`}
+                    </button>
+                  ) : (
+                    <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
+                      {pessoa.pago
+                        ? `${textos.pago} · ${formatarDinheiro(pessoa.valorPago ?? dados.pagamento.custoPorPessoa ?? 0)}`
+                        : textos.faltaPagar}
+                    </span>
+                  )
                 ) : null}
               </>
             );
@@ -415,9 +441,12 @@ export function TelaPessoas({
                           }
                           onClick={() =>
                             void comPessoa(pessoa.id, async () => {
-                              await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                                pago: !pessoa.pago,
-                              });
+                              const ok = Boolean(
+                                await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                                  pago: !pessoa.pago,
+                                }),
+                              );
+                              if (ok && valorPagoId === pessoa.id) setValorPagoId(null);
                             })
                           }
                         >
@@ -429,6 +458,62 @@ export function TelaPessoas({
                     </div>
                   ) : null}
                 </div>
+                {valorPagoId === pessoa.id && podeMarcar ? (
+                  <form
+                    className="mini-form pessoa-pagamento-form"
+                    onSubmit={async (evento) => {
+                      evento.preventDefault();
+                      const valor = dinheiroDaMascara(valorPagoTexto);
+                      if (valor <= 0) {
+                        setErro(textos.valorPagoMaiorQueZero);
+                        return;
+                      }
+                      await comPessoa(pessoa.id, async () => {
+                        const ok = Boolean(
+                          await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
+                            pago: true,
+                            valorPago: valor,
+                          }),
+                        );
+                        if (ok) {
+                          setValorPagoId(null);
+                          setAviso(textos.valorPagoSalvo);
+                        }
+                      });
+                    }}
+                  >
+                    <div className="campo">
+                      <label htmlFor={`valor-pago-${pessoa.id}`}>{textos.valorPagoDe(pessoa.nome)}</label>
+                      <input
+                        id={`valor-pago-${pessoa.id}`}
+                        type="text"
+                        inputMode="decimal"
+                        placeholder="0,00"
+                        value={valorPagoTexto}
+                        onChange={(evento) => setValorPagoTexto(mascaraDinheiro(evento.target.value))}
+                      />
+                      <p className="ajuda">{textos.ajudaValorPago}</p>
+                    </div>
+                    <div className="pessoa-pagamento-acoes">
+                      <button
+                        className="botao-mini botao-mini-feito"
+                        type="submit"
+                        disabled={estaOcupado(pessoa.id)}
+                      >
+                        <TextoComIcone icone="salvar">
+                          {estaOcupado(pessoa.id) ? textos.salvando : textos.salvarValor}
+                        </TextoComIcone>
+                      </button>
+                      <button
+                        className="botao-mini botao-mini-quiet"
+                        type="button"
+                        onClick={() => setValorPagoId(null)}
+                      >
+                        {textos.cancelar}
+                      </button>
+                    </div>
+                  </form>
+                ) : null}
                 {tirandoId === pessoa.id ? (
                   <div className="acoes">
                     <p className="ajuda">

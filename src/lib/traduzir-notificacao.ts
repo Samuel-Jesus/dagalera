@@ -14,6 +14,7 @@ const FIXOS: Record<string, string> = {
   "O isento foi tirado.": "The exemption was removed.",
   "Seu pagamento foi marcado.": "Your payment was marked.",
   "Seu pagamento foi desmarcado.": "Your payment was unmarked.",
+  "O valor do seu pagamento foi atualizado.": "The amount of your payment was updated.",
   "Você entrou na lista do evento.": "You joined the event list.",
   "O evento está acontecendo.": "The event is happening.",
   "O evento foi encerrado.": "The event was finished.",

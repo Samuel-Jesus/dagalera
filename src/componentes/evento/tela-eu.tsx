@@ -78,7 +78,13 @@ export function TelaEu({
                 ) : dados.pagamento.custoPorPessoa != null ? (
                   <span className={dados.eu.pago ? "eu-pagamento eu-estado-ok" : "eu-pagamento eu-estado-falta"}>
                     <span>{dados.eu.pago ? textos.pagamentoOkCurto : textos.faltaPagarCurto}</span>
-                    <strong>{formatarDinheiro(dados.pagamento.custoPorPessoa)}</strong>
+                    <strong>
+                      {formatarDinheiro(
+                        dados.eu.pago && dados.eu.valorPago != null
+                          ? dados.eu.valorPago
+                          : dados.pagamento.custoPorPessoa,
+                      )}
+                    </strong>
                   </span>
                 ) : null}
               </p>

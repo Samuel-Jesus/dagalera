@@ -668,7 +668,7 @@ Quem organiza pode colocar outra pessoa da lista, com telefone, para organizar o
 **Prioridade:** P1  
 **Status:** Feito
 
-Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A notificação leva à tela correspondente. O sino fica dentro do app. O WhatsApp, quando ligado, sai só se quem organiza disparar, como no RF-45.
+Quem confirmou presença vê, no sino do evento, o que mudou e ainda não leu. A notificação leva à tela correspondente. O sino fica dentro do app. As notificações push, quando a pessoa ligar, levam o mesmo aviso ao aparelho, como no RF-49. O WhatsApp, quando ligado, sai só se quem organiza disparar, como no RF-45.
 
 **Aceite:**
 
@@ -758,6 +758,168 @@ O organizador pode colocar um prazo na tarefa. O prazo é a data limite para faz
 - Tarefa feita não marca o prazo como passado.
 - Tarefa aberta com data anterior a hoje mostra que o prazo passou.
 - O aviso de WhatsApp de tarefa com limite de data usa esse prazo.
+
+### RF-48 — Organizar o amigo secreto do evento
+
+**Prioridade:** P1  
+**Status:** Pendente de verificação pelo usuário
+
+O evento pode ter a área **Amigo secreto**. A área é opcional, como Brincadeiras e Tarefas. Entra na criação, se a pessoa escolher, ou depois, em Ajustes. Com a área desligada, o evento segue sem essa parte. Área que não foi escolhida não aparece naquele evento.
+
+Quem confirmou presença entra no amigo secreto por conta própria. Pessoa sem telefone não entra, porque não consegue abrir o evento para ver quem tirou. Quem ainda precisa confirmar o nick também fica de fora até confirmar. Quem está isento do valor do evento pode entrar. Acompanhante não entra sozinho: só entra quem está na lista de presença.
+
+Cada pessoa que entrou pode escrever uma dica do presente. A dica é opcional. Quem organiza pode combinar o valor do presente. O valor também é opcional e fica separado do valor por pessoa do evento. O perfil da pessoa, com gênero, quanto calça e quanto veste, entra no RF-50.
+
+Quem organiza dispara o sorteio. O sorteio pede pelo menos três pessoas no amigo secreto. Ninguém tira a si mesmo. Cada pessoa tira exatamente uma, e cada pessoa é tirada por exatamente uma.
+
+Depois do sorteio, cada pessoa vê só quem tirou, a dica dessa pessoa e o que o perfil dela tiver de gênero, quanto calça e quanto veste. Quem tirou quem não aparece para o grupo, nem para quem organiza. Quem organiza vê os nomes de quem entrou, sem o resultado do sorteio. Se quem organiza também entrou, vê só o próprio resultado, como as outras pessoas.
+
+O resumo do grupo, as listas e as notificações não mostram o resultado do sorteio de outra pessoa. A notificação da própria pessoa diz que o amigo secreto foi sorteado e leva à área. O WhatsApp não envia quem a pessoa tirou. Esse combinado fica só dentro do app.
+
+Antes do sorteio, a pessoa pode sair do amigo secreto. Quem organiza também pode tirar alguém do amigo secreto, sem tirar essa pessoa da lista do evento. Depois do sorteio, se alguém do sorteio sair da lista do evento ou for tirado da lista, o sorteio deixa de valer. A área avisa que o sorteio precisa acontecer de novo. Quem organiza pode sortear de novo com quem ainda está no amigo secreto. Quem entra no evento depois do sorteio não entra naquele sorteio.
+
+A dica pode ser corrigida até o evento ser encerrado ou cancelado. Quem tirou essa pessoa lê a dica atualizada. O perfil também pode ser corrigido nesse prazo, e quem tirou essa pessoa lê o gênero e os tamanhos atualizados. Evento Finalizado ou Cancelado fica só para consulta. Quem já tinha sorteio ainda vê quem tirou.
+
+**Aceite:**
+
+- A área Amigo secreto pode ser escolhida na criação do evento e ligada ou desligada depois, em Ajustes.
+- No modo rápido, a área não entra sozinha. Quem organiza liga depois, se quiser.
+- Área desligada não aparece na barra, no início nem em Mais.
+- Só quem confirmou presença vê a área. Visitante sem presença não vê quem entrou nem o sorteio.
+- Quem confirmou entra ou sai do amigo secreto por conta própria, enquanto o sorteio ainda não aconteceu.
+- Pessoa sem telefone não entra no amigo secreto.
+- Quem ainda não confirmou o nick não entra até confirmar.
+- Quem está isento pode entrar.
+- Acompanhante não entra no sorteio.
+- Quem organiza vê os nomes de quem entrou no amigo secreto.
+- Quem organiza pode tirar alguém do amigo secreto antes do sorteio, sem tirar essa pessoa da lista do evento.
+- Cada pessoa que entrou pode escrever, corrigir ou apagar a própria dica do presente.
+- A dica é opcional. Sem dica, o sorteio continua válido.
+- Só a pessoa que tirou alguém lê a dica dessa pessoa. O grupo e quem organiza não leem a dica das outras pessoas.
+- Quem organiza pode definir, corrigir ou tirar o valor combinado do presente.
+- O valor do presente é opcional. Sem valor, o sorteio continua válido.
+- O valor do presente não entra no caixa e não altera o valor por pessoa do evento.
+- Quem confirmou vê o valor combinado, quando ele existe.
+- Só quem organiza dispara o sorteio.
+- O sorteio não acontece com menos de três pessoas no amigo secreto. A área diz o que ainda falta.
+- Ninguém tira o próprio nome.
+- Cada pessoa do sorteio tira exatamente um nome, e cada nome é tirado por exatamente uma pessoa.
+- Depois do sorteio, a pessoa vê só quem ela tirou, a dica dessa pessoa e o que o perfil dela tiver de gênero, quanto calça e quanto veste.
+- A pessoa não vê quem tirou ela, nem quem as outras pessoas tiraram.
+- Sem gênero ou tamanho no perfil, o sorteio continua válido. A área mostra só o que a pessoa preencheu.
+- Quem organiza não vê o resultado do sorteio das outras pessoas.
+- O resultado do sorteio de outra pessoa não entra na lista de pessoas, no resumo do grupo, na notificação de outra pessoa nem na resposta das listas.
+- Depois do sorteio, a própria pessoa recebe no sino o aviso de que o amigo secreto foi sorteado. O aviso abre a área e não precisa mostrar o nome de quem ela tirou.
+- O WhatsApp não envia o resultado do amigo secreto.
+- Telefone de outra pessoa continua oculto na área.
+- Depois do sorteio, a pessoa não sai do amigo secreto sozinha. Para isso, sai da lista do evento, como no RF-25.
+- Se alguém do sorteio sair da lista, ou for tirado da lista, o sorteio deixa de valer para o grupo.
+- Com o sorteio desfeito, cada pessoa vê que o amigo secreto precisa ser sorteado de novo, e o nome anterior some.
+- Quem organiza pode sortear de novo só com quem ainda está no amigo secreto e ainda está na lista.
+- Quem entra no evento depois do sorteio não entra naquele sorteio.
+- Com o evento Finalizado ou Cancelado, a área fica só para consulta. Quem já tinha sorteio ainda vê quem tirou, a dica e o que o perfil tiver de gênero e tamanhos.
+- Convidado não dispara o sorteio, não tira outra pessoa do amigo secreto e não altera o valor combinado.
+
+### RF-49 — Receber notificações push no aparelho
+
+**Prioridade:** P1  
+**Status:** Pendente de verificação pelo usuário
+
+Quem confirmou presença pode ligar as notificações push neste aparelho. Com o push ligado, o mesmo aviso que já entra no sino do evento, como no RF-40, também chega no aparelho, mesmo com o app fechado ou em segundo plano.
+
+O push é escolha da pessoa. O app não liga sozinho e não pede a permissão na primeira abertura. A pessoa liga em Minha participação. Sem permissão do aparelho, o evento segue só com o sino e, se quem organiza disparar, com o WhatsApp.
+
+O sino continua sendo o lugar para ler o que mudou. O push só leva o aviso até a pessoa. Toque no push abre o evento e a tela correspondente, como o toque numa notificação do sino.
+
+O push usa os mesmos avisos do sino: o que a pessoa já receberia ao abrir o evento. Quem fez a mudança não recebe o próprio aviso. Telefone de outra pessoa não aparece no push. O resultado do amigo secreto de outra pessoa também não aparece.
+
+O WhatsApp continua reservado para cobranças e prazos, como no RF-45. O push não substitui esse disparo e não cobra quem ainda não pagou. Aviso de atribuição, quando alguém se voluntaria, pode sair no push, porque já fica no sino e não tem o custo do WhatsApp.
+
+Cada pessoa pode desligar o push neste aparelho e depois ligar de novo. Desligar vale só para esse aparelho. Os outros aparelhos da mesma pessoa, e as outras pessoas do evento, seguem como estavam. Recusar o WhatsApp não desliga o push. Desligar o push não desliga o WhatsApp nem o sino.
+
+Pessoa sem telefone, visitante sem presença e quem ainda não entrou neste aparelho não recebem push. Com o evento aberto na tela, o sino já mostra a mudança; o push fica para quando o app não está à vista.
+
+Em alguns celulares, o aviso só chega depois que a pessoa coloca o app na tela inicial e permite as notificações. Se o aparelho recusar ou o navegador não tiver push, o app diz isso e continua com o sino.
+
+O texto do push segue o idioma deste aparelho. Evento Finalizado ou Cancelado ainda pode avisar a mudança de status. Depois disso, o evento fica só para consulta.
+
+**Aceite:**
+
+- Quem confirmou presença pode ligar as notificações push neste aparelho.
+- O app não liga o push sozinho.
+- O pedido de permissão não aparece na primeira abertura, nem na entrada, nem no walkthrough.
+- A pessoa liga e desliga o push em Minha participação.
+- Sem ligar, nenhum push sai para essa pessoa neste aparelho.
+- Com o push ligado, o aviso que entra no sino também chega no aparelho, com o app fechado ou em segundo plano.
+- O push repete o aviso do sino. Não cria um tipo de aviso que o sino não tenha.
+- Quem fez a mudança não recebe o próprio push.
+- Toque no push abre o evento e a tela daquele aviso.
+- Sem sessão, o toque pede para entrar e depois abre o evento.
+- Telefone de outra pessoa não aparece no push.
+- O push não mostra o resultado do amigo secreto de outra pessoa.
+- O push não envia cobrança de pagamento, lembrete de prazo nem os outros disparos do WhatsApp.
+- Aviso de atribuição de compra ou tarefa pode sair no push, porque já fica no sino.
+- A pessoa pode desligar o push neste aparelho e depois ligar de novo.
+- Desligar o push num aparelho não desliga o push nos outros aparelhos da mesma pessoa.
+- Desligar o push não desliga o sino.
+- Recusar o WhatsApp não desliga o push. Desligar o push não volta a ligar o WhatsApp nem desliga o WhatsApp.
+- Pessoa sem telefone não recebe push.
+- Visitante sem presença confirmada não recebe push daquele evento.
+- Quem saiu da lista, ou foi tirado da lista, deixa de receber push daquele evento.
+- Com o evento aberto na tela, a mudança aparece no sino e não precisa de um push por cima.
+- Se a pessoa recusar a permissão, o app diz que o aviso continua no sino e explica que dá para ligar depois.
+- Se o aparelho ou o navegador não tiver push, o app diz isso e o sino continua funcionando.
+- Em aparelho que só recebe push com o app na tela inicial, o app explica esse passo antes de pedir a permissão.
+- O texto do push aparece no idioma deste aparelho.
+- Quem organiza não liga nem desliga o push das outras pessoas.
+- A home continua mostrando quantas notificações novas cada evento tem, como no RF-40.
+
+### RF-50 — Guardar o perfil da pessoa
+
+**Prioridade:** P1  
+**Status:** Pendente de verificação pelo usuário
+
+A conta da pessoa passa a ter um perfil, além do nome. O perfil guarda gênero, quanto calça e quanto veste. Esses dados ajudam o amigo secreto: quem tirou alguém precisa saber o tamanho na hora de escolher o presente.
+
+O perfil é da conta, não de um evento. A pessoa preenche uma vez e o mesmo perfil vale nos eventos em que ela entrar. Os dados do churrasco continuam em cada evento, em Minha participação: adulto ou criança, carne e acompanhantes mudam de festa para festa.
+
+Gênero, quanto calça e quanto veste são opcionais. Sem eles, a pessoa entra no evento e no amigo secreto do mesmo jeito. O cadastro continua pedindo só telefone e nome.
+
+Gênero, quando preenchido, é Masculino ou Feminino. Quanto calça e quanto veste aceitam o tamanho que a pessoa usa, como 38, 40, P, M ou G. Cada campo cabe num tamanho curto.
+
+A pessoa vê e corrige o próprio perfil depois de entrar, na home, e também pelo atalho em Minha participação. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta neste app, então não guarda esse perfil.
+
+A lista de pessoas continua mostrando só o nome. Gênero e tamanhos não aparecem para o grupo. Telefone de outra pessoa continua oculto.
+
+No amigo secreto, depois do sorteio, só quem tirou aquela pessoa vê o gênero e os tamanhos dela, junto com a dica do presente. Antes do sorteio, ninguém vê o perfil das outras pessoas. Quem organiza também não vê o perfil das outras pessoas, a menos que tenha tirado aquela pessoa no sorteio.
+
+Se a pessoa corrigir o perfil, quem a tirou lê o valor novo. Evento Finalizado ou Cancelado deixa o perfil só para consulta naquele evento. A pessoa ainda pode corrigir o perfil da conta para os próximos eventos.
+
+**Aceite:**
+
+- Depois de entrar, a pessoa abre o próprio perfil.
+- O perfil mostra o nome, o gênero, quanto calça e quanto veste.
+- A pessoa corrige o gênero, quanto calça e quanto veste. O nome continua no RF-05.
+- Gênero, quanto calça e quanto veste são opcionais.
+- Sem esses dados, a pessoa entra no evento e no amigo secreto.
+- O cadastro continua pedindo só telefone e nome.
+- Gênero aceita Masculino ou Feminino. Outro valor não é aceito.
+- Quanto calça e quanto veste aceitam o tamanho informado pela pessoa, até um limite curto. Texto vazio deixa o campo sem tamanho.
+- O perfil fica na conta. O mesmo gênero e os mesmos tamanhos aparecem em outro evento da mesma pessoa.
+- Os dados do churrasco continuam por evento e não entram neste perfil.
+- A home, depois de entrar, leva ao perfil.
+- Minha participação também leva ao perfil.
+- Quem organiza não altera o perfil de outra pessoa.
+- A lista de pessoas não mostra gênero, quanto calça nem quanto veste.
+- O resumo do grupo não mostra gênero nem tamanhos.
+- Telefone de outra pessoa continua oculto no perfil.
+- Antes do sorteio, ninguém vê o perfil das outras pessoas.
+- Depois do sorteio, só quem tirou a pessoa vê o gênero e os tamanhos dela, quando existirem.
+- Quem organiza não vê o perfil das outras pessoas, salvo se tiver tirado aquela pessoa no sorteio.
+- A pessoa vê o próprio perfil completo.
+- Se a pessoa corrigir o perfil depois do sorteio, quem a tirou lê o gênero e os tamanhos atualizados.
+- Visitante sem sessão não abre o perfil de ninguém.
+- Com o evento Finalizado ou Cancelado, o perfil daquele evento fica só para consulta no amigo secreto. A conta ainda pode corrigir o perfil para os próximos eventos.
 
 ## Requisitos não funcionais
 

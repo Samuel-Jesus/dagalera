@@ -1008,6 +1008,55 @@ Evento Finalizado ou Cancelado responde perguntas e não faz ação que altere o
 - Convidado não liga o MCP e não vê o histórico das outras pessoas.
 - O tom do evento, escolhido no RF-45, vale também para a resposta do chat.
 
+### RF-53 — Disponibilizar a área de Mini games
+
+**Prioridade:** P1  
+**Status:** Pendente de verificação pelo usuário
+
+O evento pode ter a área **Mini games**. Essa área é diferente de Brincadeiras. Brincadeiras guarda links e votos, como no RF-27, no RF-28 e no RF-29. Mini games oferece jogos prontos para o grupo jogar no evento.
+
+A área é opcional, como Brincadeiras e Tarefas. Entra na criação, se a pessoa escolher, ou depois, em Ajustes. Com a área desligada, o evento segue sem essa parte. Área que não foi escolhida não aparece naquele evento. No modo rápido, Mini games não entra sozinho.
+
+O app já nasce com alguns jogos. Os primeiros são **Quiz**, **Verdade ou consequência** e **Quem conhece melhor**. Outros jogos podem entrar depois, no mesmo catálogo, sem misturar com a lista de brincadeiras.
+
+Cada jogo tem nome, uma frase curta do que é e a descrição de como jogar. Quem confirmou presença abre o jogo, lê como jogar e começa uma partida. A descrição fica visível antes de jogar e também durante a partida, para quem chegou depois.
+
+Só quem confirmou presença vê a área e joga. Visitante sem presença não vê os jogos. Telefone de outra pessoa não aparece. Os nomes usados na partida saem da lista de presença daquele evento.
+
+**Quiz** mostra uma pergunta e as opções. Quem está na partida escolhe uma resposta. No fim, a tela mostra o placar daquela partida. As perguntas vêm prontas no app. Dá para incluir outros conjuntos de perguntas depois.
+
+**Verdade ou consequência** sorteia uma pessoa da lista, ou de quem entrou na partida, e oferece Verdade ou Consequência. A pessoa escolhe, o app mostra o pedido e o grupo segue a descrição de como jogar. Os pedidos vêm prontos no app. Dá para incluir outros pedidos depois.
+
+**Quem conhece melhor** escolhe uma pessoa da lista. As outras respondem perguntas sobre ela. A pessoa escolhida diz o que está certo. No fim, a tela mostra quem acertou mais. As perguntas vêm prontas no app. Dá para incluir outras perguntas depois.
+
+Quem organiza liga ou desliga a área. Quem confirmou pode começar uma partida. Uma partida não apaga a lista de brincadeiras e não altera compras, tarefas nem o amigo secreto. Evento Finalizado ou Cancelado deixa a área só para consulta: dá para ler como jogar, e não começa partida nova.
+
+**Aceite:**
+
+- A área Mini games pode ser escolhida na criação do evento e ligada ou desligada depois, em Ajustes.
+- No modo rápido, a área não entra sozinha. Quem organiza liga depois, se quiser.
+- Área desligada não aparece na barra, no início nem em Mais.
+- Mini games e Brincadeiras são áreas diferentes. Ligar uma não liga a outra.
+- A lista de brincadeiras continua com nome, link e voto. Mini games não entra nessa lista.
+- Só quem confirmou presença vê Mini games. Visitante sem presença não vê os jogos.
+- A área mostra o catálogo de jogos disponíveis naquele evento.
+- O catálogo inicial tem Quiz, Verdade ou consequência e Quem conhece melhor.
+- Cada jogo mostra o nome, uma frase curta e a descrição de como jogar.
+- A descrição de como jogar aparece antes de começar a partida.
+- Quem confirmou abre a descrição de novo durante a partida.
+- Quem confirmou pode começar uma partida do jogo escolhido.
+- No Quiz, a partida mostra a pergunta e as opções, registra a resposta de quem joga e, no fim, mostra o placar.
+- Em Verdade ou consequência, a partida sorteia a pessoa, oferece Verdade ou Consequência e mostra o pedido.
+- Em Quem conhece melhor, a partida escolhe uma pessoa da lista, as outras respondem e a pessoa escolhida marca o que está certo. No fim, mostra quem acertou mais.
+- Os nomes da partida saem da lista de presença daquele evento.
+- Telefone de outra pessoa não aparece na área.
+- As perguntas e os pedidos dos três jogos iniciais já vêm no app.
+- Um jogo novo pode entrar depois no catálogo, com nome, frase curta e descrição de como jogar, sem mudar a área de Brincadeiras.
+- Quem organiza não precisa cadastrar os jogos iniciais para a área funcionar.
+- Convidado não liga nem desliga a área.
+- Com o evento Finalizado ou Cancelado, dá para ler como jogar e não começa partida nova.
+- Partida de Mini games não altera brincadeiras, compras, tarefas, pagamento nem amigo secreto.
+
 ## Requisitos não funcionais
 
 ### RNF-01 — Uso principal no celular

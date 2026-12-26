@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
-import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { IconeOrigem } from "@/componentes/icone-origem";
 import { useIdioma } from "@/componentes/provedor-idioma";
@@ -198,12 +198,14 @@ export function BlocoBrincadeiras({
                     )}
                     {podeRemover ? (
                       <button
-                        className="botao-mini botao-mini-quiet perigo"
+                        className="botao-mini botao-mini-quiet perigo botao-mini-icone"
                         type="button"
+                        aria-label={`${textos.remover} ${brincadeira.nome}`}
+                        aria-expanded={removendoId === brincadeira.id}
                         disabled={estaOcupado(brincadeira.id)}
                         onClick={() => setRemovendoId(brincadeira.id)}
                       >
-                        <TextoComIcone icone="remover">{textos.remover}</TextoComIcone>
+                        <IconeClay nome="remover" tamanho="sm" />
                       </button>
                     ) : null}
                   </div>

@@ -505,6 +505,7 @@ Quem colocou o link pode tirá-lo. O organizador também pode tirar qualquer bri
 - Convidado remove só o link que colocou.
 - Organizador remove qualquer link do evento.
 - A brincadeira some da lista junto com os votos.
+- Remover pede confirmação antes de tirar a brincadeira.
 
 ### RF-30 — Corrigir o nome do evento
 

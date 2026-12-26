@@ -3636,6 +3636,12 @@ button.link-evento {
   height: 1.7rem;
 }
 
+.botao-mini.botao-mini-icone {
+  width: var(--toque);
+  min-width: var(--toque);
+  padding-inline: 0.35rem;
+}
+
 .botao-mini {
   display: inline-flex;
   align-items: center;
@@ -4804,6 +4810,12 @@ form > .botao + .botao,
     min-height: 2.5rem;
     padding: 0.34rem 0.7rem 0.46rem;
     font-size: 0.8rem;
+  }
+
+  .botao-mini.botao-mini-icone {
+    width: 2.5rem;
+    min-width: 2.5rem;
+    padding-inline: 0.28rem;
   }
 
   .botao-aviso {

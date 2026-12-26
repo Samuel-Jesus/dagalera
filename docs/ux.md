@@ -188,7 +188,7 @@ Qualquer pessoa confirmada cola o nome e o link. O cartão mostra:
 
 A lista começa pelas mais votadas. O resumo mostra quantas brincadeiras há e quantas ainda estão sem voto. A que tiver mais votos aparece como “Mais votada · lembrar de fazer”. Os votos aparecem no texto, com o número em destaque.
 
-Quem colocou o link pode remover. O organizador também pode remover qualquer brincadeira.
+Quem colocou o link pode remover. O organizador também pode remover qualquer brincadeira. O botão fica só com o ícone de lixeira, e o nome acessível é “Remover” mais o nome. O toque não apaga na hora: o bloco pede confirmação, com **Remover brincadeira** e **Manter brincadeira**. A brincadeira sai junto com os votos.
 
 ### Área do organizador
 

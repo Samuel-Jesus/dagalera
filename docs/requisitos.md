@@ -698,6 +698,8 @@ O prazo da tarefa entra neste requisito. O cadastro desse prazo está no RF-47.
 
 O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pessoa. Cada disparo tem custo. Por isso, aviso de atribuição de tarefa, quando alguém se voluntaria, não sai pelo WhatsApp e fica só dentro do app.
 
+A conversa em que o membro pergunta sobre o evento e pede algumas ações no chat do WhatsApp entra no RF-52. Essa conversa só funciona com o MCP e o WhatsApp ligados.
+
 **Aceite:**
 
 - A função usa a Evolution API para enviar alertas e mensagens de WhatsApp aos membros do evento.
@@ -721,6 +723,7 @@ O WhatsApp fica reservado para cobranças e prazos, que precisam chegar na pesso
 - O tom vale para o evento inteiro. A mensagem sai no tom escolhido para aquele evento.
 - Pessoa sem telefone não recebe a mensagem pelo WhatsApp.
 - O telefone de outra pessoa continua oculto nas listas e nas telas do evento.
+- A conversa do membro no chat do WhatsApp não entra neste requisito. Ela segue o RF-52.
 
 ### RF-46 — Histórico e recusa das mensagens de WhatsApp
 
@@ -741,6 +744,7 @@ Cada membro pode recusar, por conta própria, as mensagens de WhatsApp. A recusa
 - Quem não recusou continua recebendo as mensagens normalmente.
 - A pessoa que recusou pode voltar a receber, se quiser.
 - O telefone de outra pessoa continua oculto nas listas e no histórico visível aos demais membros.
+- A recusa vale para os disparos de quem organiza. A pergunta que a própria pessoa manda no chat segue o RF-52.
 
 ### RF-47 — Colocar prazo na tarefa
 
@@ -942,6 +946,67 @@ O app precisa de internet para abrir o evento. Sem conexão, a tela diz isso e d
 - O ícone, o nome curto e a tela cheia aparecem depois da instalação.
 - Sem internet, o app instalado mostra que precisa de conexão e oferece tentar de novo.
 - Textos no idioma escolhido neste aparelho.
+
+### RF-52 — Ligar o MCP do app e conversar no WhatsApp
+
+**Prioridade:** P2  
+**Status:** Pendente de verificação pelo usuário
+
+O app pode ligar um MCP do próprio DaGalera. O MCP deixa consultar o evento e fazer, com as mesmas regras do app, o que a pessoa já poderia fazer na tela. Quem organiza liga ou desliga o MCP daquele evento. O MCP começa desligado.
+
+A conversa com os membros acontece no chat do WhatsApp. Ela só funciona quando o MCP daquele evento está ligado e o WhatsApp daquele evento também está ligado, como no RF-45. Com o MCP desligado, o WhatsApp segue só com os disparos de quem organiza. Com o WhatsApp desligado, o MCP não abre conversa no chat.
+
+Quem está na lista daquele evento, com o mesmo telefone do WhatsApp, pode perguntar sobre o evento e pedir algumas ações. O telefone identifica a pessoa. A resposta sai no mesmo chat, pela Evolution API. Cada resposta tem o custo de um envio.
+
+Se a pessoa estiver em mais de um evento com MCP e WhatsApp ligados, o chat pergunta de qual evento ela quer falar. Sem dizer o evento, nada é alterado. Telefone que não está em nenhum desses eventos não vê lista, compra, tarefa nem pagamento. O chat pede para a pessoa entrar no evento pelo app.
+
+A pessoa pergunta com as próprias palavras. Exemplos: quem vai, o que falta comprar, quais tarefas estão abertas, qual é a data e o local, quanto está o valor por pessoa, qual é a chave Pix, se ela já pagou, o que o churrasco sugere e quais brincadeiras estão na frente. Quem organiza também pode perguntar o caixa e quem ainda não pagou. O convidado não recebe o caixa nem a lista de quem pagou.
+
+A pessoa também pode pedir para fazer o que já faria no app. O convidado pode assumir ou largar uma compra, assumir ou largar uma tarefa, marcar como feito o que ele mesmo pode marcar, colocar uma brincadeira, votar e corrigir os próprios dados do churrasco e do perfil. Quem organiza também pode cadastrar item e tarefa, colocar alguém como responsável e marcar pagamento. A ação no chat segue a mesma permissão da tela. Convidado não cria item, não cria tarefa, não marca pagamento e não coloca outra pessoa como responsável.
+
+Algumas ações continuam só no app, porque pedem confirmação ou mudam o evento inteiro: sair da lista, tirar alguém da lista, encerrar, cancelar, reabrir, deletar o evento, ligar ou desligar o WhatsApp, ligar ou desligar o MCP e disparar as mensagens de cobrança. O sorteio do amigo secreto também fica no app.
+
+A resposta mostra só o que aquela pessoa já veria no evento. Telefone de outra pessoa não aparece. Gênero e tamanhos de outra pessoa só aparecem para quem tirou ela no amigo secreto, como no RF-50. O resultado do amigo secreto de outra pessoa não aparece. Quem ainda não confirmou o nick entra no chat só depois de confirmar no app.
+
+A recusa do WhatsApp, como no RF-46, continua valendo para os disparos de quem organiza. Quem recusou ainda pode perguntar no chat e recebe a resposta da própria pergunta, porque foi a pessoa que abriu a conversa. Pessoa sem telefone não usa esse chat.
+
+Evento Finalizado ou Cancelado responde perguntas e não faz ação que altere o evento. Quem organiza consulta, na área **Mensagens**, o que foi perguntado, o que foi feito, quem pediu e quando, sem mostrar telefone.
+
+**Aceite:**
+
+- Quem organiza liga ou desliga o MCP daquele evento.
+- O MCP começa desligado.
+- Só quem organiza liga ou desliga o MCP.
+- A conversa no WhatsApp só acontece com o MCP e o WhatsApp daquele evento ligados.
+- Com o MCP desligado, o membro não consulta o evento nem pede ação pelo chat.
+- Com o WhatsApp desligado, o MCP não responde no chat.
+- Quem está na lista, com o telefone do WhatsApp, pode perguntar sobre aquele evento.
+- O telefone identifica quem está falando. A resposta não mostra o telefone de outra pessoa.
+- Pessoa que não está na lista daquele evento não vê os dados do evento.
+- Se a pessoa estiver em mais de um evento com MCP e WhatsApp ligados, o chat pergunta de qual evento se trata.
+- Sem escolher o evento, o chat não altera nada.
+- A pessoa pode perguntar quem vai, o que falta comprar, quais tarefas estão abertas, data, horário, local, valor por pessoa, chave Pix, o próprio pagamento, o churrasco e as brincadeiras.
+- Quem organiza pode perguntar o caixa e quem ainda não pagou.
+- O convidado não recebe o caixa nem quem pagou ou deixou de pagar.
+- O convidado pode pedir para assumir ou largar uma compra ou uma tarefa, no mesmo critério da tela.
+- O convidado pode pedir para marcar como feito o que ele mesmo pode marcar na tela.
+- O convidado pode pedir para colocar uma brincadeira e votar.
+- O convidado pode pedir para corrigir os próprios dados do churrasco e do perfil.
+- Quem organiza pode pedir para cadastrar item e tarefa, colocar alguém como responsável e marcar pagamento.
+- Convidado não cria item, não cria tarefa, não marca pagamento e não coloca outra pessoa como responsável pelo chat.
+- Sair da lista, tirar alguém da lista, encerrar, cancelar, reabrir, deletar, ligar o WhatsApp, ligar o MCP, disparar cobrança e sortear o amigo secreto continuam no app.
+- A resposta do amigo secreto mostra só quem a própria pessoa tirou, a dica e o perfil dessa pessoa, quando existirem.
+- O chat não mostra quem tirou outra pessoa.
+- Quem ainda não confirmou o nick não usa o chat até confirmar no app.
+- Pessoa sem telefone não usa o chat.
+- Quem recusou o WhatsApp ainda pode perguntar e recebe a resposta da própria pergunta.
+- A recusa continua impedindo os disparos de quem organiza para essa pessoa.
+- Cada resposta no chat usa a Evolution API.
+- Evento Finalizado ou Cancelado responde e não altera o evento pelo chat.
+- Quem organiza vê, em **Mensagens**, o histórico da conversa: o pedido, o que foi feito, o nome de quem pediu e o horário.
+- O histórico da conversa não mostra telefone.
+- Convidado não liga o MCP e não vê o histórico das outras pessoas.
+- O tom do evento, escolhido no RF-45, vale também para a resposta do chat.
 
 ## Requisitos não funcionais
 

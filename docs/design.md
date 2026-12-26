@@ -28,7 +28,7 @@ O claymorphism aqui serve para hierarquia: o que é ação, o que é campo e o q
 | `--rosa` | `#ffb4d0` | Marca, erro e um dos destaques |
 | `--ceu` | `#93c6ff` | Data, voto e ação compacta |
 | `--menta` | `#8ee4c0` | Sucesso, selo feito e marcar feito |
-| `--menta-suave` | `#d7f6ea` | Fundo do item ou da tarefa já feitos |
+| `--menta-suave` | `#d7f6ea` | Base do fundo do item ou da tarefa já feitos |
 | `--manteiga` | `#ffe07a` | Botão secundário, vazio, pendência e Reabrir |
 | `--pessego` | `#ffb68e` | Blob do churrasco |
 | `--vermelho` | `#ff9a9a` | Saída do caixa |

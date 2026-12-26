@@ -152,7 +152,7 @@ Cada item mostra:
 
 Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar”, e o organizador pode tirar alguém da compra.
 
-Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo correspondente. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
+Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo correspondente, e o bloco muda o fundo para menta. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
 Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. Se houver tags, uma fileira discreta filtra a lista. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
 

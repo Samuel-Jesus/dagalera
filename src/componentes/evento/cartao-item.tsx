@@ -177,7 +177,7 @@ export function CartaoItem({
   }
 
   return (
-    <article className={`item item-compra${item.compraFeita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
+    <article className={`item item-compra${Boolean(item.compraFeita) ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
           <h3>{nomeExibido}</h3>
@@ -190,7 +190,7 @@ export function CartaoItem({
           ) : (item.tags ?? []).some((tag) => mesmaTag(tag, TAG_CHURRASCO)) ? (
             <p className="item-sem-preco">{textos.semPreco}</p>
           ) : null}
-          {item.compraFeita ? (
+          {Boolean(item.compraFeita) ? (
             <p className="item-estado">
               <IconeClay nome="feito" tamanho="sm" />
               {textos.compraFeita}

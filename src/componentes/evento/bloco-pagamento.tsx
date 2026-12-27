@@ -82,16 +82,18 @@ export function BlocoPagamento({
               </div>
               <p className="caixa-total">{formatarDinheiro(noCaixa)}</p>
               <p className="caixa-progresso">{textos.pagouDe(pagos, pessoas)}</p>
-              <p className="caixa-chip caixa-chip-gasto">
-                <IconeClay nome="saidaCaixa" tamanho="sm" />
-                <span>{textos.jaGastou}</span>
-                <span>{formatarDinheiro(gastou)}</span>
-              </p>
-              <p className="caixa-chip caixa-chip-falta">
-                <IconeClay nome="faltaCaixa" tamanho="sm" />
-                <span>{textos.falta}</span>
-                <span>{formatarDinheiro(falta)}</span>
-              </p>
+              <div className="caixa-unico-chips">
+                <p className="caixa-chip caixa-chip-gasto">
+                  <IconeClay nome="saidaCaixa" tamanho="sm" />
+                  <span>{textos.jaGastou}</span>
+                  <span>{formatarDinheiro(gastou)}</span>
+                </p>
+                <p className="caixa-chip caixa-chip-falta">
+                  <IconeClay nome="faltaCaixa" tamanho="sm" />
+                  <span>{textos.falta}</span>
+                  <span>{formatarDinheiro(falta)}</span>
+                </p>
+              </div>
             </div>
             {comprasFeitasSemPreco > 0 ? (
               <p className="caixa-aviso">{textos.comprasFeitasSemPreco(comprasFeitasSemPreco)}</p>

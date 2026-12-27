@@ -2106,7 +2106,7 @@ button.link-evento {
 }
 
 .link-seu-feito {
-  background: var(--menta-suave);
+  background: var(--menta);
 }
 
 .seu-nome {
@@ -2972,9 +2972,10 @@ button.selo-pago:focus-visible {
 }
 
 .caixa-unico {
-  position: relative;
-  min-height: 4.55rem;
-  padding: 1rem 1rem calc(0.5rem + 3px);
+  display: grid;
+  gap: 0.35rem;
+  min-height: 0;
+  padding: 0.85rem 0.9rem calc(0.85rem + 3px);
   border-radius: 16px;
   background: var(--menta-suave);
   box-shadow: var(--pouf-field);
@@ -2985,19 +2986,20 @@ button.selo-pago:focus-visible {
 }
 
 .caixa-unico .caixa-total {
-  margin: 0.5rem 0 0;
+  margin: 0.15rem 0 0;
   font-size: 1.38rem;
   line-height: 1.15;
 }
 
 .caixa-unico .caixa-progresso {
-  margin: 0.5rem 0 0;
+  margin: 0;
 }
 
 .caixa-chip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.28rem;
+  max-width: 100%;
   margin: 0;
   padding: 0.18rem 0.48rem 0.18rem 0.28rem;
   border-radius: 999px;
@@ -3009,29 +3011,18 @@ button.selo-pago:focus-visible {
 
 .caixa-unico-topo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 2.4rem;
+  justify-content: space-between;
+  gap: 0.35rem 0.55rem;
 }
 
-.caixa-unico .caixa-chip-gasto {
-  position: absolute;
-  left: 50%;
-  bottom: 1.64rem;
-  transform: translateX(-50%);
-}
-
-.caixa-unico .caixa-chip-falta {
-  position: absolute;
-  right: 2rem;
-  bottom: 1.64rem;
-}
-
-@media (max-width: 28rem) {
-  .caixa-unico .caixa-chip-gasto {
-    left: auto;
-    right: 7.6rem;
-    transform: none;
-  }
+.caixa-unico-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
 }
 
 .caixa-chip-entrada {
@@ -4185,7 +4176,7 @@ a.botao-mini {
 }
 
 .item-feito {
-  background: color-mix(in srgb, var(--menta) 62%, var(--menta-suave));
+  background: var(--menta);
 }
 
 .item .linha-acoes .botao-mini.perigo {
@@ -4721,12 +4712,17 @@ button.churrasco-pendencia:focus-visible {
   background: var(--menta-suave);
 }
 
-.cartao .item.item-feito {
-  background: color-mix(in srgb, var(--menta) 62%, var(--menta-suave));
+.cartao .item.item-feito,
+.cartao .item.item-compra.item-feito {
+  background: var(--menta);
   box-shadow:
-    inset 0 -4px 0 rgba(0, 0, 0, 0.05),
-    inset 0 4px 0 rgba(255, 255, 255, 0.72),
-    inset 0 0 0 2px color-mix(in srgb, var(--menta) 70%, transparent);
+    inset 0 -4px 0 rgba(0, 0, 0, 0.08),
+    inset 0 4px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 0 2px #5fbf98;
+}
+
+.cartao .item.item-feito .item-estado {
+  background: var(--cartao);
 }
 
 .cartao .item .pendente,
@@ -5145,19 +5141,40 @@ form > .botao + .botao,
 
 @media (max-width: 40rem) {
   h1 {
-    font-size: clamp(1.55rem, 6.5vw, 1.9rem);
+    font-size: clamp(1.32rem, 5.4vw, 1.52rem);
+  }
+
+  .home-topo h1 {
+    font-size: 1.22rem;
+  }
+
+  .walkthrough-cartao h1 {
+    font-size: clamp(1.22rem, 5.2vw, 1.42rem);
   }
 
   h2,
-  .titulo-secao {
+  .titulo-secao,
+  .bloco-churrasco .titulo-secao {
     gap: 0.4rem;
-    font-size: 1.1rem;
+    font-size: 1.02rem;
+  }
+
+  .lead {
+    font-size: 0.94rem;
+  }
+
+  .eu-nome {
+    font-size: 1.12rem;
+  }
+
+  .criar-evento-etapa {
+    font-size: 1.02rem;
   }
 
   .botao {
     min-height: 2.7rem;
     padding: 0.58rem 0.85rem 0.78rem;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
   }
 
   input[type="tel"],
@@ -5254,7 +5271,40 @@ form > .botao + .botao,
   }
 
   .lista li {
+    font-size: 0.94rem;
+  }
+
+  .cartao-evento-nome {
+    font-size: 1rem;
+  }
+
+  .mostrador-data-dia {
+    font-size: 1.15rem;
+  }
+
+  .item h3,
+  .item-compra h3,
+  .item-tarefa h3,
+  .brincadeira-topo h3 {
     font-size: 0.98rem;
+  }
+
+  .lista-resumo-item strong {
+    font-size: 1rem;
+  }
+
+  .lista-resumo-falta strong,
+  .brincadeira-votos strong {
+    font-size: 1.08rem;
+  }
+
+  .total-geral strong {
+    font-size: 1.28rem;
+  }
+
+  .editor-area h3,
+  .texto-md h3 {
+    font-size: 1.02rem;
   }
 
   .pagina {
@@ -5301,7 +5351,7 @@ form > .botao + .botao,
   }
 
   .mostrador-data-dia {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
   }
 
   .topo-fixo .mostrador-data {
@@ -5314,11 +5364,11 @@ form > .botao + .botao,
   }
 
   .cartao-evento-nome {
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .topo-app h1 {
-    font-size: clamp(1.12rem, 5vw, 1.28rem);
+    font-size: clamp(1.08rem, 4.6vw, 1.2rem);
   }
 
   .cartao {
@@ -5344,7 +5394,7 @@ form > .botao + .botao,
   }
 
   .item h3 {
-    font-size: 1.04rem;
+    font-size: 0.98rem;
   }
 
   .pendente {
@@ -5485,11 +5535,16 @@ form > .botao + .botao,
   }
 
   .caixa-total {
-    font-size: 1.38rem;
+    font-size: 1.22rem;
   }
 
   .caixa-unico .caixa-total {
-    font-size: 1.28rem;
+    font-size: 1.18rem;
+  }
+
+  .caixa-chip {
+    white-space: normal;
+    line-height: 1.2;
   }
 
   .caixa-valor {
@@ -5526,7 +5581,7 @@ form > .botao + .botao,
   }
 
   .linha-faltando-numero {
-    font-size: 1.28rem;
+    font-size: 1.12rem;
   }
 
   .linha-faltando-falta {

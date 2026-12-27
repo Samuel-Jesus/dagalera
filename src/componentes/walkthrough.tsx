@@ -183,16 +183,18 @@ function CenaPagamento({ textos }: { textos: Textos }) {
         </div>
         <p className="caixa-total">R$ 70</p>
         <p className="caixa-progresso">{textos.pagouDe(4, 6)}</p>
-        <p className="caixa-chip caixa-chip-gasto">
-          <IconeClay nome="saidaCaixa" tamanho="sm" />
-          <span>{textos.jaGastou}</span>
-          <span>R$ 90</span>
-        </p>
-        <p className="caixa-chip caixa-chip-falta">
-          <IconeClay nome="faltaCaixa" tamanho="sm" />
-          <span>{textos.falta}</span>
-          <span>R$ 80</span>
-        </p>
+        <div className="caixa-unico-chips">
+          <p className="caixa-chip caixa-chip-gasto">
+            <IconeClay nome="saidaCaixa" tamanho="sm" />
+            <span>{textos.jaGastou}</span>
+            <span>R$ 90</span>
+          </p>
+          <p className="caixa-chip caixa-chip-falta">
+            <IconeClay nome="faltaCaixa" tamanho="sm" />
+            <span>{textos.falta}</span>
+            <span>R$ 80</span>
+          </p>
+        </div>
       </div>
       <p className="walkthrough-pix">
         <IconeClay nome="pix" tamanho="sm" />

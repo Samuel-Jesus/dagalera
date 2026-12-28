@@ -69,7 +69,7 @@ const ERROS_EN: Record<string, string> = {
   "Dê um nome à brincadeira, com até 80 caracteres.": "Give the game a name, up to 80 characters.",
   "Cole um link válido do YouTube, Instagram ou de outro lugar.": "Paste a valid YouTube, Instagram or other link.",
   "Esse link já está na lista de brincadeiras.": "This link is already on the games list.",
-  "Envie as pessoas e os preços do churrasco.": "Send the barbecue people and prices.",
+  "Envie a cerveja e os preços do churrasco.": "Send the barbecue beer and prices.",
   "Informe de 0 a 300 pessoas.": "Enter from 0 to 300 people.",
   "Informe de 0 a 100 para quem bebe cerveja.": "Enter from 0 to 100 for people who drink beer.",
   "Abra o link do evento para atualizar o nome.": "Open the event link to update the name.",

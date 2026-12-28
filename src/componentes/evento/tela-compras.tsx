@@ -60,7 +60,7 @@ export function TelaCompras({
   enviar: EnviarAcao;
   enviarFormulario: EnviarFormulario;
   setAviso: (valor: string) => void;
-  onSalvarChurrasco: (pessoas: number, bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
+  onSalvarChurrasco: (bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
   onLevarChurrascoParaLista: () => Promise<boolean>;
 }) {
   const { textos } = useIdioma();

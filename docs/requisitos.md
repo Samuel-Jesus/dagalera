@@ -405,17 +405,18 @@ O evento calcula quanto comprar de carne, acompanhamento, bebida, carvão, gelo 
 - Sem presença, o cálculo pede confirmação em vez de inventar quantidade.
 - O cálculo aparece dentro do cartão de Compras. Link antigo com `#churrasco` abre essa tela.
 
-### RF-23 — Organizador ajusta pessoas e cerveja do churrasco
+### RF-23 — Organizador ajusta cerveja do churrasco
 
 **Prioridade:** P0  
 **Status:** Feito
 
-O organizador pode calcular para outro número de pessoas, informar quantos bebem cerveja e, se a lista ainda estiver vazia, ajustar os preços que entram nos itens sugeridos.
+O organizador informa quantos bebem cerveja e, se a lista ainda estiver vazia, ajusta os preços que entram nos itens sugeridos. A quantidade de pessoas do cálculo vem da lista de presença.
 
 **Aceite:**
 
-- Convidado vê o cálculo e não altera pessoas nem preços.
+- Convidado vê o cálculo e não altera a cerveja nem os preços.
 - Só o organizador grava o ajuste.
+- O cálculo usa o tamanho da lista de presença.
 - O preço do churrasco fica em cada item da lista de compras.
 - Com a lista vazia, o organizador pode colocar as carnes e bebidas sugeridas na lista de compras, com quantidade, preço da unidade e a tag Churrasco.
 - Com a lista já preenchida, essa ação não altera os itens existentes.
@@ -1158,7 +1159,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 16b. Quem confirmou pode guardar a foto da nota do que foi comprado.
 17. Telefone de outra pessoa nunca entra nas listas.
 18. O churrasco usa a lista de presença para calcular as compras. Adulto, criança, quem não come carne e acompanhante entram com regras diferentes.
-19. Só o organizador ajusta pessoas e porcentagem de cerveja do churrasco, e o preço de cada item.
+19. Só o organizador ajusta a porcentagem de cerveja do churrasco, e o preço de cada item.
 20. O total do churrasco soma preço e quantidade dos itens com a tag Churrasco.
 21. Data, horário e local do evento são opcionais e aparecem no link.
 22. Quem sai da lista deixa de contar no churrasco e perde as responsabilidades daquele evento.
@@ -1196,7 +1197,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - O organizador também pode colocar outra pessoa como responsável.
 - Quantidade e preço do item são opcionais.
 - O churrasco sugere quantidades pela lista de presença. O total soma os itens da lista de compras com a tag Churrasco.
-- O organizador pode ajustar pessoas e a porcentagem de cerveja do churrasco.
+- O organizador pode ajustar a porcentagem de cerveja do churrasco. A quantidade de pessoas vem da lista de presença.
 - O evento pode ter data, horário e local.
 - Quem confirmou pode sair da lista e copiar o resumo para o grupo.
 - Quem confirmou pode cadastrar brincadeira com link e votar nas que o grupo quer fazer.

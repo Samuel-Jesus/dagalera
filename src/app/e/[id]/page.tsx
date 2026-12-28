@@ -721,9 +721,8 @@ export default function PaginaEvento() {
               enviar={enviar}
               enviarFormulario={enviarFormulario}
               setAviso={setAviso}
-              onSalvarChurrasco={async (pessoas, bebemCerveja, precos: PrecosChurrasco) => {
+              onSalvarChurrasco={async (bebemCerveja, precos: PrecosChurrasco) => {
                 const ok = Boolean(await enviar(`/api/eventos/${eventoId}/churrasco`, "PATCH", {
-                  pessoas,
                   bebemCerveja,
                   precos,
                 }));

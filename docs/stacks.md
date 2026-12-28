@@ -54,7 +54,7 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos/[id]/entrar` | `POST` | Confirma presença. Com sessão, usa a conta. Sem sessão, entra com telefone ou cadastra com telefone e nome |
 | `/api/eventos/[id]/nome` | `PATCH` | Atualiza o nome da pessoa autenticada |
 | `/api/eventos/[id]/perfil` | `PATCH` | Atualiza criança, carne e acompanhantes da pessoa |
-| `/api/eventos/[id]/churrasco` | `PATCH` | Organizador ajusta pessoas, cerveja e preços das sugestões |
+| `/api/eventos/[id]/churrasco` | `PATCH` | Organizador ajusta a cerveja e os preços das sugestões |
 | `/api/eventos/[id]/churrasco/lista` | `POST` | Organizador coloca as sugestões na lista de compras, só se ela estiver vazia |
 | `/api/eventos/[id]/itens` | `POST` | Organizador cria item; quantidade, preço, observação e tags são opcionais |
 | `/api/eventos/[id]/itens/[itemId]` | `PATCH` `DELETE` | Organizador edita ou remove item |
@@ -109,7 +109,7 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem no
 | `quando_hora` | Horário do evento, opcional |
 | `local_evento` | Local do evento, opcional |
 | `organizador_telefone` | Telefone de quem criou o evento; é o mesmo da entrada |
-| `churrasco_pessoas` | Pessoas do cálculo; vazio usa o tamanho da lista |
+| `churrasco_pessoas` | Quantidade informada na criação, para montar a lista inicial; o cálculo do evento usa a lista de presença |
 | `churrasco_bebem_cerveja` | Porcentagem que bebe cerveja; padrão 70 |
 | `churrasco_precos` | Preços aproximados em JSON |
 | `churrasco_lista_assinatura` | Assinatura do cálculo já colocado na lista de compras |

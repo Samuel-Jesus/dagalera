@@ -32,9 +32,7 @@ function grupos(textos: Textos): { id: PlanoChurrasco["itens"][number]["grupo"];
 
 function partesDaConta(plano: PlanoChurrasco, textos: Textos): string[] {
   return [
-    plano.pessoas !== plano.pessoasLista
-      ? `${plano.pessoas} ${plano.pessoas === 1 ? textos.pessoa : textos.pessoasPlural} · ${textos.listaCom(plano.pessoasLista)}`
-      : `${plano.pessoas} ${plano.pessoas === 1 ? textos.pessoa : textos.pessoasPlural}`,
+    `${plano.pessoas} ${plano.pessoas === 1 ? textos.pessoa : textos.pessoasPlural}`,
     plano.criancas > 0 ? `${plano.criancas} ${plano.criancas === 1 ? textos.crianca : textos.criancas}` : "",
     plano.semCarne > 0 ? `${plano.semCarne} ${textos.semCarne}` : "",
     plano.bebemCerveja > 0 ? textos.bebemCerveja(plano.bebemCerveja) : textos.semCerveja,
@@ -91,10 +89,8 @@ function QuantidadesChurrasco({ plano, idioma, textos }: { plano: PlanoChurrasco
             <ul className="conta-lista">
               {itens.map((item) => (
                 <li key={item.chave}>
-                  <div>
-                    <strong>{nomeCalculoExibido(item.nome, idioma)}</strong>
-                    <span>{textoQuantidadeCalculo(item.quantidadeTexto, idioma)}</span>
-                  </div>
+                  <strong>{nomeCalculoExibido(item.nome, idioma)}</strong>
+                  <span className="churrasco-qtd">{textoQuantidadeCalculo(item.quantidadeTexto, idioma)}</span>
                 </li>
               ))}
             </ul>
@@ -116,12 +112,11 @@ export function BlocoChurrasco({
   plano: PlanoChurrasco;
   organizador: boolean;
   listaVazia: boolean;
-  onSalvar: (pessoas: number, bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
+  onSalvar: (bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
   onLevarParaLista: () => Promise<boolean>;
   onVerItensChurrasco?: () => void;
 }) {
   const { idioma, textos } = useIdioma();
-  const [pessoas, setPessoas] = useState(String(plano.pessoas));
   const [bebemCerveja, setBebemCerveja] = useState(String(plano.bebemCerveja));
   const [precos, setPrecos] = useState<PrecosChurrasco>(plano.precos);
   const [precosTexto, setPrecosTexto] = useState<Record<keyof PrecosChurrasco, string>>(() =>
@@ -140,7 +135,6 @@ export function BlocoChurrasco({
   const mostrarPendencia = !listaVazia && (semTag || plano.itensSemPreco > 0);
 
   useEffect(() => {
-    setPessoas(String(plano.pessoas));
     setBebemCerveja(String(plano.bebemCerveja));
     setPrecos(plano.precos);
     setPrecosTexto(textoDosPrecos(plano.precos));
@@ -150,7 +144,7 @@ export function BlocoChurrasco({
     evento.preventDefault();
     setSalvandoCalculo(true);
     try {
-      await onSalvar(Number(pessoas), Number(bebemCerveja), precos);
+      await onSalvar(Number(bebemCerveja), precos);
     } finally {
       setSalvandoCalculo(false);
     }
@@ -191,14 +185,6 @@ export function BlocoChurrasco({
             <p className="vazio">{textos.confirmePresencas}</p>
           ) : (
             <>
-              <p className="ajuda churrasco-contexto">{partesDaConta(plano, textos).join(" · ")}</p>
-
-              {mostrarSugestoes ? (
-                <p className="ajuda churrasco-fluxo">{textos.quantidadesFora}</p>
-              ) : null}
-
-              {mostrarSugestoes ? <QuantidadesChurrasco plano={plano} idioma={idioma} textos={textos} /> : null}
-
               {mostrarPendencia ? (
                 onVerItensChurrasco ? (
                   <button
@@ -224,29 +210,34 @@ export function BlocoChurrasco({
               ) : null}
 
               {mostrarTotal ? (
-                <p className="total-geral">
-                  <span className="total-rotulo">
+                <div className="total-geral">
+                  <p className="total-rotulo">
                     {listaVazia
                       ? textos.estimativa
                       : plano.itensSemPreco > 0
                         ? textos.totalParcial
                         : textos.totalChurrasco}
-                  </span>
-                  <strong>{formatarDinheiro(plano.totalGeral)}</strong>
-                  <span>
-                    {textos.cercaDe(formatarDinheiro(plano.totalPorPessoa))}
-                    {!listaVazia && itensComPreco > 0
-                      ? ` · ${itensComPreco} ${itensComPreco === 1 ? textos.itemComPreco : textos.itensComPreco}`
-                      : ""}
-                  </span>
-                </p>
+                  </p>
+                  <div className="total-valores">
+                    <strong>{formatarDinheiro(plano.totalGeral)}</strong>
+                    <span className="total-pessoa">{textos.cercaDe(formatarDinheiro(plano.totalPorPessoa))}</span>
+                  </div>
+                  {!listaVazia && itensComPreco > 0 ? (
+                    <p className="total-itens">
+                      {itensComPreco} {itensComPreco === 1 ? textos.itemComPreco : textos.itensComPreco}
+                    </p>
+                  ) : null}
+                  <p className="total-nota">{listaVazia ? textos.notaEstimativa : textos.notaSoma}</p>
+                </div>
               ) : null}
 
-              {mostrarTotal ? (
-                <p className="ajuda churrasco-nota">
-                  {listaVazia ? textos.notaEstimativa : textos.notaSoma}
-                </p>
+              <p className="churrasco-contexto">{partesDaConta(plano, textos).join(" · ")}</p>
+
+              {mostrarSugestoes ? (
+                <p className="ajuda churrasco-fluxo">{textos.quantidadesFora}</p>
               ) : null}
+
+              {mostrarSugestoes ? <QuantidadesChurrasco plano={plano} idioma={idioma} textos={textos} /> : null}
 
               {organizador && listaVazia ? (
                 <button
@@ -274,20 +265,6 @@ export function BlocoChurrasco({
             <details className="recolhido">
               <summary>{textos.ajustarCalculo}</summary>
               <form className="mini-form ajuste-churrasco" onSubmit={salvar}>
-                <div className="campo">
-                  <label htmlFor="churrasco-pessoas">{textos.calcularPessoas}</label>
-                  <input
-                    id="churrasco-pessoas"
-                    type="number"
-                    inputMode="numeric"
-                    min={0}
-                    max={300}
-                    value={pessoas}
-                    onChange={(evento) => setPessoas(evento.target.value)}
-                    required
-                  />
-                  <p className="ajuda">{textos.ajudaCalculoPessoas}</p>
-                </div>
                 <div className="campo">
                   <label htmlFor="churrasco-cerveja">{textos.porcentagemCerveja}</label>
                   <input

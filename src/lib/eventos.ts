@@ -7,7 +7,6 @@ import {
   NOME_PRECO,
   PRECOS_PADRAO,
   precoDoItem,
-  totalDaComposicao,
   totaisDaListaChurrasco,
   type PrecosChurrasco,
 } from "@/lib/churrasco";
@@ -600,11 +599,6 @@ export async function atualizarPresencaParticipante(
   );
 }
 
-export async function contarPessoasDoChurrasco(eventoId: string): Promise<number> {
-  const participantes = await listarParticipantes(eventoId);
-  return totalDaComposicao(composicaoDaLista(participantes));
-}
-
 async function listarParticipantes(eventoId: string): Promise<PresencaPublica[]> {
   const linhas = await sql<ParticipanteLinha>(
     `select ${COLUNAS_PARTICIPANTE}
@@ -795,7 +789,6 @@ export async function montarEventoAberto(
 
   const plano = calcularChurrasco({
     composicao: composicaoDaLista(participantes),
-    pessoas: evento.churrasco_pessoas == null ? null : Number(evento.churrasco_pessoas),
     bebemCerveja: evento.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja),
     precos: lerPrecosSalvos(evento.churrasco_precos),
   });
@@ -853,17 +846,15 @@ export async function salvarAssinaturaLista(eventoId: string, assinatura: string
 
 export async function salvarChurrasco(
   eventoId: string,
-  pessoas: number | null,
   bebemCerveja: number,
   precos: PrecosChurrasco,
 ): Promise<void> {
   await sql(
     `update eventos
-     set churrasco_pessoas = $1,
-         churrasco_bebem_cerveja = $2,
-         churrasco_precos = $3
-     where id = $4`,
-    [pessoas, bebemCerveja, JSON.stringify(precos), eventoId],
+     set churrasco_bebem_cerveja = $1,
+         churrasco_precos = $2
+     where id = $3`,
+    [bebemCerveja, JSON.stringify(precos), eventoId],
   );
 }
 

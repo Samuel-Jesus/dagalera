@@ -58,7 +58,7 @@ Entrar com telefone
     ├─ compartilhar o link
     ├─ copiar o resumo para o grupo
     ├─ corrigir o nome do evento
-    ├─ ajustar pessoas e cerveja do churrasco
+    ├─ ajustar a cerveja do churrasco
     ├─ colocar as sugestões na lista de compras, se ela estiver vazia
     ├─ colocar preço e a tag Churrasco nos itens da lista
     ├─ cadastrar itens de compra
@@ -128,15 +128,16 @@ Em Minha participação, o nome fica maior, com uma coroa dourada ao lado quando
 
 O cálculo fica dentro do cartão de Compras. Se a lista ainda estiver vazia, o cálculo aparece primeiro e mostra as quantidades sugeridas. Parte da lista de presença. Adulto come 400 g de carne e criança come 200 g. Quem não come carne entra nos acompanhamentos e nas bebidas. Acompanhante também conta.
 
-O toque no título recolhe o cálculo e abre de novo. Fechado, o cartão fica numa linha: o total ou a pendência, como **8 sem preço**, fica ao lado do título. Se a lista já tiver itens, o bloco não monta uma lista paralela: o total soma preço e quantidade dos itens marcados. Qualquer item com essa tag atualiza a conta. Item de Churrasco sem preço aparece com o selo **Sem preço** e fica de fora da soma. Sem nenhum preço, o bloco mostra essa pendência e não destaca R$ 0,00. O toque na faixa amarela filtra a lista. O ajuste de pessoas e cerveja fica recolhido em “Ajustar cálculo”. Com a lista vazia, quem organiza coloca as carnes e bebidas sugeridas na lista de compras, com preço e a tag Churrasco. Com a lista já organizada, essa ação não mexe nos itens. Link antigo com `#churrasco` abre Compras.
+O toque no título recolhe o cálculo e abre de novo. Fechado, o cartão fica numa linha: o total ou a pendência, como **8 sem preço**, fica ao lado do título. Se a lista já tiver itens, o bloco não monta uma lista paralela: o total soma preço e quantidade dos itens marcados. Qualquer item com essa tag atualiza a conta. Item de Churrasco sem preço aparece com o selo **Sem preço** e fica de fora da soma. Sem nenhum preço, o bloco mostra essa pendência e não destaca R$ 0,00. O toque na faixa amarela filtra a lista. O ajuste da cerveja fica recolhido em “Ajustar cálculo”. A quantidade de pessoas vem da lista de presença. Com a lista vazia, os preços desse ajuste ficam em duas colunas, e quem organiza coloca as carnes e bebidas sugeridas na lista de compras, com preço e a tag Churrasco. Com a lista já organizada, essa ação não mexe nos itens. Link antigo com `#churrasco` abre Compras.
 
-O bloco mostra:
+O bloco mostra, nesta ordem:
 
-- as quantidades sugeridas, só enquanto a lista estiver vazia;
 - a pendência, quando falta tag ou preço;
-- o total dos itens de churrasco e o valor aproximado por pessoa, separado do caixa, quando já houver preço.
+- o total dos itens de churrasco, com o valor por pessoa ao lado, os itens com preço e a nota de que isso fica separado do caixa, quando já houver preço;
+- a presença numa linha de apoio, com pessoas, crianças, quem não come carne e quem bebe cerveja;
+- as quantidades sugeridas, só enquanto a lista estiver vazia, agrupadas e com a quantidade em selo.
 
-O organizador pode calcular para outro número de pessoas e dizer quantos bebem cerveja. O preço fica em cada item da lista. O convidado só lê o resultado.
+O organizador diz quantos bebem cerveja. A quantidade de pessoas vem da lista de presença. O preço fica em cada item da lista. O convidado só lê o resultado.
 
 ### Bloco de compras
 
@@ -358,7 +359,7 @@ Evitar:
 - Uma coluna.
 - Blocos empilhados: presenças, compras com o cálculo do churrasco, tarefas, brincadeiras.
 - No celular, título, botão e campo ficam um pouco menores. Ações de assumir continuam fáceis de tocar, sem ocupar a tela. O texto de ajuda fica perto do campo, e o botão ganha folga depois da ajuda. Ao rolar, a faixa da marca, do nome, da data e dos ícones continua visível no alto, numa almofada de vidro claro e pouco fosco.
-- Nome da pessoa, selos e ações da lista cabem sem apertar o polegar. No celular, cada pessoa fica numa linha mais baixa, com avatar, selos e botões menores. O caixa quebra em linhas no celular. A chave Pix fica na largura, com **Copiar chave** na mesma linha, e a chave quebra se for longa.
+- Nome da pessoa, selos e ações da lista cabem sem apertar o polegar. No celular, cada pessoa fica numa linha mais baixa, com avatar, selos e botões menores. O caixa quebra em linhas no celular. A chave Pix fica na largura, com **Copiar chave** na mesma linha, e a chave quebra se for longa. O cálculo do churrasco fica compacto: a presença e as quantidades cabem em selos, e o total fica mais baixo.
 - Campo focado permanece visível acima da barra e do teclado. O toque no campo não amplia a página. O bottom sheet do formulário acompanha o teclado e fica logo acima dele.
 - A página respeita o recorte da câmera e a barra de gestos do aparelho.
 - Organizador adiciona item ou tarefa sem sair do evento.

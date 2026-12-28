@@ -4572,15 +4572,16 @@ a.botao {
 
 .precos-grade {
   display: grid;
-  gap: 0.2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.5rem;
 }
 
 .churrasco-interno {
-  margin: 1.25rem 0 0;
-  padding: 0.85rem 0.85rem 0.95rem;
+  margin: 0.95rem 0 0;
+  padding: 0.68rem 0.7rem 0.74rem;
   border-radius: var(--raio-mini);
-  background: color-mix(in srgb, var(--pessego) 22%, var(--rebaixo));
-  box-shadow: var(--pouf-field);
+  background: color-mix(in srgb, var(--pessego) 24%, var(--cartao));
+  box-shadow: var(--pouf-control);
 }
 
 #compras > .secao-cabeca + .churrasco-interno,
@@ -4610,12 +4611,12 @@ a.botao {
 }
 
 .bloco-churrasco .titulo-secao {
-  margin-bottom: 0.55rem;
-  font-size: 1.08rem;
+  margin-bottom: 0.48rem;
+  font-size: 1.02rem;
 }
 
 .churrasco-fechado {
-  padding-bottom: 0.75rem;
+  padding-bottom: 0.58rem;
 }
 
 .churrasco-fechado .titulo-secao {
@@ -4687,19 +4688,32 @@ a.botao {
   border-radius: 12px;
 }
 
-.churrasco-contexto,
+.churrasco-contexto {
+  margin: 0 0 0.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
 .churrasco-fluxo,
 .churrasco-nota {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--tinta-suave);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
   text-wrap: pretty;
 }
 
 .churrasco-pendencia {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.48rem;
   width: 100%;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.55rem;
+  padding: 0.52rem 0.62rem calc(0.52rem + 3px);
   text-align: left;
 }
 
@@ -4725,26 +4739,55 @@ button.churrasco-pendencia:focus-visible {
 }
 
 .churrasco-pendencia-detalhe {
-  margin-top: 0.12rem;
+  margin-top: 0.08rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
 .churrasco-interno .botao {
-  margin-bottom: 0.75rem;
+  min-height: 2.45rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.86rem;
 }
 
 .churrasco-quantidades {
   display: grid;
-  gap: 0.85rem;
-  margin: 0 0 0.85rem;
+  gap: 0.62rem;
+  margin: 0 0 0.62rem;
+}
+
+.churrasco-quantidades .conta-lista {
+  gap: 0.28rem;
 }
 
 .churrasco-quantidades .conta-lista li {
-  padding: 0.58rem 0.75rem calc(0.58rem + 3px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.38rem 0.52rem calc(0.38rem + 3px);
+}
+
+.churrasco-quantidades .conta-lista li strong {
+  font-size: 0.86rem;
+}
+
+.churrasco-qtd {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.35rem;
+  padding: 0.06rem 0.46rem;
+  border-radius: 999px;
+  background: var(--rebaixo);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .churrasco-nota {
-  font-size: 0.92rem;
+  font-size: 0.78rem;
 }
 
 .churrasco-conta {
@@ -4763,9 +4806,10 @@ button.churrasco-pendencia:focus-visible {
 
 .grupo-churrasco h3,
 .precos-churrasco h3 {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.32rem;
+  color: var(--tinta-suave);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 1.02rem;
+  font-size: 0.76rem;
   font-weight: 900;
 }
 
@@ -4826,27 +4870,69 @@ button.churrasco-pendencia:focus-visible {
 
 .total-geral {
   display: grid;
-  gap: 0.12rem;
-  margin: 0 0 0.7rem;
-  padding: 0.9rem 1rem calc(0.9rem + 4px);
-  background: var(--rosa);
+  gap: 0.38rem;
+  margin: 0 0 0.5rem;
+  padding: 0.68rem 0.76rem calc(0.68rem + 3px);
+  background: color-mix(in srgb, var(--rosa) 34%, var(--cartao));
   font-family: var(--fonte-titulo), sans-serif;
   font-weight: 900;
 }
 
 .total-rotulo {
-  font-size: 0.82rem;
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.72rem;
   font-weight: 800;
 }
 
+.total-valores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.65rem;
+}
+
 .total-geral strong {
-  font-size: 1.55rem;
+  font-size: 1.42rem;
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
-.total-geral span {
+.total-pessoa,
+.total-itens {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  min-height: 1.45rem;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.total-pessoa {
+  background: var(--cartao);
+  color: var(--tinta);
+}
+
+.total-itens {
+  background: color-mix(in srgb, var(--rosa) 22%, var(--cartao));
+  color: var(--tinta);
+}
+
+.total-nota {
+  margin: 0;
+  color: var(--tinta-suave);
   font-family: var(--fonte-corpo), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
 .criar-evento-passo {
@@ -5039,11 +5125,25 @@ button.churrasco-pendencia:focus-visible {
 }
 
 .precos-churrasco {
-  margin: 0.2rem 0 1rem;
+  margin: 0.2rem 0 0.7rem;
 }
 
 .precos-churrasco .ajuda {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.precos-grade .campo {
+  margin-bottom: 0;
+}
+
+.precos-grade .campo label {
+  font-size: 0.72rem;
+}
+
+.precos-grade .campo input {
+  min-height: 2.35rem;
+  padding: 0.32rem 0.55rem 0.4rem;
+  font-size: 0.86rem;
 }
 
 .bloco-churrasco .botao {
@@ -5051,7 +5151,21 @@ button.churrasco-pendencia:focus-visible {
 }
 
 .bloco-churrasco .recolhido {
-  margin-top: var(--espaco-4);
+  margin-top: 0.7rem;
+}
+
+.bloco-churrasco .recolhido summary {
+  min-height: 2.45rem;
+  padding: 0.48rem 0.7rem calc(0.48rem + 3px);
+  font-size: 0.86rem;
+}
+
+.ajuste-churrasco .campo {
+  margin-bottom: 0.55rem;
+}
+
+.ajuste-churrasco .campo input {
+  min-height: 2.4rem;
 }
 
 /* Dentro do cartão, a peça interna fica rebaixada. A almofada fica só na superfície de fora. */
@@ -5138,6 +5252,22 @@ button.churrasco-pendencia:focus-visible {
 .cartao .item.item-compra.item-feito {
   background: var(--menta);
   box-shadow: var(--pouf-control);
+}
+
+.cartao .churrasco-quantidades .conta-lista li,
+.cartao .bloco-churrasco .recolhido,
+.cartao .bloco-churrasco .total-geral,
+.cartao .bloco-churrasco .churrasco-pendencia {
+  background: var(--cartao);
+  box-shadow: var(--pouf-control);
+}
+
+.cartao .bloco-churrasco .total-geral {
+  background: color-mix(in srgb, var(--rosa) 34%, var(--cartao));
+}
+
+.cartao .bloco-churrasco .churrasco-pendencia {
+  background: var(--manteiga);
 }
 
 .cartao .item .pendente,
@@ -5823,8 +5953,33 @@ form > .botao + .botao,
     font-size: 1.08rem;
   }
 
+  .total-geral {
+    padding: 0.58rem 0.64rem calc(0.58rem + 3px);
+  }
+
   .total-geral strong {
-    font-size: 1.28rem;
+    font-size: 1.26rem;
+  }
+
+  .total-pessoa,
+  .total-itens {
+    font-size: 0.68rem;
+  }
+
+  .churrasco-interno {
+    padding: 0.58rem 0.58rem 0.64rem;
+  }
+
+  .churrasco-quantidades .conta-lista li {
+    padding: 0.34rem 0.46rem calc(0.34rem + 3px);
+  }
+
+  .churrasco-quantidades .conta-lista li strong {
+    font-size: 0.82rem;
+  }
+
+  .precos-grade .campo label {
+    font-size: 0.68rem;
   }
 
   .editor-area h3,

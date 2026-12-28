@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { contasDoCaixa } from "@/lib/caixa";
@@ -32,13 +33,12 @@ export function BlocoPagamento({
   const { textos } = useIdioma();
   const custo = dados.pagamento.custoPorPessoa;
   const chavePix = dados.pagamento.chavePix;
+  const podeEditar = dados.organizador && !somenteLeitura;
   const [editando, setEditando] = useState(false);
   const [editandoPix, setEditandoPix] = useState(false);
   const [salvandoCusto, setSalvandoCusto] = useState(false);
   const [salvandoPix, setSalvandoPix] = useState(false);
-  const podeEditar = dados.organizador && !somenteLeitura;
   const mostraCaixa = dados.organizador;
-  const mostrarFormulario = podeEditar && (custo == null || editando);
   const contas = contasDoCaixa(custo, dados.participantes, dados.itens);
   const { pessoas, pagos, arrecadado, falta, gastou, noCaixa, comprasFeitasSemPreco } = contas;
 
@@ -48,10 +48,24 @@ export function BlocoPagamento({
 
   return (
     <div className="pagamento-resumo">
-      {custo == null && !podeEditar ? (
-        <p className="pagamento-valor">{textos.valorNaoDefinido}</p>
+      {custo == null && !editando ? (
+        podeEditar ? (
+          <button
+            className="botao-mini botao-abre-gaveta"
+            type="button"
+            aria-expanded={editando}
+            onClick={() => {
+              onCustoTexto("");
+              setEditando(true);
+            }}
+          >
+            <TextoComIcone icone="pagamento">{textos.definirValor}</TextoComIcone>
+          </button>
+        ) : (
+          <p className="pagamento-valor">{textos.valorNaoDefinido}</p>
+        )
       ) : null}
-      {custo != null && !editando ? (
+      {custo != null ? (
         mostraCaixa ? (
           <div className="caixa-evento">
             <div className="caixa-topo">
@@ -59,8 +73,9 @@ export function BlocoPagamento({
                 <strong>{formatarDinheiro(custo)}</strong> {textos.porPessoa}
                 {podeEditar ? (
                   <button
-                    className="caixa-editar-valor"
+                    className="caixa-editar-valor botao-abre-gaveta"
                     type="button"
+                    aria-expanded={editando}
                     aria-label={textos.alterarValor}
                     onClick={() => {
                       onCustoTexto(valorAtual());
@@ -108,7 +123,7 @@ export function BlocoPagamento({
           </p>
         )
       ) : null}
-      {!editandoPix && (chavePix || podeEditar) ? (
+      {chavePix || podeEditar ? (
         <div className="pix-chave" id="bloco-pix">
           <div className="pix-identidade">
             <IconeClay nome="pix" tamanho="sm" />
@@ -125,8 +140,9 @@ export function BlocoPagamento({
             ) : null}
             {podeEditar ? (
               <button
-                className="botao-mini"
+                className="botao-mini botao-abre-gaveta"
                 type="button"
+                aria-expanded={editandoPix}
                 onClick={() => {
                   onChavePixTexto(chavePix ?? "");
                   setEditandoPix(true);
@@ -140,38 +156,48 @@ export function BlocoPagamento({
           </div>
         </div>
       ) : null}
-      {mostrarFormulario ? (
-        <form
-          className="mini-form pessoas-form"
-          onSubmit={async (evento) => {
-            evento.preventDefault();
-            setSalvandoCusto(true);
-            try {
-              const ok = await onSalvarCusto();
-              if (ok) setEditando(false);
-            } finally {
-              setSalvandoCusto(false);
-            }
+      {podeEditar ? (
+        <GavetaFormulario
+          aberto={editando}
+          tituloId="titulo-form-valor"
+          titulo={custo == null ? textos.definirValor : textos.alterarValor}
+          icone="pagamento"
+          onFechar={() => {
+            onCustoTexto(valorAtual());
+            setEditando(false);
           }}
         >
-          <div className="campo">
-            <label htmlFor="custo-pessoa">{textos.valorPorPessoa}</label>
-            <input
-              id="custo-pessoa"
-              type="text"
-              inputMode="decimal"
-              placeholder="0,00"
-              value={custoTexto}
-              onChange={(evento) => onCustoTexto(mascaraDinheiro(evento.target.value))}
-            />
-          </div>
-          <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={salvandoCusto}>
-              <TextoComIcone icone="salvar">{salvandoCusto ? textos.salvando : textos.salvarValor}</TextoComIcone>
-            </button>
-            {custo != null ? (
+          <form
+            className="mini-form pessoas-form"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              setSalvandoCusto(true);
+              try {
+                const ok = await onSalvarCusto();
+                if (ok) setEditando(false);
+              } finally {
+                setSalvandoCusto(false);
+              }
+            }}
+          >
+            <div className="campo">
+              <label htmlFor="custo-pessoa">{textos.valorPorPessoa}</label>
+              <input
+                id="custo-pessoa"
+                type="text"
+                inputMode="decimal"
+                placeholder="0,00"
+                value={custoTexto}
+                onChange={(evento) => onCustoTexto(mascaraDinheiro(evento.target.value))}
+                autoFocus
+              />
+            </div>
+            <div className="acoes">
+              <button className="botao botao-secundario" type="submit" disabled={salvandoCusto}>
+                <TextoComIcone icone="salvar">{salvandoCusto ? textos.salvando : textos.salvarValor}</TextoComIcone>
+              </button>
               <button
-                className="botao botao-secundario"
+                className="botao botao-cancelar"
                 type="button"
                 onClick={() => {
                   onCustoTexto(valorAtual());
@@ -180,55 +206,67 @@ export function BlocoPagamento({
               >
                 {textos.cancelar}
               </button>
-            ) : null}
-          </div>
-        </form>
+            </div>
+          </form>
+        </GavetaFormulario>
       ) : null}
-      {podeEditar && editandoPix ? (
-        <form
-          className="mini-form pessoas-form"
-          onSubmit={async (evento) => {
-            evento.preventDefault();
-            setSalvandoPix(true);
-            try {
-              const ok = await onSalvarPix();
-              if (ok) setEditandoPix(false);
-            } finally {
-              setSalvandoPix(false);
-            }
+      {podeEditar ? (
+        <GavetaFormulario
+          aberto={editandoPix}
+          tituloId="titulo-form-pix"
+          titulo={chavePix ? textos.alterarPix : textos.cadastrarPix}
+          icone="pix"
+          onFechar={() => {
+            onChavePixTexto(chavePix ?? "");
+            setEditandoPix(false);
           }}
         >
-          <div className="campo">
-            <label htmlFor="chave-pix">{textos.chavePix}</label>
-            <input
-              id="chave-pix"
-              type="text"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              autoComplete="off"
-              value={chavePixTexto}
-              onChange={(evento) => onChavePixTexto(evento.target.value)}
-              maxLength={140}
-              placeholder={textos.pixPlaceholder}
-            />
-          </div>
-          <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={salvandoPix}>
-              <TextoComIcone icone="salvar">{salvandoPix ? textos.salvando : textos.salvarChave}</TextoComIcone>
-            </button>
-            <button
-              className="botao botao-secundario"
-              type="button"
-              onClick={() => {
-                onChavePixTexto(chavePix ?? "");
-                setEditandoPix(false);
-              }}
-            >
-              {textos.cancelar}
-            </button>
-          </div>
-        </form>
+          <form
+            className="mini-form pessoas-form"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              setSalvandoPix(true);
+              try {
+                const ok = await onSalvarPix();
+                if (ok) setEditandoPix(false);
+              } finally {
+                setSalvandoPix(false);
+              }
+            }}
+          >
+            <div className="campo">
+              <label htmlFor="chave-pix">{textos.chavePix}</label>
+              <input
+                id="chave-pix"
+                type="text"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                autoComplete="off"
+                value={chavePixTexto}
+                onChange={(evento) => onChavePixTexto(evento.target.value)}
+                maxLength={140}
+                placeholder={textos.pixPlaceholder}
+                autoFocus
+              />
+            </div>
+            <div className="acoes">
+              <button className="botao botao-secundario" type="submit" disabled={salvandoPix}>
+                <TextoComIcone icone="salvar">{salvandoPix ? textos.salvando : textos.salvarChave}</TextoComIcone>
+              </button>
+              <button
+                className="botao botao-cancelar"
+                type="button"
+                onClick={() => {
+                  onChavePixTexto(chavePix ?? "");
+                  setEditandoPix(false);
+                }}
+              >
+                {textos.cancelar}
+              </button>
+            </div>
+          </form>
+        </GavetaFormulario>
       ) : null}
     </div>
   );

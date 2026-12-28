@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CampoFotoNota } from "@/componentes/campo-foto-nota";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import type { NotaCompraPublica, PessoaPublica } from "@/lib/tipos";
@@ -64,39 +65,46 @@ export function BlocoNotasCompra({
         </h2>
         {somenteLeitura ? null : (
           <button
-            className="botao-mini botao-assumir"
+            className="botao-mini botao-assumir botao-abre-gaveta"
             type="button"
             aria-expanded={guardando}
             aria-controls="form-nota"
-            onClick={() => setGuardando((atual) => !atual)}
+            onClick={() => setGuardando(true)}
           >
-            <TextoComIcone icone={guardando ? "fechar" : "camera"}>
-              {guardando ? textos.fechar : textos.guardarNota}
-            </TextoComIcone>
+            <TextoComIcone icone="camera">{textos.guardarNota}</TextoComIcone>
           </button>
         )}
       </div>
       {somenteLeitura ? (
         <p className="ajuda ajuda-notas">{textos.notasConsulta}</p>
       ) : null}
-      {somenteLeitura || !guardando ? null : (
-        <form id="form-nota" className="mini-form" onSubmit={guardar}>
-          <div className="campo">
-            <label htmlFor="nome-nota">{textos.deOndeNota}</label>
-            <input
-              id="nome-nota"
-              type="text"
-              value={nome}
-              onChange={(evento) => setNome(evento.target.value)}
-              maxLength={80}
-              placeholder={textos.notaPlaceholder}
-            />
-          </div>
-          <CampoFotoNota id="foto-nota" valor={foto} onChange={setFoto} />
-          <button className="botao botao-secundario" type="submit" disabled={guardandoOcupado || !foto}>
-            <TextoComIcone icone="camera">{guardandoOcupado ? textos.guardando : textos.guardarNota}</TextoComIcone>
-          </button>
-        </form>
+      {somenteLeitura ? null : (
+        <GavetaFormulario
+          aberto={guardando}
+          tituloId="titulo-form-nota"
+          titulo={textos.guardarNota}
+          icone="nota"
+          onFechar={() => setGuardando(false)}
+        >
+          <form id="form-nota" className="mini-form" onSubmit={guardar}>
+            <div className="campo">
+              <label htmlFor="nome-nota">{textos.deOndeNota}</label>
+              <input
+                id="nome-nota"
+                type="text"
+                value={nome}
+                onChange={(evento) => setNome(evento.target.value)}
+                maxLength={80}
+                placeholder={textos.notaPlaceholder}
+                autoFocus
+              />
+            </div>
+            <CampoFotoNota id="foto-nota" valor={foto} onChange={setFoto} />
+            <button className="botao botao-secundario" type="submit" disabled={guardandoOcupado || !foto}>
+              <TextoComIcone icone="camera">{guardandoOcupado ? textos.guardando : textos.guardarNota}</TextoComIcone>
+            </button>
+          </form>
+        </GavetaFormulario>
       )}
 
       {notas.length === 0 ? (

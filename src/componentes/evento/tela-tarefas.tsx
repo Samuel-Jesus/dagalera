@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { CartaoTarefa } from "@/componentes/evento/cartao-tarefa";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { ResumoLista } from "@/componentes/evento/resumo-lista";
 import { pesoTarefa } from "@/componentes/evento/telas";
 import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
@@ -51,64 +52,72 @@ export function TelaTarefas({
         </h2>
         {podeOrganizar ? (
           <button
-            className="botao-mini botao-assumir"
+            className="botao-mini botao-assumir botao-abre-gaveta"
             type="button"
             aria-expanded={adicionandoTarefa}
             aria-controls="form-tarefa"
-            onClick={() => setAdicionandoTarefa((atual) => !atual)}
+            onClick={() => setAdicionandoTarefa(true)}
           >
-            <TextoComIcone icone={adicionandoTarefa ? "fechar" : "adicionar"}>
-              {adicionandoTarefa ? textos.fechar : textos.adicionarTarefa}
-            </TextoComIcone>
+            <TextoComIcone icone="adicionar">{textos.adicionarTarefa}</TextoComIcone>
           </button>
         ) : null}
       </div>
-      {podeOrganizar && adicionandoTarefa ? (
-        <form
-          id="form-tarefa"
-          className="mini-form"
-            onSubmit={async (evento) => {
-            evento.preventDefault();
-            setAdicionandoOcupado(true);
-            try {
-              const ok = Boolean(
-                await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa, prazo: prazoTarefa }),
-              );
-              if (ok) {
-                onTituloTarefa("");
-                setPrazoTarefa("");
-                setAviso(textos.tarefaAdicionada);
-              }
-            } finally {
-              setAdicionandoOcupado(false);
-            }
-          }}
+      {podeOrganizar ? (
+        <GavetaFormulario
+          aberto={adicionandoTarefa}
+          tituloId="titulo-form-tarefa"
+          titulo={textos.adicionarTarefa}
+          icone="tarefas"
+          onFechar={() => setAdicionandoTarefa(false)}
         >
-          <div className="campo">
-            <label htmlFor="titulo-tarefa">{textos.novaTarefa}</label>
-            <input
-              id="titulo-tarefa"
-              type="text"
-              value={tituloTarefa}
-              onChange={(evento) => onTituloTarefa(evento.target.value)}
-              required
-              maxLength={80}
-              placeholder={textos.placeholderTarefa}
-            />
-          </div>
-          <div className="campo">
-            <label htmlFor="prazo-tarefa">{textos.prazoSeHouver}</label>
-            <input
-              id="prazo-tarefa"
-              type="date"
-              value={prazoTarefa}
-              onChange={(evento) => setPrazoTarefa(evento.target.value)}
-            />
-          </div>
-          <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-            <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarTarefa}</TextoComIcone>
-          </button>
-        </form>
+          <form
+            id="form-tarefa"
+            className="mini-form"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              setAdicionandoOcupado(true);
+              try {
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/tarefas`, "POST", { titulo: tituloTarefa, prazo: prazoTarefa }),
+                );
+                if (ok) {
+                  onTituloTarefa("");
+                  setPrazoTarefa("");
+                  setAdicionandoTarefa(false);
+                  setAviso(textos.tarefaAdicionada);
+                }
+              } finally {
+                setAdicionandoOcupado(false);
+              }
+            }}
+          >
+            <div className="campo">
+              <label htmlFor="titulo-tarefa">{textos.novaTarefa}</label>
+              <input
+                id="titulo-tarefa"
+                type="text"
+                value={tituloTarefa}
+                onChange={(evento) => onTituloTarefa(evento.target.value)}
+                required
+                maxLength={80}
+                placeholder={textos.placeholderTarefa}
+                autoFocus
+              />
+            </div>
+            <div className="campo">
+              <label htmlFor="prazo-tarefa">{textos.prazoSeHouver}</label>
+              <input
+                id="prazo-tarefa"
+                type="date"
+                value={prazoTarefa}
+                onChange={(evento) => setPrazoTarefa(evento.target.value)}
+              />
+            </div>
+            <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+              <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarTarefa}</TextoComIcone>
+            </button>
+          </form>
+        </GavetaFormulario>
       ) : null}
 
       {dados.tarefas.length === 0 ? (

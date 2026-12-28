@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useMemo, useState } from "react";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { IconeOrigem } from "@/componentes/icone-origem";
@@ -77,56 +78,63 @@ export function BlocoBrincadeiras({
         </h2>
         {somenteLeitura ? null : (
           <button
-            className="botao-mini botao-assumir"
+            className="botao-mini botao-assumir botao-abre-gaveta"
             type="button"
             aria-expanded={adicionando}
             aria-controls="form-brincadeira"
-            aria-label={adicionando ? textos.fechar : textos.adicionarBrincadeira}
-            onClick={() => setAdicionando((atual) => !atual)}
+            aria-label={textos.adicionarBrincadeira}
+            onClick={() => setAdicionando(true)}
           >
-            <TextoComIcone icone={adicionando ? "fechar" : "adicionar"}>
-              {adicionando ? textos.fechar : textos.adicionar}
-            </TextoComIcone>
+            <TextoComIcone icone="adicionar">{textos.adicionar}</TextoComIcone>
           </button>
         )}
       </div>
       {somenteLeitura ? (
         <p className="ajuda ajuda-brincadeiras">{textos.brincadeirasConsulta}</p>
       ) : null}
-      {somenteLeitura || !adicionando ? null : (
-        <form id="form-brincadeira" className="mini-form" onSubmit={adicionar}>
-          <div className="campo">
-            <label htmlFor="nome-brincadeira">{textos.nomeBrincadeira}</label>
-            <input
-              id="nome-brincadeira"
-              type="text"
-              value={nome}
-              onChange={(evento) => setNome(evento.target.value)}
-              required
-              maxLength={80}
-              placeholder={textos.placeholderBrincadeira}
-            />
-          </div>
-          <div className="campo">
-            <label htmlFor="url-brincadeira">{textos.link}</label>
-            <input
-              id="url-brincadeira"
-              type="text"
-              inputMode="url"
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              value={url}
-              onChange={(evento) => setUrl(evento.target.value)}
-              required
-              maxLength={500}
-              placeholder="youtube.com/..."
-            />
-          </div>
-          <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-            <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarBrincadeira}</TextoComIcone>
-          </button>
-        </form>
+      {somenteLeitura ? null : (
+        <GavetaFormulario
+          aberto={adicionando}
+          tituloId="titulo-form-brincadeira"
+          titulo={textos.adicionarBrincadeira}
+          icone="brincadeiras"
+          onFechar={() => setAdicionando(false)}
+        >
+          <form id="form-brincadeira" className="mini-form" onSubmit={adicionar}>
+            <div className="campo">
+              <label htmlFor="nome-brincadeira">{textos.nomeBrincadeira}</label>
+              <input
+                id="nome-brincadeira"
+                type="text"
+                value={nome}
+                onChange={(evento) => setNome(evento.target.value)}
+                required
+                maxLength={80}
+                placeholder={textos.placeholderBrincadeira}
+                autoFocus
+              />
+            </div>
+            <div className="campo">
+              <label htmlFor="url-brincadeira">{textos.link}</label>
+              <input
+                id="url-brincadeira"
+                type="text"
+                inputMode="url"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                value={url}
+                onChange={(evento) => setUrl(evento.target.value)}
+                required
+                maxLength={500}
+                placeholder="youtube.com/..."
+              />
+            </div>
+            <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+              <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarBrincadeira}</TextoComIcone>
+            </button>
+          </form>
+        </GavetaFormulario>
       )}
 
       {brincadeiras.length === 0 ? (

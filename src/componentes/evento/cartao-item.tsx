@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { MenuMais } from "@/componentes/evento/menu-mais";
 import { CamposTags, ChipsTags } from "@/componentes/evento/tags-item";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
@@ -88,95 +89,17 @@ export function CartaoItem({
   const nomeExibido = nomeCalculoExibido(item.nome, idioma);
   const quantidadeExibida = item.quantidade ? textoQuantidadeCalculo(item.quantidade, idioma) : "";
 
-  if (editando) {
-    return (
-      <article className="item item-compra">
-        <form
-          className="item-edicao"
-          onSubmit={(evento) => {
-            evento.preventDefault();
-            void correr(async () => {
-              const ok = await onSalvar(
-                nome,
-                quantidade,
-                observacao,
-                tags,
-                precoTexto.trim() === "" ? null : dinheiroDaMascara(precoTexto),
-              );
-              if (ok) setEditando(false);
-            });
-          }}
-        >
-          <div className="campo">
-            <label htmlFor={`editar-nome-${item.id}`}>{textos.nomeItem}</label>
-            <input
-              id={`editar-nome-${item.id}`}
-              type="text"
-              value={nome}
-              onChange={(evento) => setNome(evento.target.value)}
-              required
-              maxLength={80}
-            />
-          </div>
-          <div className="form-item-principal">
-            <div className="campo">
-              <label htmlFor={`editar-quantidade-${item.id}`}>{textos.quantidade}</label>
-              <input
-                id={`editar-quantidade-${item.id}`}
-                type="text"
-                value={quantidade}
-                onChange={(evento) => setQuantidade(evento.target.value)}
-                maxLength={40}
-              />
-            </div>
-            <div className="campo">
-              <label htmlFor={`editar-preco-${item.id}`}>{textos.precoUnidade}</label>
-              <input
-                id={`editar-preco-${item.id}`}
-                type="text"
-                inputMode="decimal"
-                value={precoTexto}
-                onChange={(evento) => setPrecoTexto(mascaraDinheiro(evento.target.value))}
-                placeholder="0,00"
-              />
-            </div>
-          </div>
-          <div className="campo">
-            <label htmlFor={`editar-observacao-${item.id}`}>{textos.observacao}</label>
-            <input
-              id={`editar-observacao-${item.id}`}
-              type="text"
-              value={observacao}
-              onChange={(evento) => setObservacao(evento.target.value)}
-              maxLength={140}
-            />
-          </div>
-          <CamposTags id={`editar-tags-${item.id}`} tags={tags} sugestoes={sugestoesTags} onTags={setTags} />
-          <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={ocupado}>
-              <TextoComIcone icone="salvar">{ocupado ? textos.salvando : textos.salvarItem}</TextoComIcone>
-            </button>
-            <button
-              className="botao botao-secundario"
-              type="button"
-              onClick={() => {
-                setEditando(false);
-                setNome(item.nome);
-                setQuantidade(item.quantidade ?? "");
-                setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
-                setObservacao(obsOculta ? "" : (item.observacao ?? ""));
-                setTags(item.tags ?? []);
-              }}
-            >
-              {textos.cancelar}
-            </button>
-          </div>
-        </form>
-      </article>
-    );
+  function fecharEdicao() {
+    setEditando(false);
+    setNome(item.nome);
+    setQuantidade(item.quantidade ?? "");
+    setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
+    setObservacao(obsOculta ? "" : (item.observacao ?? ""));
+    setTags(item.tags ?? []);
   }
 
   return (
+    <>
     <article className={`item item-compra${Boolean(item.compraFeita) ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
@@ -335,5 +258,85 @@ export function CartaoItem({
         </div>
       ) : null}
     </article>
+    <GavetaFormulario
+      aberto={editando}
+      tituloId={`titulo-editar-item-${item.id}`}
+      titulo={textos.editarItem}
+      icone="editar"
+      onFechar={fecharEdicao}
+    >
+      <form
+        className="item-edicao"
+        onSubmit={(evento) => {
+          evento.preventDefault();
+          void correr(async () => {
+            const ok = await onSalvar(
+              nome,
+              quantidade,
+              observacao,
+              tags,
+              precoTexto.trim() === "" ? null : dinheiroDaMascara(precoTexto),
+            );
+            if (ok) setEditando(false);
+          });
+        }}
+      >
+        <div className="campo">
+          <label htmlFor={`editar-nome-${item.id}`}>{textos.nomeItem}</label>
+          <input
+            id={`editar-nome-${item.id}`}
+            type="text"
+            value={nome}
+            onChange={(evento) => setNome(evento.target.value)}
+            required
+            maxLength={80}
+            autoFocus
+          />
+        </div>
+        <div className="form-item-principal">
+          <div className="campo">
+            <label htmlFor={`editar-quantidade-${item.id}`}>{textos.quantidade}</label>
+            <input
+              id={`editar-quantidade-${item.id}`}
+              type="text"
+              value={quantidade}
+              onChange={(evento) => setQuantidade(evento.target.value)}
+              maxLength={40}
+            />
+          </div>
+          <div className="campo">
+            <label htmlFor={`editar-preco-${item.id}`}>{textos.precoUnidade}</label>
+            <input
+              id={`editar-preco-${item.id}`}
+              type="text"
+              inputMode="decimal"
+              value={precoTexto}
+              onChange={(evento) => setPrecoTexto(mascaraDinheiro(evento.target.value))}
+              placeholder="0,00"
+            />
+          </div>
+        </div>
+        <div className="campo">
+          <label htmlFor={`editar-observacao-${item.id}`}>{textos.observacao}</label>
+          <input
+            id={`editar-observacao-${item.id}`}
+            type="text"
+            value={observacao}
+            onChange={(evento) => setObservacao(evento.target.value)}
+            maxLength={140}
+          />
+        </div>
+        <CamposTags id={`editar-tags-${item.id}`} tags={tags} sugestoes={sugestoesTags} onTags={setTags} />
+        <div className="acoes">
+          <button className="botao botao-secundario" type="submit" disabled={ocupado}>
+            <TextoComIcone icone="salvar">{ocupado ? textos.salvando : textos.salvarItem}</TextoComIcone>
+          </button>
+          <button className="botao botao-cancelar" type="button" onClick={fecharEdicao}>
+            {textos.cancelar}
+          </button>
+        </div>
+      </form>
+    </GavetaFormulario>
+    </>
   );
 }

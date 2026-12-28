@@ -65,7 +65,7 @@ export function PainelRegras({
               <TextoComIcone icone="salvar">{salvando ? textos.salvando : textos.salvarRegras}</TextoComIcone>
             </button>
             <button
-              className="botao botao-secundario"
+              className="botao botao-cancelar"
               type="button"
               onClick={() => {
                 onAvisoTexto(aviso);

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { usePresencaAnimada } from "@/componentes/presenca-animada";
 
 const FecharGaveta = createContext<(() => void) | null>(null);
@@ -18,6 +19,7 @@ export function GavetaEvento({
   lado = "topo",
   className,
   ancora,
+  acompanharTeclado = false,
   children,
 }: {
   aberto?: boolean;
@@ -26,6 +28,7 @@ export function GavetaEvento({
   lado?: "topo" | "base";
   className?: string;
   ancora?: string;
+  acompanharTeclado?: boolean;
   children: ReactNode;
 }) {
   const { montado, saindo } = usePresencaAnimada(aberto);
@@ -73,6 +76,41 @@ export function GavetaEvento({
     return () => window.removeEventListener("resize", posicionar);
   }, [ancora, lado, montado]);
 
+  useLayoutEffect(() => {
+    if (!montado || !acompanharTeclado) return;
+    const painel = painelRef.current;
+    if (!painel) return;
+
+    function posicionar() {
+      if (!painel) return;
+      const vista = window.visualViewport;
+      const alturaJanela = window.innerHeight;
+      const alturaVisivel = vista?.height ?? alturaJanela;
+      const topoVisivel = vista?.offsetTop ?? 0;
+      const bruto = Math.max(0, Math.round(alturaJanela - topoVisivel - alturaVisivel));
+      const teclado = bruto > 80 ? bruto : 0;
+      painel.style.bottom = teclado > 0 ? `${teclado}px` : "0px";
+      painel.style.maxHeight = `${Math.max(180, Math.round(alturaVisivel - 12))}px`;
+      if (teclado > 0) painel.dataset.tecladoAberto = "sim";
+      else delete painel.dataset.tecladoAberto;
+    }
+
+    posicionar();
+    window.visualViewport?.addEventListener("resize", posicionar);
+    window.visualViewport?.addEventListener("scroll", posicionar);
+    window.addEventListener("resize", posicionar);
+    window.addEventListener("focusin", posicionar);
+    return () => {
+      window.visualViewport?.removeEventListener("resize", posicionar);
+      window.visualViewport?.removeEventListener("scroll", posicionar);
+      window.removeEventListener("resize", posicionar);
+      window.removeEventListener("focusin", posicionar);
+      painel.style.bottom = "";
+      painel.style.maxHeight = "";
+      delete painel.dataset.tecladoAberto;
+    };
+  }, [acompanharTeclado, montado]);
+
   useEffect(() => {
     if (!montado) return;
     const atual = Number(document.body.dataset.gavetas ?? "0") + 1;
@@ -93,7 +131,14 @@ export function GavetaEvento({
     if (!montado || saindo) return;
     function fecharFora(evento: PointerEvent) {
       const alvo = evento.target as HTMLElement | null;
-      if (alvo?.closest(".gaveta-evento") || alvo?.closest(".botao-aviso") || alvo?.closest(".botao-mais")) return;
+      if (
+        alvo?.closest(".gaveta-evento") ||
+        alvo?.closest(".botao-aviso") ||
+        alvo?.closest(".botao-mais") ||
+        alvo?.closest('.botao-abre-gaveta[aria-expanded="true"]')
+      ) {
+        return;
+      }
       pedirFechar();
     }
     function tecla(evento: KeyboardEvent) {
@@ -109,12 +154,12 @@ export function GavetaEvento({
 
   if (!montado) return null;
 
-  return (
+  const camada = (
     <FecharGaveta.Provider value={pedirFechar}>
       <div className={`gaveta-evento-fundo${saindo ? " saindo" : ""}`} aria-hidden="true" />
       <section
         ref={painelRef}
-        className={`cartao bloco aviso-evento gaveta-evento${lado === "base" ? " gaveta-mais" : ""}${className ? ` ${className}` : ""}${saindo ? " saindo" : ""}`}
+        className={`cartao bloco aviso-evento gaveta-evento${lado === "base" && !acompanharTeclado ? " gaveta-mais" : ""}${className ? ` ${className}` : ""}${saindo ? " saindo" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={tituloId}
@@ -123,4 +168,10 @@ export function GavetaEvento({
       </section>
     </FecharGaveta.Provider>
   );
+
+  if (lado === "base" && typeof document !== "undefined") {
+    return createPortal(camada, document.body);
+  }
+
+  return camada;
 }

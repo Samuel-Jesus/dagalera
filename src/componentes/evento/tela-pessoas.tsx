@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { CampoTelefone } from "@/componentes/campo-telefone";
 import { CamadaAnimada } from "@/componentes/presenca-animada";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
@@ -73,6 +74,7 @@ export function TelaPessoas({
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [valorPagoId, setValorPagoId] = useState<string | null>(null);
   const [valorPagoTexto, setValorPagoTexto] = useState("");
+  const pessoaValorPago = dados.participantes.find((pessoa) => pessoa.id === valorPagoId) ?? null;
 
   function abrirValorPago(pessoa: PresencaPublica) {
     const atual = pessoa.valorPago ?? dados.pagamento.custoPorPessoa;
@@ -107,15 +109,13 @@ export function TelaPessoas({
           </h2>
           {podeOrganizar ? (
             <button
-              className="botao-mini botao-assumir"
+              className="botao-mini botao-assumir botao-abre-gaveta"
               type="button"
               aria-expanded={adicionandoPessoa}
               aria-controls="form-pessoa"
-              onClick={() => onAdicionandoPessoa((atual) => !atual)}
+              onClick={() => onAdicionandoPessoa(true)}
             >
-              <TextoComIcone icone={adicionandoPessoa ? "fechar" : "adicionar"}>
-                {adicionandoPessoa ? textos.fechar : textos.adicionarPessoa}
-              </TextoComIcone>
+              <TextoComIcone icone="adicionar">{textos.adicionarPessoa}</TextoComIcone>
             </button>
           ) : null}
         </div>
@@ -154,8 +154,14 @@ export function TelaPessoas({
           }}
         />
       </div>
-      {podeOrganizar && adicionandoPessoa ? (
-        <div className="pessoas-lista-topo">
+      {podeOrganizar ? (
+        <GavetaFormulario
+          aberto={adicionandoPessoa}
+          tituloId="titulo-form-pessoa"
+          titulo={textos.adicionarPessoa}
+          icone="pessoas"
+          onFechar={() => onAdicionandoPessoa(false)}
+        >
           <form
             id="form-pessoa"
             className="mini-form pessoas-form"
@@ -205,6 +211,7 @@ export function TelaPessoas({
                 required
                 maxLength={80}
                 placeholder={textos.comoApareceLista}
+                autoFocus
               />
             </div>
             <CampoTelefone
@@ -238,14 +245,12 @@ export function TelaPessoas({
                 {textos.tambemOrganiza}
               </label>
             ) : null}
-            <p className="ajuda">
-              {textos.ajudaAdicionarPessoa}
-            </p>
+            <p className="ajuda">{textos.ajudaAdicionarPessoa}</p>
             <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
               <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarPessoa}</TextoComIcone>
             </button>
           </form>
-        </div>
+        </GavetaFormulario>
       ) : null}
       {dados.participantes.length === 0 ? (
         <p className="vazio">{textos.ninguemConfirmou}</p>
@@ -277,14 +282,12 @@ export function TelaPessoas({
                 ) : vePagamento && dados.pagamento.custoPorPessoa != null ? (
                   pessoa.pago && podeMarcar ? (
                     <button
-                      className="selo-pago"
+                      className="selo-pago botao-abre-gaveta"
                       type="button"
                       disabled={estaOcupado(pessoa.id)}
+                      aria-expanded={valorPagoId === pessoa.id}
                       aria-label={textos.alterarValorPagoDe(pessoa.nome)}
-                      onClick={() => {
-                        if (valorPagoId === pessoa.id) setValorPagoId(null);
-                        else abrirValorPago(pessoa);
-                      }}
+                      onClick={() => abrirValorPago(pessoa)}
                     >
                       {`${textos.pago} · ${formatarDinheiro(pessoa.valorPago ?? dados.pagamento.custoPorPessoa ?? 0)}`}
                     </button>
@@ -458,62 +461,6 @@ export function TelaPessoas({
                     </div>
                   ) : null}
                 </div>
-                {valorPagoId === pessoa.id && podeMarcar ? (
-                  <form
-                    className="mini-form pessoa-pagamento-form"
-                    onSubmit={async (evento) => {
-                      evento.preventDefault();
-                      const valor = dinheiroDaMascara(valorPagoTexto);
-                      if (valor <= 0) {
-                        setErro(textos.valorPagoMaiorQueZero);
-                        return;
-                      }
-                      await comPessoa(pessoa.id, async () => {
-                        const ok = Boolean(
-                          await enviar(`/api/eventos/${eventoId}/participantes/${pessoa.id}`, "PATCH", {
-                            pago: true,
-                            valorPago: valor,
-                          }),
-                        );
-                        if (ok) {
-                          setValorPagoId(null);
-                          setAviso(textos.valorPagoSalvo);
-                        }
-                      });
-                    }}
-                  >
-                    <div className="campo">
-                      <label htmlFor={`valor-pago-${pessoa.id}`}>{textos.valorPagoDe(pessoa.nome)}</label>
-                      <input
-                        id={`valor-pago-${pessoa.id}`}
-                        type="text"
-                        inputMode="decimal"
-                        placeholder="0,00"
-                        value={valorPagoTexto}
-                        onChange={(evento) => setValorPagoTexto(mascaraDinheiro(evento.target.value))}
-                      />
-                      <p className="ajuda">{textos.ajudaValorPago}</p>
-                    </div>
-                    <div className="pessoa-pagamento-acoes">
-                      <button
-                        className="botao-mini botao-mini-feito"
-                        type="submit"
-                        disabled={estaOcupado(pessoa.id)}
-                      >
-                        <TextoComIcone icone="salvar">
-                          {estaOcupado(pessoa.id) ? textos.salvando : textos.salvarValor}
-                        </TextoComIcone>
-                      </button>
-                      <button
-                        className="botao-mini botao-mini-quiet"
-                        type="button"
-                        onClick={() => setValorPagoId(null)}
-                      >
-                        {textos.cancelar}
-                      </button>
-                    </div>
-                  </form>
-                ) : null}
                 {tirandoId === pessoa.id ? (
                   <div className="acoes">
                     <p className="ajuda">
@@ -542,6 +489,71 @@ export function TelaPessoas({
           })}
         </ul>
       )}
+      {pessoaValorPago ? (
+        <GavetaFormulario
+          aberto
+          tituloId="titulo-form-valor-pago"
+          titulo={textos.valorPagoDe(pessoaValorPago.nome)}
+          icone="pagamento"
+          onFechar={() => setValorPagoId(null)}
+        >
+          <form
+            className="mini-form pessoa-pagamento-form"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              const valor = dinheiroDaMascara(valorPagoTexto);
+              if (valor <= 0) {
+                setErro(textos.valorPagoMaiorQueZero);
+                return;
+              }
+              await comPessoa(pessoaValorPago.id, async () => {
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/participantes/${pessoaValorPago.id}`, "PATCH", {
+                    pago: true,
+                    valorPago: valor,
+                  }),
+                );
+                if (ok) {
+                  setValorPagoId(null);
+                  setAviso(textos.valorPagoSalvo);
+                }
+              });
+            }}
+          >
+            <div className="campo">
+              <label htmlFor={`valor-pago-${pessoaValorPago.id}`}>{textos.valorPagoDe(pessoaValorPago.nome)}</label>
+              <input
+                id={`valor-pago-${pessoaValorPago.id}`}
+                type="text"
+                inputMode="decimal"
+                placeholder="0,00"
+                value={valorPagoTexto}
+                onChange={(evento) => setValorPagoTexto(mascaraDinheiro(evento.target.value))}
+                autoFocus
+              />
+              <p className="ajuda">{textos.ajudaValorPago}</p>
+            </div>
+            <div className="pessoa-pagamento-acoes">
+              <button
+                className="botao-mini botao-mini-feito"
+                type="submit"
+                disabled={estaOcupado(pessoaValorPago.id)}
+              >
+                <TextoComIcone icone="salvar">
+                  {estaOcupado(pessoaValorPago.id) ? textos.salvando : textos.salvarValor}
+                </TextoComIcone>
+              </button>
+              <button
+                className="botao botao-cancelar"
+                type="button"
+                onClick={() => setValorPagoId(null)}
+              >
+                {textos.cancelar}
+              </button>
+            </div>
+          </form>
+        </GavetaFormulario>
+      ) : null}
     </section>
   );
 }

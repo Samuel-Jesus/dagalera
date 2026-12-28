@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { MenuMais } from "@/componentes/evento/menu-mais";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
@@ -68,61 +69,14 @@ export function CartaoTarefa({
     }
   }, [editando, tarefa.prazo, tarefa.titulo]);
 
-  if (editando) {
-    return (
-      <article className="item item-tarefa">
-        <form
-          className="item-edicao"
-          onSubmit={(evento) => {
-            evento.preventDefault();
-            void correr(async () => {
-              const ok = await onSalvar(titulo, prazo);
-              if (ok) setEditando(false);
-            });
-          }}
-        >
-          <div className="campo">
-            <label htmlFor={`editar-tarefa-${tarefa.id}`}>{textos.oQueFazer}</label>
-            <input
-              id={`editar-tarefa-${tarefa.id}`}
-              type="text"
-              value={titulo}
-              onChange={(evento) => setTitulo(evento.target.value)}
-              required
-              maxLength={80}
-            />
-          </div>
-          <div className="campo">
-            <label htmlFor={`editar-prazo-${tarefa.id}`}>{textos.prazoSeHouver}</label>
-            <input
-              id={`editar-prazo-${tarefa.id}`}
-              type="date"
-              value={prazo}
-              onChange={(evento) => setPrazo(evento.target.value)}
-            />
-          </div>
-          <div className="acoes">
-            <button className="botao botao-secundario" type="submit" disabled={ocupado}>
-              <TextoComIcone icone="salvar">{ocupado ? textos.salvando : textos.salvarTarefa}</TextoComIcone>
-            </button>
-            <button
-              className="botao botao-secundario"
-              type="button"
-              onClick={() => {
-                setEditando(false);
-                setTitulo(tarefa.titulo);
-                setPrazo(tarefa.prazo ?? "");
-              }}
-            >
-              {textos.cancelar}
-            </button>
-          </div>
-        </form>
-      </article>
-    );
+  function fecharEdicao() {
+    setEditando(false);
+    setTitulo(tarefa.titulo);
+    setPrazo(tarefa.prazo ?? "");
   }
 
   return (
+    <>
     <article className={`item item-tarefa${tarefa.feita ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
@@ -275,6 +229,55 @@ export function CartaoTarefa({
         </div>
       ) : null}
     </article>
+    <GavetaFormulario
+      aberto={editando}
+      tituloId={`titulo-editar-tarefa-${tarefa.id}`}
+      titulo={textos.editarTarefa}
+      icone="editar"
+      onFechar={fecharEdicao}
+    >
+      <form
+        className="item-edicao"
+        onSubmit={(evento) => {
+          evento.preventDefault();
+          void correr(async () => {
+            const ok = await onSalvar(titulo, prazo);
+            if (ok) setEditando(false);
+          });
+        }}
+      >
+        <div className="campo">
+          <label htmlFor={`editar-tarefa-${tarefa.id}`}>{textos.oQueFazer}</label>
+          <input
+            id={`editar-tarefa-${tarefa.id}`}
+            type="text"
+            value={titulo}
+            onChange={(evento) => setTitulo(evento.target.value)}
+            required
+            maxLength={80}
+            autoFocus
+          />
+        </div>
+        <div className="campo">
+          <label htmlFor={`editar-prazo-${tarefa.id}`}>{textos.prazoSeHouver}</label>
+          <input
+            id={`editar-prazo-${tarefa.id}`}
+            type="date"
+            value={prazo}
+            onChange={(evento) => setPrazo(evento.target.value)}
+          />
+        </div>
+        <div className="acoes">
+          <button className="botao botao-secundario" type="submit" disabled={ocupado}>
+            <TextoComIcone icone="salvar">{ocupado ? textos.salvando : textos.salvarTarefa}</TextoComIcone>
+          </button>
+          <button className="botao botao-cancelar" type="button" onClick={fecharEdicao}>
+            {textos.cancelar}
+          </button>
+        </div>
+      </form>
+    </GavetaFormulario>
+    </>
   );
 }
 

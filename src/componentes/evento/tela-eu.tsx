@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
@@ -171,46 +172,58 @@ export function TelaEu({
           </form>
         </details>
       ) : null}
-      {editandoNome && eventoAberto ? (
-        <form
-          onSubmit={(evento) => {
-            setSalvandoNome(true);
-            void onSalvarNome(evento).finally(() => setSalvandoNome(false));
+      {eventoAberto ? (
+        <GavetaFormulario
+          aberto={editandoNome}
+          tituloId="titulo-form-nome"
+          titulo={textos.corrigirNome}
+          icone="editar"
+          onFechar={() => {
+            onEditandoNome(false);
+            onNomeCorrigido(dados.eu.nome);
           }}
         >
-          <div className="campo">
-            <label htmlFor="nome-corrigido">{textos.corrigirNome}</label>
-            <input
-              id="nome-corrigido"
-              type="text"
-              autoComplete="nickname"
-              autoCapitalize="words"
-              value={nomeCorrigido}
-              onChange={(evento) => onNomeCorrigido(evento.target.value)}
-              required
-              maxLength={80}
-            />
-          </div>
-          <div className="acoes">
-            <button className="botao" type="submit" disabled={salvandoNome}>
-              <TextoComIcone icone="salvar">{salvandoNome ? textos.salvando : textos.salvarNome}</TextoComIcone>
-            </button>
-            <button
-              className="botao botao-secundario"
-              type="button"
-              onClick={() => {
-                onEditandoNome(false);
-                onNomeCorrigido(dados.eu.nome);
-              }}
-            >
-              {textos.cancelar}
-            </button>
-          </div>
-        </form>
-      ) : (
-        <div className="acoes eu-acoes">
+          <form
+            onSubmit={(evento) => {
+              setSalvandoNome(true);
+              void onSalvarNome(evento).finally(() => setSalvandoNome(false));
+            }}
+          >
+            <div className="campo">
+              <label htmlFor="nome-corrigido">{textos.corrigirNome}</label>
+              <input
+                id="nome-corrigido"
+                type="text"
+                autoComplete="nickname"
+                autoCapitalize="words"
+                value={nomeCorrigido}
+                onChange={(evento) => onNomeCorrigido(evento.target.value)}
+                required
+                maxLength={80}
+                autoFocus
+              />
+            </div>
+            <div className="acoes">
+              <button className="botao" type="submit" disabled={salvandoNome}>
+                <TextoComIcone icone="salvar">{salvandoNome ? textos.salvando : textos.salvarNome}</TextoComIcone>
+              </button>
+              <button
+                className="botao botao-cancelar"
+                type="button"
+                onClick={() => {
+                  onEditandoNome(false);
+                  onNomeCorrigido(dados.eu.nome);
+                }}
+              >
+                {textos.cancelar}
+              </button>
+            </div>
+          </form>
+        </GavetaFormulario>
+      ) : null}
+      <div className="acoes eu-acoes">
           {eventoAberto ? (
-            <button className="botao-eu botao-eu-nome" type="button" onClick={() => onEditandoNome(true)}>
+            <button className="botao-eu botao-eu-nome botao-abre-gaveta" type="button" aria-expanded={editandoNome} onClick={() => onEditandoNome(true)}>
               <TextoComIcone icone="editar">{textos.corrigirMeuNome}</TextoComIcone>
             </button>
           ) : null}
@@ -255,7 +268,6 @@ export function TelaEu({
             <TextoComIcone icone="inicio">{textos.meusEventos}</TextoComIcone>
           </Link>
         </div>
-      )}
     </section>
   );
 }

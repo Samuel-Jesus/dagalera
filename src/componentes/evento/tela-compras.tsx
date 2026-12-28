@@ -5,6 +5,7 @@ import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
 import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
 import { CartaoItem } from "@/componentes/evento/cartao-item";
+import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { CamposTags, FiltroTags } from "@/componentes/evento/tags-item";
 import { ResumoLista } from "@/componentes/evento/resumo-lista";
 import { pesoItem } from "@/componentes/evento/telas";
@@ -109,129 +110,137 @@ export function TelaCompras({
           </h2>
           {podeOrganizar ? (
             <button
-              className="botao-mini botao-assumir"
+              className="botao-mini botao-assumir botao-abre-gaveta"
               type="button"
               aria-expanded={adicionandoItem}
               aria-controls="form-item-compra"
-              onClick={() => setAdicionandoItem((atual) => !atual)}
+              onClick={() => setAdicionandoItem(true)}
             >
-              <TextoComIcone icone={adicionandoItem ? "fechar" : "adicionar"}>
-                {adicionandoItem ? textos.fechar : textos.adicionarItem}
-              </TextoComIcone>
+              <TextoComIcone icone="adicionar">{textos.adicionarItem}</TextoComIcone>
             </button>
           ) : null}
         </div>
-        {podeOrganizar && adicionandoItem ? (
-          <form
-            id="form-item-compra"
-            className="mini-form form-item"
-            onSubmit={async (evento) => {
-              evento.preventDefault();
-              setAdicionandoOcupado(true);
-              try {
-                const ok = Boolean(
-                  await enviar(`/api/eventos/${eventoId}/itens`, "POST", {
-                    nome: nomeItem,
-                    quantidade: quantidadeItem,
-                    preco: precoItem.trim() === "" ? null : dinheiroDaMascara(precoItem),
-                    observacao: observacaoItem,
-                    tags: tagsItem,
-                  }),
-                );
-                if (ok) {
-                  onNomeItem("");
-                  onQuantidadeItem("");
-                  onPrecoItem("");
-                  onObservacaoItem("");
-                  setObservacaoAberta(false);
-                  setTagsItem([]);
-                  setTagsAbertas(false);
-                  setAviso(textos.itemAdicionado);
-                }
-              } finally {
-                setAdicionandoOcupado(false);
-              }
-            }}
+        {podeOrganizar ? (
+          <GavetaFormulario
+            aberto={adicionandoItem}
+            tituloId="titulo-form-item"
+            titulo={textos.adicionarItem}
+            icone="compras"
+            onFechar={() => setAdicionandoItem(false)}
           >
-            <div className="campo">
-              <label htmlFor="nome-item">{textos.nomeItem}</label>
-              <input
-                id="nome-item"
-                type="text"
-                value={nomeItem}
-                onChange={(evento) => onNomeItem(evento.target.value)}
-                required
-                maxLength={80}
-                placeholder={textos.placeholderGelo}
-              />
-            </div>
-            <div className="form-item-principal">
+            <form
+              id="form-item-compra"
+              className="mini-form form-item"
+              onSubmit={async (evento) => {
+                evento.preventDefault();
+                setAdicionandoOcupado(true);
+                try {
+                  const ok = Boolean(
+                    await enviar(`/api/eventos/${eventoId}/itens`, "POST", {
+                      nome: nomeItem,
+                      quantidade: quantidadeItem,
+                      preco: precoItem.trim() === "" ? null : dinheiroDaMascara(precoItem),
+                      observacao: observacaoItem,
+                      tags: tagsItem,
+                    }),
+                  );
+                  if (ok) {
+                    onNomeItem("");
+                    onQuantidadeItem("");
+                    onPrecoItem("");
+                    onObservacaoItem("");
+                    setObservacaoAberta(false);
+                    setTagsItem([]);
+                    setTagsAbertas(false);
+                    setAdicionandoItem(false);
+                    setAviso(textos.itemAdicionado);
+                  }
+                } finally {
+                  setAdicionandoOcupado(false);
+                }
+              }}
+            >
               <div className="campo">
-                <label htmlFor="quantidade-item">{textos.quantidade}</label>
+                <label htmlFor="nome-item">{textos.nomeItem}</label>
                 <input
-                  id="quantidade-item"
+                  id="nome-item"
                   type="text"
-                  value={quantidadeItem}
-                  onChange={(evento) => onQuantidadeItem(evento.target.value)}
-                  maxLength={40}
-                  placeholder={textos.placeholderQuantidade}
+                  value={nomeItem}
+                  onChange={(evento) => onNomeItem(evento.target.value)}
+                  required
+                  maxLength={80}
+                  placeholder={textos.placeholderGelo}
+                  autoFocus
                 />
               </div>
-              <div className="campo">
-                <label htmlFor="preco-item">{textos.precoUnidade}</label>
-                <input
-                  id="preco-item"
-                  type="text"
-                  inputMode="decimal"
-                  value={precoItem}
-                  onChange={(evento) => onPrecoItem(mascaraDinheiro(evento.target.value))}
-                  placeholder="0,00"
-                />
+              <div className="form-item-principal">
+                <div className="campo">
+                  <label htmlFor="quantidade-item">{textos.quantidade}</label>
+                  <input
+                    id="quantidade-item"
+                    type="text"
+                    value={quantidadeItem}
+                    onChange={(evento) => onQuantidadeItem(evento.target.value)}
+                    maxLength={40}
+                    placeholder={textos.placeholderQuantidade}
+                  />
+                </div>
+                <div className="campo">
+                  <label htmlFor="preco-item">{textos.precoUnidade}</label>
+                  <input
+                    id="preco-item"
+                    type="text"
+                    inputMode="decimal"
+                    value={precoItem}
+                    onChange={(evento) => onPrecoItem(mascaraDinheiro(evento.target.value))}
+                    placeholder="0,00"
+                  />
+                </div>
               </div>
-            </div>
-            <p className="ajuda">{textos.ajudaPreco}</p>
-            {mostrarObservacao ? (
-              <div className="campo">
-                <label htmlFor="observacao-item">{textos.observacao}</label>
-                <input
-                  id="observacao-item"
-                  type="text"
-                  value={observacaoItem}
-                  onChange={(evento) => onObservacaoItem(evento.target.value)}
-                  maxLength={140}
-                  placeholder={textos.placeholderObsItem}
-                  autoFocus={observacaoAberta}
-                />
-              </div>
-            ) : (
-              <button
-                className="form-item-observacao"
-                type="button"
-                onClick={() => setObservacaoAberta(true)}
-              >
+              <p className="ajuda">{textos.ajudaPreco}</p>
+              {mostrarObservacao ? (
+                <div className="campo">
+                  <label htmlFor="observacao-item">{textos.observacao}</label>
+                  <input
+                    id="observacao-item"
+                    type="text"
+                    value={observacaoItem}
+                    onChange={(evento) => onObservacaoItem(evento.target.value)}
+                    maxLength={140}
+                    placeholder={textos.placeholderObsItem}
+                    autoFocus={observacaoAberta}
+                  />
+                </div>
+              ) : (
+                <button
+                  className="form-item-observacao"
+                  type="button"
+                  onClick={() => setObservacaoAberta(true)}
+                >
                   {textos.adicionarObservacao}
+                </button>
+              )}
+              {mostrarTags ? (
+                <CamposTags
+                  id="tags-item"
+                  tags={tagsItem}
+                  sugestoes={tagsDisponiveis}
+                  onTags={setTagsItem}
+                />
+              ) : (
+                <button
+                  className="form-item-observacao"
+                  type="button"
+                  onClick={() => setTagsAbertas(true)}
+                >
+                  {textos.adicionarTag}
+                </button>
+              )}
+              <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
+                <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarItem}</TextoComIcone>
               </button>
-            )}
-            {mostrarTags ? (
-              <CamposTags
-                id="tags-item"
-                tags={tagsItem}
-                sugestoes={tagsDisponiveis}
-                onTags={setTagsItem}
-              />
-            ) : (
-              <button
-                className="form-item-observacao"
-                type="button"
-                onClick={() => setTagsAbertas(true)}
-              >
-                {textos.adicionarTag}
-              </button>
-            )}
-            <button className="botao botao-secundario" type="submit" disabled={adicionandoOcupado}>
-              <TextoComIcone icone="adicionar">{adicionandoOcupado ? textos.adicionando : textos.adicionarItem}</TextoComIcone>
-            </button>
-          </form>
+            </form>
+          </GavetaFormulario>
         ) : null}
 
         {calculoAntesDaLista ? blocoChurrasco : null}

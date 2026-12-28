@@ -4915,7 +4915,7 @@ button.churrasco-pendencia:focus-visible {
   overscroll-behavior: contain;
 }
 
-.gaveta-evento:not(.gaveta-mais).cartao {
+.gaveta-evento:not(.gaveta-mais):not(.folha-formulario).cartao {
   padding-bottom: calc(var(--lip) + 0.28rem);
 }
 
@@ -4972,6 +4972,103 @@ button.churrasco-pendencia:focus-visible {
   justify-content: center;
   margin-top: var(--espaco-4);
   margin-bottom: 0;
+}
+
+.gaveta-evento.folha-formulario {
+  position: fixed;
+  top: auto;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  z-index: 15;
+  width: auto;
+  max-width: none;
+  max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top, 0px)));
+  margin: 0;
+  padding: 0.55rem 1.05rem calc(1.7rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px;
+  transform-origin: bottom center;
+  animation-name: folha-formulario-sobe;
+}
+
+.gaveta-evento.folha-formulario.saindo {
+  animation-name: folha-formulario-desce;
+}
+
+.gaveta-evento.folha-formulario[data-teclado-aberto="sim"] {
+  padding-bottom: 1.7rem;
+}
+
+.folha-formulario .gaveta-evento-corpo {
+  padding-bottom: 0.2rem;
+}
+
+.folha-formulario-alca {
+  width: 2.4rem;
+  height: 0.28rem;
+  margin: 0.1rem auto 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 18%, transparent);
+}
+
+.folha-formulario .aviso-evento-topo {
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.folha-formulario .mini-form,
+.folha-formulario .item-edicao,
+.folha-formulario .pessoas-form,
+.folha-formulario .pessoa-pagamento-form {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.folha-formulario .campo:last-of-type {
+  margin-bottom: var(--espaco-3);
+}
+
+.folha-formulario .acoes,
+.folha-formulario .pessoa-pagamento-acoes,
+.gaveta-regras .acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.folha-formulario .acoes .botao:not(.botao-cancelar),
+.gaveta-regras .acoes .botao:not(.botao-cancelar) {
+  flex: 1 1 10rem;
+}
+
+.botao-cancelar {
+  width: auto;
+  min-height: 2.25rem;
+  padding: 0.28rem 0.78rem 0.38rem;
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-field);
+  font-size: 0.8rem;
+}
+
+@keyframes folha-formulario-sobe {
+  from {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes folha-formulario-desce {
+  to {
+    opacity: 1;
+    transform: translateY(100%);
+  }
 }
 
 @keyframes gaveta-mais-sair {
@@ -5494,7 +5591,7 @@ form > .botao + .botao,
     border-radius: 26px;
   }
 
-  .gaveta-evento:not(.gaveta-mais).cartao {
+  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario).cartao {
     padding-bottom: calc(var(--lip) + 0.01rem);
   }
 
@@ -5594,6 +5691,20 @@ form > .botao + .botao,
   .gaveta-mais.cartao {
     padding: 0.85rem 0.75rem calc(0.85rem + 5px);
     border-radius: 26px;
+  }
+
+  .gaveta-evento.folha-formulario {
+    right: 8px;
+    left: 8px;
+    bottom: 0;
+    width: auto;
+    max-height: min(94dvh, calc(100dvh - env(safe-area-inset-top, 0px)));
+    padding: 0.45rem 0.9rem calc(1.6rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 26px;
+  }
+
+  .gaveta-evento.folha-formulario[data-teclado-aberto="sim"] {
+    padding-bottom: 1.6rem;
   }
 
   .voltar-tela {
@@ -5729,9 +5840,17 @@ form > .botao + .botao,
     border-radius: 14px;
   }
 
-  .gaveta-evento:not(.gaveta-mais) {
+  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario) {
     width: min(22.5rem, calc(100vw - 16px));
     max-height: min(28rem, calc(100dvh - 7rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  }
+
+  .gaveta-evento.folha-formulario {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    margin: 0;
   }
 
   .campo-foto-video {

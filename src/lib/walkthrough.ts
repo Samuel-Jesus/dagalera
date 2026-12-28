@@ -265,24 +265,6 @@ export function indiceDoPasso(id: string | null | undefined): number {
   return indice >= 0 ? indice : 0;
 }
 
-const CHAVE_WALKTHROUGH = "organiza-walkthrough-visto";
-
-export function walkthroughVisto(): boolean {
-  try {
-    return window.localStorage.getItem(CHAVE_WALKTHROUGH) === "1";
-  } catch {
-    return true;
-  }
-}
-
-export function marcarWalkthroughVisto() {
-  try {
-    window.localStorage.setItem(CHAVE_WALKTHROUGH, "1");
-  } catch {
-    /* O walkthrough continua disponível pelo atalho. */
-  }
-}
-
 export function destinoWalkthrough(voltar?: string | null): string {
   if (voltar && voltar.startsWith("/") && !voltar.startsWith("//") && !voltar.startsWith("/conhecer")) {
     return voltar;

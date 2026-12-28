@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { BlocoFaltando } from "@/componentes/evento/bloco-faltando";
 import type { TelaEvento } from "@/componentes/evento/telas";
@@ -10,7 +9,6 @@ import { formatarDinheiro } from "@/lib/churrasco";
 import { textoData } from "@/lib/quando";
 import { nomeCalculoExibido, textoQuantidadeCalculo } from "@/lib/textos";
 import type { EventoAberto, ItemPublico, TarefaPublica } from "@/lib/tipos";
-import { hrefWalkthrough } from "@/lib/walkthrough";
 
 export function TelaInicio({
   dados,
@@ -249,11 +247,6 @@ export function TelaInicio({
             {textos.compartilhar}
             <span>{textos.linkEResumo}</span>
           </button>
-          <Link className="grade-conhecer" href={hrefWalkthrough(`/e/${dados.evento.id}`)}>
-            <IconeClay nome="conhecer" tamanho="lg" />
-            {textos.comoFunciona}
-            <span>{textos.comoUsar}</span>
-          </Link>
         </div>
       </section>
     </div>

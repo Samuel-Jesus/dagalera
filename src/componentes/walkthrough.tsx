@@ -10,7 +10,6 @@ import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import {
   destinoWalkthrough,
   indiceDoPasso,
-  marcarWalkthroughVisto,
   passosWalkthrough,
   type CenaWalkthrough,
 } from "@/lib/walkthrough";
@@ -296,10 +295,6 @@ export function Walkthrough({ passoInicial, voltar }: { passoInicial?: string; v
     },
     [passos, voltar],
   );
-
-  useEffect(() => {
-    marcarWalkthroughVisto();
-  }, []);
 
   useEffect(() => {
     let ativo = true;

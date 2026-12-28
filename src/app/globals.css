@@ -1961,10 +1961,6 @@ button.link-evento {
   background: color-mix(in srgb, var(--ceu) 18%, var(--rebaixo));
 }
 
-.cartao .grade-telas .grade-conhecer {
-  background: color-mix(in srgb, var(--lilas) 26%, var(--rebaixo));
-}
-
 .grade-telas button:active,
 .grade-telas a:active,
 .lista-mais button:active,

@@ -90,7 +90,7 @@ A marca fica no topo. O bloco de entrar fica no centro vertical do espaço abaix
 
 ### Walkthrough
 
-O walkthrough apresenta o app em passos curtos, no idioma escolhido neste aparelho. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A escolha de idioma também aparece no walkthrough. A primeira abertura da home mostra o walkthrough, com conta nova ou antiga. Depois, **Como funciona** fica na entrada, na home, no início do evento e em Mais. A pessoa avança, volta ou pula. Cada passo entra com um fade curto, e o ponto atual se alarga com uma transição curta. No último passo, entra, vê seus eventos ou volta ao evento.
+O walkthrough apresenta o app em passos curtos, no idioma escolhido neste aparelho. Cada passo tem título, frase de uso, um exemplo da tela e o que fazer. A escolha de idioma também aparece no walkthrough. O walkthrough abre só quando a pessoa toca em **Como funciona**, na entrada, na home ou em Mais. A pessoa avança, volta ou pula. Cada passo entra com um fade curto, e o ponto atual se alarga com uma transição curta. No último passo, entra, vê seus eventos ou volta ao evento.
 
 ### Entrada do evento
 

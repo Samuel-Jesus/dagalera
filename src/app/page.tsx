@@ -13,7 +13,6 @@ import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
 import { traduzirErro } from "@/lib/traduzir-erro";
-import { walkthroughVisto } from "@/lib/walkthrough";
 
 type Sessao = {
   autenticado: boolean;
@@ -39,12 +38,6 @@ export default function PaginaInicial() {
     setNomeConta(dados.nome ?? "");
     setEventos(dados.eventos ?? []);
   }
-
-  useEffect(() => {
-    if (!walkthroughVisto()) {
-      window.location.replace("/conhecer");
-    }
-  }, []);
 
   useEffect(() => {
     let ativo = true;

@@ -257,7 +257,7 @@ O organizador adiciona itens que precisam ser comprados para o evento. Cada item
 - Item novo aparece na lista de compras.
 - Item sem quantidade continua válido.
 - Item sem preço continua válido.
-- Item sem responsável fica marcado como pendente.
+- Item sem responsável fica marcado como pendente: o card fica amarelo, o resumo conta **Quem vai?** e, com o evento aberto, **Eu compro** assume o item.
 - Só o organizador cria, edita ou remove item.
 - O organizador pode marcar o item com tags, como Churrasco ou outra coisa.
 - Item colocado pelo cálculo entra com quantidade, preço da unidade e a tag Churrasco.

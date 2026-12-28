@@ -1841,7 +1841,9 @@ textarea:focus {
 .secao-cabeca .botao-mini {
   flex: 0 0 auto;
   margin-left: auto;
-  padding: 0.4rem 0.75rem 0.55rem;
+  min-height: 2.15rem;
+  padding: 0.22rem 0.55rem 0.32rem;
+  font-size: 0.72rem;
 }
 
 .resumo-grupo {
@@ -3789,7 +3791,7 @@ button.selo-pago:focus-visible {
   flex: 1 1 auto;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.32rem 0.4rem;
+  gap: 0.24rem 0.32rem;
   min-width: 0;
 }
 
@@ -3820,16 +3822,20 @@ button.selo-pago:focus-visible {
   padding: 0.7rem 0.75rem calc(0.7rem + 3px);
 }
 
+.item-compra {
+  padding: 0.52rem 0.58rem calc(0.52rem + 3px);
+}
+
 .item-compra .item-cabeca,
 .item-tarefa .item-cabeca {
   align-items: flex-start;
-  margin: 0 0 0.48rem;
+  margin: 0 0 0.36rem;
 }
 
 .item-compra h3,
 .item-tarefa h3 {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 0.96rem;
   line-height: 1.2;
 }
 
@@ -3917,9 +3923,9 @@ button.selo-pago:focus-visible {
   padding: 0.04rem 0.46rem;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--lilas) 16%, var(--cartao));
+  background: var(--lilas);
   box-shadow: none;
-  color: var(--tinta-suave);
+  color: var(--tinta);
   font-family: var(--fonte-titulo), sans-serif;
   font-size: 0.68rem;
   font-weight: 800;
@@ -3927,9 +3933,26 @@ button.selo-pago:focus-visible {
 }
 
 .item-tag-churrasco,
+.filtro-tags button.item-tag-churrasco,
+.campo-tags-opcoes button.item-tag-churrasco,
 .campo-tags-opcoes button.ligada.item-tag-churrasco {
-  background: color-mix(in srgb, var(--pessego) 42%, var(--cartao));
+  background: var(--pessego);
   color: var(--tinta);
+}
+
+.item-compra .item-tag {
+  background: var(--cartao);
+}
+
+.item-compra .item-tag-churrasco {
+  background: var(--pessego);
+}
+
+.item-compra .item-quem,
+.item-compra .item-sem-preco,
+.item-compra .pendente,
+.item-compra .item-estado {
+  background: var(--cartao);
 }
 
 .filtro-tags {
@@ -3943,9 +3966,27 @@ button.selo-pago:focus-visible {
   padding: 0.12rem 0.55rem;
 }
 
+.filtro-tags button,
+.campo-tags-opcoes button {
+  background: var(--rebaixo);
+  color: var(--tinta-suave);
+}
+
 .filtro-tags button.ligada,
 .campo-tags-opcoes button.ligada {
-  background: color-mix(in srgb, var(--lilas) 34%, var(--cartao));
+  background: var(--lilas);
+  color: var(--tinta);
+}
+
+.filtro-tags button.item-tag-churrasco,
+.campo-tags-opcoes button.item-tag-churrasco {
+  background: color-mix(in srgb, var(--pessego) 62%, var(--cartao));
+  color: var(--tinta);
+}
+
+.filtro-tags button.ligada.item-tag-churrasco,
+.campo-tags-opcoes button.ligada.item-tag-churrasco {
+  background: var(--pessego);
   color: var(--tinta);
 }
 
@@ -4066,10 +4107,10 @@ button.selo-pago:focus-visible {
 }
 
 .item-acoes-compactas .botao-mini {
-  min-height: 2.2rem;
-  padding: 0.22rem 0.7rem 0.32rem;
+  min-height: 2.05rem;
+  padding: 0.16rem 0.58rem 0.24rem;
   border-radius: 12px;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
 }
 
 .item-acoes-compactas .botao-mini.botao-mini-quiet {
@@ -4535,7 +4576,7 @@ a.botao {
 }
 
 .churrasco-interno {
-  margin: var(--espaco-4) 0 0;
+  margin: 1.25rem 0 0;
   padding: 0.85rem 0.85rem 0.95rem;
   border-radius: var(--raio-mini);
   background: color-mix(in srgb, var(--pessego) 22%, var(--rebaixo));
@@ -4545,7 +4586,27 @@ a.botao {
 #compras > .secao-cabeca + .churrasco-interno,
 #compras > form + .churrasco-interno {
   margin-top: var(--espaco-3);
-  margin-bottom: var(--espaco-4);
+  margin-bottom: 1.25rem;
+}
+
+#compras .lista-resumo {
+  margin-bottom: 0.55rem;
+}
+
+#compras .filtro-tags {
+  margin-bottom: var(--espaco-3);
+}
+
+#compras .pilha {
+  gap: 0.48rem;
+}
+
+#notas-compras {
+  margin-top: 1.25rem;
+}
+
+#notas-compras .lista-resumo {
+  margin-bottom: var(--espaco-3);
 }
 
 .bloco-churrasco .titulo-secao {
@@ -5020,7 +5081,9 @@ button.churrasco-pendencia:focus-visible {
   box-shadow: var(--pouf-field);
 }
 
-.cartao .lista li.pessoa-item {
+.cartao .lista li.pessoa-item,
+.cartao .item.item-compra,
+.cartao .item.nota-compra {
   box-shadow: var(--pouf-control);
 }
 
@@ -5062,6 +5125,19 @@ button.churrasco-pendencia:focus-visible {
 
 .cartao .item.item-feito .item-estado {
   background: var(--cartao);
+}
+
+.cartao .item.item-compra.item-falta {
+  background: color-mix(in srgb, var(--manteiga) 42%, var(--rebaixo));
+}
+
+.cartao .item.item-compra.item-pego {
+  background: var(--lilas-suave);
+}
+
+.cartao .item.item-compra.item-feito {
+  background: var(--menta);
+  box-shadow: var(--pouf-control);
 }
 
 .cartao .item .pendente,
@@ -5842,6 +5918,18 @@ form > .botao + .botao,
     padding: 0.7rem 0.75rem calc(0.7rem + 3px);
   }
 
+  .item-compra {
+    padding: 0.48rem 0.52rem calc(0.48rem + 3px);
+  }
+
+  .item-compra h3 {
+    font-size: 0.92rem;
+  }
+
+  #compras .pilha {
+    gap: 0.42rem;
+  }
+
   .item h3 {
     font-size: 0.98rem;
   }
@@ -5870,7 +5958,8 @@ form > .botao + .botao,
   }
 
   .item .item-acoes-compactas .botao-mini {
-    min-height: 2.2rem;
+    min-height: 2.05rem;
+    font-size: 0.76rem;
   }
 
   .item .item-acoes-compactas .botao-mini.botao-mini-quiet {
@@ -5884,7 +5973,7 @@ form > .botao + .botao,
 
   .item-acoes-compactas .botao-assumir {
     flex: 1 1 8.5rem;
-    min-height: 2.2rem;
+    min-height: 2.05rem;
   }
 
   .botao-mini.botao-opcoes-rotulo {
@@ -5989,7 +6078,9 @@ form > .botao + .botao,
   .secao-cabeca .botao-mini {
     width: auto;
     margin-left: auto;
-    padding-inline: 0.62rem;
+    min-height: 2.05rem;
+    padding: 0.18rem 0.5rem 0.26rem;
+    font-size: 0.7rem;
   }
 
   .caixa-total {
@@ -6155,7 +6246,7 @@ form > .botao + .botao,
 
 .grade-notas {
   display: grid;
-  gap: var(--espaco-3);
+  gap: 0.65rem;
 }
 
 @media (min-width: 40.01rem) {
@@ -6166,8 +6257,8 @@ form > .botao + .botao,
 
 .nota-compra {
   display: grid;
-  gap: 0.4rem;
-  padding: 0.7rem 0.75rem calc(0.7rem + 3px);
+  gap: 0.45rem;
+  padding: 0.72rem 0.78rem calc(0.72rem + 3px);
 }
 
 .nota-abrir {
@@ -6583,9 +6674,13 @@ a.marca {
   background: var(--manteiga);
 }
 
+.walkthrough-item-falta {
+  background: color-mix(in srgb, var(--manteiga) 42%, var(--rebaixo));
+}
+
 .walkthrough-feito,
 .walkthrough-item-feito {
-  background: var(--menta-suave);
+  background: var(--menta);
 }
 
 .walkthrough-feito {

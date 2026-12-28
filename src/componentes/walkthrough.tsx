@@ -113,14 +113,10 @@ function CenaPresenca({ textos }: { textos: Textos }) {
 function CenaCompras({ textos }: { textos: Textos }) {
   return (
     <>
-      <div className="walkthrough-item">
+      <div className="walkthrough-item walkthrough-item-falta">
         <div className="walkthrough-item-topo">
           <strong>{textos.walkGelo}</strong>
           <span className="walkthrough-qtd">{textos.walkDoisSacos}</span>
-          <span className="walkthrough-pendente">
-            <IconeClay nome="aviso" tamanho="sm" />
-            {textos.quemVai}
-          </span>
         </div>
         <p className="walkthrough-botao-exemplo">
           <TextoComIcone icone="compras">{textos.euCompro}</TextoComIcone>

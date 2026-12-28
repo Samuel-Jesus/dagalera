@@ -255,6 +255,9 @@ export function TelaCompras({
               totalVarios={textos.itens}
               pendentes={dados.itens.filter((item) => !item.compraFeita && item.compradores.length === 0).length}
               pendenteTexto={textos.semComprador}
+              feitas={dados.itens.filter((item) => item.compraFeita).length}
+              feitaUm={textos.feitaUm}
+              feitaVarios={textos.feitas}
             />
             <div id="lista-compras">
               <FiltroTags tags={tagsDisponiveis} ativa={filtroTag} onAtiva={setFiltroTag} />

@@ -88,6 +88,10 @@ export function CartaoItem({
 
   const nomeExibido = nomeCalculoExibido(item.nome, idioma);
   const quantidadeExibida = item.quantidade ? textoQuantidadeCalculo(item.quantidade, idioma) : "";
+  const semPrecoChurrasco =
+    item.preco == null && (item.tags ?? []).some((tag) => mesmaTag(tag, TAG_CHURRASCO));
+  const estadoItem = item.compraFeita ? " item-feito" : item.compradores.length === 0 ? " item-falta" : " item-pego";
+  const podeAssumir = !encerrado && !item.compraFeita;
 
   function fecharEdicao() {
     setEditando(false);
@@ -100,7 +104,7 @@ export function CartaoItem({
 
   return (
     <>
-    <article className={`item item-compra${Boolean(item.compraFeita) ? " item-feito" : ""}${menuAberto ? " menu-aberto" : ""}`}>
+    <article className={`item item-compra${estadoItem}${menuAberto ? " menu-aberto" : ""}`}>
       <div className="item-cabeca">
         <div className="item-titulo">
           <h3>{nomeExibido}</h3>
@@ -110,7 +114,7 @@ export function CartaoItem({
               {formatarDinheiro(item.preco)}
               {item.quantidade ? ` · ${formatarDinheiro(totalDoItem(item.preco, item.quantidade))}` : ""}
             </p>
-          ) : (item.tags ?? []).some((tag) => mesmaTag(tag, TAG_CHURRASCO)) ? (
+          ) : semPrecoChurrasco ? (
             <p className="item-sem-preco">{textos.semPreco}</p>
           ) : null}
           {Boolean(item.compraFeita) ? (
@@ -119,10 +123,14 @@ export function CartaoItem({
               {textos.compraFeita}
             </p>
           ) : item.compradores.length === 0 ? (
-            <p className="pendente">
-              <IconeClay nome="aviso" tamanho="sm" />
-              {textos.quemVai}
-            </p>
+            podeAssumir ? (
+              <span className="sr-only">{textos.quemVai}</span>
+            ) : (
+              <p className="pendente">
+                <IconeClay nome="aviso" tamanho="sm" />
+                {textos.quemVai}
+              </p>
+            )
           ) : null}
           {item.compradores.map((pessoa) => (
             <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
@@ -142,9 +150,7 @@ export function CartaoItem({
             </span>
           ))}
           <ChipsTags tags={item.tags ?? []} />
-          {item.observacao && !obsOculta ? (
-            <p className="item-nota">{item.observacao}</p>
-          ) : null}
+          {item.observacao && !obsOculta ? <p className="item-nota">{item.observacao}</p> : null}
         </div>
         {organizador ? (
           <MenuMais

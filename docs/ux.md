@@ -143,18 +143,18 @@ O organizador pode calcular para outro número de pessoas e dizer quantos bebem 
 Cada item mostra:
 
 - nome do item;
-- quantidade, preço e pendência na mesma linha do nome;
+- quantidade e preço na mesma linha do nome;
 - selo **Sem preço**, quando o item tem a tag Churrasco e ainda não tem preço;
-- tags discretas, se houver, como Churrasco;
+- tags discretas, se houver, no fundo branco do card; Churrasco usa o pêssego;
 - observação, se houver;
-- quem compra, no lugar de “Quem vai?” quando alguém assume;
+- quem compra, quando alguém assume;
 - ação “Eu compro”.
 
 Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar”, e o organizador pode tirar alguém da compra.
 
-Item sem ninguém aparece como “Quem vai?”. Compra feita aparece com o selo correspondente, e o bloco muda o fundo para menta. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
+Item sem ninguém fica no fundo amarelo claro, e **Eu compro** pede quem assume. O selo **Quem vai?** fica no resumo da lista e em **O que ainda falta**. Se o evento já estiver encerrado, o item mostra **Quem vai?**, porque as ações saem da tela. Item já pego fica lilás claro. Compra feita aparece com o selo correspondente, e o bloco muda o fundo para menta. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
-Acima da lista, o resumo diz quantos itens existem e quantos estão sem comprador. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. Se houver tags, uma fileira discreta filtra a lista. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
+Acima da lista, o resumo diz quantos itens existem, quantos estão sem comprador e quantas compras já foram feitas. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. O que já foi feito também fica em menta escura. Se houver tags, uma fileira filtra a lista: a tag escolhida fica lilás, e Churrasco fica pêssego. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
 
 O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade, preço, observação e tags num bottom sheet. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Dá para buscar o nome. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
@@ -242,7 +242,7 @@ Lista vazia não some. A frase explica o estado.
 
 ### Pendente
 
-Item ou tarefa sem responsável usa texto, não só cor. No topo, cada pendência diz o tipo, o que falta e para onde ir. O número do que falta aparece maior que o restante do texto. Cada tipo usa um tom próprio sobre o amarelo de pendência. A linha fica compacta, e o nome longo no selo cabe em uma linha.
+Tarefa sem responsável mostra o texto **Falta alguém fazer**. Compra sem comprador fica no fundo amarelo e oferece **Eu compro**; o resumo da lista e **O que ainda falta** usam o texto **Quem vai?**. No topo, cada pendência diz o tipo, o que falta e para onde ir. O número do que falta aparece maior que o restante do texto. Cada tipo usa um tom próprio sobre o amarelo de pendência. A linha fica compacta, e o nome longo no selo cabe em uma linha.
 
 ### Sucesso
 

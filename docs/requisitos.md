@@ -892,17 +892,17 @@ O texto do push segue o idioma deste aparelho. Evento Finalizado ou Cancelado ai
 **Prioridade:** P1  
 **Status:** Pendente de verificação pelo usuário
 
-A conta da pessoa passa a ter um perfil, além do nome. O perfil guarda gênero, quanto calça e quanto veste. Esses dados ajudam o amigo secreto: quem tirou alguém precisa saber o tamanho na hora de escolher o presente.
+A conta da pessoa passa a ter um perfil, além do nome. O perfil guarda gênero, quanto calça e quanto veste. Esses dados ajudam o amigo secreto: quem tirou alguém precisa saber o tamanho na hora de escolher o presente. O perfil também guarda as bebidas que a pessoa costuma tomar, como no RF-54.
 
-O perfil é da conta, não de um evento. A pessoa preenche uma vez e o mesmo perfil vale nos eventos em que ela entrar. Os dados do churrasco continuam em cada evento, em Minha participação: adulto ou criança, carne e acompanhantes mudam de festa para festa.
+O perfil é da conta, não de um evento. A pessoa preenche uma vez e o mesmo perfil vale nos eventos em que ela entrar. Adulto ou criança, carne e acompanhantes continuam em cada evento, em Minha participação: mudam de festa para festa. As bebidas do perfil entram no evento na hora da presença. A pessoa pode ajustar as bebidas daquela festa, como no RF-54.
 
-Gênero, quanto calça e quanto veste são opcionais. Sem eles, a pessoa entra no evento e no amigo secreto do mesmo jeito. O cadastro continua pedindo só telefone e nome.
+Gênero, quanto calça, quanto veste e as bebidas são opcionais. Sem eles, a pessoa entra no evento e no amigo secreto do mesmo jeito. O cadastro continua pedindo só telefone e nome.
 
 Gênero, quando preenchido, é Masculino ou Feminino. Quanto calça e quanto veste aceitam o tamanho que a pessoa usa, como 38, 40, P, M ou G. Cada campo cabe num tamanho curto.
 
 A pessoa vê e corrige o próprio perfil depois de entrar, na home, e também pelo atalho em Minha participação. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta neste app, então não guarda esse perfil.
 
-A lista de pessoas continua mostrando só o nome. Gênero e tamanhos não aparecem para o grupo. Telefone de outra pessoa continua oculto.
+A lista de pessoas continua mostrando só o nome. Gênero, tamanhos e bebidas não aparecem para o grupo. Telefone de outra pessoa continua oculto.
 
 No amigo secreto, depois do sorteio, só quem tirou aquela pessoa vê o gênero e os tamanhos dela, junto com a dica do presente. Antes do sorteio, ninguém vê o perfil das outras pessoas. Quem organiza também não vê o perfil das outras pessoas, a menos que tenha tirado aquela pessoa no sorteio.
 
@@ -911,19 +911,21 @@ Se a pessoa corrigir o perfil, quem a tirou lê o valor novo. Evento Finalizado 
 **Aceite:**
 
 - Depois de entrar, a pessoa abre o próprio perfil.
-- O perfil mostra o nome, o gênero, quanto calça e quanto veste.
-- A pessoa corrige o gênero, quanto calça e quanto veste. O nome continua no RF-05.
-- Gênero, quanto calça e quanto veste são opcionais.
+- O perfil mostra o nome, o gênero, quanto calça, quanto veste e as bebidas, como no RF-54.
+- A pessoa corrige o gênero, quanto calça e quanto veste. O nome continua no RF-05. As bebidas do perfil seguem o RF-54.
+- Gênero, quanto calça, quanto veste e as bebidas são opcionais.
 - Sem esses dados, a pessoa entra no evento e no amigo secreto.
 - O cadastro continua pedindo só telefone e nome.
+- As bebidas habituais ficam no perfil. O evento guarda as bebidas daquela festa, como no RF-54.
 - Gênero aceita Masculino ou Feminino. Outro valor não é aceito.
 - Quanto calça e quanto veste aceitam o tamanho informado pela pessoa, até um limite curto. Texto vazio deixa o campo sem tamanho.
 - O perfil fica na conta. O mesmo gênero e os mesmos tamanhos aparecem em outro evento da mesma pessoa.
-- Os dados do churrasco continuam por evento e não entram neste perfil.
+- Adulto ou criança, carne e acompanhantes continuam por evento e ficam fora deste perfil.
+- As bebidas habituais ficam no perfil e pré-preenchem o evento, como no RF-54.
 - A home, depois de entrar, leva ao perfil.
 - Minha participação também leva ao perfil.
 - Quem organiza não altera o perfil de outra pessoa.
-- A lista de pessoas não mostra gênero, quanto calça nem quanto veste.
+- A lista de pessoas não mostra gênero, quanto calça, quanto veste nem as bebidas.
 - O resumo do grupo não mostra gênero nem tamanhos.
 - Telefone de outra pessoa continua oculto no perfil.
 - Antes do sorteio, ninguém vê o perfil das outras pessoas.
@@ -971,7 +973,7 @@ Se a pessoa estiver em mais de um evento com MCP e WhatsApp ligados, o chat perg
 
 A pessoa pergunta com as próprias palavras. Exemplos: quem vai, o que falta comprar, quais tarefas estão abertas, qual é a data e o local, quanto está o valor por pessoa, qual é a chave Pix, se ela já pagou, o que o churrasco sugere e quais brincadeiras estão na frente. Quem organiza também pode perguntar o caixa e quem ainda não pagou. O convidado não recebe o caixa nem a lista de quem pagou.
 
-A pessoa também pode pedir para fazer o que já faria no app. O convidado pode assumir ou largar uma compra, assumir ou largar uma tarefa, marcar como feito o que ele mesmo pode marcar, colocar uma brincadeira, votar e corrigir os próprios dados do churrasco e do perfil. Quem organiza também pode cadastrar item e tarefa, colocar alguém como responsável e marcar pagamento. A ação no chat segue a mesma permissão da tela. Convidado não cria item, não cria tarefa, não marca pagamento e não coloca outra pessoa como responsável.
+A pessoa também pode pedir para fazer o que já faria no app. O convidado pode assumir ou largar uma compra, assumir ou largar uma tarefa, marcar como feito o que ele mesmo pode marcar, colocar uma brincadeira, votar e corrigir os próprios dados do churrasco, do perfil e das bebidas. Quem organiza também pode cadastrar item e tarefa, colocar alguém como responsável e marcar pagamento. A ação no chat segue a mesma permissão da tela. Convidado não cria item, não cria tarefa, não marca pagamento e não coloca outra pessoa como responsável.
 
 Algumas ações continuam só no app, porque pedem confirmação ou mudam o evento inteiro: sair da lista, tirar alguém da lista, encerrar, cancelar, reabrir, deletar o evento, ligar ou desligar o WhatsApp, ligar ou desligar o MCP e disparar as mensagens de cobrança. O sorteio do amigo secreto também fica no app.
 
@@ -1000,7 +1002,7 @@ Evento Finalizado ou Cancelado responde perguntas e não faz ação que altere o
 - O convidado pode pedir para assumir ou largar uma compra ou uma tarefa, no mesmo critério da tela.
 - O convidado pode pedir para marcar como feito o que ele mesmo pode marcar na tela.
 - O convidado pode pedir para colocar uma brincadeira e votar.
-- O convidado pode pedir para corrigir os próprios dados do churrasco e do perfil.
+- O convidado pode pedir para corrigir os próprios dados do churrasco, do perfil e das bebidas.
 - Quem organiza pode pedir para cadastrar item e tarefa, colocar alguém como responsável e marcar pagamento.
 - Convidado não cria item, não cria tarefa, não marca pagamento e não coloca outra pessoa como responsável pelo chat.
 - Sair da lista, tirar alguém da lista, encerrar, cancelar, reabrir, deletar, ligar o WhatsApp, ligar o MCP, disparar cobrança e sortear o amigo secreto continuam no app.
@@ -1065,6 +1067,66 @@ Quem organiza liga ou desliga a área. Quem confirmou pode começar uma partida.
 - Convidado não liga nem desliga a área.
 - Com o evento Finalizado ou Cancelado, dá para ler como jogar e não começa partida nova.
 - Partida de Mini games não altera brincadeiras, compras, tarefas, pagamento nem amigo secreto.
+
+### RF-54 — Guardar as preferências de bebidas
+
+**Prioridade:** P1  
+**Status:** Pendente de verificação pelo usuário
+
+A pessoa guarda quais bebidas toma. As preferências ficam no perfil da conta e também na participação daquele evento. O perfil guarda o que a pessoa costuma beber. O evento guarda o que ela vai beber naquela festa.
+
+As bebidas desta versão são Cerveja, Refrigerante e Água. A pessoa pode marcar mais de uma. Também pode escrever outra bebida, num texto curto e opcional. Sem marcar, a pessoa entra no evento do mesmo jeito. O cadastro continua pedindo só telefone e nome.
+
+Depois de entrar, a pessoa preenche as bebidas no perfil, pela home e pelo atalho em Minha participação. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta, então não guarda o perfil.
+
+Ao confirmar presença, o evento começa com as bebidas do perfil. A pessoa corrige as bebidas daquele evento em Minha participação. A correção no evento vale para aquela festa. A correção no perfil vale para os próximos eventos. Evento já confirmado mantém as bebidas gravadas naquela participação.
+
+Pessoa com telefone preenche as próprias bebidas do evento. Pessoa sem telefone não abre o evento; quem organiza pode marcar as bebidas dessa pessoa naquele evento, para o churrasco.
+
+Criança fica de fora da cerveja. Acompanhante segue a conta atual de bebidas, com a média de refrigerante e água e a porcentagem de cerveja.
+
+O cálculo do churrasco usa essas marcas. Quem marcou cerveja entra na conta de cerveja. Adulto que ainda não marcou segue a porcentagem de cerveja do RF-23. Refrigerante e água usam quem marcou essas bebidas. Quem ainda não marcou segue a média atual. O bloco mostra quantos bebem cada bebida.
+
+A lista de pessoas, o resumo do grupo e as notificações mostram o nome. Cada pessoa vê e corrige as próprias bebidas. Quem confirmou vê, no churrasco, quantos bebem cada bebida e as outras bebidas pedidas, com o nome de quem pediu, para a compra.
+
+Entrar de novo no mesmo evento mantém as bebidas daquela participação. Evento Finalizado ou Cancelado deixa as bebidas só para consulta naquele evento. A conta ainda corrige o perfil para os próximos eventos.
+
+**Aceite:**
+
+- Depois de entrar, a pessoa abre o próprio perfil e vê as bebidas habituais.
+- O perfil guarda Cerveja, Refrigerante, Água e outra bebida opcional.
+- A pessoa pode marcar mais de uma bebida.
+- Cerveja, Refrigerante, Água e outra bebida são opcionais.
+- Sem marcar bebida, a pessoa entra no evento e no churrasco.
+- O cadastro continua pedindo só telefone e nome.
+- As bebidas habituais ficam na conta. O mesmo perfil aparece em outro evento da mesma pessoa.
+- A home, depois de entrar, leva ao perfil.
+- Minha participação também leva ao perfil e mostra as bebidas daquele evento.
+- Ao confirmar presença, o evento começa com as bebidas do perfil.
+- A pessoa corrige as bebidas daquele evento em Minha participação.
+- Corrigir as bebidas do evento mantém o perfil como estava.
+- Corrigir as bebidas do perfil vale para o próximo evento. Evento já confirmado mantém as bebidas daquela participação.
+- Quem organiza não altera o perfil de outra pessoa.
+- Pessoa com telefone preenche as próprias bebidas do evento.
+- Quem organiza marca as bebidas da pessoa sem telefone naquele evento.
+- Convidado não marca as bebidas de outra pessoa.
+- Criança fica de fora da cerveja.
+- Acompanhante segue a média atual de refrigerante e água e a porcentagem de cerveja.
+- Quem marcou cerveja entra na conta de cerveja do churrasco.
+- Adulto que ainda não marcou as bebidas segue a porcentagem de cerveja do RF-23.
+- Quem marcou refrigerante ou água entra na conta daquela bebida.
+- Quem ainda não marcou refrigerante ou água segue a média atual.
+- O bloco do churrasco mostra quantos bebem cada bebida.
+- A lista de pessoas não mostra as bebidas de cada um.
+- O resumo do grupo não mostra as bebidas de cada um.
+- A notificação não mostra as bebidas de outra pessoa.
+- Telefone de outra pessoa continua oculto.
+- Quem confirmou vê, no churrasco, as outras bebidas pedidas, com o nome de quem pediu.
+- A pessoa vê as próprias bebidas no perfil e no evento.
+- Entrar de novo no mesmo evento mantém as bebidas daquela participação.
+- Visitante sem sessão não abre o perfil nem as bebidas de ninguém.
+- Com o evento Finalizado ou Cancelado, as bebidas daquele evento ficam só para consulta. A conta ainda pode corrigir o perfil para os próximos eventos.
+- Outra bebida aceita um texto curto. Texto vazio deixa o campo sem outra bebida.
 
 ## Requisitos não funcionais
 
@@ -1183,6 +1245,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 40. O WhatsApp do evento fica desligado até quem organiza ligar. Cada tipo de mensagem sai só quando quem organiza dispara. O tom vale para o evento inteiro. Pessoa sem telefone não recebe. O telefone continua oculto nas listas.
 41. Cada envio de WhatsApp fica no histórico do evento, com a mensagem, o nome de quem recebeu e o horário. Quem organiza consulta esse histórico. Cada membro pode recusar o WhatsApp e depois voltar a receber. A recusa vale só para essa pessoa.
 42. O prazo da tarefa é opcional. Só quem organiza coloca, muda ou tira o prazo. Quem confirmou vê a data. Tarefa aberta com prazo vencido avisa que o prazo passou.
+43. As bebidas habituais ficam no perfil da conta. O evento guarda as bebidas daquela festa. A pessoa corrige as próprias bebidas. Quem organiza marca as bebidas da pessoa sem telefone. Criança fica de fora da cerveja. A lista de pessoas não mostra as bebidas de cada um.
 
 ## Decisões já tomadas
 
@@ -1213,6 +1276,7 @@ Dados de um evento não aparecem em outro. A sessão e as consultas sempre levam
 - O WhatsApp do evento usa a Evolution API. Quem organiza liga o envio, escolhe o tom do evento e dispara cada tipo de mensagem.
 - Cada envio de WhatsApp fica no histórico. Cada membro pode recusar as mensagens e depois voltar a receber.
 - A tarefa pode ter prazo. O prazo é opcional e só quem organiza altera.
+- A pessoa guarda as bebidas no perfil e no evento. O churrasco usa essas preferências. A porcentagem de cerveja cobre o adulto que ainda não marcou as bebidas.
 
 ## Fora de escopo
 

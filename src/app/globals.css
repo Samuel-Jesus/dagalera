@@ -277,6 +277,7 @@ summary,
 
 .topo-icones {
   position: relative;
+  flex-wrap: nowrap;
   justify-self: end;
 }
 
@@ -322,12 +323,12 @@ summary,
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: var(--toque);
-  min-width: var(--toque);
-  min-height: var(--toque);
-  padding: 0.35rem 0.35rem 0.5rem;
+  width: 2.35rem;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  padding: 0.2rem 0.2rem 0.3rem;
   border: 0;
-  border-radius: 16px;
+  border-radius: 13px;
   background: var(--manteiga);
   box-shadow: var(--pouf-control);
   color: var(--tinta);
@@ -343,7 +344,7 @@ summary,
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  font-size: 1.05rem;
+  font-size: 0.92rem;
 }
 
 .botao-aviso .icone-clay svg {
@@ -368,15 +369,15 @@ summary,
 
 .selo-notificacao {
   position: absolute;
-  top: -0.2rem;
-  right: -0.2rem;
-  min-width: 1.15rem;
-  padding: 0.05rem 0.28rem;
+  top: -0.18rem;
+  right: -0.18rem;
+  min-width: 1.02rem;
+  padding: 0.04rem 0.24rem;
   border-radius: 999px;
   background: var(--rosa);
   color: var(--tinta);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 900;
   line-height: 1.2;
 }
@@ -5769,6 +5770,7 @@ button.churrasco-pendencia:focus-visible {
   right: 0;
   z-index: 13;
   width: min(22.5rem, calc(100vw - 2rem));
+  max-width: min(22.5rem, calc(100vw - 2rem));
   max-height: min(28rem, calc(100dvh - 8rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
   margin: 0;
   display: flex;
@@ -5779,7 +5781,7 @@ button.churrasco-pendencia:focus-visible {
 }
 
 .gaveta-evento.gaveta-regras {
-  transform-origin: calc(100% - 4.95rem) top;
+  transform-origin: calc(100% - 4.15rem) top;
 }
 
 .gaveta-evento-corpo {
@@ -5817,6 +5819,7 @@ button.churrasco-pendencia:focus-visible {
   bottom: calc(7.3rem + env(safe-area-inset-bottom, 0px));
   left: 12px;
   width: min(36rem, calc(100% - 24px));
+  max-width: none;
   max-height: min(32rem, calc(100dvh - 8.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
   margin: 0 auto;
   transform-origin: bottom center;
@@ -6377,9 +6380,9 @@ form > .botao + .botao,
   }
 
   .botao-aviso {
-    width: 2.6rem;
-    min-width: 2.6rem;
-    min-height: 2.6rem;
+    width: 2.3rem;
+    min-width: 2.3rem;
+    min-height: 2.3rem;
   }
 
   .grade-telas {

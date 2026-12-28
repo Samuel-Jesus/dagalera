@@ -1367,9 +1367,37 @@ textarea:focus {
   margin-top: var(--espaco-4);
 }
 
+.cartao.bloco {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bloco-mensagens {
+  overflow-x: clip;
+}
+
 .bloco-whatsapp {
   display: grid;
-  gap: var(--espaco-4);
+  gap: 1.15rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.bloco-whatsapp > *,
+.tons-whatsapp,
+.disparos-whatsapp,
+.historico-whatsapp,
+.tom-whatsapp,
+.disparo-whatsapp,
+.disparo-whatsapp-linha,
+.disparo-whatsapp-confirma,
+.disparo-whatsapp-acoes,
+.item-historico-whatsapp,
+.lista-historico-whatsapp,
+.vazio-historico-whatsapp,
+.whatsapp-estado {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .bloco-whatsapp > .ajuda,
@@ -1378,46 +1406,168 @@ textarea:focus {
   margin: 0;
 }
 
-.acoes-whatsapp,
-.disparos-whatsapp,
-.historico-whatsapp {
+.ajuda-disparar {
+  margin: 0 0 0.15rem;
+  color: var(--tinta-suave);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.whatsapp-estado {
   display: grid;
-  gap: var(--espaco-3);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem 0.7rem;
+  padding: 0.75rem 0.8rem calc(0.75rem + 3px);
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-field);
 }
 
-.disparos-whatsapp .titulo-secao,
-.historico-whatsapp .titulo-secao {
-  margin: 0;
-  font-size: 1.05rem;
+@media (max-width: 22rem) {
+  .whatsapp-estado {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .whatsapp-estado .botao-mini {
+    justify-self: start;
+  }
 }
 
+.whatsapp-estado-texto {
+  min-width: 0;
+}
+
+.whatsapp-estado-texto strong {
+  display: block;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.whatsapp-estado .ajuda {
+  margin: 0.18rem 0 0;
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.whatsapp-estado .botao-mini {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 2.15rem;
+  padding: 0.2rem 0.62rem 0.3rem;
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.disparos-whatsapp,
+.historico-whatsapp,
 .tons-whatsapp {
   display: grid;
   gap: var(--espaco-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-inline-size: 0;
 }
 
-.tons-whatsapp legend {
-  display: block;
-  width: 100%;
-  margin: 0 0 var(--espaco-2);
-  padding: 0;
+.historico-whatsapp {
+  margin: 0;
+  border: 0;
+}
+
+.disparos-whatsapp .titulo-secao,
+.tons-whatsapp .titulo-secao {
+  margin: 0 0 0.15rem;
+  font-size: 1.05rem;
+}
+
+.historico-whatsapp-cabeca {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-height: 2.15rem;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
   color: var(--tinta);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 900;
 }
 
+.historico-whatsapp-titulo {
+  margin: 0;
+  min-width: 0;
+  font: inherit;
+}
+
+.historico-whatsapp-cabeca::-webkit-details-marker,
+.historico-whatsapp-cabeca::marker {
+  display: none;
+  content: "";
+}
+
+.historico-whatsapp-cabeca:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.historico-whatsapp-cabeca::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-top: -0.12rem;
+  border-right: 2.5px solid var(--tinta);
+  border-bottom: 2.5px solid var(--tinta);
+  transform: rotate(45deg);
+  transition:
+    transform var(--tempo-curto) var(--curva-clay),
+    margin-top var(--tempo-curto) var(--curva-clay);
+}
+
+.historico-whatsapp[open] > .historico-whatsapp-cabeca::after {
+  margin-top: 0.12rem;
+  transform: rotate(-135deg);
+}
+
+.historico-whatsapp-cabeca .titulo-com-icone {
+  min-width: 0;
+  gap: 0.38rem;
+}
+
+.historico-whatsapp-cabeca .icone-clay-sm {
+  width: 1.55rem;
+  height: 1.55rem;
+  font-size: 0.72rem;
+  border-radius: 9px;
+}
+
+.historico-whatsapp-conta {
+  margin-left: auto;
+  padding: 0.08rem 0.4rem 0.12rem;
+  border-radius: 999px;
+  background: var(--rebaixo);
+  color: var(--tinta-suave);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.historico-whatsapp:not([open]) > :not(summary) {
+  display: none;
+}
+
 .tom-whatsapp {
-  display: flex;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
   align-items: center;
   min-height: var(--toque);
   margin: 0;
-  padding: 0.7rem 0.85rem calc(0.7rem + 3px);
+  padding: 0.62rem 0.75rem calc(0.62rem + 3px);
   border-radius: var(--raio-mini);
   background: var(--rebaixo);
   cursor: pointer;
@@ -1432,12 +1582,10 @@ textarea:focus {
 }
 
 .tom-whatsapp input[type="radio"] {
-  order: 3;
   appearance: none;
-  flex: 0 0 auto;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin: 0 0 0 auto;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin: 0;
   border: 0;
   border-radius: 999px;
   background: var(--cartao);
@@ -1480,22 +1628,118 @@ textarea:focus {
   font-family: var(--fonte-titulo), sans-serif;
   font-weight: 900;
   line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .tom-whatsapp .ajuda {
   margin: 0;
   color: var(--tinta-suave);
-  font-size: 0.92rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .disparo-whatsapp {
   display: grid;
-  gap: var(--espaco-3);
-  padding: 0.75rem 0.8rem calc(0.75rem + 3px);
+  gap: 0.65rem;
+  padding: 0;
+  border-radius: var(--raio-mini);
+  background: transparent;
+}
+
+.carta-flip {
+  perspective: 900px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.76rem;
+}
+
+.carta-flip-interno {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.38s var(--curva-clay, ease);
+}
+
+.carta-flip.virada .carta-flip-interno {
+  transform: rotateY(180deg);
+}
+
+.carta-flip-face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.carta-flip-verso {
+  transform: rotateY(180deg);
+}
+
+.carta-flip:not(.virada) .carta-flip-verso,
+.carta-flip.virada .carta-flip-frente {
+  pointer-events: none;
+}
+
+.carta-flip-toque {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.76rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carta-flip-frente.carta-flip-toque,
+.carta-flip-verso.carta-flip-toque,
+.disparo-whatsapp .carta-flip-frente,
+.disparo-whatsapp .carta-flip-verso {
+  display: grid;
+  padding: 0.68rem 0.75rem calc(0.68rem + 3px);
   border-radius: var(--raio-mini);
   background: var(--rebaixo);
+}
+
+.disparo-whatsapp .carta-flip-frente:has(.disparo-whatsapp-enviar) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+}
+
+.disparo-whatsapp .carta-flip-frente:has(.disparo-whatsapp-enviar) .disparo-whatsapp-linha {
+  min-width: 0;
+}
+
+.disparo-whatsapp-aberto .carta-flip-frente,
+.disparo-whatsapp-aberto .carta-flip-verso {
+  background: var(--lilas-suave);
+}
+
+.carta-flip-verso {
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.carta-flip-mensagem {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.carta-flip-verso .ajuda {
+  font-size: 0.68rem;
+}
+
+.carta-flip-toque:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
 }
 
 .disparo-whatsapp-aberto {
@@ -1503,60 +1747,99 @@ textarea:focus {
 }
 
 .disparo-whatsapp-linha {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.4rem 0.65rem;
+}
+
+.disparo-whatsapp-linha > .icone-clay {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .disparo-whatsapp-texto {
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
-  flex: 1 1 auto;
-  gap: 0.12rem;
+  gap: 0.1rem;
   min-width: 0;
 }
 
 .disparo-whatsapp-texto strong {
   font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.78rem;
   font-weight: 900;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .disparo-whatsapp .ajuda {
   margin: 0;
   color: var(--tinta-suave);
-  font-size: 0.92rem;
+  font-size: 0.7rem;
   font-weight: 700;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .disparo-whatsapp-enviar {
-  flex: 0 0 auto;
-  min-height: 2.5rem;
+  justify-self: end;
+  align-self: center;
+  margin: 0;
+  max-width: 100%;
+  min-height: 2.05rem;
+  padding: 0.16rem 0.5rem 0.24rem;
   background: var(--lilas);
+  font-size: 0.7rem;
+  white-space: nowrap;
 }
 
 .disparo-whatsapp-selo {
-  flex: 0 0 auto;
-  padding: 0.2rem 0.55rem 0.28rem;
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  max-width: 100%;
+}
+
+.disparo-whatsapp-selo {
+  padding: 0.18rem 0.5rem 0.24rem;
   border-radius: 999px;
   background: var(--cartao);
   color: var(--tinta-suave);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.66rem;
   font-weight: 900;
 }
 
 .disparo-whatsapp-confirma {
   display: grid;
-  gap: var(--espaco-2);
+  gap: 0.5rem;
+  padding-top: 0.15rem;
+}
+
+.disparo-whatsapp-acoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.disparo-whatsapp-acoes .botao,
+.disparo-whatsapp-acoes .botao-cancelar {
+  width: 100%;
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0.28rem 0.7rem 0.4rem;
+  font-size: 0.74rem;
 }
 
 .vazio-historico-whatsapp {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   margin: 0;
-  padding: 0.85rem 0.9rem 0.95rem;
+  padding: 0.8rem 0.85rem 0.9rem;
   border-radius: var(--raio-mini);
   background: var(--rebaixo);
   box-shadow: var(--pouf-field);
@@ -1585,31 +1868,67 @@ textarea:focus {
 
 .item-historico-whatsapp {
   display: grid;
-  gap: 0.25rem;
-  padding: var(--espaco-3);
+  min-width: 0;
+}
+
+.item-historico-whatsapp .carta-flip-frente,
+.item-historico-whatsapp .carta-flip-verso {
+  gap: 0.22rem;
+  padding: 0.7rem 0.8rem calc(0.7rem + 3px);
   border-radius: var(--raio-mini);
   background: var(--rebaixo);
 }
 
 .historico-whatsapp-topo {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: var(--espaco-2);
+  gap: 0.15rem 0.55rem;
   margin: 0;
+}
+
+.historico-whatsapp-topo strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.historico-whatsapp-topo span {
+  max-width: 100%;
+  color: var(--tinta-suave);
+  font-size: 0.7rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .item-historico-whatsapp p {
   margin: 0;
+  font-size: 0.76rem;
+}
+
+.historico-whatsapp-mensagem {
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.item-historico-whatsapp .ajuda {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.7rem;
 }
 
 .item-historico-whatsapp .ok,
 .item-historico-whatsapp .vazio {
   justify-self: start;
   margin: 0;
-  padding: 0.2rem 0.55rem 0.28rem;
+  padding: 0.14rem 0.44rem 0.2rem;
   border-radius: 999px;
   box-shadow: none;
-  font-size: 0.82rem;
+  font-size: 0.68rem;
 }
 
 .acoes-status .botao-perigo {
@@ -2494,6 +2813,7 @@ button.link-evento {
   }
 
   .recolhido summary::after,
+  .historico-whatsapp-cabeca::after,
   .eu-toggle::after {
     transition: none;
   }
@@ -6311,6 +6631,13 @@ form > .botao + .botao,
     flex: 1 1 auto;
   }
 
+  .whatsapp-estado .botao-mini,
+  .disparo-whatsapp-enviar {
+    min-height: 2.05rem;
+    padding: 0.16rem 0.5rem 0.24rem;
+    font-size: 0.7rem;
+  }
+
   .secao-cabeca .botao-mini {
     width: auto;
     margin-left: auto;
@@ -7099,6 +7426,17 @@ a.marca {
     animation: none;
   }
 
+  .carta-flip-interno,
+  .carta-flip-verso {
+    transition: none;
+    transform: none;
+  }
+
+  .carta-flip:not(.virada) .carta-flip-verso,
+  .carta-flip.virada .carta-flip-frente {
+    display: none;
+  }
+
   .botao,
   .botao-mini,
   .botao-eu,
@@ -7123,6 +7461,7 @@ a.marca {
   textarea,
   .walkthrough-ponto::after,
   .recolhido summary::after,
+  .historico-whatsapp-cabeca::after,
   .eu-toggle::after {
     transition: none;
   }

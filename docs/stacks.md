@@ -44,7 +44,7 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos` | `POST` | Cria evento com a sessão. Data, horário e local são opcionais. Também recebe as áreas e, no churrasco, os itens e a quantidade de pessoas |
 | `/api/eventos/[id]` | `GET` `PATCH` `DELETE` | Devolve o evento; listas só para quem confirmou. O organizador atualiza nome, data, horário, local, as regras e as partes do evento, ou deleta o evento |
 | `/api/eventos/[id]/status` | `PATCH` | Organizador muda o status: Planejando, Acontecendo, Finalizado ou Cancelado |
-| `/api/eventos/[id]/whatsapp` | `GET` `PATCH` `POST` | Organizador vê destinatários e histórico, liga o WhatsApp e o tom, ou dispara um tipo de mensagem pela Evolution API |
+| `/api/eventos/[id]/whatsapp` | `GET` `PATCH` `POST` | Organizador vê destinatários, prévia das mensagens e histórico, liga o WhatsApp e o tom, ou dispara um tipo de mensagem pela Evolution API |
 | `/api/eventos/[id]/whatsapp/recusa` | `PATCH` | A pessoa recusa ou volta a receber as mensagens de WhatsApp daquele evento |
 | `/api/eventos/[id]/notificacoes` | `POST` | Marca as notificações da pessoa como lidas |
 | `/api/eventos/[id]/presenca` | `DELETE` | Tira a pessoa da lista e das responsabilidades |

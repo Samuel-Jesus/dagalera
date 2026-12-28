@@ -229,6 +229,38 @@ function situacaoPagamento(pessoa: PessoaWhatsapp, idioma: Idioma): string {
   return "Seu pagamento ainda não foi marcado.";
 }
 
+function contextoDaMensagem(
+  evento: {
+    nome: string;
+    quando_data: string | null;
+    quando_hora: string | null;
+    local_evento: string | null;
+  },
+  tarefas: TarefaWhatsapp[],
+  custo: number | null,
+  link: string,
+  idioma: Idioma,
+) {
+  return {
+    evento: evento.nome,
+    valor: custo == null ? "" : formatarDinheiro(custo),
+    quando: textoQuandoLocal(
+      {
+        data: evento.quando_data,
+        hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
+        local: evento.local_evento,
+      },
+      idioma,
+    ),
+    link,
+    tarefasSemDono: listaTitulos(tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0)),
+    tarefasComPrazo: tarefas
+      .filter((tarefa) => !tarefa.feita && tarefa.prazo)
+      .map((tarefa) => `${tarefa.titulo} ${idioma === "en" ? "by" : "até"} ${textoData(tarefa.prazo)}`)
+      .join(", "),
+  };
+}
+
 function textoDaMensagem(
   tipo: TipoWhatsapp,
   tom: TomWhatsapp,
@@ -250,6 +282,44 @@ function textoDaMensagem(
   if (tipo === "quando") return textoQuando(tom, nome, contexto.evento, contexto.quando, contexto.link, idioma);
   if (tipo === "confirmacao") return textoConfirmacao(tom, nome, contexto.evento, contexto.link, idioma);
   return textoGastos(tom, nome, contexto.evento, contexto.valor, situacaoPagamento(pessoa, idioma), idioma);
+}
+
+export async function previasWhatsapp(
+  eventoId: string,
+  link: string,
+  idioma: Idioma = "pt",
+): Promise<Record<TipoWhatsapp, string>> {
+  const vazio = {
+    pagamento: "",
+    tarefas: "",
+    prazo: "",
+    quando: "",
+    confirmacao: "",
+    gastos: "",
+  };
+  const evento = await buscarEvento(eventoId);
+  if (!evento) return vazio;
+  const tarefas = await tarefasDoEvento(eventoId);
+  const custo = custoPorPessoaDe(evento);
+  const tom = tomWhatsappDe(evento.whatsapp_tom);
+  const contexto = contextoDaMensagem(evento, tarefas, custo, link, idioma);
+  const amostra: PessoaWhatsapp = {
+    id: "",
+    nome: "Ana",
+    telefone: null,
+    pago: false,
+    isento: false,
+    nome_confirmado: true,
+    whatsapp_recusado: false,
+  };
+  return {
+    pagamento: textoDaMensagem("pagamento", tom, amostra, contexto, idioma),
+    tarefas: textoDaMensagem("tarefas", tom, amostra, contexto, idioma),
+    prazo: textoDaMensagem("prazo", tom, amostra, contexto, idioma),
+    quando: textoDaMensagem("quando", tom, amostra, contexto, idioma),
+    confirmacao: textoDaMensagem("confirmacao", tom, amostra, contexto, idioma),
+    gastos: textoDaMensagem("gastos", tom, amostra, contexto, idioma),
+  };
 }
 
 export async function contarDestinatariosWhatsapp(eventoId: string): Promise<ContagemWhatsapp> {
@@ -308,26 +378,7 @@ export async function dispararWhatsapp(
   }
 
   const tom = tomWhatsappDe(evento.whatsapp_tom);
-  const tarefasSemDono = listaTitulos(tarefas.filter((tarefa) => !tarefa.feita && tarefa.responsaveis.length === 0));
-  const tarefasComPrazo = tarefas
-    .filter((tarefa) => !tarefa.feita && tarefa.prazo)
-    .map((tarefa) => `${tarefa.titulo} ${idioma === "en" ? "by" : "até"} ${textoData(tarefa.prazo)}`)
-    .join(", ");
-  const contexto = {
-    evento: evento.nome,
-    valor: custo == null ? "" : formatarDinheiro(custo),
-    quando: textoQuandoLocal(
-      {
-        data: evento.quando_data,
-        hora: evento.quando_hora ? evento.quando_hora.slice(0, 5) : null,
-        local: evento.local_evento,
-      },
-      idioma,
-    ),
-    link,
-    tarefasSemDono,
-    tarefasComPrazo,
-  };
+  const contexto = contextoDaMensagem(evento, tarefas, custo, link, idioma);
 
   let enviadas = 0;
   let falhas = 0;

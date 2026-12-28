@@ -2,13 +2,13 @@ import { contextoDoOrganizadorGestao, respostaDoEvento } from "@/lib/acesso";
 import { atualizarWhatsappEvento, buscarEvento, tomWhatsappDoEvento, whatsappAtivoDe } from "@/lib/eventos";
 import { evolutionConfigurada } from "@/lib/evolution";
 import { erro, json, lerJson } from "@/lib/http";
-import { contarDestinatariosWhatsapp, dispararWhatsapp, listarHistoricoWhatsapp } from "@/lib/whatsapp";
+import { contarDestinatariosWhatsapp, dispararWhatsapp, listarHistoricoWhatsapp, previasWhatsapp } from "@/lib/whatsapp";
 import { idiomaDe, idiomaDoPedido } from "@/lib/idioma";
 import { tipoWhatsappValido, tomWhatsappValido } from "@/lib/whatsapp-tipos";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(_request: Request, contexto: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, contexto: { params: Promise<{ id: string }> }) {
   const { id } = await contexto.params;
   const acesso = await contextoDoOrganizadorGestao(id);
   if ("resposta" in acesso) return acesso.resposta;
@@ -16,11 +16,16 @@ export async function GET(_request: Request, contexto: { params: Promise<{ id: s
   const evento = await buscarEvento(id);
   if (!evento) return erro("Evento não encontrado.", 404);
 
+  const url = new URL(request.url);
+  const idiomaPedido = url.searchParams.get("idioma");
+  const idioma = idiomaPedido === "en" || idiomaPedido === "pt" ? idiomaDe(idiomaPedido) : idiomaDoPedido(request);
+
   return json({
     ativo: whatsappAtivoDe(evento),
     tom: tomWhatsappDoEvento(evento),
     configurado: evolutionConfigurada(),
     destinatarios: await contarDestinatariosWhatsapp(id),
+    previas: await previasWhatsapp(id, `${url.origin}/e/${id}`, idioma),
     historico: await listarHistoricoWhatsapp(id),
   });
 }

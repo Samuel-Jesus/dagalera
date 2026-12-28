@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { BlocoPix } from "@/componentes/evento/bloco-pix";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { contasDoCaixa } from "@/lib/caixa";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
+import { formatarChavePix, mascaraChavePix, tipoDaChavePix } from "@/lib/pix";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function BlocoPagamento({
@@ -39,6 +41,7 @@ export function BlocoPagamento({
   const [salvandoCusto, setSalvandoCusto] = useState(false);
   const [salvandoPix, setSalvandoPix] = useState(false);
   const mostraCaixa = dados.organizador;
+  const tipoPixForm = tipoDaChavePix(chavePixTexto);
   const contas = contasDoCaixa(custo, dados.participantes, dados.itens);
   const { pessoas, pagos, arrecadado, falta, gastou, noCaixa, comprasFeitasSemPreco } = contas;
 
@@ -123,39 +126,16 @@ export function BlocoPagamento({
           </p>
         )
       ) : null}
-      {chavePix || podeEditar ? (
-        <div className="pix-chave" id="bloco-pix">
-          <div className="pix-identidade">
-            <IconeClay nome="pix" tamanho="sm" />
-            <div>
-              <p className="pagamento-valor">{textos.pixParaPagar}</p>
-              <p className="pix-valor">{chavePix ?? textos.semChave}</p>
-            </div>
-          </div>
-          <div className="pix-acoes">
-            {chavePix ? (
-              <button className="botao-mini botao-pix-copiar" type="button" onClick={() => void onCopiarPix()}>
-                <TextoComIcone icone="copiar">{textos.copiarChave}</TextoComIcone>
-              </button>
-            ) : null}
-            {podeEditar ? (
-              <button
-                className="botao-mini botao-abre-gaveta"
-                type="button"
-                aria-expanded={editandoPix}
-                onClick={() => {
-                  onChavePixTexto(chavePix ?? "");
-                  setEditandoPix(true);
-                }}
-              >
-                <TextoComIcone icone={chavePix ? "editar" : "pix"}>
-                  {chavePix ? textos.alterarPix : textos.cadastrarPix}
-                </TextoComIcone>
-              </button>
-            ) : null}
-          </div>
-        </div>
-      ) : null}
+      <BlocoPix
+        chavePix={chavePix}
+        podeEditar={podeEditar}
+        editando={editandoPix}
+        onCopiar={() => void onCopiarPix()}
+        onEditar={() => {
+          onChavePixTexto(chavePix ? formatarChavePix(chavePix) : "");
+          setEditandoPix(true);
+        }}
+      />
       {podeEditar ? (
         <GavetaFormulario
           aberto={editando}
@@ -217,7 +197,7 @@ export function BlocoPagamento({
           titulo={chavePix ? textos.alterarPix : textos.cadastrarPix}
           icone="pix"
           onFechar={() => {
-            onChavePixTexto(chavePix ?? "");
+            onChavePixTexto(chavePix ? formatarChavePix(chavePix) : "");
             setEditandoPix(false);
           }}
         >
@@ -239,16 +219,38 @@ export function BlocoPagamento({
               <input
                 id="chave-pix"
                 type="text"
+                inputMode={
+                  tipoPixForm === "email"
+                    ? "email"
+                    : tipoPixForm === "telefone"
+                      ? "tel"
+                      : tipoPixForm === "cpf" || tipoPixForm === "cnpj"
+                        ? "numeric"
+                        : "text"
+                }
                 autoCapitalize="none"
                 autoCorrect="off"
                 spellCheck={false}
                 autoComplete="off"
                 value={chavePixTexto}
-                onChange={(evento) => onChavePixTexto(evento.target.value)}
+                onChange={(evento) => onChavePixTexto(mascaraChavePix(evento.target.value))}
                 maxLength={140}
                 placeholder={textos.pixPlaceholder}
                 autoFocus
               />
+              {tipoPixForm ? (
+                <p className="ajuda">
+                  {tipoPixForm === "cpf"
+                    ? textos.tipoPixCpf
+                    : tipoPixForm === "cnpj"
+                      ? textos.tipoPixCnpj
+                      : tipoPixForm === "email"
+                        ? textos.tipoPixEmail
+                        : tipoPixForm === "telefone"
+                          ? textos.tipoPixTelefone
+                          : textos.tipoPixAleatoria}
+                </p>
+              ) : null}
             </div>
             <div className="acoes">
               <button className="botao botao-secundario" type="submit" disabled={salvandoPix}>
@@ -258,7 +260,7 @@ export function BlocoPagamento({
                 className="botao botao-cancelar"
                 type="button"
                 onClick={() => {
-                  onChavePixTexto(chavePix ?? "");
+                  onChavePixTexto(chavePix ? formatarChavePix(chavePix) : "");
                   setEditandoPix(false);
                 }}
               >

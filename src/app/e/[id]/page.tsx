@@ -34,6 +34,7 @@ import { IconeClay } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { type PrecosChurrasco } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
+import { formatarChavePix } from "@/lib/pix";
 import { montarResumoGrupo } from "@/lib/resumo-evento";
 import { eventoAceitaMudanca, type StatusEvento } from "@/lib/status-evento";
 import { textoEventoFechadoIdioma } from "@/lib/textos";
@@ -120,7 +121,7 @@ export default function PaginaEvento() {
     setNomeEvento(dados.evento.nome);
     setAvisoTexto(dados.aviso);
     setCustoTexto(dados.pagamento.custoPorPessoa == null ? "" : mascaraDinheiro(dados.pagamento.custoPorPessoa));
-    setChavePixTexto(dados.pagamento.chavePix ?? "");
+    setChavePixTexto(dados.pagamento.chavePix ? formatarChavePix(dados.pagamento.chavePix) : "");
     setSaindoLista(false);
     setTirandoId(null);
     setPresencaEu({

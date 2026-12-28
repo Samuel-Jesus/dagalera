@@ -197,13 +197,22 @@ function CenaPagamento({ textos }: { textos: Textos }) {
           </p>
         </div>
       </div>
-      <p className="walkthrough-pix">
-        <IconeClay nome="pix" tamanho="sm" />
-        <span>
-          <span className="walkthrough-apoio">{textos.chavePix}</span>
-          festa@organiza
-        </span>
-      </p>
+      <div className="walkthrough-pix">
+        <p className="pix-identidade">
+          <IconeClay nome="pix" tamanho="sm" />
+          <span className="pix-rotulo">{textos.pixParaPagar}</span>
+        </p>
+        <p className="pix-linha">
+          <span className="pix-chave-texto">
+            <span className="pix-tipo">{textos.tipoPixEmail}</span>
+            <span className="pix-valor">festa@organiza</span>
+          </span>
+          <span className="pix-copiar">
+            <IconeClay nome="copiar" tamanho="sm" />
+            {textos.copiarChave}
+          </span>
+        </p>
+      </div>
     </>
   );
 }

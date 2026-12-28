@@ -12,6 +12,7 @@ import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
 import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
+import { chavePixParaCopiar } from "@/lib/pix";
 import { textoPresenca } from "@/lib/textos";
 import type { EventoAberto, PresencaPublica } from "@/lib/tipos";
 
@@ -148,7 +149,7 @@ export function TelaPessoas({
           }}
           onCopiarPix={async () => {
             if (!dados.pagamento.chavePix) return;
-            const ok = await copiarTexto(dados.pagamento.chavePix);
+            const ok = await copiarTexto(chavePixParaCopiar(dados.pagamento.chavePix));
             if (ok) setAviso(textos.pixCopiada);
             else setErro(textos.falhaCopiarPix);
           }}

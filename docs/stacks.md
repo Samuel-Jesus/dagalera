@@ -114,7 +114,7 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem no
 | `churrasco_precos` | Preços aproximados em JSON |
 | `churrasco_lista_assinatura` | Assinatura do cálculo já colocado na lista de compras |
 | `custo_por_pessoa` | Valor que cada pessoa confirmada paga; vazio enquanto não foi definido |
-| `chave_pix` | Chave Pix do evento para o grupo copiar; vazia enquanto não foi cadastrada |
+| `chave_pix` | Chave Pix do evento para o grupo copiar; CPF e CNPJ ficam só com dígitos, telefone com `+55`, e-mail e chave aleatória no formato canônico; vazia enquanto não foi cadastrada |
 | `aviso` | Regras e combinados do evento; vazio enquanto o organizador não escreveu |
 | `status` | `planejando`, `acontecendo`, `finalizado` ou `cancelado` |
 | `whatsapp_ativo` | Se quem organiza ligou o envio de WhatsApp neste evento |

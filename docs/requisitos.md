@@ -649,6 +649,7 @@ O organizador cadastra a chave Pix do evento. Quem confirmou vê a chave e pode 
 - Quem ainda não pagou também vê a chave em Minha participação.
 - Na home e no início do evento, quem ainda não pagou vê o valor e **Pagar com Pix**, que abre o Pix.
 - Dá para copiar a chave.
+- O app reconhece se a chave é CPF, CNPJ, e-mail, telefone ou chave aleatória e mostra a máscara desse tipo.
 - Visitante sem presença não vê a chave.
 
 ### RF-39 — Colocar outra pessoa para organizar o evento

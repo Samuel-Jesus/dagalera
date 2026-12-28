@@ -2458,7 +2458,8 @@ button.link-evento {
   .botao-mini:active:not(:disabled),
   .botao-eu:active:not(:disabled),
   .vazio-seu-acoes button:active,
-  .linha-faltando:active {
+  .linha-faltando:active,
+  .pix-linha:active {
     transform: none;
   }
 
@@ -3133,16 +3134,22 @@ button.selo-pago:focus-visible {
 }
 
 .pix-chave {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0.55rem;
+  display: grid;
+  gap: 0.5rem;
   background: var(--rebaixo);
+}
+
+.pix-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
 }
 
 .pix-identidade {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   min-width: 0;
 }
 
@@ -3150,11 +3157,83 @@ button.selo-pago:focus-visible {
   flex: 0 0 auto;
 }
 
-.pix-acoes {
+.pix-rotulo {
+  margin: 0;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.pix-linha {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.4rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: var(--toque);
+  margin: 0;
+  padding: 0.38rem 0.42rem 0.42rem 0.7rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cartao);
+  box-shadow: var(--pouf-field);
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pix-linha:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
+}
+
+.pix-linha:active {
+  transform: translateY(1px);
+}
+
+.pix-linha:active .pix-copiar {
+  box-shadow: var(--pouf-control-active);
+}
+
+.pix-copiar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 2.05rem;
+  padding: 0.14rem 0.52rem 0.18rem 0.36rem;
+  border-radius: 12px;
+  background: var(--lilas);
+  box-shadow: var(--pouf-control);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.pix-copiar .icone-clay {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
+.pix-copiar .icone-clay svg {
+  transform: none;
+}
+
+.pix-vazio {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.pix-cadastrar {
+  justify-self: start;
 }
 
 .caixa-rotulo,
@@ -3239,14 +3318,26 @@ button.selo-pago:focus-visible {
   font-weight: 800;
 }
 
-.botao-pix-copiar {
-  background: var(--lilas);
+.pix-chave-texto {
+  display: grid;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.pix-tipo {
+  color: var(--tinta-suave);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
 }
 
 .pix-valor {
-  margin: 0.1rem 0 0;
+  min-width: 0;
+  margin: 0;
   overflow-wrap: anywhere;
-  font-weight: 800;
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.88rem;
+  font-weight: 900;
 }
 
 .pagamento-resumo .acoes {
@@ -5734,18 +5825,13 @@ form > .botao + .botao,
     -webkit-line-clamp: 2;
   }
 
-  .pix-chave {
-    grid-template-columns: 1fr;
+  .pix-linha {
+    gap: 0.45rem;
+    padding-inline: 0.4rem 0.38rem;
   }
 
-  .pix-acoes {
-    justify-content: stretch;
-  }
-
-  .pix-acoes .botao-mini,
-  .pix-chave > .botao-mini {
-    flex: 1 1 8.5rem;
-    width: 100%;
+  .pix-copiar {
+    padding-inline: 0.42rem 0.46rem;
   }
 
   .secao-cabeca {
@@ -6323,7 +6409,6 @@ a.marca {
 
 .walkthrough-quem,
 .walkthrough-origem,
-.walkthrough-pix,
 .walkthrough-aviso-sino,
 .walkthrough-papeis li {
   display: flex;
@@ -6339,13 +6424,12 @@ a.marca {
 
 .walkthrough-pix {
   display: grid;
-  grid-template-columns: auto 1fr;
+  gap: 0.45rem;
 }
 
-.walkthrough-pix span {
-  display: grid;
-  gap: 0.1rem;
-  font-weight: 800;
+.walkthrough-pix .pix-linha {
+  cursor: default;
+  pointer-events: none;
 }
 
 .walkthrough-total {

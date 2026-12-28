@@ -5,11 +5,13 @@ import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
+import { BlocoPix } from "@/componentes/evento/bloco-pix";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
+import { chavePixParaCopiar } from "@/lib/pix";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaEu({
@@ -94,26 +96,14 @@ export function TelaEu({
         </div>
       </div>
       {dados.pagamento.chavePix && !dados.eu.pago && !dados.eu.isento ? (
-        <div className="pix-chave" id="bloco-pix">
-          <div className="pix-identidade">
-            <IconeClay nome="pix" tamanho="sm" />
-            <div>
-              <p className="pagamento-valor">{textos.pixParaPagar}</p>
-              <p className="pix-valor">{dados.pagamento.chavePix}</p>
-            </div>
-          </div>
-          <button
-            className="botao-mini"
-            type="button"
-            onClick={async () => {
-              const ok = await copiarTexto(dados.pagamento.chavePix ?? "");
-              if (ok) setAviso(textos.pixCopiada);
-              else setErro(textos.falhaCopiarPix);
-            }}
-          >
-            <TextoComIcone icone="copiar">{textos.copiarChave}</TextoComIcone>
-          </button>
-        </div>
+        <BlocoPix
+          chavePix={dados.pagamento.chavePix}
+          onCopiar={async () => {
+            const ok = await copiarTexto(chavePixParaCopiar(dados.pagamento.chavePix ?? ""));
+            if (ok) setAviso(textos.pixCopiada);
+            else setErro(textos.falhaCopiarPix);
+          }}
+        />
       ) : null}
       {dados.eu.temTelefone ? (
         <div className="eu-whatsapp">

@@ -68,7 +68,7 @@ export const PASSOS_WALKTHROUGH: PassoWalkthrough[] = [
       "No link, a pessoa entra e confirma presença. A lista mostra só os nomes. O telefone de outra pessoa não aparece.",
     como: [
       "Toque em Entrar no evento.",
-      "Em Minha participação, diga se é criança, se não come carne e se leva acompanhante.",
+      "Em Você, no nome do canto direito, diga se é criança, se não come carne e se leva acompanhante.",
       "Se não for mais, use Não vou mais.",
     ],
     cena: "presenca",
@@ -185,7 +185,7 @@ const PASSOS_WALKTHROUGH_EN: PassoWalkthrough[] = [
       "On the link, the person signs in and confirms attendance. The list shows only the names. Another person's phone does not appear.",
     como: [
       "Tap Join the event.",
-      "In My part, say if you are a child, if you do not eat meat and if you are bringing a guest.",
+      "In You, from the name in the top right, say if you are a child, if you do not eat meat and if you are bringing a guest.",
       "If you are not coming, use I am not coming.",
     ],
     cena: "presenca",

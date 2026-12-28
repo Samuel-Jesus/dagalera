@@ -95,6 +95,7 @@ export default function PaginaEvento() {
   const [acaoGestao, setAcaoGestao] = useState<AcaoGestao>(null);
   const [tela, setTela] = useState<TelaEvento>("inicio");
   const [maisAberto, setMaisAberto] = useState(false);
+  const [euAberto, setEuAberto] = useState(false);
   const [modoEntrada, setModoEntrada] = useState<"entrar" | "cadastrar">("entrar");
   const noEvento = useRef(false);
 
@@ -373,14 +374,22 @@ export default function PaginaEvento() {
       const proxima = telaDoHash(window.location.hash);
       if (proxima === "mais") {
         setMaisAberto(true);
-        setTela((atual) => (atual === "mais" ? "inicio" : atual));
+        setEuAberto(false);
+        setTela((atual) => (atual === "mais" || atual === "eu" ? "inicio" : atual));
+      } else if (proxima === "eu") {
+        setEuAberto(true);
+        setMaisAberto(false);
+        setTela((atual) => (atual === "eu" || atual === "mais" ? "inicio" : atual));
       } else {
         setTela(proxima);
         setMaisAberto(false);
+        setEuAberto(false);
+        setEditandoNome(false);
+        setSaindoLista(false);
       }
       setEscolha(null);
       setMenuAberto(null);
-      window.scrollTo(0, 0);
+      if (proxima !== "eu") window.scrollTo(0, 0);
       if (hashAntigo) {
         window.requestAnimationFrame(() => {
           document.getElementById("churrasco")?.scrollIntoView({ block: "start" });
@@ -403,15 +412,15 @@ export default function PaginaEvento() {
 
   useEffect(() => {
     if (estado.fase !== "evento" || window.location.hash !== "#pix") return;
-    if (!estado.dados.areas.pessoas && tela !== "eu") {
-      setTela("eu");
+    if (!estado.dados.areas.pessoas && !euAberto) {
+      setEuAberto(true);
       return;
     }
     const id = window.requestAnimationFrame(() => {
       document.getElementById("bloco-pix")?.scrollIntoView({ block: "start" });
     });
     return () => window.cancelAnimationFrame(id);
-  }, [estado, tela]);
+  }, [estado, tela, euAberto]);
 
   useEffect(() => {
     if (!aviso) return;
@@ -461,19 +470,35 @@ export default function PaginaEvento() {
       estado.fase === "evento" && !telaPermitida(destinoBruto, estado.dados.areas) ? "inicio" : destinoBruto;
     const url = destino === "inicio" ? window.location.pathname : `${window.location.pathname}#${destino}`;
     window.history.pushState(null, "", url);
-    setTela(destino === "mais" ? "inicio" : destino);
+    setTela(destino === "mais" ? "inicio" : destino === "eu" ? tela : destino);
     setMaisAberto(destino === "mais");
+    setEuAberto(destino === "eu");
+    if (destino !== "eu") {
+      setEditandoNome(false);
+      setSaindoLista(false);
+    }
     setEscolha(null);
     setMenuAberto(null);
     setNotificacoesAberto(false);
     setNotificacoesNovas([]);
-    window.scrollTo(0, 0);
+    if (destino !== "eu") window.scrollTo(0, 0);
+  }
+
+  function fecharEu() {
+    setEuAberto(false);
+    setEditandoNome(false);
+    setSaindoLista(false);
+    if (window.location.hash === "#eu") {
+      const url = tela === "inicio" ? window.location.pathname : `${window.location.pathname}#${tela}`;
+      window.history.replaceState(null, "", url);
+    }
   }
 
   function irParaPix() {
-    const destino = estado.fase === "evento" && !estado.dados.areas.pessoas ? "eu" : "pessoas";
+    const semPessoas = estado.fase === "evento" && !estado.dados.areas.pessoas;
     window.history.pushState(null, "", `${window.location.pathname}#pix`);
-    setTela(destino);
+    setTela(semPessoas ? tela : "pessoas");
+    setEuAberto(semPessoas);
     setMaisAberto(false);
     setEscolha(null);
     setMenuAberto(null);
@@ -490,11 +515,13 @@ export default function PaginaEvento() {
     setEditandoAviso(false);
     setNotificacoesAberto(false);
     setNotificacoesNovas([]);
+    if (euAberto) fecharEu();
     setMaisAberto((atual) => !atual);
   }
 
   async function abrirNotificacoes() {
     setMaisAberto(false);
+    if (euAberto) fecharEu();
     setAvisoAberto(false);
     setEditandoAviso(false);
     if (notificacoesAberto) {
@@ -589,8 +616,10 @@ export default function PaginaEvento() {
             tela={tela}
             avisoAberto={avisoAberto}
             notificacoesAberto={notificacoesAberto}
+            euAberto={euAberto}
             onAlternarRegras={() => {
               setMaisAberto(false);
+              if (euAberto) fecharEu();
               setNotificacoesAberto(false);
               setNotificacoesNovas([]);
               setAvisoAberto((atual) => !atual);
@@ -598,6 +627,14 @@ export default function PaginaEvento() {
               setAvisoTexto(dados.aviso);
             }}
             onAbrirNotificacoes={() => void abrirNotificacoes()}
+            onAbrirEu={() => {
+              setAvisoAberto(false);
+              setEditandoAviso(false);
+              setNotificacoesAberto(false);
+              setMaisAberto(false);
+              if (euAberto) fecharEu();
+              else irPara("eu");
+            }}
             onVoltar={voltar}
             gaveta={
               <>
@@ -840,29 +877,30 @@ export default function PaginaEvento() {
             />
           ) : null}
 
-          {tela === "eu" ? (
-            <TelaEu
-              dados={dados}
-              eventoId={eventoId}
-              eventoAberto={eventoAberto}
-              enviando={enviando}
-              presencaEu={presencaEu}
-              editandoNome={editandoNome}
-              nomeCorrigido={nomeCorrigido}
-              saindoLista={saindoLista}
-              onPresencaEu={setPresencaEu}
-              onEditandoNome={setEditandoNome}
-              onNomeCorrigido={setNomeCorrigido}
-              onSaindoLista={setSaindoLista}
-              enviar={enviar}
-              setAviso={setAviso}
-              setErro={setErro}
-              onSalvarNome={salvarNome}
-              onSairDaLista={sairDaLista}
-              onSair={() => void sair()}
-            />
-          ) : null}
           </div>
+
+          <TelaEu
+            aberto={euAberto}
+            dados={dados}
+            eventoId={eventoId}
+            eventoAberto={eventoAberto}
+            enviando={enviando}
+            presencaEu={presencaEu}
+            editandoNome={editandoNome}
+            nomeCorrigido={nomeCorrigido}
+            saindoLista={saindoLista}
+            onPresencaEu={setPresencaEu}
+            onEditandoNome={setEditandoNome}
+            onNomeCorrigido={setNomeCorrigido}
+            onSaindoLista={setSaindoLista}
+            onFechar={fecharEu}
+            enviar={enviar}
+            setAviso={setAviso}
+            setErro={setErro}
+            onSalvarNome={salvarNome}
+            onSairDaLista={sairDaLista}
+            onSair={() => void sair()}
+          />
 
           <TelaMais
             aberto={maisAberto}

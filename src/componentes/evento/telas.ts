@@ -53,8 +53,7 @@ export function abaDaTela(tela: TelaEvento): TelaEvento {
     tela === "brincadeiras" ||
     tela === "compartilhar" ||
     tela === "ajustes" ||
-    tela === "mensagens" ||
-    tela === "eu"
+    tela === "mensagens"
   ) {
     return "mais";
   }
@@ -73,7 +72,7 @@ export function telaPermitida(
 }
 
 export function telaComVoltar(tela: TelaEvento): boolean {
-  return abaDaTela(tela) === "mais" && tela !== "mais";
+  return tela === "eu" || (abaDaTela(tela) === "mais" && tela !== "mais");
 }
 
 export function pesoTarefa(tarefa: TarefaPublica): number {

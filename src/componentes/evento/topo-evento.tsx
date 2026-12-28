@@ -14,8 +14,10 @@ export function TopoEvento({
   tela,
   avisoAberto,
   notificacoesAberto,
+  euAberto,
   onAlternarRegras,
   onAbrirNotificacoes,
+  onAbrirEu,
   onVoltar,
   gaveta,
 }: {
@@ -23,8 +25,10 @@ export function TopoEvento({
   tela: TelaEvento;
   avisoAberto: boolean;
   notificacoesAberto: boolean;
+  euAberto: boolean;
   onAlternarRegras: () => void;
   onAbrirNotificacoes: () => void;
+  onAbrirEu: () => void;
   onVoltar: () => void;
   gaveta?: ReactNode;
 }) {
@@ -84,10 +88,17 @@ export function TopoEvento({
             <IconeClay nome="festa" tamanho="sm" />
             {textos.marca}
           </p>
-          <p className="quem-sou">
+          <button
+            className={`quem-sou${euAberto ? " aberto" : ""}`}
+            type="button"
+            aria-label={textos.abrirVoce}
+            aria-expanded={euAberto}
+            aria-haspopup="dialog"
+            onClick={onAbrirEu}
+          >
             <AvatarClay id={dados.eu.id} nome={dados.eu.nome} tamanho="sm" />
             <span>{dados.eu.nome}</span>
-          </p>
+          </button>
         </div>
 
         <div

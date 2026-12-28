@@ -591,7 +591,7 @@ O organizador marca quem já pagou e pode colocar o valor real que a pessoa pago
 
 - Só o organizador marca ou desmarca o pagamento.
 - Marcar pago registra o valor por pessoa. Quem organiza pode alterar esse valor depois, se a pessoa pagou a mais ou a menos, tocando no selo Pago.
-- A pessoa vê o próprio estado em Minha participação, com o valor pago quando o pagamento estiver marcado.
+- A pessoa vê o próprio estado em Você, com o valor pago quando o pagamento estiver marcado.
 - Com o valor definido, só quem organiza vê em cada nome se a pessoa já pagou, o valor pago, se falta pagar ou se está isenta.
 - O convidado não vê quem pagou ou deixou de pagar, nem o valor pago de outra pessoa.
 - Sem valor definido, ninguém é marcado como pago.
@@ -647,7 +647,7 @@ O organizador cadastra a chave Pix do evento. Quem confirmou vê a chave e pode 
 
 - Só o organizador cadastra, altera ou tira a chave.
 - A chave aparece na tela de pessoas.
-- Quem ainda não pagou também vê a chave em Minha participação.
+- Quem ainda não pagou também vê a chave em Você.
 - Na home e no início do evento, quem ainda não pagou vê o valor e **Pagar com Pix**, que abre o Pix.
 - Dá para copiar a chave.
 - O app reconhece se a chave é CPF, CNPJ, e-mail, telefone ou chave aleatória e mostra a máscara desse tipo.
@@ -840,7 +840,7 @@ A dica pode ser corrigida até o evento ser encerrado ou cancelado. Quem tirou e
 
 Quem confirmou presença pode ligar as notificações push neste aparelho. Com o push ligado, o mesmo aviso que já entra no sino do evento, como no RF-40, também chega no aparelho, mesmo com o app fechado ou em segundo plano.
 
-O push é escolha da pessoa. O app não liga sozinho e não pede a permissão na primeira abertura. A pessoa liga em Minha participação. Sem permissão do aparelho, o evento segue só com o sino e, se quem organiza disparar, com o WhatsApp.
+O push é escolha da pessoa. O app não liga sozinho e não pede a permissão na primeira abertura. A pessoa liga em Você. Sem permissão do aparelho, o evento segue só com o sino e, se quem organiza disparar, com o WhatsApp.
 
 O sino continua sendo o lugar para ler o que mudou. O push só leva o aviso até a pessoa. Toque no push abre o evento e a tela correspondente, como o toque numa notificação do sino.
 
@@ -861,7 +861,7 @@ O texto do push segue o idioma deste aparelho. Evento Finalizado ou Cancelado ai
 - Quem confirmou presença pode ligar as notificações push neste aparelho.
 - O app não liga o push sozinho.
 - O pedido de permissão não aparece na primeira abertura, nem na entrada, nem no walkthrough.
-- A pessoa liga e desliga o push em Minha participação.
+- A pessoa liga e desliga o push em Você.
 - Sem ligar, nenhum push sai para essa pessoa neste aparelho.
 - Com o push ligado, o aviso que entra no sino também chega no aparelho, com o app fechado ou em segundo plano.
 - O push repete o aviso do sino. Não cria um tipo de aviso que o sino não tenha.
@@ -894,13 +894,13 @@ O texto do push segue o idioma deste aparelho. Evento Finalizado ou Cancelado ai
 
 A conta da pessoa passa a ter um perfil, além do nome. O perfil guarda gênero, quanto calça e quanto veste. Esses dados ajudam o amigo secreto: quem tirou alguém precisa saber o tamanho na hora de escolher o presente. O perfil também guarda as bebidas que a pessoa costuma tomar, como no RF-54.
 
-O perfil é da conta, não de um evento. A pessoa preenche uma vez e o mesmo perfil vale nos eventos em que ela entrar. Adulto ou criança, carne e acompanhantes continuam em cada evento, em Minha participação: mudam de festa para festa. As bebidas do perfil entram no evento na hora da presença. A pessoa pode ajustar as bebidas daquela festa, como no RF-54.
+O perfil é da conta, não de um evento. A pessoa preenche uma vez e o mesmo perfil vale nos eventos em que ela entrar. Adulto ou criança, carne e acompanhantes continuam em cada evento, em Você: mudam de festa para festa. As bebidas do perfil entram no evento na hora da presença. A pessoa pode ajustar as bebidas daquela festa, como no RF-54.
 
 Gênero, quanto calça, quanto veste e as bebidas são opcionais. Sem eles, a pessoa entra no evento e no amigo secreto do mesmo jeito. O cadastro continua pedindo só telefone e nome.
 
 Gênero, quando preenchido, é Masculino ou Feminino. Quanto calça e quanto veste aceitam o tamanho que a pessoa usa, como 38, 40, P, M ou G. Cada campo cabe num tamanho curto.
 
-A pessoa vê e corrige o próprio perfil depois de entrar, na home, e também pelo atalho em Minha participação. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta neste app, então não guarda esse perfil.
+A pessoa vê e corrige o próprio perfil depois de entrar, na home, e também pelo atalho em Você. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta neste app, então não guarda esse perfil.
 
 A lista de pessoas continua mostrando só o nome. Gênero, tamanhos e bebidas não aparecem para o grupo. Telefone de outra pessoa continua oculto.
 
@@ -923,7 +923,7 @@ Se a pessoa corrigir o perfil, quem a tirou lê o valor novo. Evento Finalizado 
 - Adulto ou criança, carne e acompanhantes continuam por evento e ficam fora deste perfil.
 - As bebidas habituais ficam no perfil e pré-preenchem o evento, como no RF-54.
 - A home, depois de entrar, leva ao perfil.
-- Minha participação também leva ao perfil.
+- Você também leva ao perfil.
 - Quem organiza não altera o perfil de outra pessoa.
 - A lista de pessoas não mostra gênero, quanto calça, quanto veste nem as bebidas.
 - O resumo do grupo não mostra gênero nem tamanhos.
@@ -1077,9 +1077,9 @@ A pessoa guarda quais bebidas toma. As preferências ficam no perfil da conta e 
 
 As bebidas desta versão são Cerveja, Refrigerante e Água. A pessoa pode marcar mais de uma. Também pode escrever outra bebida, num texto curto e opcional. Sem marcar, a pessoa entra no evento do mesmo jeito. O cadastro continua pedindo só telefone e nome.
 
-Depois de entrar, a pessoa preenche as bebidas no perfil, pela home e pelo atalho em Minha participação. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta, então não guarda o perfil.
+Depois de entrar, a pessoa preenche as bebidas no perfil, pela home e pelo atalho em Você. Quem organiza não preenche o perfil de outra pessoa. Pessoa sem telefone não tem conta, então não guarda o perfil.
 
-Ao confirmar presença, o evento começa com as bebidas do perfil. A pessoa corrige as bebidas daquele evento em Minha participação. A correção no evento vale para aquela festa. A correção no perfil vale para os próximos eventos. Evento já confirmado mantém as bebidas gravadas naquela participação.
+Ao confirmar presença, o evento começa com as bebidas do perfil. A pessoa corrige as bebidas daquele evento em Você. A correção no evento vale para aquela festa. A correção no perfil vale para os próximos eventos. Evento já confirmado mantém as bebidas gravadas naquela participação.
 
 Pessoa com telefone preenche as próprias bebidas do evento. Pessoa sem telefone não abre o evento; quem organiza pode marcar as bebidas dessa pessoa naquele evento, para o churrasco.
 
@@ -1101,9 +1101,9 @@ Entrar de novo no mesmo evento mantém as bebidas daquela participação. Evento
 - O cadastro continua pedindo só telefone e nome.
 - As bebidas habituais ficam na conta. O mesmo perfil aparece em outro evento da mesma pessoa.
 - A home, depois de entrar, leva ao perfil.
-- Minha participação também leva ao perfil e mostra as bebidas daquele evento.
+- Você também leva ao perfil e mostra as bebidas daquele evento.
 - Ao confirmar presença, o evento começa com as bebidas do perfil.
-- A pessoa corrige as bebidas daquele evento em Minha participação.
+- A pessoa corrige as bebidas daquele evento em Você.
 - Corrigir as bebidas do evento mantém o perfil como estava.
 - Corrigir as bebidas do perfil vale para o próximo evento. Evento já confirmado mantém as bebidas daquela participação.
 - Quem organiza não altera o perfil de outra pessoa.

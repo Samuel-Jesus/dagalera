@@ -25,7 +25,7 @@ export function GavetaEvento({
   aberto?: boolean;
   tituloId: string;
   onFechar: () => void;
-  lado?: "topo" | "base";
+  lado?: "topo" | "base" | "folha-topo";
   className?: string;
   ancora?: string;
   acompanharTeclado?: boolean;
@@ -38,7 +38,7 @@ export function GavetaEvento({
   }, [onFechar]);
 
   useLayoutEffect(() => {
-    if (!montado || lado === "base") return;
+    if (!montado || lado !== "topo") return;
     const painel = painelRef.current;
     if (!painel) return;
 
@@ -89,7 +89,7 @@ export function GavetaEvento({
       const topoVisivel = vista?.offsetTop ?? 0;
       const bruto = Math.max(0, Math.round(alturaJanela - topoVisivel - alturaVisivel));
       const teclado = bruto > 80 ? bruto : 0;
-      painel.style.bottom = teclado > 0 ? `${teclado}px` : "0px";
+      if (lado !== "folha-topo") painel.style.bottom = teclado > 0 ? `${teclado}px` : "0px";
       painel.style.maxHeight = `${Math.max(180, Math.round(alturaVisivel - 12))}px`;
       if (teclado > 0) painel.dataset.tecladoAberto = "sim";
       else delete painel.dataset.tecladoAberto;
@@ -109,7 +109,7 @@ export function GavetaEvento({
       painel.style.maxHeight = "";
       delete painel.dataset.tecladoAberto;
     };
-  }, [acompanharTeclado, montado]);
+  }, [acompanharTeclado, lado, montado]);
 
   useEffect(() => {
     if (!montado) return;
@@ -135,6 +135,7 @@ export function GavetaEvento({
         alvo?.closest(".gaveta-evento") ||
         alvo?.closest(".botao-aviso") ||
         alvo?.closest(".botao-mais") ||
+        alvo?.closest(".quem-sou") ||
         alvo?.closest('.botao-abre-gaveta[aria-expanded="true"]')
       ) {
         return;
@@ -142,7 +143,10 @@ export function GavetaEvento({
       pedirFechar();
     }
     function tecla(evento: KeyboardEvent) {
-      if (evento.key === "Escape") pedirFechar();
+      if (evento.key !== "Escape") return;
+      const paineis = document.querySelectorAll(".gaveta-evento:not(.saindo)");
+      if (paineis.length > 1 && painelRef.current !== paineis[paineis.length - 1]) return;
+      pedirFechar();
     }
     document.addEventListener("pointerdown", fecharFora);
     document.addEventListener("keydown", tecla);
@@ -156,10 +160,13 @@ export function GavetaEvento({
 
   const camada = (
     <FecharGaveta.Provider value={pedirFechar}>
-      <div className={`gaveta-evento-fundo${saindo ? " saindo" : ""}`} aria-hidden="true" />
+      <div
+        className={`gaveta-evento-fundo${lado === "folha-topo" ? " folha-topo-fundo" : ""}${lado === "base" && acompanharTeclado ? " folha-formulario-fundo" : ""}${saindo ? " saindo" : ""}`}
+        aria-hidden="true"
+      />
       <section
         ref={painelRef}
-        className={`cartao bloco aviso-evento gaveta-evento${lado === "base" && !acompanharTeclado ? " gaveta-mais" : ""}${className ? ` ${className}` : ""}${saindo ? " saindo" : ""}`}
+        className={`cartao bloco aviso-evento gaveta-evento${lado === "base" && !acompanharTeclado ? " gaveta-mais" : ""}${lado === "folha-topo" ? " folha-topo" : ""}${className ? ` ${className}` : ""}${saindo ? " saindo" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={tituloId}
@@ -169,7 +176,7 @@ export function GavetaEvento({
     </FecharGaveta.Provider>
   );
 
-  if (lado === "base" && typeof document !== "undefined") {
+  if ((lado === "base" || lado === "folha-topo") && typeof document !== "undefined") {
     return createPortal(camada, document.body);
   }
 

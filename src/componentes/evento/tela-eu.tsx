@@ -6,9 +6,10 @@ import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPix } from "@/componentes/evento/bloco-pix";
+import { GavetaEvento, useFecharGaveta } from "@/componentes/evento/gaveta-evento";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { CoroaOrganiza } from "@/componentes/coroa-organiza";
-import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
@@ -16,6 +17,7 @@ import { chavePixParaCopiar } from "@/lib/pix";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaEu({
+  aberto,
   dados,
   eventoId,
   eventoAberto,
@@ -27,6 +29,7 @@ export function TelaEu({
   onEditandoNome,
   onNomeCorrigido,
   onSaindoLista,
+  onFechar,
   enviar,
   setAviso,
   setErro,
@@ -34,6 +37,7 @@ export function TelaEu({
   onSairDaLista,
   onSair,
 }: {
+  aberto: boolean;
   dados: EventoAberto;
   eventoId: string;
   eventoAberto: boolean;
@@ -46,6 +50,7 @@ export function TelaEu({
   onEditandoNome: (valor: boolean) => void;
   onNomeCorrigido: (valor: string) => void;
   onSaindoLista: (valor: boolean) => void;
+  onFechar: () => void;
   enviar: EnviarAcao;
   setAviso: (valor: string) => void;
   setErro: (valor: string) => void;
@@ -60,10 +65,16 @@ export function TelaEu({
   const [saindo, setSaindo] = useState(false);
 
   return (
-    <section className="cartao bloco tela-eu">
-      <h2 className="titulo-secao">
-        <TituloComIcone icone="eu">{textos.minhaParticipacao}</TituloComIcone>
-      </h2>
+    <GavetaEvento
+      aberto={aberto}
+      tituloId="titulo-voce"
+      onFechar={onFechar}
+      lado="folha-topo"
+      acompanharTeclado
+    >
+      <div className="folha-topo-alca" aria-hidden="true" />
+      <TopoVoce />
+      <div className="tela-eu">
       <div className="eu-identidade">
         <AvatarClay id={dados.eu.id} nome={dados.eu.nome} />
         <div className="eu-identidade-texto">
@@ -262,6 +273,27 @@ export function TelaEu({
             <TextoComIcone icone="inicio">{textos.meusEventos}</TextoComIcone>
           </Link>
         </div>
-    </section>
+      </div>
+    </GavetaEvento>
+  );
+}
+
+function TopoVoce() {
+  const fechar = useFecharGaveta();
+  const { textos } = useIdioma();
+  return (
+    <div className="aviso-evento-topo">
+      <h2 className="titulo-secao" id="titulo-voce">
+        <TituloComIcone icone="eu">{textos.minhaParticipacao}</TituloComIcone>
+      </h2>
+      <button
+        className="botao-mini botao-fechar-aviso"
+        type="button"
+        aria-label={textos.fecharVoce}
+        onClick={fechar}
+      >
+        <IconeClay nome="fechar" tamanho="sm" />
+      </button>
+    </div>
   );
 }

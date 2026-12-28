@@ -227,9 +227,26 @@ summary,
   justify-content: flex-end;
   min-width: 0;
   max-width: 58%;
+  min-height: 2.35rem;
   margin-left: auto;
+  padding: 0.12rem 0.2rem 0.12rem 0.28rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
   gap: 0.4rem;
+  color: inherit;
+  font: inherit;
   font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.topo-marca .quem-sou.aberto {
+  color: var(--lilas);
+}
+
+.topo-marca .quem-sou:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
 }
 
 .topo-marca .quem-sou span {
@@ -5310,6 +5327,14 @@ button.churrasco-pendencia:focus-visible {
   animation: fundo-entra 0.18s ease-out;
 }
 
+.gaveta-evento-fundo.folha-topo-fundo {
+  z-index: 14;
+}
+
+.gaveta-evento-fundo.folha-formulario-fundo {
+  z-index: 16;
+}
+
 .gaveta-evento-fundo.saindo {
   pointer-events: none;
   animation: fundo-sai 0.18s ease-out forwards;
@@ -5346,7 +5371,7 @@ button.churrasco-pendencia:focus-visible {
   overscroll-behavior: contain;
 }
 
-.gaveta-evento:not(.gaveta-mais):not(.folha-formulario).cartao {
+.gaveta-evento:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo).cartao {
   padding-bottom: calc(var(--lip) + 0.28rem);
 }
 
@@ -5405,13 +5430,51 @@ button.churrasco-pendencia:focus-visible {
   margin-bottom: 0;
 }
 
+.gaveta-evento.folha-topo {
+  position: fixed;
+  top: 0;
+  right: 8px;
+  bottom: auto;
+  left: 8px;
+  z-index: 15;
+  width: auto;
+  max-width: none;
+  max-height: min(88dvh, calc(100dvh - env(safe-area-inset-bottom, 0px) - 1.2rem));
+  margin: 0;
+  padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 1.05rem 1.15rem;
+  border-radius: 0 0 28px 28px;
+  transform-origin: top center;
+  animation-name: folha-topo-desce;
+}
+
+.gaveta-evento.folha-topo.saindo {
+  animation-name: folha-topo-sobe;
+}
+
+.folha-topo .gaveta-evento-corpo {
+  padding-bottom: 0.2rem;
+}
+
+.folha-topo-alca {
+  width: 2.4rem;
+  height: 0.28rem;
+  margin: 0.15rem auto 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tinta) 18%, transparent);
+}
+
+.folha-topo .aviso-evento-topo {
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
 .gaveta-evento.folha-formulario {
   position: fixed;
   top: auto;
   right: 8px;
   bottom: 0;
   left: 8px;
-  z-index: 15;
+  z-index: 17;
   width: auto;
   max-width: none;
   max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top, 0px)));
@@ -5484,6 +5547,24 @@ button.churrasco-pendencia:focus-visible {
   background: var(--rebaixo);
   box-shadow: var(--pouf-field);
   font-size: 0.8rem;
+}
+
+@keyframes folha-topo-desce {
+  from {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes folha-topo-sobe {
+  to {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
 }
 
 @keyframes folha-formulario-sobe {
@@ -6056,7 +6137,7 @@ form > .botao + .botao,
     border-radius: 26px;
   }
 
-  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario).cartao {
+  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo).cartao {
     padding-bottom: calc(var(--lip) + 0.01rem);
   }
 
@@ -6335,9 +6416,19 @@ form > .botao + .botao,
     border-radius: 14px;
   }
 
-  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario) {
+  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo) {
     width: min(22.5rem, calc(100vw - 16px));
     max-height: min(28rem, calc(100dvh - 7rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  }
+
+  .gaveta-evento.folha-topo {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+    max-height: min(90dvh, calc(100dvh - env(safe-area-inset-bottom, 0px) - 0.8rem));
+    padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.9rem 1.05rem;
+    border-radius: 0 0 26px 26px;
   }
 
   .gaveta-evento.folha-formulario {

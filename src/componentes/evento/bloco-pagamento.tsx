@@ -54,7 +54,7 @@ export function BlocoPagamento({
       {custo == null && !editando ? (
         podeEditar ? (
           <button
-            className="botao-mini botao-abre-gaveta"
+            className="botao-mini botao-mini-feito botao-abre-gaveta"
             type="button"
             aria-expanded={editando}
             onClick={() => {

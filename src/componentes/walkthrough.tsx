@@ -85,6 +85,9 @@ function CenaPresenca({ textos }: { textos: Textos }) {
         <span className="pessoa-identidade">
           <AvatarClay id="ana-walk" nome="Ana" tamanho="sm" />
           <span>Ana</span>
+          <span className="coroa-organiza">
+            <IconeClay nome="coroa" tamanho="sm" />
+          </span>
         </span>
         <span className="selo-organiza">{textos.organiza}</span>
       </li>
@@ -95,12 +98,15 @@ function CenaPresenca({ textos }: { textos: Textos }) {
         </span>
         <span className="selo-falta">{textos.faltaPagar}</span>
       </li>
-      <li>
+      <li className="pago">
         <span className="pessoa-identidade">
           <AvatarClay id="caio-walk" nome="Caio" tamanho="sm" />
           <span>Caio</span>
         </span>
-        <span className="selo-pago">{textos.pago}</span>
+        <span className="selo-pago">
+          <IconeClay nome="feito" tamanho="sm" />
+          {textos.pago}
+        </span>
       </li>
     </ul>
   );

@@ -66,7 +66,14 @@ export function TelaEu({
       <div className="eu-identidade">
         <AvatarClay id={dados.eu.id} nome={dados.eu.nome} />
         <div className="eu-identidade-texto">
-          <p className="eu-nome">{dados.eu.nome}</p>
+          <p className="eu-nome">
+            <span>{dados.eu.nome}</span>
+            {dados.organizador ? (
+              <span className="coroa-organiza" title={textos.organiza}>
+                <IconeClay nome="coroa" tamanho="sm" />
+              </span>
+            ) : null}
+          </p>
           <div className="eu-estados">
             {dados.organizador || dados.eu.isento || dados.pagamento.custoPorPessoa != null ? (
               <p className="eu-estado">

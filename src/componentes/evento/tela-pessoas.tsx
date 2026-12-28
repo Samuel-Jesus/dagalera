@@ -275,6 +275,15 @@ export function TelaPessoas({
             const mostraEstado =
               pessoa.organizador ||
               (vePagamento && (pessoa.isento || dados.pagamento.custoPorPessoa != null));
+            const estadoLinha = pessoa.organizador
+              ? " organiza"
+              : vePagamento && pessoa.isento
+                ? " isento"
+                : vePagamento && dados.pagamento.custoPorPessoa != null
+                  ? pessoa.pago
+                    ? " pago"
+                    : " falta-pagar"
+                  : "";
             const selos = (
               <>
                 {pessoa.organizador ? <span className="selo-organiza">{textos.organiza}</span> : null}
@@ -290,10 +299,12 @@ export function TelaPessoas({
                       aria-label={textos.alterarValorPagoDe(pessoa.nome)}
                       onClick={() => abrirValorPago(pessoa)}
                     >
+                      <IconeClay nome="feito" tamanho="sm" />
                       {`${textos.pago} · ${formatarDinheiro(pessoa.valorPago ?? dados.pagamento.custoPorPessoa ?? 0)}`}
                     </button>
                   ) : (
                     <span className={pessoa.pago ? "selo-pago" : "selo-falta"}>
+                      {pessoa.pago ? <IconeClay nome="feito" tamanho="sm" /> : null}
                       {pessoa.pago
                         ? `${textos.pago} · ${formatarDinheiro(pessoa.valorPago ?? dados.pagamento.custoPorPessoa ?? 0)}`
                         : textos.faltaPagar}
@@ -305,14 +316,19 @@ export function TelaPessoas({
             return (
               <li
                 key={pessoa.id}
-                className={`pessoa-item${pessoa.id === dados.eu.id ? " eu" : ""}${opcoesPessoaId === pessoa.id ? " menu-aberto" : ""}`}
+                className={`pessoa-item${pessoa.id === dados.eu.id ? " eu" : ""}${estadoLinha}${opcoesPessoaId === pessoa.id ? " menu-aberto" : ""}`}
               >
                 <div className="pessoa-linha">
                   <span className="pessoa-identidade">
-                    <AvatarClay id={pessoa.id} nome={pessoa.nome} />
+                    <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
                     <span className="pessoa-nome">
                       <span className="pessoa-nome-linha">
                         <span className="pessoa-nome-texto">{pessoa.nome}</span>
+                        {pessoa.organizador ? (
+                          <span className="coroa-organiza" title={textos.organiza}>
+                            <IconeClay nome="coroa" tamanho="sm" />
+                          </span>
+                        ) : null}
                         {pessoa.id === dados.eu.id ? <span className="selo-voce">{textos.voce}</span> : null}
                       </span>
                       {faltaConfirmar || detalhe ? (
@@ -534,9 +550,9 @@ export function TelaPessoas({
               />
               <p className="ajuda">{textos.ajudaValorPago}</p>
             </div>
-            <div className="pessoa-pagamento-acoes">
+            <div className="acoes">
               <button
-                className="botao-mini botao-mini-feito"
+                className="botao botao-salvar-pago"
                 type="submit"
                 disabled={estaOcupado(pessoaValorPago.id)}
               >

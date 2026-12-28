@@ -664,7 +664,8 @@ Quem organiza pode colocar outra pessoa da lista, com telefone, para organizar o
 - Só quem organiza vê essa ação.
 - A pessoa escolhida precisa ter telefone, para entrar e administrar o evento.
 - Sem telefone, a pessoa continua na lista e não organiza.
-- Na lista, quem organiza aparece com o selo Organiza.
+- Na lista, quem organiza aparece com o selo Organiza e uma coroa dourada ao lado do nome.
+- O fundo da linha de quem organiza não muda quando essa pessoa paga.
 - Quem passou a organizar vê as mesmas ações de quem criou o evento.
 - Dá para tirar alguém da organização, se ainda restar pelo menos uma pessoa organizando.
 - A última pessoa que organiza não sai da lista enquanto não colocar outra no lugar.

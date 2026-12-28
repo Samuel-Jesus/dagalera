@@ -17,6 +17,7 @@ import { faCheck } from "@fortawesome/free-solid-svg-icons/faCheck";
 import { faCircleQuestion } from "@fortawesome/free-solid-svg-icons/faCircleQuestion";
 import { faCoins } from "@fortawesome/free-solid-svg-icons/faCoins";
 import { faCopy } from "@fortawesome/free-solid-svg-icons/faCopy";
+import { faCrown } from "@fortawesome/free-solid-svg-icons/faCrown";
 import { faDownload } from "@fortawesome/free-solid-svg-icons/faDownload";
 import { faDrumstickBite } from "@fortawesome/free-solid-svg-icons/faDrumstickBite";
 import { faEllipsis } from "@fortawesome/free-solid-svg-icons/faEllipsis";
@@ -107,10 +108,11 @@ export type NomeIconeClay =
   | "disparar"
   | "entradaCaixa"
   | "saidaCaixa"
-  | "faltaCaixa";
+  | "faltaCaixa"
+  | "coroa";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
-type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange";
+type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange" | "gold";
 
 const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   festa: "pink",
@@ -166,6 +168,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   entradaCaixa: "mint",
   saidaCaixa: "pink",
   faltaCaixa: "yellow",
+  coroa: "gold",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -222,6 +225,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   entradaCaixa: faArrowDown,
   saidaCaixa: faArrowUp,
   faltaCaixa: faHourglassHalf,
+  coroa: faCrown,
 };
 
 export function IconeClay({

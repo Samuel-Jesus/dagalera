@@ -26,6 +26,7 @@ export function PainelNotificacoes({
       aberto={aberto}
       tituloId="titulo-notificacoes-evento"
       className="gaveta-notificacoes"
+      ancora=".botao-notificacoes"
       onFechar={onFechar}
     >
       <TopoNotificacoes />

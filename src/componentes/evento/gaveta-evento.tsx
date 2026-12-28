@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePresencaAnimada } from "@/componentes/presenca-animada";
 
 const FecharGaveta = createContext<(() => void) | null>(null);
@@ -17,6 +17,7 @@ export function GavetaEvento({
   onFechar,
   lado = "topo",
   className,
+  ancora,
   children,
 }: {
   aberto?: boolean;
@@ -24,12 +25,53 @@ export function GavetaEvento({
   onFechar: () => void;
   lado?: "topo" | "base";
   className?: string;
+  ancora?: string;
   children: ReactNode;
 }) {
   const { montado, saindo } = usePresencaAnimada(aberto);
+  const painelRef = useRef<HTMLElement>(null);
   const pedirFechar = useCallback(() => {
     onFechar();
   }, [onFechar]);
+
+  useLayoutEffect(() => {
+    if (!montado || lado === "base") return;
+    const painel = painelRef.current;
+    if (!painel) return;
+
+    function posicionar() {
+      if (!painel) return;
+      const grupo = painel.closest(".topo-icones");
+      if (!(grupo instanceof HTMLElement)) return;
+      const botao = ancora ? grupo.querySelector(ancora) : null;
+      if (!(botao instanceof HTMLElement)) {
+        painel.style.right = "";
+        painel.style.transformOrigin = "";
+        return;
+      }
+
+      const grupoRect = grupo.getBoundingClientRect();
+      const botaoRect = botao.getBoundingClientRect();
+      const margem = 8;
+      const largura = painel.offsetWidth;
+      let direita = grupoRect.right - botaoRect.right;
+      let esquerda = grupoRect.right - direita - largura;
+      if (esquerda < margem) {
+        direita = grupoRect.right - margem - largura;
+        esquerda = margem;
+      }
+      const direitaMaxima = grupoRect.right - (window.innerWidth - margem);
+      if (direita < direitaMaxima) direita = direitaMaxima;
+      esquerda = grupoRect.right - direita - largura;
+      painel.style.right = `${direita}px`;
+      const origemX = botaoRect.left + botaoRect.width / 2 - esquerda;
+      painel.style.transformOrigin = `${Math.max(0, origemX)}px top`;
+    }
+
+    posicionar();
+    window.addEventListener("resize", posicionar);
+    return () => window.removeEventListener("resize", posicionar);
+  }, [ancora, lado, montado]);
 
   useEffect(() => {
     if (!montado) return;
@@ -71,6 +113,7 @@ export function GavetaEvento({
     <FecharGaveta.Provider value={pedirFechar}>
       <div className={`gaveta-evento-fundo${saindo ? " saindo" : ""}`} aria-hidden="true" />
       <section
+        ref={painelRef}
         className={`cartao bloco aviso-evento gaveta-evento${lado === "base" ? " gaveta-mais" : ""}${className ? ` ${className}` : ""}${saindo ? " saindo" : ""}`}
         role="dialog"
         aria-modal="true"

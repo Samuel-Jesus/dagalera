@@ -33,7 +33,13 @@ export function PainelRegras({
   const [salvando, setSalvando] = useState(false);
 
   return (
-    <GavetaEvento aberto={aberto} tituloId="titulo-regras-evento" onFechar={onFechar}>
+    <GavetaEvento
+      aberto={aberto}
+      tituloId="titulo-regras-evento"
+      className="gaveta-regras"
+      ancora=".botao-aviso:not(.botao-notificacoes)"
+      onFechar={onFechar}
+    >
       <TopoRegras />
       {editandoAviso && podeOrganizar ? (
         <form

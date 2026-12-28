@@ -4860,6 +4860,10 @@ button.churrasco-pendencia:focus-visible {
   animation: gaveta-evento-sair 0.18s var(--curva-clay);
 }
 
+.gaveta-evento.gaveta-regras {
+  transform-origin: calc(100% - 4.95rem) top;
+}
+
 .gaveta-evento-corpo {
   flex: 1 1 auto;
   min-height: 0;

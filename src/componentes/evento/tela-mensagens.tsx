@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { IconeClay, TextoComIcone, TituloComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
@@ -8,6 +8,7 @@ import type { EnvioWhatsappPublico, EventoAberto } from "@/lib/tipos";
 import { rotuloTipoEnvio, textoTipoEnvio, textoTom, type Textos } from "@/lib/textos";
 import {
   TIPOS_WHATSAPP,
+  TONS_WHATSAPP,
   type ContagemWhatsapp,
   type TipoWhatsapp,
   type TomWhatsapp,
@@ -20,6 +21,12 @@ const ICONE_DO_TIPO: Record<TipoWhatsapp, NomeIconeClay> = {
   quando: "calendario",
   confirmacao: "pessoas",
   gastos: "nota",
+};
+
+const ICONE_DO_TOM: Record<TomWhatsapp, NomeIconeClay> = {
+  rustico: "tomRustico",
+  brincadeira: "tomBrincadeira",
+  cordial: "tomCordial",
 };
 
 function motivoSemEnvio(tipo: TipoWhatsapp, dados: EventoAberto, textos: Textos): string {
@@ -58,6 +65,8 @@ export function TelaMensagens({
   const [historico, setHistorico] = useState<EnvioWhatsappPublico[]>([]);
   const [historicoAberto, setHistoricoAberto] = useState(true);
   const [cartaVirada, setCartaVirada] = useState<string | null>(null);
+  const [tomAberto, setTomAberto] = useState(false);
+  const tomRef = useRef<HTMLDivElement>(null);
   const whatsapp = dados.whatsapp;
 
   function textoHorarioWhatsapp(valor: string): string {
@@ -93,8 +102,31 @@ export function TelaMensagens({
 
   function virarCarta(id: string) {
     setTipoPendente(null);
+    setTomAberto(false);
     setCartaVirada((atual) => (atual === id ? null : id));
   }
+
+  useEffect(() => {
+    if (!tomAberto) return;
+    function fechar(evento: MouseEvent) {
+      const alvo = evento.target as Node | null;
+      if (alvo && tomRef.current?.contains(alvo)) return;
+      setTomAberto(false);
+    }
+    function tecla(evento: KeyboardEvent) {
+      if (evento.key === "Escape") setTomAberto(false);
+    }
+    document.addEventListener("mousedown", fechar);
+    document.addEventListener("keydown", tecla);
+    return () => {
+      document.removeEventListener("mousedown", fechar);
+      document.removeEventListener("keydown", tecla);
+    };
+  }, [tomAberto]);
+
+  useEffect(() => {
+    if (!whatsapp?.ativo) setTomAberto(false);
+  }, [whatsapp?.ativo]);
 
   async function salvarWhatsapp(ativo: boolean, tom: TomWhatsapp) {
     setSalvandoWhatsapp(true);
@@ -141,13 +173,13 @@ export function TelaMensagens({
         </h2>
       </div>
       <div className="bloco-whatsapp">
-        <div className="whatsapp-estado">
+        <div className={`whatsapp-estado${whatsapp.ativo ? " whatsapp-estado-ligado" : " whatsapp-estado-desligado"}`}>
           <div className="whatsapp-estado-texto">
             <strong>{whatsapp.ativo ? textos.whatsappLigadoCurto : textos.whatsappDesligadoCurto}</strong>
             <p className="ajuda">{whatsapp.ativo ? textos.whatsappLigadoAjuda : textos.whatsappDesligadoAjuda}</p>
           </div>
           <button
-            className={whatsapp.ativo ? "botao-mini" : "botao-mini botao-assumir"}
+            className={`botao-mini ${whatsapp.ativo ? "whatsapp-desligar" : "whatsapp-ligar"}`}
             type="button"
             disabled={salvandoWhatsapp}
             aria-label={whatsapp.ativo ? textos.desligarWhatsapp : textos.ligarWhatsapp}
@@ -162,35 +194,54 @@ export function TelaMensagens({
           <p className="vazio">{textos.whatsappNaoPronto}</p>
         ) : null}
         {whatsapp.ativo ? (
-          <div className="tons-whatsapp" role="radiogroup" aria-labelledby="tom-mensagens">
-            <h3 className="titulo-secao" id="tom-mensagens">
-              {textos.tomMensagens}
-            </h3>
-            {(
-              [
-                ["rustico", "tomRustico"],
-                ["brincadeira", "tomBrincadeira"],
-                ["cordial", "tomCordial"],
-              ] as const
-            ).map(([tom, icone]) => {
-              const rotulo = textoTom(tom, idioma);
-              return (
-                <label key={tom} className="tom-whatsapp">
-                  <IconeClay nome={icone} tamanho="sm" />
-                  <span className="tom-whatsapp-texto">
-                    <strong>{rotulo.nome}</strong>
-                    <span className="ajuda">{rotulo.ajuda}</span>
-                  </span>
-                  <input
-                    type="radio"
-                    name="tom-whatsapp"
-                    checked={whatsapp.tom === tom}
-                    disabled={salvandoWhatsapp}
-                    onChange={() => void salvarWhatsapp(whatsapp.ativo, tom)}
-                  />
-                </label>
-              );
-            })}
+          <div className={`tons-whatsapp${tomAberto ? " tons-whatsapp-aberto" : ""}`}>
+            <div className="tons-whatsapp-linha">
+              <h3 className="titulo-secao" id="tom-mensagens">
+                {textos.tomMensagens}
+              </h3>
+              <div className="tom-whatsapp-dropdown" ref={tomRef}>
+                <button
+                  className="tom-whatsapp-gatilho"
+                  type="button"
+                  disabled={salvandoWhatsapp}
+                  aria-haspopup="listbox"
+                  aria-expanded={tomAberto}
+                  aria-label={`${textos.tomMensagens}: ${textoTom(whatsapp.tom, idioma).nome}`}
+                  onClick={() => setTomAberto((atual) => !atual)}
+                >
+                  <IconeClay nome={ICONE_DO_TOM[whatsapp.tom]} tamanho="sm" />
+                  <span>{textoTom(whatsapp.tom, idioma).nome}</span>
+                </button>
+                {tomAberto ? (
+                  <div className="tom-whatsapp-lista" role="listbox" aria-labelledby="tom-mensagens">
+                    {TONS_WHATSAPP.map((tom) => {
+                      const rotulo = textoTom(tom, idioma);
+                      const escolhido = whatsapp.tom === tom;
+                      return (
+                        <button
+                          key={tom}
+                          className={`tom-whatsapp-opcao${escolhido ? " escolhido" : ""}`}
+                          type="button"
+                          role="option"
+                          aria-selected={escolhido}
+                          disabled={salvandoWhatsapp}
+                          onClick={() => {
+                            setTomAberto(false);
+                            if (!escolhido) void salvarWhatsapp(whatsapp.ativo, tom);
+                          }}
+                        >
+                          <IconeClay nome={ICONE_DO_TOM[tom]} tamanho="sm" />
+                          <span className="tom-whatsapp-texto">
+                            <strong>{rotulo.nome}</strong>
+                            <span className="ajuda">{rotulo.ajuda}</span>
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </div>
+            </div>
           </div>
         ) : null}
         {whatsapp.ativo ? (

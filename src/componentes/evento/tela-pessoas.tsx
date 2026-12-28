@@ -7,6 +7,7 @@ import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { CampoTelefone } from "@/componentes/campo-telefone";
 import { CamadaAnimada } from "@/componentes/presenca-animada";
+import { CoroaOrganiza } from "@/componentes/coroa-organiza";
 import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
@@ -272,21 +273,18 @@ export function TelaPessoas({
             const podeTornarOrganizador = podeOrganizar && pessoa.temTelefone && !pessoa.organizador;
             const podeTirarOrganizacao = podeOrganizar && pessoa.organizador && totalOrganizadores > 1;
             const vePagamento = dados.organizador;
-            const mostraEstado =
-              pessoa.organizador ||
-              (vePagamento && (pessoa.isento || dados.pagamento.custoPorPessoa != null));
-            const estadoLinha = pessoa.organizador
-              ? " organiza"
-              : vePagamento && pessoa.isento
+            const mostraEstado = vePagamento && (pessoa.isento || dados.pagamento.custoPorPessoa != null);
+            const estadoPagamento =
+              vePagamento && pessoa.isento
                 ? " isento"
                 : vePagamento && dados.pagamento.custoPorPessoa != null
                   ? pessoa.pago
                     ? " pago"
                     : " falta-pagar"
                   : "";
+            const estadoLinha = `${pessoa.organizador ? " organiza" : ""}${estadoPagamento}`;
             const selos = (
               <>
-                {pessoa.organizador ? <span className="selo-organiza">{textos.organiza}</span> : null}
                 {vePagamento && pessoa.isento ? (
                   <span className="selo-isento">{textos.isento}</span>
                 ) : vePagamento && dados.pagamento.custoPorPessoa != null ? (
@@ -324,11 +322,7 @@ export function TelaPessoas({
                     <span className="pessoa-nome">
                       <span className="pessoa-nome-linha">
                         <span className="pessoa-nome-texto">{pessoa.nome}</span>
-                        {pessoa.organizador ? (
-                          <span className="coroa-organiza" title={textos.organiza}>
-                            <IconeClay nome="coroa" tamanho="sm" />
-                          </span>
-                        ) : null}
+                        {pessoa.organizador ? <CoroaOrganiza rotulo={textos.organiza} /> : null}
                         {pessoa.id === dados.eu.id ? <span className="selo-voce">{textos.voce}</span> : null}
                       </span>
                       {faltaConfirmar || detalhe ? (

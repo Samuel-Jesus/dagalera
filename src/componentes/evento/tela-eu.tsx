@@ -7,7 +7,8 @@ import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/com
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPix } from "@/componentes/evento/bloco-pix";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
-import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { CoroaOrganiza } from "@/componentes/coroa-organiza";
+import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
@@ -68,11 +69,7 @@ export function TelaEu({
         <div className="eu-identidade-texto">
           <p className="eu-nome">
             <span>{dados.eu.nome}</span>
-            {dados.organizador ? (
-              <span className="coroa-organiza" title={textos.organiza}>
-                <IconeClay nome="coroa" tamanho="sm" />
-              </span>
-            ) : null}
+            {dados.organizador ? <CoroaOrganiza rotulo={textos.organiza} /> : null}
           </p>
           <div className="eu-estados">
             {dados.organizador || dados.eu.isento || dados.pagamento.custoPorPessoa != null ? (

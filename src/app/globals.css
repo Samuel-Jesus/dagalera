@@ -2556,18 +2556,14 @@ button.link-evento {
 }
 
 .lista-pessoas {
-  gap: 0.36rem;
+  gap: 0.5rem;
 }
 
 .lista li.pessoa-item {
-  padding: 0.42rem 0.52rem calc(0.42rem + 3px);
+  padding: 0.5rem 0.58rem calc(0.5rem + 3px);
   background: var(--rebaixo);
-  box-shadow: var(--pouf-field);
+  box-shadow: var(--pouf-control);
   font-size: 0.88rem;
-}
-
-.lista li.pessoa-item.pago {
-  background: var(--menta);
 }
 
 .lista li.pessoa-item.falta-pagar {
@@ -2586,16 +2582,21 @@ button.link-evento {
   box-shadow: var(--pouf-control);
 }
 
+.lista li.pessoa-item.pago,
+.lista li.pessoa-item.eu.pago {
+  background: var(--menta);
+}
+
 .pessoa-linha {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.28rem 0.4rem;
+  gap: 0.4rem 0.45rem;
 }
 
 .pessoa-nome {
   display: grid;
-  gap: 0.12rem;
+  gap: 0.2rem;
   min-width: 0;
 }
 
@@ -2621,6 +2622,17 @@ button.link-evento {
 .coroa-organiza {
   display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.coroa-organiza-botao {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .coroa-organiza .icone-clay {
@@ -2628,6 +2640,26 @@ button.link-evento {
   height: 1.15rem;
   border-radius: 7px;
   font-size: 0.58rem;
+}
+
+.coroa-organiza-botao:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.coroa-rotulo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.28rem;
+  padding: 0.04rem 0.4rem;
+  border-radius: 999px;
+  background: var(--lilas);
+  color: var(--tinta);
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 900;
+  line-height: 1;
 }
 
 .selo-voce,
@@ -2720,7 +2752,7 @@ button.link-evento {
 .pessoa-acoes {
   grid-column: 1 / -1;
   justify-content: space-between;
-  padding-top: 0.02rem;
+  padding-top: 0.08rem;
 }
 
 .pessoa-acoes .botao-pagar {
@@ -2794,8 +2826,7 @@ button.selo-pago:focus-visible {
 
 .lista li.pessoa-item .selo-pago,
 .lista li.pessoa-item .selo-falta,
-.lista li.pessoa-item .selo-isento,
-.lista li.pessoa-item .selo-organiza {
+.lista li.pessoa-item .selo-isento {
   min-height: 1.42rem;
   padding: 0.08rem 0.42rem;
   font-size: 0.66rem;
@@ -2998,8 +3029,7 @@ button.selo-pago:focus-visible {
 
 .selo-pago,
 .selo-falta,
-.selo-isento,
-.selo-organiza {
+.selo-isento {
   display: inline-flex;
   align-items: center;
   min-height: 2rem;
@@ -3045,14 +3075,10 @@ button.selo-pago:focus-visible {
   background: var(--ceu);
 }
 
-.selo-organiza {
-  background: var(--lilas);
-}
-
 .pessoas-cabeca {
   display: grid;
-  gap: 0.55rem;
-  margin: 0 0 0.55rem;
+  gap: var(--espaco-3);
+  margin: 0 0 1.25rem;
 }
 
 .pessoas-cabeca .titulo-secao {
@@ -3065,7 +3091,7 @@ button.selo-pago:focus-visible {
 
 .pagamento-resumo {
   display: grid;
-  gap: 0.55rem;
+  gap: var(--espaco-4);
   margin: 0;
 }
 
@@ -3108,8 +3134,8 @@ button.selo-pago:focus-visible {
 }
 
 .pessoas-cabeca .caixa-unico {
-  gap: 0.28rem;
-  padding: 0.68rem 0.72rem calc(0.68rem + 3px);
+  gap: 0.4rem;
+  padding: 0.78rem 0.8rem calc(0.78rem + 3px);
 }
 
 .pessoas-cabeca .caixa-unico .caixa-total {
@@ -3117,8 +3143,8 @@ button.selo-pago:focus-visible {
 }
 
 .pessoas-cabeca .pix-chave {
-  gap: 0.4rem;
-  padding: 0.62rem 0.68rem calc(0.62rem + 3px);
+  gap: 0.5rem;
+  padding: 0.72rem 0.75rem calc(0.72rem + 3px);
 }
 
 .pessoas-cabeca .pix-linha {
@@ -3145,6 +3171,7 @@ button.selo-pago:focus-visible {
 }
 
 .caixa-evento {
+  gap: 0.5rem;
   padding: 0;
   background: transparent;
   box-shadow: none;
@@ -4993,6 +5020,10 @@ button.churrasco-pendencia:focus-visible {
   box-shadow: var(--pouf-field);
 }
 
+.cartao .lista li.pessoa-item {
+  box-shadow: var(--pouf-control);
+}
+
 .cartao :is(
   .lista li,
   .link-evento,
@@ -5983,11 +6014,11 @@ form > .botao + .botao,
   }
 
   .lista-pessoas {
-    gap: 0.32rem;
+    gap: 0.45rem;
   }
 
   .lista li.pessoa-item {
-    padding: 0.38rem 0.48rem calc(0.38rem + 3px);
+    padding: 0.46rem 0.52rem calc(0.46rem + 3px);
   }
 
   .pessoa-nome-texto {
@@ -6483,6 +6514,10 @@ a.marca {
 .walkthrough-pessoas li {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+}
+
+.walkthrough-pessoas li {
+  box-shadow: var(--pouf-control);
 }
 
 .walkthrough-pessoas li.eu {

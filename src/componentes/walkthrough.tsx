@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaIdioma } from "@/componentes/escolha-idioma";
+import { CoroaOrganiza } from "@/componentes/coroa-organiza";
 import { IconeClay, TextoComIcone, type NomeIconeClay } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
@@ -85,11 +86,8 @@ function CenaPresenca({ textos }: { textos: Textos }) {
         <span className="pessoa-identidade">
           <AvatarClay id="ana-walk" nome="Ana" tamanho="sm" />
           <span>Ana</span>
-          <span className="coroa-organiza">
-            <IconeClay nome="coroa" tamanho="sm" />
-          </span>
+          <CoroaOrganiza rotulo={textos.organiza} />
         </span>
-        <span className="selo-organiza">{textos.organiza}</span>
       </li>
       <li className="eu">
         <span className="pessoa-identidade">

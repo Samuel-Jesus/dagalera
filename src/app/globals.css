@@ -3017,6 +3017,12 @@ button.selo-pago:focus-visible {
   gap: 0.45rem;
 }
 
+.pessoas-cabeca .secao-cabeca .botao-mini {
+  min-height: 2.25rem;
+  padding: 0.26rem 0.62rem 0.36rem;
+  font-size: 0.74rem;
+}
+
 .pessoas-form {
   margin: 0;
   padding: 0.9rem 0.9rem 1rem;
@@ -3178,15 +3184,52 @@ button.selo-pago:focus-visible {
 }
 
 .caixa-linha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
   margin: 0;
   color: var(--tinta-suave);
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+}
+
+.caixa-editar-valor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tinta-suave);
+  cursor: pointer;
+}
+
+.caixa-editar-valor .icone-clay {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.78rem;
+}
+
+.caixa-editar-valor .icone-clay svg {
+  transform: none;
+}
+
+.caixa-editar-valor:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 2px;
 }
 
 .caixa-linha strong {
   color: var(--tinta);
   font-family: var(--fonte-titulo), sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   font-weight: 900;
 }
 

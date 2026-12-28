@@ -57,19 +57,20 @@ export function BlocoPagamento({
             <div className="caixa-topo">
               <p className="caixa-linha">
                 <strong>{formatarDinheiro(custo)}</strong> {textos.porPessoa}
+                {podeEditar ? (
+                  <button
+                    className="caixa-editar-valor"
+                    type="button"
+                    aria-label={textos.alterarValor}
+                    onClick={() => {
+                      onCustoTexto(valorAtual());
+                      setEditando(true);
+                    }}
+                  >
+                    <IconeClay nome="editar" tamanho="sm" />
+                  </button>
+                ) : null}
               </p>
-              {podeEditar ? (
-                <button
-                  className="botao-mini"
-                  type="button"
-                  onClick={() => {
-                    onCustoTexto(valorAtual());
-                    setEditando(true);
-                  }}
-                >
-                  <TextoComIcone icone="editar">{textos.alterarValor}</TextoComIcone>
-                </button>
-              ) : null}
             </div>
             <div className={noCaixa < 0 ? "caixa-unico caixa-unico-alerta" : "caixa-unico"}>
               <div className="caixa-unico-topo">

@@ -80,14 +80,16 @@ export function BlocoPagamento({
                   <span>{formatarDinheiro(arrecadado)}</span>
                 </p>
               </div>
-              <p className="caixa-total">{formatarDinheiro(noCaixa)}</p>
-              <p className="caixa-progresso">{textos.pagouDe(pagos, pessoas)}</p>
-              <div className="caixa-unico-chips">
+              <div className="caixa-unico-saldo">
+                <p className="caixa-total">{formatarDinheiro(noCaixa)}</p>
                 <p className="caixa-chip caixa-chip-gasto">
                   <IconeClay nome="saidaCaixa" tamanho="sm" />
                   <span>{textos.jaGastou}</span>
                   <span>{formatarDinheiro(gastou)}</span>
                 </p>
+              </div>
+              <div className="caixa-unico-pago">
+                <p className="caixa-progresso">{textos.pagouDe(pagos, pessoas)}</p>
                 <p className="caixa-chip caixa-chip-falta">
                   <IconeClay nome="faltaCaixa" tamanho="sm" />
                   <span>{textos.falta}</span>

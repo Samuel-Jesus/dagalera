@@ -3056,13 +3056,22 @@ button.selo-pago:focus-visible {
 }
 
 .caixa-unico .caixa-total {
-  margin: 0.15rem 0 0;
+  margin: 0;
   font-size: 1.38rem;
   line-height: 1.15;
 }
 
 .caixa-unico .caixa-progresso {
   margin: 0;
+}
+
+.caixa-unico-saldo,
+.caixa-unico-pago {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.55rem;
 }
 
 .caixa-chip {
@@ -3085,14 +3094,6 @@ button.selo-pago:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 0.35rem 0.55rem;
-}
-
-.caixa-unico-chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.2rem;
 }
 
 .caixa-chip-entrada {

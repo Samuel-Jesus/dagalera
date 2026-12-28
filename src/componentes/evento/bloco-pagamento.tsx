@@ -106,7 +106,7 @@ export function BlocoPagamento({
         )
       ) : null}
       {!editandoPix && (chavePix || podeEditar) ? (
-        <div className="pix-chave">
+        <div className="pix-chave" id="bloco-pix">
           <div className="pix-identidade">
             <IconeClay nome="pix" tamanho="sm" />
             <div>

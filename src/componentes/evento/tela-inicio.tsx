@@ -14,11 +14,13 @@ export function TelaInicio({
   dados,
   faltando,
   onIr,
+  onIrPix,
   mostrarFaltando,
 }: {
   dados: EventoAberto;
   faltando: { compras: ItemPublico[]; tarefas: TarefaPublica[] };
   onIr: (tela: TelaEvento) => void;
+  onIrPix: () => void;
   mostrarFaltando: boolean;
 }) {
   const { idioma, textos } = useIdioma();
@@ -39,9 +41,23 @@ export function TelaInicio({
   const [tarefasAbertas, setTarefasAbertas] = useState(true);
   const comprasFeitas = minhasCompras.filter((item) => item.compraFeita).length;
   const tarefasFeitas = minhasTarefas.filter((tarefa) => tarefa.feita).length;
+  const valorPendente =
+    dados.pagamento.custoPorPessoa != null && !dados.eu.pago && !dados.eu.isento
+      ? dados.pagamento.custoPorPessoa
+      : null;
 
   return (
     <div className="inicio-evento">
+      {valorPendente != null ? (
+        <button className="pagar-inicio" type="button" onClick={onIrPix}>
+          <IconeClay nome="pix" tamanho="sm" />
+          <span className="pagar-inicio-texto">
+            <span>{textos.faltaPagarCurto}</span>
+            <strong>{formatarDinheiro(valorPendente)}</strong>
+          </span>
+          <span className="pagar-inicio-acao">{textos.pagarComPix}</span>
+        </button>
+      ) : null}
       {mostrarFaltando ? (
         <BlocoFaltando
           faltando={faltando}

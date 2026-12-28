@@ -94,6 +94,8 @@ export type EventoResumo = {
   local: string | null;
   status: StatusEvento;
   naoLidas: number;
+  faltaPagar: number | null;
+  areaPessoas: boolean;
 };
 
 export type EventoAberto = {

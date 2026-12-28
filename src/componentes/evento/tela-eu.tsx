@@ -93,7 +93,7 @@ export function TelaEu({
         </div>
       </div>
       {dados.pagamento.chavePix && !dados.eu.pago && !dados.eu.isento ? (
-        <div className="pix-chave">
+        <div className="pix-chave" id="bloco-pix">
           <div className="pix-identidade">
             <IconeClay nome="pix" tamanho="sm" />
             <div>

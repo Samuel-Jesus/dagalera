@@ -147,6 +147,8 @@ export default function PaginaEvento() {
           local: null,
           status: "planejando",
           naoLidas: 0,
+          faltaPagar: null,
+          areaPessoas: true,
         },
         nome: null,
       });
@@ -363,6 +365,7 @@ export default function PaginaEvento() {
   useEffect(() => {
     const sincronizar = () => {
       const hashAntigo = window.location.hash === "#churrasco";
+      const hashPix = window.location.hash === "#pix";
       if (hashAntigo) {
         window.history.replaceState(null, "", `${window.location.pathname}#compras`);
       }
@@ -382,6 +385,11 @@ export default function PaginaEvento() {
           document.getElementById("churrasco")?.scrollIntoView({ block: "start" });
         });
       }
+      if (hashPix) {
+        window.requestAnimationFrame(() => {
+          document.getElementById("bloco-pix")?.scrollIntoView({ block: "start" });
+        });
+      }
     };
     sincronizar();
     window.addEventListener("hashchange", sincronizar);
@@ -391,6 +399,18 @@ export default function PaginaEvento() {
       window.removeEventListener("popstate", sincronizar);
     };
   }, []);
+
+  useEffect(() => {
+    if (estado.fase !== "evento" || window.location.hash !== "#pix") return;
+    if (!estado.dados.areas.pessoas && tela !== "eu") {
+      setTela("eu");
+      return;
+    }
+    const id = window.requestAnimationFrame(() => {
+      document.getElementById("bloco-pix")?.scrollIntoView({ block: "start" });
+    });
+    return () => window.cancelAnimationFrame(id);
+  }, [estado, tela]);
 
   useEffect(() => {
     if (!aviso) return;
@@ -447,6 +467,21 @@ export default function PaginaEvento() {
     setNotificacoesAberto(false);
     setNotificacoesNovas([]);
     window.scrollTo(0, 0);
+  }
+
+  function irParaPix() {
+    const destino = estado.fase === "evento" && !estado.dados.areas.pessoas ? "eu" : "pessoas";
+    window.history.pushState(null, "", `${window.location.pathname}#pix`);
+    setTela(destino);
+    setMaisAberto(false);
+    setEscolha(null);
+    setMenuAberto(null);
+    setNotificacoesAberto(false);
+    setNotificacoesNovas([]);
+    window.scrollTo(0, 0);
+    window.requestAnimationFrame(() => {
+      document.getElementById("bloco-pix")?.scrollIntoView({ block: "start" });
+    });
   }
 
   function alternarMais() {
@@ -623,7 +658,13 @@ export default function PaginaEvento() {
 
           <div className="entra-tela" key={tela}>
           {tela === "inicio" || !telaPermitida(tela, dados.areas) ? (
-            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
+            <TelaInicio
+              dados={dados}
+              faltando={faltando}
+              onIr={irPara}
+              onIrPix={irParaPix}
+              mostrarFaltando={eventoAberto}
+            />
           ) : null}
 
           {tela === "pessoas" && dados.areas.pessoas ? (
@@ -761,7 +802,13 @@ export default function PaginaEvento() {
           ) : null}
 
           {tela === "mensagens" && !dados.organizador ? (
-            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
+            <TelaInicio
+              dados={dados}
+              faltando={faltando}
+              onIr={irPara}
+              onIrPix={irParaPix}
+              mostrarFaltando={eventoAberto}
+            />
           ) : null}
 
           {tela === "ajustes" && dados.organizador ? (
@@ -784,7 +831,13 @@ export default function PaginaEvento() {
           ) : null}
 
           {tela === "ajustes" && !dados.organizador ? (
-            <TelaInicio dados={dados} faltando={faltando} onIr={irPara} mostrarFaltando={eventoAberto} />
+            <TelaInicio
+              dados={dados}
+              faltando={faltando}
+              onIr={irPara}
+              onIrPix={irParaPix}
+              mostrarFaltando={eventoAberto}
+            />
           ) : null}
 
           {tela === "eu" ? (

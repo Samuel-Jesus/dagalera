@@ -43,6 +43,7 @@ export const ABAS_APP: { id: TelaEvento; rotulo: string; icone: NomeIconeClay }[
 export function telaDoHash(hash: string): TelaEvento {
   const valor = hash.replace(/^#/, "") as TelaEvento;
   if (valor === "churrasco") return "compras";
+  if ((valor as string) === "pix") return "pessoas";
   return TELAS_EVENTO.includes(valor) ? valor : "inicio";
 }
 

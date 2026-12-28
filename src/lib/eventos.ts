@@ -69,6 +69,8 @@ export function eventoPublico(evento: EventoLinha): EventoResumo {
     local: evento.local_evento,
     status: statusEventoDe(evento.status),
     naoLidas: 0,
+    faltaPagar: null,
+    areaPessoas: evento.area_pessoas,
   };
 }
 
@@ -152,9 +154,13 @@ export async function listarEventosDaPessoa(telefone: string): Promise<EventoRes
     local: string | null;
     status: string | null;
     nao_lidas: string | number;
+    custo_por_pessoa: string | number | null;
+    pago: boolean;
+    isento: boolean;
+    area_pessoas: boolean;
   }>(
     `select e.id, e.nome, e.quando_data as data, e.quando_hora as hora, e.local_evento as local,
-            e.status,
+            e.status, e.custo_por_pessoa, e.area_pessoas, p.pago, p.isento,
             (
               select count(*)
               from notificacoes n
@@ -181,7 +187,19 @@ export async function listarEventosDaPessoa(telefone: string): Promise<EventoRes
     local: linha.local,
     status: statusEventoDe(linha.status),
     naoLidas: Number(linha.nao_lidas) || 0,
+    faltaPagar: faltaPagarDe(linha.custo_por_pessoa, linha.pago, linha.isento),
+    areaPessoas: linha.area_pessoas !== false,
   }));
+}
+
+function faltaPagarDe(
+  custo: string | number | null,
+  pago: boolean,
+  isento: boolean,
+): number | null {
+  if (pago || isento || custo == null || custo === "") return null;
+  const valor = Number(custo);
+  return Number.isFinite(valor) && valor > 0 ? valor : null;
 }
 
 export async function buscarParticipante(
@@ -378,6 +396,8 @@ export async function criarEvento(
     local: quando.local,
     status: "planejando",
     naoLidas: 0,
+    faltaPagar: null,
+    areaPessoas: areas.pessoas,
   };
 }
 

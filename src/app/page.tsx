@@ -10,6 +10,7 @@ import { InstalarApp } from "@/componentes/instalar-app";
 import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
+import { formatarDinheiro } from "@/lib/churrasco";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
 import { traduzirErro } from "@/lib/traduzir-erro";
@@ -161,30 +162,39 @@ export default function PaginaInicial() {
                   const data = partesData(evento.data, idioma);
                   return (
                     <li key={evento.id}>
-                      <Link className="cartao-evento" href={`/e/${evento.id}`}>
-                        {data ? (
-                          <span className="mostrador-data">
-                            <span className="mostrador-data-mes">{data.mes}</span>
-                            <span className="mostrador-data-dia">{data.dia}</span>
-                            <span className="mostrador-data-ano">{data.ano}</span>
-                          </span>
-                        ) : (
-                          <IconeClay nome="calendario" tamanho="md" />
-                        )}
-                        <span className="cartao-evento-texto">
-                          <span className="cartao-evento-topo">
-                            <span className="cartao-evento-nome">{evento.nome}</span>
-                            <span className="cartao-evento-selos">
-                              <SeloStatusEvento status={evento.status} />
-                              {evento.naoLidas > 0 ? (
-                                <span className="selo-novas">{textos.novas(evento.naoLidas)}</span>
-                              ) : null}
+                      <div className="cartao-evento-bloco">
+                        <Link className="cartao-evento" href={`/e/${evento.id}`}>
+                          {data ? (
+                            <span className="mostrador-data">
+                              <span className="mostrador-data-mes">{data.mes}</span>
+                              <span className="mostrador-data-dia">{data.dia}</span>
+                              <span className="mostrador-data-ano">{data.ano}</span>
                             </span>
+                          ) : (
+                            <IconeClay nome="calendario" tamanho="md" />
+                          )}
+                          <span className="cartao-evento-texto">
+                            <span className="cartao-evento-topo">
+                              <span className="cartao-evento-nome">{evento.nome}</span>
+                              <span className="cartao-evento-selos">
+                                <SeloStatusEvento status={evento.status} />
+                                {evento.naoLidas > 0 ? (
+                                  <span className="selo-novas">{textos.novas(evento.naoLidas)}</span>
+                                ) : null}
+                              </span>
+                            </span>
+                            {evento.hora ? <span className="cartao-evento-hora">{textos.horaAs(evento.hora)}</span> : null}
+                            {evento.local ? <span className="cartao-evento-local">{evento.local}</span> : null}
                           </span>
-                          {evento.hora ? <span className="cartao-evento-hora">{textos.horaAs(evento.hora)}</span> : null}
-                          {evento.local ? <span className="cartao-evento-local">{evento.local}</span> : null}
-                        </span>
-                      </Link>
+                        </Link>
+                        {evento.faltaPagar != null ? (
+                          <Link className="cartao-evento-pix" href={`/e/${evento.id}#pix`}>
+                            <IconeClay nome="pix" tamanho="sm" />
+                            <span>{textos.faltaPagarPix(formatarDinheiro(evento.faltaPagar))}</span>
+                            <strong>{textos.pagarComPix}</strong>
+                          </Link>
+                        ) : null}
+                      </div>
                     </li>
                   );
                 })}

@@ -647,6 +647,7 @@ O organizador cadastra a chave Pix do evento. Quem confirmou vê a chave e pode 
 - Só o organizador cadastra, altera ou tira a chave.
 - A chave aparece na tela de pessoas.
 - Quem ainda não pagou também vê a chave em Minha participação.
+- Na home e no início do evento, quem ainda não pagou vê o valor e **Pagar com Pix**, que abre o Pix.
 - Dá para copiar a chave.
 - Visitante sem presença não vê a chave.
 

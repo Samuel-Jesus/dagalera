@@ -6,39 +6,25 @@ import {
   atualizarNomeEvento,
   atualizarQuandoEvento,
   buscarEvento,
-  buscarParticipante,
-  eventoPublico,
   montarEventoAberto,
 } from "@/lib/eventos";
 import { areasDoCorpo, temAlgumaArea } from "@/lib/areas-evento";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
+import { lerEventoPagina } from "@/lib/leitura-pagina";
 import { notificarConfirmados } from "@/lib/notificacoes";
 import { lerDadosQuando } from "@/lib/quando";
-import { buscarOuRecuperarPessoa } from "@/lib/pessoas";
-import { telefoneDaSessao } from "@/lib/sessao";
 import { normalizarNome } from "@/lib/telefone";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(_request: Request, contexto: { params: Promise<{ id: string }> }) {
   const { id } = await contexto.params;
-  const evento = await buscarEvento(id);
+  const evento = await lerEventoPagina(id);
   if (!evento) {
     return erro("Evento não encontrado.", 404);
   }
 
-  const telefone = await telefoneDaSessao();
-  const participante = telefone ? await buscarParticipante(id, telefone) : null;
-  if (!participante) {
-    const pessoa = telefone ? await buscarOuRecuperarPessoa(telefone) : null;
-    return json({
-      autenticado: false,
-      evento: eventoPublico(evento),
-      nome: pessoa?.nome ?? null,
-    });
-  }
-
-  return json(await montarEventoAberto(evento, participante));
+  return json(evento);
 }
 
 export async function PATCH(request: Request, contexto: { params: Promise<{ id: string }> }) {

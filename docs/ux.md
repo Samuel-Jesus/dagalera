@@ -230,7 +230,7 @@ Essas ações não aparecem para o convidado. No item, o único campo obrigatór
 
 ### Carregando
 
-Mostra que o app está abrindo o evento. O selo “Carregando…” fica no centro da tela e pulsa de leve. Depois, a tela e os blocos entram com um fade curto. Trocar de tela repete essa entrada. Menu, gaveta e etapa da criação também entram e saem com esse tempo curto. Evita formulário piscando para quem já estava autenticado. Ao tocar numa ação, só aquele item, tarefa, pessoa, brincadeira, nota ou formulário espera a confirmação. Os outros continuam livres. Entrar, confirmar nick e criar evento esperam só o próprio envio.
+Mostra que o app está abrindo a home ou o evento. O selo “Carregando…” fica no centro da tela e pulsa de leve, só enquanto os dados ainda não chegaram. Quando a primeira resposta já traz a sessão ou o evento, a tela aparece direto: na home, a entrada ou os eventos; no evento, o nome, o status e o início, com o que ainda falta e o que é seu. Depois, a tela e os blocos entram com um fade curto. Trocar de tela repete essa entrada. Menu, gaveta e etapa da criação também entram e saem com esse tempo curto. Evita formulário piscando para quem já estava autenticado. Ao voltar para a aba, as listas atualizam e o evento continua visível. Ao tocar numa ação, só aquele item, tarefa, pessoa, brincadeira, nota ou formulário espera a confirmação. Os outros continuam livres. Entrar, confirmar nick e criar evento esperam só o próprio envio.
 
 ### Vazio
 

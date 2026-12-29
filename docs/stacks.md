@@ -16,7 +16,7 @@ A stack continua enxuta: Next.js, React, TypeScript e Postgres. O produto cresce
 
 ## Frontend
 
-- **Next.js App Router** em `src/app`.
+- **Next.js App Router** em `src/app`. A home e o evento leem a sessão e o evento no servidor, para a primeira abertura já sair com os dados.
 - **React 19**.
 - **TypeScript** estrito.
 - **CSS próprio** em `src/app/globals.css`. Sem Tailwind, shadcn ou outra lib visual nesta versão.
@@ -79,6 +79,7 @@ Regras de apoio:
 - `src/lib/idioma.ts` lê a escolha de idioma deste aparelho.
 - `src/lib/pessoas.ts` grava a conta da pessoa pelo telefone.
 - `src/lib/eventos.ts` consulta e grava eventos, itens, tarefas e brincadeiras.
+- `src/lib/leitura-pagina.ts` monta a sessão da home e o evento da primeira abertura.
 - `src/lib/brincadeiras.ts` valida o link e reconhece YouTube, Instagram ou outro.
 - `src/lib/churrasco.ts` calcula quantidades sugeridas e soma o total pelos itens da lista com a tag Churrasco.
 - `src/lib/acesso.ts` exige presença confirmada ou papel de quem organiza.

@@ -11,22 +11,17 @@ import { IconeClay, TextoComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import { SeloStatusEvento } from "@/componentes/selo-status-evento";
 import { formatarDinheiro } from "@/lib/churrasco";
+import type { SessaoHome } from "@/lib/leitura-pagina";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
 import { traduzirErro } from "@/lib/traduzir-erro";
 
-type Sessao = {
-  autenticado: boolean;
-  nome: string | null;
-  eventos: EventoResumo[];
-};
-
-export default function PaginaInicial() {
+export function PaginaInicial({ sessaoInicial }: { sessaoInicial: SessaoHome | null }) {
   const { idioma, textos } = useIdioma();
-  const [carregando, setCarregando] = useState(true);
-  const [autenticado, setAutenticado] = useState(false);
-  const [nomeConta, setNomeConta] = useState("");
-  const [eventos, setEventos] = useState<EventoResumo[]>([]);
+  const [carregando, setCarregando] = useState(sessaoInicial == null);
+  const [autenticado, setAutenticado] = useState(sessaoInicial?.autenticado ?? false);
+  const [nomeConta, setNomeConta] = useState(sessaoInicial?.nome ?? "");
+  const [eventos, setEventos] = useState<EventoResumo[]>(sessaoInicial?.eventos ?? []);
   const [telefone, setTelefone] = useState("");
   const [nome, setNome] = useState("");
   const [erro, setErro] = useState("");
@@ -34,17 +29,18 @@ export default function PaginaInicial() {
   const [criando, setCriando] = useState(false);
   const [modoEntrada, setModoEntrada] = useState<"entrar" | "cadastrar">("entrar");
 
-  function aplicarSessao(dados: Sessao) {
+  function aplicarSessao(dados: SessaoHome) {
     setAutenticado(dados.autenticado);
     setNomeConta(dados.nome ?? "");
     setEventos(dados.eventos ?? []);
   }
 
   useEffect(() => {
+    if (sessaoInicial) return;
     let ativo = true;
     fetch("/api/eu", { cache: "no-store" })
       .then(async (resposta) => {
-        const dados = (await resposta.json()) as Sessao;
+        const dados = (await resposta.json()) as SessaoHome;
         if (ativo) aplicarSessao(dados);
       })
       .catch(() => {
@@ -56,7 +52,7 @@ export default function PaginaInicial() {
     return () => {
       ativo = false;
     };
-  }, [textos.falhaEntrada]);
+  }, [sessaoInicial, textos.falhaEntrada]);
 
   async function entrar(evento: FormEvent) {
     evento.preventDefault();
@@ -68,7 +64,7 @@ export default function PaginaInicial() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify(modoEntrada === "cadastrar" ? { telefone, nome } : { telefone }),
       });
-      const dados = (await resposta.json()) as Sessao & { erro?: string };
+      const dados = (await resposta.json()) as SessaoHome & { erro?: string };
       if (!resposta.ok || !dados.autenticado) {
         setErro(dados.erro ?? textos.falhaEntrar);
         return;

@@ -1184,9 +1184,19 @@ Ações de envio mostram progresso. Assumir ou largar um item também precisa co
 ### RNF-08 — Desempenho percebido
 
 **Prioridade:** P1  
-**Status:** Parcial
+**Status:** Feito
 
-A primeira abertura mostra carregamento. A meta é entender o evento rápido, mesmo com presença, compras e tarefas na mesma página.
+A primeira abertura mostra carregamento enquanto os dados ainda não chegaram. Quando a resposta já traz a sessão ou o evento, a home e o evento aparecem direto. No evento, o início mostra o nome, o status, o que ainda falta e o que é seu, para a pessoa entender rápido o que pode fazer.
+
+**Aceite:**
+
+- A primeira abertura da home mostra carregamento só enquanto a sessão ainda não chegou.
+- Com a sessão já na primeira resposta, a home mostra a entrada ou os eventos, sem ficar no carregamento.
+- A primeira abertura do link do evento mostra carregamento só enquanto o evento ainda não chegou.
+- Com o evento já na primeira resposta, a tela mostra o nome, o status e o início, ou a entrada se a pessoa ainda não confirmou presença.
+- O início do evento mostra o que ainda falta e o que é seu, com atalhos para as partes ligadas.
+- Presença, compras e tarefas ficam nas próprias telas. A pessoa entende o evento pelo início, sem precisar abrir tudo de uma vez.
+- Ao voltar para a aba, as listas atualizam e o evento continua visível.
 
 ### RNF-09 — Estilo visual único
 

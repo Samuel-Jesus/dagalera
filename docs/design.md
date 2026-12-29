@@ -161,7 +161,7 @@ A escolha de idioma é uma linha compacta, com a bandeira e o nome da língua: P
 - Erro: bloco rosa com texto direto.
 - Sucesso: bloco menta.
 - Vazio: bloco amarelo.
-- Carregando: selo branco com “Carregando…”, no centro da tela.
+- Carregando: selo branco com “Carregando…”, no centro da tela, só enquanto a home ou o evento ainda não chegaram. Com os dados já na primeira resposta, a tela aparece direto.
 
 ## Movimento
 

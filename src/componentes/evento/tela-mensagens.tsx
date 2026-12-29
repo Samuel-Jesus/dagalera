@@ -270,7 +270,7 @@ export function TelaMensagens({
                             className="carta-flip-toque disparo-whatsapp-linha"
                             type="button"
                             aria-pressed={virada}
-                            aria-label={textos.verMensagem}
+                            aria-label={`${textos.verMensagem}: ${textoTipoEnvio(tipo, idioma)}`}
                             onClick={() => virarCarta(tipo)}
                           >
                             <IconeClay nome={ICONE_DO_TIPO[tipo]} tamanho="sm" />
@@ -287,6 +287,7 @@ export function TelaMensagens({
                               className="botao-mini disparo-whatsapp-enviar"
                               type="button"
                               disabled={enviandoWhatsapp != null}
+                              aria-label={`${textos.enviar} ${textoTipoEnvio(tipo, idioma)}`}
                               onClick={() => setTipoPendente(tipo)}
                             >
                               <TextoComIcone icone="whatsapp">{textos.enviar}</TextoComIcone>
@@ -322,7 +323,7 @@ export function TelaMensagens({
                           type="button"
                           aria-hidden={!virada}
                           inert={!virada}
-                          aria-label={textos.voltarCardMensagem}
+                          aria-label={`${textos.voltarCardMensagem}: ${textoTipoEnvio(tipo, idioma)}`}
                           onClick={() => virarCarta(tipo)}
                         >
                           <span className="ajuda">{textos.previaMensagem}</span>
@@ -377,7 +378,7 @@ export function TelaMensagens({
                             aria-pressed={virada}
                             aria-hidden={virada}
                             inert={virada}
-                            aria-label={textos.verMensagem}
+                            aria-label={`${textos.verMensagem}: ${rotuloTipoEnvio(envio.tipo, idioma)} · ${envio.destinatario}`}
                             onClick={() => virarCarta(envio.id)}
                           >
                             <p className="historico-whatsapp-topo">
@@ -394,7 +395,7 @@ export function TelaMensagens({
                             type="button"
                             aria-hidden={!virada}
                             inert={!virada}
-                            aria-label={textos.voltarCardMensagem}
+                            aria-label={`${textos.voltarCardMensagem}: ${rotuloTipoEnvio(envio.tipo, idioma)} · ${envio.destinatario}`}
                             onClick={() => virarCarta(envio.id)}
                           >
                             <p className="carta-flip-mensagem">{envio.mensagem}</p>

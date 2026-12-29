@@ -1170,9 +1170,18 @@ A interface, os erros e os textos gerados aparecem em português ou em inglês. 
 ### RNF-06 — Acessibilidade básica
 
 **Prioridade:** P0  
-**Status:** Parcial
+**Status:** Feito
 
-Campos têm rótulo, erros usam `role="alert"` e o foco é visível. Ações como “Eu compro” também precisam de nome claro para leitor de tela.
+Campos têm rótulo, erros usam `role="alert"` e o foco é visível. Ações repetidas, como “Eu compro”, levam no nome o item, a tarefa ou a pessoa. Carregamento e sucesso são anunciados. A gaveta leva o foco para dentro e devolve ao fechar.
+
+**Aceite:**
+
+- Todo campo tem rótulo. A busca de compras também, mesmo no campo compacto.
+- Erro de formulário usa `role="alert"`.
+- Carregamento usa `role="status"`. Sucesso no evento também.
+- Ação repetida na lista inclui o nome do item, da tarefa, da brincadeira, da pessoa, da nota ou da mensagem.
+- Foco aparece no teclado em link, botão, campo e resumo.
+- Gaveta, menu e formulário aberto prendem o Tab e, ao fechar, devolvem o foco para quem abriu.
 
 ### RNF-07 — Feedback imediato
 

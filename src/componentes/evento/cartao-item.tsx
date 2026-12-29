@@ -137,7 +137,7 @@ export function CartaoItem({
       >
       {podeVirar ? (
         <button className="sr-only" type="button" onClick={virarCard}>
-          {textos.verPrecoItem}
+          {textos.verPrecoItem} {nomeExibido}
         </button>
       ) : null}
       <div className="item-cabeca">
@@ -264,7 +264,7 @@ export function CartaoItem({
               type="button"
               onClick={() => void correr(() => onPapel(true))}
               disabled={ocupado}
-              aria-label={`${textos.euCompro} ${item.nome}`}
+              aria-label={`${textos.euCompro} ${nomeExibido}`}
             >
               <TextoComIcone icone="compras">{textos.euCompro}</TextoComIcone>
             </button>
@@ -275,6 +275,7 @@ export function CartaoItem({
               type="button"
               onClick={() => void correr(() => onFeito(!item.compraFeita))}
               disabled={ocupado}
+              aria-label={`${item.compraFeita ? textos.reabrir : textos.feito} ${nomeExibido}`}
             >
               <TextoComIcone icone={item.compraFeita ? "reabrir" : "feito"}>
                 {item.compraFeita ? textos.reabrir : textos.feito}
@@ -319,7 +320,7 @@ export function CartaoItem({
           type="button"
           aria-hidden={!virado}
           inert={!virado}
-          aria-label={textos.voltarItemCompra}
+          aria-label={`${textos.voltarItemCompra}: ${nomeExibido}`}
           onClick={(evento) => {
             evento.stopPropagation();
             virarCard();

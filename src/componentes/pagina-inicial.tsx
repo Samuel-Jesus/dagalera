@@ -98,7 +98,11 @@ export function PaginaInicial({ sessaoInicial }: { sessaoInicial: SessaoHome | n
         {textos.marca}
       </p>
 
-      {carregando ? <p className="carregando">{textos.carregando}</p> : null}
+      {carregando ? (
+        <p className="carregando" role="status">
+          {textos.carregando}
+        </p>
+      ) : null}
 
       {!carregando && !autenticado ? (
         <div className="entra-tela">

@@ -6,6 +6,15 @@ import { usePresencaAnimada } from "@/componentes/presenca-animada";
 
 const FecharGaveta = createContext<(() => void) | null>(null);
 
+const SELETOR_FOCO =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function focaveisDaGaveta(painel: HTMLElement) {
+  return [...painel.querySelectorAll<HTMLElement>(SELETOR_FOCO)].filter(
+    (elemento) => !elemento.closest("[inert]") && elemento.getAttribute("aria-hidden") !== "true",
+  );
+}
+
 export function useFecharGaveta() {
   const fechar = useContext(FecharGaveta);
   if (!fechar) throw new Error("A gaveta precisa estar aberta para fechar.");
@@ -129,6 +138,54 @@ export function GavetaEvento({
 
   useEffect(() => {
     if (!montado || saindo) return;
+    const painel = painelRef.current;
+    if (!painel) return;
+    const anterior = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const quadro = window.requestAnimationFrame(() => {
+      if (painel.contains(document.activeElement)) return;
+      const marcado = painel.querySelector<HTMLElement>("[autofocus]");
+      const alvo = marcado ?? focaveisDaGaveta(painel)[0] ?? painel;
+      alvo.focus();
+    });
+
+    function prenderFoco(evento: KeyboardEvent) {
+      if (evento.key !== "Tab") return;
+      const paineis = document.querySelectorAll(".gaveta-evento:not(.saindo)");
+      if (paineis[paineis.length - 1] !== painel) return;
+      const lista = focaveisDaGaveta(painel);
+      if (lista.length === 0) {
+        evento.preventDefault();
+        painel.focus();
+        return;
+      }
+      const primeiro = lista[0];
+      const ultimo = lista[lista.length - 1];
+      const ativo = document.activeElement;
+      const dentro = ativo === painel || (ativo instanceof Node && painel.contains(ativo));
+      if (!dentro) {
+        evento.preventDefault();
+        (evento.shiftKey ? ultimo : primeiro).focus();
+        return;
+      }
+      if (evento.shiftKey && (ativo === primeiro || ativo === painel)) {
+        evento.preventDefault();
+        ultimo.focus();
+      } else if (!evento.shiftKey && ativo === ultimo) {
+        evento.preventDefault();
+        primeiro.focus();
+      }
+    }
+
+    document.addEventListener("keydown", prenderFoco);
+    return () => {
+      window.cancelAnimationFrame(quadro);
+      document.removeEventListener("keydown", prenderFoco);
+      if (anterior && document.contains(anterior)) anterior.focus();
+    };
+  }, [montado, saindo]);
+
+  useEffect(() => {
+    if (!montado || saindo) return;
     function fecharFora(evento: PointerEvent) {
       const alvo = evento.target as HTMLElement | null;
       if (
@@ -170,6 +227,7 @@ export function GavetaEvento({
         role="dialog"
         aria-modal="true"
         aria-labelledby={tituloId}
+        tabIndex={-1}
       >
         <div className="gaveta-evento-corpo">{children}</div>
       </section>

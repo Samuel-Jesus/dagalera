@@ -601,7 +601,11 @@ export function PaginaEvento({
         </p>
       )}
 
-      {estado.fase === "carregando" ? <p className="carregando">{textos.carregando}</p> : null}
+      {estado.fase === "carregando" ? (
+        <p className="carregando" role="status">
+          {textos.carregando}
+        </p>
+      ) : null}
 
       {estado.fase === "ausente" ? (
         <div className="entra-tela">
@@ -633,6 +637,11 @@ export function PaginaEvento({
 
       {dados && !dados.eu.nomeConfirmado ? (
         <div className="entra-tela">
+          {aviso ? (
+            <p className="ok" role="status">
+              {aviso}
+            </p>
+          ) : null}
           <TelaNick
             dados={dados}
             eventoId={eventoId}

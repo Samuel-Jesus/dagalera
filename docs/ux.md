@@ -371,12 +371,14 @@ Se a página ficar longa, o topo pode ter atalhos “Presenças”, “Compras�
 
 ## Acessibilidade
 
-- `lang="pt-BR"`.
-- Todo campo com `label`.
+- `lang="pt-BR"` ou `en`, conforme o idioma deste aparelho.
+- Todo campo com `label`. A busca de compras usa o rótulo associado ao campo compacto.
 - Erro com `role="alert"`.
+- Carregamento e sucesso com `role="status"`.
 - Botão com nome acessível igual ao texto visível.
-- “Eu compro gelo” é melhor para leitor de tela do que só “Eu compro”, quando houver vários itens.
+- “Eu compro gelo” é melhor para leitor de tela do que só “Eu compro”, quando houver vários itens. O mesmo vale para Feito, Reabrir, Eu faço, Quero essa, Abrir link e as outras ações que se repetem na lista.
 - Contraste alto, foco visível, toque grande.
+- Gaveta aberta recebe o foco. Tab circula dentro dela. Ao fechar, o foco volta para o botão que abriu.
 - Pendência escrita em texto.
 
 ## Checklist de uma tela nova
@@ -397,5 +399,4 @@ Se a página ficar longa, o topo pode ter atalhos “Presenças”, “Compras�
 2. Resumo de pendências no topo do evento.
 3. Atalhos para presenças, compras e tarefas.
 4. Atualizar o evento ao voltar para a aba.
-5. Anunciar sucesso para leitor de tela.
-6. Marcar item ou tarefa como feito, quando esse requisito entrar.
+5. Marcar item ou tarefa como feito, quando esse requisito entrar.

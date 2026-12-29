@@ -29,4 +29,4 @@ O DaGalera também pode ser instalado na tela inicial deste aparelho. A entrada,
 
 A primeira abertura da home e do evento mostra carregamento só enquanto os dados ainda não chegaram. Com a resposta pronta, a home e o início do evento aparecem direto.
 
-A acessibilidade básica continua marcada como parcial em [requisitos.md](./requisitos.md).
+Campos têm rótulo, erros e sucesso são anunciados, o foco aparece no teclado e as ações da lista dizem de qual item, tarefa ou pessoa se trata. A gaveta leva o foco e devolve ao fechar.

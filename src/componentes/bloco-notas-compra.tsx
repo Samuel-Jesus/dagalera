@@ -182,6 +182,7 @@ export function BlocoNotasCompra({
                         className="botao-mini botao-mini-quiet perigo"
                         type="button"
                         disabled={estaOcupado(nota.id)}
+                        aria-label={`${textos.tirarNota} ${titulo}`}
                         onClick={() => setRemovendoId(nota.id)}
                       >
                         <TextoComIcone icone="remover">{textos.tirarNota}</TextoComIcone>

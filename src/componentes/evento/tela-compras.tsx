@@ -316,6 +316,9 @@ export function TelaCompras({
                 </button>
                 <div className="compras-busca-campo" aria-hidden={!buscaAberta}>
                   <div>
+                    <label className="sr-only" htmlFor="busca-compras">
+                      {textos.pesquisarCompras}
+                    </label>
                     <input
                       ref={campoBusca}
                       id="busca-compras"
@@ -323,7 +326,6 @@ export function TelaCompras({
                       value={buscaTexto}
                       tabIndex={buscaAberta ? 0 : -1}
                       placeholder={textos.placeholderPesquisaCompras}
-                      aria-label={textos.pesquisarCompras}
                       onChange={(evento) => setBuscaTexto(evento.target.value)}
                       onKeyDown={(evento) => {
                         if (evento.key === "Escape") {

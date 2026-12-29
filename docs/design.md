@@ -183,7 +183,7 @@ Se a pessoa preferir menos movimento, o app ainda precisa funcionar só com cor,
 ## Acessibilidade visual
 
 - Texto escuro sobre fundo claro ou pastel.
-- Foco visível em campo e botão.
+- Foco visível em campo, botão, link e resumo.
 - Área de toque mínima próxima de 48px.
 - Cor nunca é o único sinal: erro e sucesso também têm texto.
 - Ícone nunca substitui o rótulo. No botão, o ícone e o texto ficam juntos.

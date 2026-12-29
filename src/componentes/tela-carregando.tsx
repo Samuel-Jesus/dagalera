@@ -13,7 +13,9 @@ export async function TelaCarregando({ larga = false }: { larga?: boolean }) {
         <IconeClay nome="festa" tamanho="sm" />
         {textos.marca}
       </p>
-      <p className="carregando">{textos.carregando}</p>
+      <p className="carregando" role="status">
+        {textos.carregando}
+      </p>
     </main>
   );
 }

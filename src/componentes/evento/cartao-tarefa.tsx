@@ -192,6 +192,7 @@ export function CartaoTarefa({
               className={`botao-mini ${tarefa.feita ? "botao-mini-apoio" : "botao-mini-feito"}`}
               type="button"
               disabled={ocupado}
+              aria-label={`${tarefa.feita ? textos.reabrir : textos.feita} ${tarefa.titulo}`}
               onClick={() => void correr(() => onFeito(!tarefa.feita))}
             >
               <TextoComIcone icone={tarefa.feita ? "reabrir" : "feito"}>

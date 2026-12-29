@@ -189,6 +189,7 @@ export function BlocoBrincadeiras({
                       href={brincadeira.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${textos.abrirLink} ${brincadeira.nome}`}
                     >
                       <TextoComIcone icone="abrirLink">{textos.abrirLink}</TextoComIcone>
                     </a>
@@ -197,6 +198,7 @@ export function BlocoBrincadeiras({
                         className={brincadeira.euVotei ? "botao-mini botao-mini-quiet" : "botao-mini botao-assumir"}
                         type="button"
                         disabled={estaOcupado(brincadeira.id)}
+                        aria-label={`${brincadeira.euVotei ? textos.tirarVoto : textos.queroEssa} ${brincadeira.nome}`}
                         onClick={() => void comBrincadeira(brincadeira.id, () => onVotar(brincadeira.id, !brincadeira.euVotei))}
                       >
                         <TextoComIcone icone={brincadeira.euVotei ? "sair" : "voto"}>

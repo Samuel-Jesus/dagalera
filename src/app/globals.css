@@ -112,6 +112,14 @@ summary,
   -webkit-tap-highlight-color: transparent;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+}
+
 .pagina {
   position: relative;
   z-index: 1;
@@ -6355,6 +6363,10 @@ button.churrasco-pendencia:focus-visible {
   animation: gaveta-evento-sair 0.18s var(--curva-clay);
 }
 
+.gaveta-evento.cartao.bloco:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo) {
+  max-width: min(22.5rem, calc(100vw - 2rem));
+}
+
 .gaveta-evento.gaveta-regras {
   transform-origin: calc(100% - 4.15rem) top;
 }
@@ -7473,8 +7485,10 @@ form > .botao + .botao,
     border-radius: 14px;
   }
 
-  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo) {
+  .gaveta-evento:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo),
+  .gaveta-evento.cartao.bloco:not(.gaveta-mais):not(.folha-formulario):not(.folha-topo) {
     width: min(22.5rem, calc(100vw - 16px));
+    max-width: min(22.5rem, calc(100vw - 16px));
     max-height: min(28rem, calc(100dvh - 7rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
   }
 

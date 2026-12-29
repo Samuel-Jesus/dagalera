@@ -5845,6 +5845,20 @@ button.churrasco-pendencia:focus-visible {
   padding: 0.55rem 0.7rem calc(0.55rem + 3px);
 }
 
+.gaveta-mais .lista-mais .lista-mais-apoio {
+  min-height: 2.35rem;
+  padding: 0.28rem 0.62rem 0.38rem;
+  gap: 0.48rem;
+  font-size: 0.82rem;
+}
+
+.gaveta-mais .lista-mais .lista-mais-apoio .icone-clay-sm {
+  width: 1.7rem;
+  height: 1.7rem;
+  font-size: 0.78rem;
+  border-radius: 10px;
+}
+
 .gaveta-mais .escolha-idioma {
   justify-content: center;
   margin-top: var(--espaco-4);

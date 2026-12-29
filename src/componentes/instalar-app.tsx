@@ -46,8 +46,8 @@ export function InstalarApp({ modo = "atalho" }: { modo?: "atalho" | "mais" }) {
   if (modo === "mais") {
     return (
       <>
-        <button type="button" aria-expanded={ajuda} onClick={() => void instalar()}>
-          <IconeClay nome="instalar" />
+        <button className="lista-mais-apoio" type="button" aria-expanded={ajuda} onClick={() => void instalar()}>
+          <IconeClay nome="instalar" tamanho="sm" />
           {textos.instalarApp}
         </button>
         {ajuda ? <p className="instalar-ajuda">{textoAjuda}</p> : null}

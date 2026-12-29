@@ -59,8 +59,8 @@ export function TelaMais({
           <IconeClay nome="eu" />
           {textos.minhaParticipacao}
         </button>
-        <Link href={hrefWalkthrough(`/e/${eventoId}`)}>
-          <IconeClay nome="conhecer" />
+        <Link className="lista-mais-apoio" href={hrefWalkthrough(`/e/${eventoId}`)}>
+          <IconeClay nome="conhecer" tamanho="sm" />
           {textos.comoFunciona}
         </Link>
         <InstalarApp modo="mais" />

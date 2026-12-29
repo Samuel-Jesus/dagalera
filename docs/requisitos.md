@@ -838,7 +838,7 @@ A dica pode ser corrigida até o evento ser encerrado ou cancelado. Quem tirou e
 ### RF-49 — Receber notificações push no aparelho
 
 **Prioridade:** P1  
-**Status:** Pendente de verificação pelo usuário
+**Status:** Feito
 
 Quem confirmou presença pode ligar as notificações push neste aparelho. Com o push ligado, o mesmo aviso que já entra no sino do evento, como no RF-40, também chega no aparelho, mesmo com o app fechado ou em segundo plano.
 

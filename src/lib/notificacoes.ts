@@ -1,5 +1,6 @@
 import { sql } from "@/lib/db";
 import { novoId } from "@/lib/ids";
+import { enviarPushDaNotificacao } from "@/lib/push";
 import type { DestinoNotificacao, NotificacaoPublica } from "@/lib/tipos";
 
 const DESTINOS: DestinoNotificacao[] = [
@@ -55,12 +56,18 @@ export async function notificarPessoas(
   const ignorar = new Set(excetoId == null ? [] : Array.isArray(excetoId) ? excetoId : [excetoId]);
   const unicos = [...new Set(destinatarios)].filter((id) => id && !ignorar.has(id));
   for (const participanteId of unicos) {
+    const notificacaoId = novoId();
     await sql(
       `insert into notificacoes (id, evento_id, participante_id, texto, destino)
        values ($1, $2, $3, $4, $5)`,
-      [novoId(), eventoId, participanteId, texto, destino],
+      [notificacaoId, eventoId, participanteId, texto, destino],
     );
     await podarNotificacoes(participanteId);
+    try {
+      await enviarPushDaNotificacao(eventoId, participanteId, notificacaoId, texto, destino);
+    } catch {
+      /* O sino continua, mesmo se o push falhar. */
+    }
   }
 }
 

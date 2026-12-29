@@ -19,7 +19,7 @@ Um app web para vários eventos. Cada evento tem:
 - valor por pessoa e chave Pix para o grupo; caixa com a soma, o já gastou e o que ainda tem, visíveis para quem organiza;
 - chave Pix do evento para copiar na hora de pagar;
 - resumo para colar no grupo;
-- notificações do que mudou no evento.
+- notificações do que mudou no evento, no sino e, se a pessoa ligar, no push deste aparelho.
 
 Quem cria o evento vira organizador, pelo mesmo telefone da entrada. Quem organiza pode encerrar, cancelar, reabrir ou deletar o evento. Quem organiza pode colocar outra pessoa com telefone para organizar o mesmo evento. Quem organiza cadastra itens e tarefas e pode colocar outras pessoas como responsáveis. Quem confirmou presença vê o que falta e também pode se colocar como responsável. Um item de compra tem gente para **comprar**. Organizar, separar ou fazer qualquer combinado do evento fica nas **tarefas**. Uma tarefa pode ter uma ou mais pessoas responsáveis. Quantidade e preço do item são opcionais. Quem confirmou também pode colar um link de brincadeira e votar nas que o grupo quer lembrar de fazer.
 
@@ -82,7 +82,7 @@ Inclui:
 - Organizador adicionar pessoa pelo nome. O telefone é opcional. Com telefone, a pessoa confirma o nick ao entrar.
 - Organizador definir o valor por pessoa, cadastrar a chave Pix, marcar quem já pagou, colocar o valor real de cada pagamento e marcar quem está isento. O caixa mostra o arrecadado, o já gastou nas compras feitas e o que ainda tem no caixa.
 - Quem confirmou cadastrar brincadeira com link, ver se veio do YouTube, Instagram ou outro lugar, e votar para lembrar de fazer.
-- Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados.
+- Quem confirmou vê, no sino do evento, o que mudou: compra, tarefa, pagamento, presença e combinados. O push, quando a pessoa liga em Você, leva o mesmo aviso ao aparelho.
 - Quem organiza pode ligar o WhatsApp do evento, escolher o tom e disparar cobranças e lembretes pela Evolution API.
 - O evento guarda o histórico dos envios. Cada pessoa pode recusar o WhatsApp e depois voltar a receber.
 - Qualquer pessoa vê, no walkthrough, o que o app faz e como usar cada parte.

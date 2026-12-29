@@ -47,6 +47,7 @@ A página do evento é o centro. Evitamos um painel largo e várias etapas.
 | `/api/eventos/[id]/whatsapp` | `GET` `PATCH` `POST` | Organizador vê destinatários, prévia das mensagens e histórico, liga o WhatsApp e o tom, ou dispara um tipo de mensagem pela Evolution API |
 | `/api/eventos/[id]/whatsapp/recusa` | `PATCH` | A pessoa recusa ou volta a receber as mensagens de WhatsApp daquele evento |
 | `/api/eventos/[id]/notificacoes` | `POST` | Marca as notificações da pessoa como lidas |
+| `/api/push` | `GET` `PUT` `PATCH` `DELETE` | Devolve a chave pública do push; a pessoa liga, atualiza o idioma ou desliga o push deste aparelho |
 | `/api/eventos/[id]/presenca` | `DELETE` | Tira a pessoa da lista e das responsabilidades |
 | `/api/eventos/[id]/pagamento` | `PATCH` | Organizador define o valor por pessoa e a chave Pix |
 | `/api/eventos/[id]/participantes` | `POST` | Organizador adiciona pessoa pelo nome; telefone, isento e organizar o evento são opcionais |
@@ -86,6 +87,7 @@ Regras de apoio:
 - `src/lib/whatsapp.ts` escolhe destinatários e monta a mensagem no tom do evento.
 - `src/lib/evolution.ts` envia o texto pela Evolution API.
 - `src/lib/db.ts` escolhe Postgres ou PGlite.
+- `src/lib/push.ts` guarda a inscrição deste aparelho e envia o mesmo aviso do sino.
 
 A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem nome, sem telefone.
 
@@ -138,6 +140,27 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem no
 | `destino` | Tela que a notificação abre |
 | `lida` | Se a pessoa já abriu o sino |
 | `criado_em` | Ordem |
+
+**`push_chaves`**
+
+| Coluna | Papel |
+| --- | --- |
+| `id` | Sempre `vapid` |
+| `publica` | Chave pública, quando o ambiente não informa `VAPID_PUBLIC_KEY` |
+| `privada` | Chave privada correspondente |
+| `criado_em` | Data de criação |
+
+**`push_inscricoes`**
+
+| Coluna | Papel |
+| --- | --- |
+| `endpoint` | Inscrição deste aparelho |
+| `telefone` | Conta da pessoa |
+| `p256dh` | Chave pública da inscrição |
+| `auth` | Segredo da inscrição |
+| `idioma` | Idioma deste aparelho, para o texto do push |
+| `criado_em` | Data de criação |
+| `atualizado_em` | Última atualização |
 
 **`participantes`**
 
@@ -248,7 +271,7 @@ A chave evita o mesmo voto duas vezes. Se a pessoa sai da lista, o voto some.
 | `tarefa_id` | Tarefa |
 | `participante_id` | Pessoa confirmada |
 
-A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento. A migração `014_organizar_vira_tarefa.sql` tira o papel de organizar do item de compra e leva o que já estava atribuído para a lista de tarefas. A migração `015_foto_item.sql` guarda a foto opcional do produto. A migração `016_remover_foto_item.sql` tira essa foto do item. A migração `017_notas_compra.sql` guarda as fotos das notas do que foi comprado. A migração `018_notificacoes.sql` guarda as notificações de cada pessoa no evento. A migração `019_status_evento.sql` guarda o status do evento. A migração `020_tags_item.sql` guarda as tags do item de compra. A migração `021_preco_item.sql` guarda o preço da unidade do item. A migração `022_whatsapp_evento.sql` guarda se o WhatsApp está ligado, o tom do evento e o prazo opcional da tarefa. A migração `023_whatsapp_historico.sql` guarda a recusa de cada pessoa e o histórico de envios. A migração `024_areas_evento.sql` guarda quais partes o evento mostra: pessoas, compras, tarefas, brincadeiras e churrasco. A migração `025_valor_pago.sql` guarda o valor real de cada pagamento.
+A tabela antiga `convidados` permanece só para migrar listas anteriores. A migração `002_eventos.sql` cria o restante e, se houver convidados, monta o evento `Réveillon`. A migração `003_churrasco.sql` guarda pessoas, cerveja e preços do cálculo. A migração `004_presenca_churrasco.sql` guarda criança, carne, acompanhantes e a assinatura da lista. A migração `005_quando_local.sql` guarda data, horário e local do evento. A migração `006_brincadeiras.sql` guarda os links de brincadeira e os votos. A migração `007_pessoas.sql` cria a conta de cada telefone. A migração `008_pagamento.sql` guarda o valor por pessoa e quem já pagou. A migração `009_nick_pendente.sql` guarda se a pessoa já confirmou o nick. A migração `010_caixa_pix.sql` guarda a chave Pix do evento. A migração `011_isento_sem_telefone.sql` deixa o telefone opcional e guarda quem está isento. A migração `012_aviso_evento.sql` guarda as regras do evento. A migração `013_organizadores.sql` marca quem organiza cada evento. A migração `014_organizar_vira_tarefa.sql` tira o papel de organizar do item de compra e leva o que já estava atribuído para a lista de tarefas. A migração `015_foto_item.sql` guarda a foto opcional do produto. A migração `016_remover_foto_item.sql` tira essa foto do item. A migração `017_notas_compra.sql` guarda as fotos das notas do que foi comprado. A migração `018_notificacoes.sql` guarda as notificações de cada pessoa no evento. A migração `019_status_evento.sql` guarda o status do evento. A migração `020_tags_item.sql` guarda as tags do item de compra. A migração `021_preco_item.sql` guarda o preço da unidade do item. A migração `022_whatsapp_evento.sql` guarda se o WhatsApp está ligado, o tom do evento e o prazo opcional da tarefa. A migração `023_whatsapp_historico.sql` guarda a recusa de cada pessoa e o histórico de envios. A migração `024_areas_evento.sql` guarda quais partes o evento mostra: pessoas, compras, tarefas, brincadeiras e churrasco. A migração `025_valor_pago.sql` guarda o valor real de cada pagamento. A migração `026_push.sql` guarda as chaves e as inscrições de push de cada aparelho.
 
 Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env` e `.env.local`, aplica o que ainda não rodou quando existe `DATABASE_URL` e usa `DATABASE_URL_UNPOOLED` na conexão direta. Sem `DATABASE_URL`, o PGlite aplica as migrações ao abrir o banco.
 
@@ -262,6 +285,8 @@ Migrações SQL ficam em `migrations/`. O script `scripts/migrate.mjs` lê `.env
 Copie `.env.example` para `.env`. `DATABASE_URL` é a conexão pooled do app. `DATABASE_URL_UNPOOLED` é a conexão direta das migrações.
 
 O envio de WhatsApp usa a Evolution API. `EVOLUTION_API_URL` é o endereço do servidor. `EVOLUTION_API_KEY` é a chave. `EVOLUTION_INSTANCE` é o nome da instância conectada. Sem essas três variáveis, quem organiza vê que o WhatsApp ainda não está pronto e nenhuma mensagem sai.
+
+O push usa VAPID. `VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY` identificam o app. `VAPID_SUBJECT` é um `mailto:` ou `https://`. Sem as chaves, o app gera um par e guarda no banco.
 
 `cursor-app.json` declara `"database": "postgres"`.
 

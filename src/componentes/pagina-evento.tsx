@@ -35,6 +35,7 @@ import { useIdioma } from "@/componentes/provedor-idioma";
 import { type PrecosChurrasco } from "@/lib/churrasco";
 import { mascaraDinheiro } from "@/lib/dinheiro";
 import { formatarChavePix } from "@/lib/pix";
+import { desligarPush, sincronizarPush } from "@/lib/push-cliente";
 import { montarResumoGrupo } from "@/lib/resumo-evento";
 import { eventoAceitaMudanca, type StatusEvento } from "@/lib/status-evento";
 import { textoEventoFechadoIdioma } from "@/lib/textos";
@@ -203,8 +204,23 @@ export function PaginaEvento({
     };
     document.addEventListener("visibilitychange", aoVoltar);
     setLinkEvento(window.location.href.split("#")[0]);
-    return () => document.removeEventListener("visibilitychange", aoVoltar);
+    const aoPush = (evento: MessageEvent) => {
+      const dados = evento.data as { tipo?: string; url?: string } | null;
+      if (dados?.tipo === "push-evento") void carregar();
+      if (dados?.tipo === "abrir-aviso" && dados.url) window.location.assign(dados.url);
+    };
+    navigator.serviceWorker?.addEventListener("message", aoPush);
+    return () => {
+      document.removeEventListener("visibilitychange", aoVoltar);
+      navigator.serviceWorker?.removeEventListener("message", aoPush);
+    };
   }, [carregar, precisaBuscar]);
+
+  const podeSincronizarPush = estado.fase === "evento" && estado.dados.eu.temTelefone;
+  useEffect(() => {
+    if (!podeSincronizarPush) return;
+    void sincronizarPush(idioma);
+  }, [podeSincronizarPush, idioma]);
 
   function comecarEnvio() {
     pedidosEmCurso.current += 1;
@@ -305,6 +321,7 @@ export function PaginaEvento({
   }
 
   async function sair() {
+    await desligarPush().catch(() => undefined);
     await fetch("/api/sair", { method: "POST" });
     setTelefone("");
     setNome("");

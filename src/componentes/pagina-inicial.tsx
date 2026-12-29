@@ -14,6 +14,7 @@ import { formatarDinheiro } from "@/lib/churrasco";
 import type { SessaoHome } from "@/lib/leitura-pagina";
 import { partesData } from "@/lib/quando";
 import type { EventoResumo } from "@/lib/tipos";
+import { desligarPush } from "@/lib/push-cliente";
 import { traduzirErro } from "@/lib/traduzir-erro";
 
 export function PaginaInicial({ sessaoInicial }: { sessaoInicial: SessaoHome | null }) {
@@ -81,6 +82,7 @@ export function PaginaInicial({ sessaoInicial }: { sessaoInicial: SessaoHome | n
 
   async function sair() {
     setErro("");
+    await desligarPush().catch(() => undefined);
     await fetch("/api/sair", { method: "POST" });
     setAutenticado(false);
     setNomeConta("");

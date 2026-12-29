@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
@@ -14,6 +14,12 @@ import { useIdioma } from "@/componentes/provedor-idioma";
 import { formatarDinheiro } from "@/lib/churrasco";
 import { copiarTexto } from "@/lib/copiar-texto";
 import { chavePixParaCopiar } from "@/lib/pix";
+import {
+  desligarPush,
+  estadoPushAtual,
+  ligarPush,
+  type EstadoPush,
+} from "@/lib/push-cliente";
 import type { EventoAberto } from "@/lib/tipos";
 
 export function TelaEu({
@@ -58,11 +64,28 @@ export function TelaEu({
   onSairDaLista: () => Promise<void>;
   onSair: () => void;
 }) {
-  const { textos } = useIdioma();
+  const { idioma, textos } = useIdioma();
   const [salvandoDados, setSalvandoDados] = useState(false);
   const [salvandoNome, setSalvandoNome] = useState(false);
   const [salvandoWhatsapp, setSalvandoWhatsapp] = useState(false);
+  const [salvandoPush, setSalvandoPush] = useState(false);
+  const [estadoPush, setEstadoPush] = useState<EstadoPush | "carregando">("carregando");
   const [saindo, setSaindo] = useState(false);
+
+  useEffect(() => {
+    if (!aberto || !dados.eu.temTelefone) return;
+    let ativo = true;
+    void estadoPushAtual()
+      .then((estado) => {
+        if (ativo) setEstadoPush(estado);
+      })
+      .catch(() => {
+        if (ativo) setEstadoPush("indisponivel");
+      });
+    return () => {
+      ativo = false;
+    };
+  }, [aberto, dados.eu.temTelefone]);
 
   return (
     <GavetaEvento
@@ -153,6 +176,40 @@ export function TelaEu({
             />
           </button>
         </div>
+      ) : null}
+      {dados.eu.temTelefone ? (
+        <BlocoPush
+          estado={estadoPush}
+          salvando={salvandoPush}
+          onLigar={async () => {
+            setSalvandoPush(true);
+            try {
+              const proximo = await ligarPush(idioma);
+              setEstadoPush(proximo);
+              if (proximo === "ligado") setAviso(textos.pushLigou);
+              else if (proximo === "recusado") setErro(textos.pushRecusou);
+              else if (proximo === "precisa-instalar") setErro(textos.pushPrecisaInstalar);
+              else if (proximo === "sem-suporte") setErro(textos.pushSemSuporte);
+              else if (proximo === "indisponivel") setErro(textos.pushIndisponivel);
+            } catch {
+              setErro(textos.falhaConcluir);
+            } finally {
+              setSalvandoPush(false);
+            }
+          }}
+          onDesligar={async () => {
+            setSalvandoPush(true);
+            try {
+              await desligarPush();
+              setEstadoPush("desligado");
+              setAviso(textos.pushDesligou);
+            } catch {
+              setErro(textos.falhaConcluir);
+            } finally {
+              setSalvandoPush(false);
+            }
+          }}
+        />
       ) : null}
       {eventoAberto ? (
         <details className="recolhido">
@@ -275,6 +332,53 @@ export function TelaEu({
         </div>
       </div>
     </GavetaEvento>
+  );
+}
+
+function BlocoPush({
+  estado,
+  salvando,
+  onLigar,
+  onDesligar,
+}: {
+  estado: EstadoPush | "carregando";
+  salvando: boolean;
+  onLigar: () => Promise<void>;
+  onDesligar: () => Promise<void>;
+}) {
+  const { textos } = useIdioma();
+  const ligado = estado === "ligado";
+  const podeAlternar = estado === "ligado" || estado === "desligado" || estado === "carregando";
+  const texto =
+    estado === "precisa-instalar"
+      ? textos.pushPrecisaInstalar
+      : estado === "sem-suporte"
+        ? textos.pushSemSuporte
+        : estado === "recusado"
+          ? textos.pushRecusou
+          : estado === "indisponivel"
+            ? textos.pushIndisponivel
+            : ligado
+              ? textos.pushLigadoCurto
+              : textos.pushDesligadoCurto;
+
+  return (
+    <div className="eu-push">
+      <p className="eu-push-texto">{texto}</p>
+      {podeAlternar ? (
+        <button
+          className={ligado ? "botao-eu botao-eu-push-desligar" : "botao-eu botao-eu-push-ligar"}
+          type="button"
+          disabled={salvando || estado === "carregando"}
+          onClick={() => void (ligado ? onDesligar() : onLigar())}
+        >
+          <TextoComIcone icone="notificacao">
+            {salvando ? (ligado ? textos.salvando : textos.ligandoPush) : ligado ? textos.desligarPush : textos.ligarPush}
+          </TextoComIcone>
+          <span className={ligado ? "eu-toggle eu-toggle-ligado" : "eu-toggle"} aria-hidden="true" />
+        </button>
+      ) : null}
+    </div>
   );
 }
 

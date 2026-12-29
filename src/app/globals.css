@@ -534,6 +534,7 @@ summary:focus-visible,
 
 .tela-eu .pix-chave,
 .eu-whatsapp,
+.eu-push,
 .tela-eu .recolhido {
   margin-top: var(--espaco-3);
 }
@@ -543,7 +544,8 @@ summary:focus-visible,
   gap: var(--espaco-2);
 }
 
-.eu-whatsapp {
+.eu-whatsapp,
+.eu-push {
   display: grid;
   gap: 0.65rem;
   padding: 0.8rem 0.85rem calc(0.8rem + 3px);
@@ -552,7 +554,8 @@ summary:focus-visible,
   box-shadow: var(--pouf-field);
 }
 
-.eu-whatsapp-texto {
+.eu-whatsapp-texto,
+.eu-push-texto {
   margin: 0;
   color: var(--tinta-suave);
   font-size: 0.9rem;
@@ -614,7 +617,8 @@ summary:focus-visible,
   outline-offset: 3px;
 }
 
-.eu-whatsapp .botao-eu {
+.eu-whatsapp .botao-eu,
+.eu-push .botao-eu {
   width: fit-content;
   max-width: 100%;
   min-height: 2.2rem;
@@ -661,9 +665,15 @@ summary:focus-visible,
   color: #8a3d52;
 }
 
-.botao-eu-whatsapp-voltar {
+.botao-eu-whatsapp-voltar,
+.botao-eu-push-ligar {
   background: color-mix(in srgb, var(--menta) 46%, var(--cartao));
   color: #1d7a58;
+}
+
+.botao-eu-push-desligar {
+  background: color-mix(in srgb, var(--rosa) 46%, var(--cartao));
+  color: #8a3d52;
 }
 
 .botao-eu-nome {

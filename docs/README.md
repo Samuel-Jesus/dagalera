@@ -30,3 +30,5 @@ O DaGalera também pode ser instalado na tela inicial deste aparelho. A entrada,
 A primeira abertura da home e do evento mostra carregamento só enquanto os dados ainda não chegaram. Com a resposta pronta, a home e o início do evento aparecem direto.
 
 Campos têm rótulo, erros e sucesso são anunciados, o foco aparece no teclado e as ações da lista dizem de qual item, tarefa ou pessoa se trata. A gaveta leva o foco e devolve ao fechar.
+
+Quem confirmou pode ligar as notificações push em Você. O aviso que entra no sino também chega no aparelho, com o app fechado ou em segundo plano. O pedido de permissão só aparece quando a pessoa liga. No iPhone, o push pede o app na tela inicial.

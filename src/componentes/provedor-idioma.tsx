@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { lerIdiomaSalvo, salvarIdioma, type Idioma } from "@/lib/idioma";
+import { atualizarIdiomaDoPush } from "@/lib/push-cliente";
 import { textosDe, type Textos } from "@/lib/textos";
 
 type ValorIdioma = {
@@ -34,6 +35,7 @@ export function ProvedorIdioma({
       definirIdioma: (proximo) => {
         salvarIdioma(proximo);
         setIdioma(proximo);
+        void atualizarIdiomaDoPush(proximo);
       },
     }),
     [idioma],

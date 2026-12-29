@@ -5333,6 +5333,30 @@ a.botao-mini {
   padding: 0.75rem 0.8rem calc(0.75rem + 3px);
 }
 
+.item-brincadeira .brincadeira-acoes {
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.item-brincadeira .brincadeira-acoes > .botao-mini {
+  min-width: 0;
+  padding-inline: 0.5rem;
+}
+
+.item-brincadeira .brincadeira-acoes > a.botao-mini,
+.item-brincadeira .brincadeira-acoes > button.botao-mini:not(.botao-mini-icone) {
+  flex: 1 1 0;
+}
+
+.item-brincadeira .brincadeira-acoes .botao-mini.botao-assumir {
+  font-size: 0.86rem;
+}
+
+.item-brincadeira .brincadeira-acoes .botao-mini span {
+  white-space: nowrap;
+}
+
 .brincadeira-topo {
   display: flex;
   flex-wrap: wrap;
@@ -7200,6 +7224,25 @@ form > .botao + .botao,
     min-height: 2.5rem;
   }
 
+  .item-brincadeira .brincadeira-acoes {
+    gap: 0.35rem;
+  }
+
+  .item-brincadeira .brincadeira-acoes > .botao-mini {
+    padding-inline: 0.38rem;
+    font-size: 0.74rem;
+  }
+
+  .item-brincadeira .brincadeira-acoes .botao-mini.botao-assumir {
+    font-size: 0.76rem;
+  }
+
+  .item-brincadeira .brincadeira-acoes .botao-mini span {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+
   .item .item-acoes-compactas .botao-mini {
     min-height: 2.05rem;
     font-size: 0.76rem;
@@ -8096,6 +8139,15 @@ a.marca {
 
   .walkthrough-nav {
     grid-template-columns: 1fr;
+  }
+
+  .item-brincadeira .brincadeira-acoes > .botao-mini {
+    padding-inline: 0.28rem;
+    font-size: 0.7rem;
+  }
+
+  .item-brincadeira .brincadeira-acoes .botao-mini.botao-assumir {
+    font-size: 0.72rem;
   }
 }
 

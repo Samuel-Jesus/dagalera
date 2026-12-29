@@ -183,7 +183,7 @@ export function BlocoBrincadeiras({
                       </span>
                     ) : null}
                   </p>
-                  <div className="linha-acoes">
+                  <div className="linha-acoes brincadeira-acoes">
                     <a
                       className="botao-mini"
                       href={brincadeira.url}

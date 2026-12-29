@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { BlocoChurrasco } from "@/componentes/bloco-churrasco";
 import { BlocoNotasCompra } from "@/componentes/bloco-notas-compra";
 import type { EnviarAcao, EnviarFormulario } from "@/componentes/evento/acoes";
@@ -9,12 +9,36 @@ import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
 import { CamposTags, FiltroTags } from "@/componentes/evento/tags-item";
 import { ResumoLista } from "@/componentes/evento/resumo-lista";
 import { pesoItem } from "@/componentes/evento/telas";
-import { TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
+import { IconeClay, TextoComIcone, TituloComIcone } from "@/componentes/icone-clay";
 import { useIdioma } from "@/componentes/provedor-idioma";
 import type { PrecosChurrasco } from "@/lib/churrasco";
 import { dinheiroDaMascara, mascaraDinheiro } from "@/lib/dinheiro";
 import { mesmaTag, TAG_CHURRASCO, tagsDaLista } from "@/lib/tags-item";
-import type { EventoAberto } from "@/lib/tipos";
+import type { Idioma } from "@/lib/idioma";
+import { nomeCalculoExibido, textoTag } from "@/lib/textos";
+import type { EventoAberto, ItemPublico } from "@/lib/tipos";
+
+function chaveBusca(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLocaleLowerCase("pt-BR")
+    .trim();
+}
+
+function itemCombinaBusca(item: ItemPublico, termo: string, idioma: Idioma): boolean {
+  if (!termo) return true;
+  const partes = [
+    item.nome,
+    nomeCalculoExibido(item.nome, idioma),
+    item.quantidade ?? "",
+    item.observacao ?? "",
+    ...(item.tags ?? []),
+    ...(item.tags ?? []).map((tag) => textoTag(tag, idioma)),
+    ...item.compradores.map((pessoa) => pessoa.nome),
+  ];
+  return partes.some((parte) => chaveBusca(parte).includes(termo));
+}
 
 export function TelaCompras({
   dados,
@@ -63,28 +87,47 @@ export function TelaCompras({
   onSalvarChurrasco: (bebemCerveja: number, precos: PrecosChurrasco) => Promise<boolean>;
   onLevarChurrascoParaLista: () => Promise<boolean>;
 }) {
-  const { textos } = useIdioma();
+  const { idioma, textos } = useIdioma();
   const [adicionandoItem, setAdicionandoItem] = useState(false);
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [observacaoAberta, setObservacaoAberta] = useState(false);
   const [tagsAbertas, setTagsAbertas] = useState(false);
   const [tagsItem, setTagsItem] = useState<string[]>([]);
   const [filtroTag, setFiltroTag] = useState<string | null>(null);
+  const [buscaAberta, setBuscaAberta] = useState(false);
+  const [buscaTexto, setBuscaTexto] = useState("");
+  const campoBusca = useRef<HTMLInputElement>(null);
   const mostrarObservacao = observacaoAberta || observacaoItem.trim() !== "";
   const mostrarTags = tagsAbertas || tagsItem.length > 0;
   const tagsDisponiveis = useMemo(() => tagsDaLista(dados.itens), [dados.itens]);
+  const termoBusca = chaveBusca(buscaTexto);
   const itensVisiveis = useMemo(() => {
-    const lista = filtroTag
-      ? dados.itens.filter((item) => (item.tags ?? []).some((tag) => mesmaTag(tag, filtroTag)))
-      : dados.itens;
+    const lista = dados.itens.filter((item) => {
+      if (filtroTag && !(item.tags ?? []).some((tag) => mesmaTag(tag, filtroTag))) return false;
+      return itemCombinaBusca(item, termoBusca, idioma);
+    });
     return [...lista].sort((a, b) => pesoItem(a) - pesoItem(b));
-  }, [dados.itens, filtroTag]);
+  }, [dados.itens, filtroTag, termoBusca, idioma]);
 
   useEffect(() => {
     if (filtroTag && !tagsDisponiveis.some((tag) => mesmaTag(tag, filtroTag))) {
       setFiltroTag(null);
     }
   }, [filtroTag, tagsDisponiveis]);
+
+  useEffect(() => {
+    if (buscaAberta) campoBusca.current?.focus();
+  }, [buscaAberta]);
+
+  function alternarBusca() {
+    setBuscaAberta((aberta) => {
+      if (aberta) {
+        setBuscaTexto("");
+        return false;
+      }
+      return true;
+    });
+  }
 
   const calculoAntesDaLista = dados.itens.length === 0;
   const blocoChurrasco = dados.areas.churrasco ? (
@@ -260,10 +303,42 @@ export function TelaCompras({
               feitaVarios={textos.feitas}
             />
             <div id="lista-compras">
+              <div className={`compras-busca${buscaAberta ? " aberta" : ""}`}>
+                <button
+                  className="compras-busca-abrir"
+                  type="button"
+                  aria-expanded={buscaAberta}
+                  aria-controls="busca-compras"
+                  aria-label={textos.pesquisarCompras}
+                  onClick={alternarBusca}
+                >
+                  <IconeClay nome="pesquisa" tamanho="sm" />
+                </button>
+                <div className="compras-busca-campo" aria-hidden={!buscaAberta}>
+                  <div>
+                    <input
+                      ref={campoBusca}
+                      id="busca-compras"
+                      type="search"
+                      value={buscaTexto}
+                      tabIndex={buscaAberta ? 0 : -1}
+                      placeholder={textos.placeholderPesquisaCompras}
+                      aria-label={textos.pesquisarCompras}
+                      onChange={(evento) => setBuscaTexto(evento.target.value)}
+                      onKeyDown={(evento) => {
+                        if (evento.key === "Escape") {
+                          evento.preventDefault();
+                          alternarBusca();
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
               <FiltroTags tags={tagsDisponiveis} ativa={filtroTag} onAtiva={setFiltroTag} />
             </div>
             {itensVisiveis.length === 0 ? (
-              <p className="vazio">{textos.semEssaTag}</p>
+              <p className="vazio">{termoBusca ? textos.semBuscaCompra : textos.semEssaTag}</p>
             ) : (
             <div className="pilha">
               {itensVisiveis.map((item, indice, lista) => (

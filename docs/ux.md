@@ -143,21 +143,21 @@ O organizador diz quantos bebem cerveja. A quantidade de pessoas vem da lista de
 
 Cada item mostra:
 
-- nome do item;
-- quantidade e preço na mesma linha do nome;
-- selo **Sem preço**, quando o item tem a tag Churrasco e ainda não tem preço;
-- tags discretas, se houver, no fundo branco do card; Churrasco usa o pêssego;
+- nome do item em destaque, com a quantidade ao lado e Opções à direita;
+- preço da unidade no verso, quando o item tem preço: o toque no card vira o bloco, como um flip, e outro toque volta;
+- selo **Compra feita** ao lado do nome, quando a compra já foi feita;
+- selo **Sem preço**, quando o item tem a tag Churrasco e ainda não tem preço, também ao lado do nome se couber;
+- quem compra e as tags na mesma linha, se houver; Churrasco usa o pêssego;
 - observação, se houver;
-- quem compra, quando alguém assume;
 - ação “Eu compro”.
 
-Enquanto a compra ainda está aberta, quem já assumiu vê “Não vou comprar”, e o organizador pode tirar alguém da compra.
+Enquanto a compra ainda está aberta, quem já assumiu abre **Opções** e vê “Não vou comprar”. O organizador pode tirar alguém da compra.
 
-Item sem ninguém fica no fundo amarelo claro, e **Eu compro** pede quem assume. O selo **Quem vai?** fica no resumo da lista e em **O que ainda falta**. Se o evento já estiver encerrado, o item mostra **Quem vai?**, porque as ações saem da tela. Item já pego fica lilás claro. Compra feita aparece com o selo correspondente, e o bloco muda o fundo para menta. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
+Item sem ninguém fica no fundo amarelo claro, e **Eu compro** pede quem assume. O selo **Quem vai?** fica no resumo da lista e em **O que ainda falta**. Se o evento já estiver encerrado, o item mostra **Quem vai?**, porque as ações saem da tela. Item já pego fica lilás claro. Compra feita aparece com o selo branco e o check menta, como **Pago** nas pessoas, e o bloco muda o fundo para menta suave. Nesse estado o bloco mostra quem comprou. “Eu compro”, “Não vou comprar”, Tirar e Colocar alguém saem da tela. Quem pode desfazer vê só Reabrir. Depois de reabrir, as ações de assumir voltam.
 
-Acima da lista, o resumo diz quantos itens existem, quantos estão sem comprador e quantas compras já foram feitas. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. O que já foi feito também fica em menta escura. Se houver tags, uma fileira filtra a lista: a tag escolhida fica lilás, e Churrasco fica pêssego. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. O próprio nome aparece com “Você”, junto do avatar, na linha do item.
+Acima da lista, o resumo diz quantos itens existem, quantos estão sem comprador e quantas compras já foram feitas. O número fica maior que o texto, e o que falta fica maior ainda. Sem comprador usa a cor no próprio texto, em âmbar escuro, e zero fica em menta escura. O que já foi feito também fica em menta escura. O ícone de pesquisa abre a barra ao lado. A busca encontra nome, tag, observação ou quem compra. Outro toque no ícone, ou Escape, fecha e limpa a busca. Se houver tags, uma fileira filtra a lista: a tag escolhida fica lilás, e Churrasco fica pêssego. **Todas** volta a mostrar tudo. O que ainda falta sobe primeiro. Item novo entra no início da lista. O próprio nome aparece com “Você”, junto do avatar, na linha das tags.
 
-O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Editar abre nome, quantidade, preço, observação e tags num bottom sheet. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Dá para buscar o nome. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
+O organizador vê **Opções** no item, com Editar item, Colocar alguém para comprar e Remover item. Quem já assumiu também vê **Opções**, com **Não vou comprar**. Editar abre nome, quantidade, preço, observação e tags num bottom sheet. No cadastro, **Adicionar tag** fica discreto, ao lado de **Adicionar observação**. A tag Churrasco já aparece como opção. Os itens vindos do cálculo entram com essa tag. A escolha de responsável é pelo nome da lista de presença, sem mostrar telefone. Dá para buscar o nome. Remover pede confirmação. O organizador pode marcar a compra como feita mesmo sem responsável.
 
 Organizar ou separar um item não fica neste bloco. Isso entra como tarefa.
 

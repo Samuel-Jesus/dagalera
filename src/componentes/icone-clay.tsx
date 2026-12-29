@@ -38,6 +38,7 @@ import { faLink } from "@fortawesome/free-solid-svg-icons/faLink";
 import { faListCheck } from "@fortawesome/free-solid-svg-icons/faListCheck";
 import { faListOl } from "@fortawesome/free-solid-svg-icons/faListOl";
 import { faListUl } from "@fortawesome/free-solid-svg-icons/faListUl";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons/faMagnifyingGlass";
 import { faPaperPlane } from "@fortawesome/free-solid-svg-icons/faPaperPlane";
 import { faPen } from "@fortawesome/free-solid-svg-icons/faPen";
 import { faPlus } from "@fortawesome/free-solid-svg-icons/faPlus";
@@ -109,7 +110,8 @@ export type NomeIconeClay =
   | "entradaCaixa"
   | "saidaCaixa"
   | "faltaCaixa"
-  | "coroa";
+  | "coroa"
+  | "pesquisa";
 
 type TamanhoIconeClay = "sm" | "md" | "lg";
 type TomIconeClay = "purple" | "pink" | "blue" | "mint" | "yellow" | "orange" | "gold";
@@ -169,6 +171,7 @@ const TOM_DO_ICONE: Record<NomeIconeClay, TomIconeClay> = {
   saidaCaixa: "pink",
   faltaCaixa: "yellow",
   coroa: "gold",
+  pesquisa: "blue",
 };
 
 const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
@@ -226,6 +229,7 @@ const ICONE_FA: Record<NomeIconeClay, IconDefinition> = {
   saidaCaixa: faArrowUp,
   faltaCaixa: faHourglassHalf,
   coroa: faCrown,
+  pesquisa: faMagnifyingGlass,
 };
 
 export function IconeClay({

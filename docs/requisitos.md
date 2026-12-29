@@ -254,15 +254,17 @@ O organizador adiciona itens que precisam ser comprados para o evento. Cada item
 
 **Aceite:**
 
-- Item novo aparece na lista de compras.
+- Item novo aparece no início da lista de compras.
 - Item sem quantidade continua válido.
 - Item sem preço continua válido.
+- Com preço, o valor da unidade fica no verso do card. O toque no card vira o bloco e mostra esse preço; outro toque volta ao item.
 - Item sem responsável fica marcado como pendente: o card fica amarelo, o resumo conta **Quem vai?** e, com o evento aberto, **Eu compro** assume o item.
 - Só o organizador cria, edita ou remove item.
 - O organizador pode marcar o item com tags, como Churrasco ou outra coisa.
 - Item colocado pelo cálculo entra com quantidade, preço da unidade e a tag Churrasco.
 - Com quantidade, o total da linha é preço × quantidade. Sem quantidade, o preço vale como total da linha.
 - A lista pode ser filtrada pela tag.
+- O ícone de pesquisa abre a barra e encontra o item pelo nome, pela tag, pela observação ou por quem compra.
 
 ### RF-13b — Guardar fotos das notas de compra
 

@@ -3198,8 +3198,14 @@ button.link-evento {
   .vazio-seu-acoes button:active,
   .linha-faltando:active,
   .pix-linha:active,
-  .compartilhar-copiar:active {
+  .compartilhar-copiar:active,
+  .compras-busca-abrir:active,
+  .compras-busca.aberta .compras-busca-abrir {
     transform: none;
+  }
+
+  .compras-busca-campo {
+    transition: none;
   }
 
   .recolhido summary::after,
@@ -4524,6 +4530,12 @@ button.selo-pago:focus-visible {
   min-width: 0;
 }
 
+.item-compra .item-titulo {
+  display: grid;
+  justify-items: start;
+  gap: 0.22rem;
+}
+
 .item-qtd,
 .item-preco,
 .item-sem-preco {
@@ -4552,7 +4564,53 @@ button.selo-pago:focus-visible {
 }
 
 .item-compra {
-  padding: 0.52rem 0.58rem calc(0.52rem + 3px);
+  padding: 0.5rem 0.58rem calc(0.5rem + 3px);
+}
+
+.item-compra.carta-flip {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.item-compra .carta-flip-interno {
+  width: 100%;
+}
+
+.item-compra .carta-flip-frente,
+.item-compra .carta-flip-verso {
+  padding: 0.5rem 0.58rem calc(0.5rem + 3px);
+  border-radius: var(--raio-mini);
+  background: var(--rebaixo);
+  box-shadow: var(--pouf-control);
+  font-size: inherit;
+}
+
+.item-compra .carta-flip-frente {
+  position: relative;
+}
+
+.item-compra-verso {
+  align-content: center;
+  justify-items: start;
+  gap: 0.18rem;
+  min-height: 100%;
+}
+
+.item-compra-verso strong {
+  font-family: var(--fonte-titulo), sans-serif;
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.item-compra-verso-total {
+  color: var(--tinta-suave);
+  font-size: 0.74rem;
+  font-weight: 800;
 }
 
 .item-compra .item-cabeca,
@@ -4561,11 +4619,66 @@ button.selo-pago:focus-visible {
   margin: 0 0 0.36rem;
 }
 
+.item-compra .item-cabeca {
+  margin: 0 0 0.32rem;
+}
+
+.item-compra .item-cabeca:last-child {
+  margin-bottom: 0;
+}
+
 .item-compra h3,
 .item-tarefa h3 {
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.2;
+}
+
+.item-compra-nome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem 0.36rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.item-compra h3 {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: 0.98rem;
+  line-height: 1.22;
+}
+
+.item-compra-nome .item-qtd,
+.item-compra-nome .item-preco,
+.item-compra-nome .item-sem-preco {
+  flex: 0 0 auto;
+}
+
+.item-compra-nome .item-estado,
+.item-compra-nome .pendente {
+  margin-left: auto;
+}
+
+.item-compra-apoio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.28rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.item-compra .item-quem {
+  min-height: 1.42rem;
+  padding: 0.04rem 0.38rem 0.04rem 0.06rem;
+  font-size: 0.7rem;
+}
+
+.item-compra .item-quem .avatar-clay-sm {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .item-tarefa h3 {
@@ -4628,9 +4741,43 @@ button.selo-pago:focus-visible {
   transform: none;
 }
 
-.item-compra .item-nota,
+.item.item-compra.item-feito .item-estado {
+  gap: 0.18rem;
+  background: var(--cartao);
+}
+
+.item.item-compra .item-qtd,
+.item.item-compra .item-preco,
+.item.item-compra .item-estado {
+  min-height: 1.18rem;
+  padding: 0.02rem 0.38rem;
+  font-size: 0.62rem;
+}
+
+.item.item-compra.item-feito .item-estado .icone-clay {
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 5px;
+  background: var(--menta);
+  box-shadow: none;
+  font-size: 0.46rem;
+}
+
+.item.item-compra.item-feito .item-estado .icone-clay svg {
+  transform: none;
+}
+
+.item-compra .item-nota {
+  width: 100%;
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
 .item-compra .item-tags {
-  flex: 1 1 100%;
+  width: auto;
   margin: 0;
 }
 
@@ -5323,6 +5470,93 @@ a.botao {
   margin-bottom: 0.55rem;
 }
 
+.compras-busca {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0 0 0.55rem;
+}
+
+.compras-busca-abrir {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.15rem;
+  min-width: 2.15rem;
+  min-height: 2.15rem;
+  margin: 0;
+  padding: 0.18rem 0.18rem 0.26rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ceu);
+  box-shadow: var(--pouf-control);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.compras-busca-abrir .icone-clay {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.88rem;
+}
+
+.compras-busca-abrir .icone-clay svg {
+  transform: none;
+}
+
+.compras-busca.aberta .compras-busca-abrir,
+.compras-busca-abrir:active {
+  transform: translateY(2px);
+  box-shadow: var(--pouf-control-active);
+}
+
+.compras-busca-abrir:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: 3px;
+}
+
+.compras-busca-campo {
+  display: grid;
+  grid-template-columns: 0fr;
+  flex: 1 1 auto;
+  min-width: 0;
+  transition: grid-template-columns var(--tempo-curto) var(--curva-clay);
+}
+
+.compras-busca.aberta .compras-busca-campo {
+  grid-template-columns: 1fr;
+}
+
+.compras-busca-campo > div {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.compras-busca input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.15rem;
+  margin: 0;
+  padding: 0.28rem 0.7rem 0.36rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cartao);
+  box-shadow: var(--pouf-field);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.compras-busca input[type="search"]:focus {
+  outline: none;
+  box-shadow: var(--pouf-field-focus);
+}
+
 #compras .filtro-tags {
   margin-bottom: var(--espaco-3);
 }
@@ -5930,6 +6164,11 @@ button.churrasco-pendencia:focus-visible {
   box-shadow: var(--pouf-control);
 }
 
+.cartao .item.item-compra.carta-flip {
+  background: transparent;
+  box-shadow: none;
+}
+
 .cartao :is(
   .lista li,
   .link-evento,
@@ -5971,16 +6210,35 @@ button.churrasco-pendencia:focus-visible {
 }
 
 .cartao .item.item-compra.item-falta {
-  background: color-mix(in srgb, var(--manteiga) 42%, var(--rebaixo));
+  background: color-mix(in srgb, var(--manteiga) 38%, var(--cartao));
 }
 
 .cartao .item.item-compra.item-pego {
-  background: var(--lilas-suave);
+  background: color-mix(in srgb, var(--lilas-suave) 72%, var(--cartao));
 }
 
 .cartao .item.item-compra.item-feito {
-  background: var(--menta);
+  background: color-mix(in srgb, var(--menta) 58%, var(--cartao));
   box-shadow: var(--pouf-control);
+}
+
+.cartao .item.item-compra.item-falta .carta-flip-face {
+  background: color-mix(in srgb, var(--manteiga) 38%, var(--cartao));
+}
+
+.cartao .item.item-compra.item-pego .carta-flip-face {
+  background: color-mix(in srgb, var(--lilas-suave) 72%, var(--cartao));
+}
+
+.cartao .item.item-compra.item-feito .carta-flip-face {
+  background: color-mix(in srgb, var(--menta) 58%, var(--cartao));
+}
+
+.cartao .item.item-compra.carta-flip.item-falta,
+.cartao .item.item-compra.carta-flip.item-pego,
+.cartao .item.item-compra.carta-flip.item-feito {
+  background: transparent;
+  box-shadow: none;
 }
 
 .cartao .churrasco-quantidades .conta-lista li,
@@ -6883,11 +7141,20 @@ form > .botao + .botao,
   }
 
   .item-compra {
-    padding: 0.48rem 0.52rem calc(0.48rem + 3px);
+    padding: 0.46rem 0.52rem calc(0.46rem + 3px);
+  }
+
+  .item-compra.carta-flip {
+    padding: 0;
+  }
+
+  .item-compra .carta-flip-frente,
+  .item-compra .carta-flip-verso {
+    padding: 0.46rem 0.52rem calc(0.46rem + 3px);
   }
 
   .item-compra h3 {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
 
   #compras .pilha {
@@ -6896,6 +7163,10 @@ form > .botao + .botao,
 
   .item h3 {
     font-size: 0.98rem;
+  }
+
+  .item.item-compra h3 {
+    font-size: 0.94rem;
   }
 
   .pendente {
@@ -6915,6 +7186,14 @@ form > .botao + .botao,
   .item.item-tarefa .item-estado {
     min-height: 1.4rem;
     padding: 0.06rem 0.46rem;
+  }
+
+  .item.item-compra .item-qtd,
+  .item.item-compra .item-preco,
+  .item.item-compra .item-estado {
+    min-height: 1.18rem;
+    padding: 0.02rem 0.38rem;
+    font-size: 0.62rem;
   }
 
   .item .linha-acoes .botao-mini {

@@ -171,7 +171,7 @@ A sessão identifica a pessoa pelo telefone. As respostas das listas devolvem no
 | `observacao` | Opcional |
 | `tags` | Lista JSON de tags do item; vazia no padrão |
 | `compra_feita` | Compra concluída |
-| `criado_em` | Ordem |
+| `criado_em` | Ordem; o item novo aparece primeiro |
 
 **`notas_compra`**
 

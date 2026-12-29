@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
 import { EscolhaPessoas } from "@/componentes/evento/escolha-pessoas";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
@@ -59,6 +59,8 @@ export function CartaoItem({
   const [ocupado, setOcupado] = useState(false);
   const [removendo, setRemovendo] = useState(false);
   const [editando, setEditando] = useState(false);
+  const [virado, setVirado] = useState(false);
+  const podeVirar = item.preco != null;
   const obsOculta = item.observacao === textos.sugeridoCalculo || item.observacao === "Sugerido pelo cálculo do churrasco";
 
   async function correr(acao: () => Promise<void>) {
@@ -78,6 +80,10 @@ export function CartaoItem({
   const escolhaCompra = `comprar-${item.id}`;
 
   useEffect(() => {
+    if (item.preco == null) setVirado(false);
+  }, [item.preco]);
+
+  useEffect(() => {
     if (editando) return;
     setNome(item.nome);
     setQuantidade(item.quantidade ?? "");
@@ -92,6 +98,10 @@ export function CartaoItem({
     item.preco == null && (item.tags ?? []).some((tag) => mesmaTag(tag, TAG_CHURRASCO));
   const estadoItem = item.compraFeita ? " item-feito" : item.compradores.length === 0 ? " item-falta" : " item-pego";
   const podeAssumir = !encerrado && !item.compraFeita;
+  const mostraQuemVai = item.compradores.length === 0 && !podeAssumir;
+  const temApoio = item.compradores.length > 0 || (item.tags ?? []).length > 0;
+  const podeSairDaCompra = euCompro && !item.compraFeita && !encerrado;
+  const mostraMenu = organizador || podeSairDaCompra;
 
   function fecharEdicao() {
     setEditando(false);
@@ -102,81 +112,106 @@ export function CartaoItem({
     setTags(item.tags ?? []);
   }
 
+  function virarCard() {
+    if (!podeVirar || menuAberto || removendo || editando || escolha === escolhaCompra) return;
+    setVirado((atual) => !atual);
+  }
+
+  function aoTocarCard(evento: MouseEvent<HTMLElement>) {
+    const alvo = evento.target as HTMLElement;
+    if (alvo.closest("button, a, input, label, .menu-opcoes")) return;
+    virarCard();
+  }
+
   return (
     <>
-    <article className={`item item-compra${estadoItem}${menuAberto ? " menu-aberto" : ""}`}>
+    <article
+      className={`item item-compra${estadoItem}${menuAberto ? " menu-aberto" : ""}${podeVirar ? " carta-flip" : ""}${virado ? " virada" : ""}`}
+      onClick={podeVirar ? aoTocarCard : undefined}
+    >
+      <div className={podeVirar ? "carta-flip-interno" : undefined}>
+      <div
+        className={podeVirar ? "carta-flip-face carta-flip-frente" : undefined}
+        aria-hidden={podeVirar ? virado : undefined}
+        inert={podeVirar && virado ? true : undefined}
+      >
+      {podeVirar ? (
+        <button className="sr-only" type="button" onClick={virarCard}>
+          {textos.verPrecoItem}
+        </button>
+      ) : null}
       <div className="item-cabeca">
         <div className="item-titulo">
-          <h3>{nomeExibido}</h3>
-          {quantidadeExibida ? <p className="item-qtd">{quantidadeExibida}</p> : null}
-          {item.preco != null ? (
-            <p className="item-preco">
-              {formatarDinheiro(item.preco)}
-              {item.quantidade ? ` · ${formatarDinheiro(totalDoItem(item.preco, item.quantidade))}` : ""}
-            </p>
-          ) : semPrecoChurrasco ? (
-            <p className="item-sem-preco">{textos.semPreco}</p>
-          ) : null}
-          {Boolean(item.compraFeita) ? (
-            <p className="item-estado">
-              <IconeClay nome="feito" tamanho="sm" />
-              {textos.compraFeita}
-            </p>
-          ) : item.compradores.length === 0 ? (
-            podeAssumir ? (
-              <span className="sr-only">{textos.quemVai}</span>
-            ) : (
+          <div className="item-compra-nome">
+            <h3>{nomeExibido}</h3>
+            {quantidadeExibida ? <p className="item-qtd">{quantidadeExibida}</p> : null}
+            {semPrecoChurrasco ? <p className="item-sem-preco">{textos.semPreco}</p> : null}
+            {Boolean(item.compraFeita) ? (
+              <p className="item-estado">
+                <IconeClay nome="feito" tamanho="sm" />
+                {textos.compraFeita}
+              </p>
+            ) : mostraQuemVai ? (
               <p className="pendente">
                 <IconeClay nome="aviso" tamanho="sm" />
                 {textos.quemVai}
               </p>
-            )
+            ) : null}
+          </div>
+          {item.compradores.length === 0 && podeAssumir ? (
+            <span className="sr-only">{textos.quemVai}</span>
           ) : null}
-          {item.compradores.map((pessoa) => (
-            <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
-              <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
-              <span>{pessoa.id === eu.id ? textos.voceNome(pessoa.nome) : pessoa.nome}</span>
-              {organizador && !item.compraFeita ? (
-                <button
-                  className="item-quem-tirar"
-                  type="button"
-                  onClick={() => void correr(() => onPapel(false, pessoa.id))}
-                  disabled={ocupado}
-                  aria-label={textos.tirarDaCompra(pessoa.nome, item.nome)}
-                >
-                  {textos.tirar}
-                </button>
-              ) : null}
-            </span>
-          ))}
-          <ChipsTags tags={item.tags ?? []} />
+          {temApoio ? (
+            <div className="item-compra-apoio">
+              {item.compradores.map((pessoa) => (
+                <span key={pessoa.id} className={`item-quem${pessoa.id === eu.id ? " eu" : ""}`}>
+                  <AvatarClay id={pessoa.id} nome={pessoa.nome} tamanho="sm" />
+                  <span>{pessoa.id === eu.id ? textos.voceNome(pessoa.nome) : pessoa.nome}</span>
+                  {organizador && !item.compraFeita ? (
+                    <button
+                      className="item-quem-tirar"
+                      type="button"
+                      onClick={() => void correr(() => onPapel(false, pessoa.id))}
+                      disabled={ocupado}
+                      aria-label={textos.tirarDaCompra(pessoa.nome, item.nome)}
+                    >
+                      {textos.tirar}
+                    </button>
+                  ) : null}
+                </span>
+              ))}
+              <ChipsTags tags={item.tags ?? []} />
+            </div>
+          ) : null}
           {item.observacao && !obsOculta ? <p className="item-nota">{item.observacao}</p> : null}
         </div>
-        {organizador ? (
+        {mostraMenu ? (
           <MenuMais
             aberto={menuAberto}
             acima={acima}
             rotulo={textos.opcoesDe(item.nome)}
             onToggle={() => setMenuAberto(!menuAberto)}
           >
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setMenuAberto(false);
-                setEscolha(null);
-                setRemovendo(false);
-                setNome(item.nome);
-                setQuantidade(item.quantidade ?? "");
-                setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
-                setObservacao(obsOculta ? "" : (item.observacao ?? ""));
-                setTags(item.tags ?? []);
-                setEditando(true);
-              }}
-            >
-              <TextoComIcone icone="editar">{textos.editarItem}</TextoComIcone>
-            </button>
-            {item.compraFeita ? null : (
+            {organizador ? (
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setMenuAberto(false);
+                  setEscolha(null);
+                  setRemovendo(false);
+                  setNome(item.nome);
+                  setQuantidade(item.quantidade ?? "");
+                  setPrecoTexto(item.preco == null ? "" : mascaraDinheiro(item.preco));
+                  setObservacao(obsOculta ? "" : (item.observacao ?? ""));
+                  setTags(item.tags ?? []);
+                  setEditando(true);
+                }}
+              >
+                <TextoComIcone icone="editar">{textos.editarItem}</TextoComIcone>
+              </button>
+            ) : null}
+            {organizador && !item.compraFeita ? (
               <button
                 type="button"
                 role="menuitem"
@@ -188,38 +223,52 @@ export function CartaoItem({
               >
                 <TextoComIcone icone="cadastrar">{textos.colocarAlguemComprar}</TextoComIcone>
               </button>
-            )}
-            <button
-              className="perigo"
-              type="button"
-              role="menuitem"
-              disabled={ocupado}
-              onClick={() => {
-                setMenuAberto(false);
-                setEscolha(null);
-                setRemovendo(true);
-              }}
-            >
-              <TextoComIcone icone="remover">{textos.removerItem}</TextoComIcone>
-            </button>
+            ) : null}
+            {podeSairDaCompra ? (
+              <button
+                type="button"
+                role="menuitem"
+                disabled={ocupado}
+                onClick={() => {
+                  setMenuAberto(false);
+                  setEscolha(null);
+                  void correr(() => onPapel(false));
+                }}
+              >
+                <TextoComIcone icone="sair">{textos.naoVouComprar}</TextoComIcone>
+              </button>
+            ) : null}
+            {organizador ? (
+              <button
+                className="perigo"
+                type="button"
+                role="menuitem"
+                disabled={ocupado}
+                onClick={() => {
+                  setMenuAberto(false);
+                  setEscolha(null);
+                  setRemovendo(true);
+                }}
+              >
+                <TextoComIcone icone="remover">{textos.removerItem}</TextoComIcone>
+              </button>
+            ) : null}
           </MenuMais>
         ) : null}
       </div>
       {!encerrado && (!item.compraFeita || organizador || euCompro) ? (
         <div className="linha-acoes item-acoes-compactas">
-          {item.compraFeita ? null : (
+          {!item.compraFeita && !euCompro ? (
             <button
-              className={`botao-mini${euCompro ? " botao-mini-quiet" : " botao-assumir"}`}
+              className="botao-mini botao-assumir"
               type="button"
-              onClick={() => void correr(() => onPapel(!euCompro))}
+              onClick={() => void correr(() => onPapel(true))}
               disabled={ocupado}
-              aria-label={`${euCompro ? textos.naoVouComprar : textos.euCompro} ${item.nome}`}
+              aria-label={`${textos.euCompro} ${item.nome}`}
             >
-              <TextoComIcone icone={euCompro ? "sair" : "compras"}>
-                {euCompro ? textos.naoVouComprar : textos.euCompro}
-              </TextoComIcone>
+              <TextoComIcone icone="compras">{textos.euCompro}</TextoComIcone>
             </button>
-          )}
+          ) : null}
           {organizador || euCompro ? (
             <button
               className={`botao-mini ${item.compraFeita ? "botao-mini-apoio" : "botao-mini-feito"}`}
@@ -263,6 +312,29 @@ export function CartaoItem({
           </div>
         </div>
       ) : null}
+      </div>
+      {podeVirar ? (
+        <button
+          className="carta-flip-face carta-flip-verso carta-flip-toque item-compra-verso"
+          type="button"
+          aria-hidden={!virado}
+          inert={!virado}
+          aria-label={textos.voltarItemCompra}
+          onClick={(evento) => {
+            evento.stopPropagation();
+            virarCard();
+          }}
+        >
+          <span className="ajuda">{textos.precoUnidade}</span>
+          <strong>{formatarDinheiro(item.preco ?? 0)}</strong>
+          {item.quantidade ? (
+            <span className="item-compra-verso-total">
+              {textos.total} · {formatarDinheiro(totalDoItem(item.preco ?? 0, item.quantidade))}
+            </span>
+          ) : null}
+        </button>
+      ) : null}
+      </div>
     </article>
     <GavetaFormulario
       aberto={editando}

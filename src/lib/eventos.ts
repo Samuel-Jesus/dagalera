@@ -444,7 +444,7 @@ export async function montarListaDoChurrasco(
           },
           pessoas,
         });
-  for (const chave of chaves) {
+  for (const chave of [...chaves].reverse()) {
     const calculado = plano?.itens.find((item) => item.chave === chave);
     await criarItem(
       eventoId,
@@ -623,7 +623,7 @@ async function listarItens(eventoId: string): Promise<ItemPublico[]> {
     `select id, nome, quantidade, preco, observacao, tags, compra_feita
      from itens
      where evento_id = $1
-     order by criado_em asc, nome asc`,
+     order by criado_em desc, nome asc`,
     [eventoId],
   );
 
@@ -829,7 +829,7 @@ export async function completarItensDoCalculo(
   idioma: Idioma = "pt",
 ): Promise<number> {
   let adicionados = 0;
-  for (const item of itens) {
+  for (const item of [...itens].reverse()) {
     const nome = nomeCalculoExibido(item.nome, idioma);
     const quantidade = textoQuantidadeCalculo(item.quantidadeTexto, idioma);
     const existente = (await buscarItemPorNome(eventoId, nome)) ?? (await buscarItemPorNome(eventoId, item.nome));

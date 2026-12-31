@@ -1,3 +1,4 @@
+import type { DadosBebidas } from "@/lib/bebidas";
 import type { OrigemBrincadeira } from "@/lib/brincadeiras";
 import type { PlanoChurrasco } from "@/lib/churrasco";
 import type { PerfilPresenca } from "@/lib/presenca";
@@ -21,6 +22,7 @@ export type PresencaPublica = PessoaPublica & {
   organizador: boolean;
   temTelefone: boolean;
   whatsappRecusado: boolean;
+  bebidas?: DadosBebidas;
 };
 
 export type ItemPublico = {

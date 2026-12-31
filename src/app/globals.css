@@ -741,6 +741,9 @@ summary:focus-visible,
 }
 
 .quem-sou-home {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   flex: 0 1 auto;
   min-width: 0;
   margin: 0;
@@ -748,6 +751,7 @@ summary:focus-visible,
   font-family: var(--fonte-titulo), sans-serif;
   font-size: 0.95rem;
   font-weight: 900;
+  text-decoration: none;
 }
 
 .quem-sou-home span {
@@ -6055,6 +6059,21 @@ button.churrasco-pendencia:focus-visible {
 
 .criar-evento .botao {
   margin-top: var(--espaco-3);
+}
+
+.campos-bebidas {
+  display: grid;
+  gap: var(--espaco-2);
+  margin: var(--espaco-3) 0;
+}
+
+.churrasco-outras-bebidas {
+  margin-top: var(--espaco-3);
+}
+
+.churrasco-outras-bebidas h3 {
+  margin: 0 0 var(--espaco-2);
+  font-size: 0.95rem;
 }
 
 .opcao {

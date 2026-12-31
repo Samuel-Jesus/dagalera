@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { CamposBebidas, camposDasBebidas, corpoDasBebidas, type CamposBebidasValor } from "@/componentes/campos-bebidas";
 import { CamposPresenca, corpoDaPresenca, type CamposPresencaValor } from "@/componentes/campos-presenca";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPix } from "@/componentes/evento/bloco-pix";
@@ -70,7 +71,13 @@ export function TelaEu({
   const [salvandoWhatsapp, setSalvandoWhatsapp] = useState(false);
   const [salvandoPush, setSalvandoPush] = useState(false);
   const [estadoPush, setEstadoPush] = useState<EstadoPush | "carregando">("carregando");
+  const [bebidasEu, setBebidasEu] = useState<CamposBebidasValor>(() => camposDasBebidas(dados.eu.bebidas));
+  const [salvandoBebidas, setSalvandoBebidas] = useState(false);
   const [saindo, setSaindo] = useState(false);
+
+  useEffect(() => {
+    setBebidasEu(camposDasBebidas(dados.eu.bebidas));
+  }, [dados.eu.bebidas]);
 
   useEffect(() => {
     if (!aberto || !dados.eu.temTelefone) return;
@@ -211,6 +218,41 @@ export function TelaEu({
           }}
         />
       ) : null}
+      {dados.eu.temTelefone ? (
+        <details className="recolhido">
+          <summary>{textos.bebidasDoEvento}</summary>
+          <form
+            className="mini-form dados-churrasco"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              if (!eventoAberto) return;
+              setSalvandoBebidas(true);
+              try {
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/bebidas`, "PATCH", corpoDasBebidas(bebidasEu)),
+                );
+                if (ok) setAviso(textos.bebidasEventoSalvas);
+              } finally {
+                setSalvandoBebidas(false);
+              }
+            }}
+          >
+            <p className="ajuda">{textos.ajudaBebidasEvento}</p>
+            <CamposBebidas
+              idPrefixo="eu-bebidas"
+              valor={bebidasEu}
+              crianca={dados.eu.perfil === "crianca"}
+              somenteLeitura={!eventoAberto}
+              onChange={setBebidasEu}
+            />
+            {eventoAberto ? (
+              <button className="botao botao-secundario" type="submit" disabled={salvandoBebidas}>
+                <TextoComIcone icone="salvar">{salvandoBebidas ? textos.salvando : textos.salvarBebidas}</TextoComIcone>
+              </button>
+            ) : null}
+          </form>
+        </details>
+      ) : null}
       {eventoAberto ? (
         <details className="recolhido">
           <summary>{textos.meusDadosChurrasco}</summary>
@@ -326,6 +368,11 @@ export function TelaEu({
           <button className="botao-eu botao-eu-telefone" type="button" onClick={onSair}>
             <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
           </button>
+          {dados.eu.temTelefone ? (
+            <Link className="botao-eu botao-eu-nome" href="/perfil">
+              <TextoComIcone icone="eu">{textos.abrirPerfil}</TextoComIcone>
+            </Link>
+          ) : null}
           <Link className="botao-eu botao-eu-eventos" href="/">
             <TextoComIcone icone="inicio">{textos.meusEventos}</TextoComIcone>
           </Link>

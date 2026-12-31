@@ -1,4 +1,5 @@
 import {
+  aplicarBebidasDoPerfilSeFaltar,
   buscarEvento,
   buscarParticipante,
   eventoPublico,
@@ -40,7 +41,11 @@ export async function lerEventoPagina(id: string): Promise<EventoPagina> {
   if (!evento) return null;
 
   const telefone = await telefoneDaSessao();
-  const participante = telefone ? await buscarParticipante(id, telefone) : null;
+  const participanteBruto = telefone ? await buscarParticipante(id, telefone) : null;
+  const participante =
+    participanteBruto && participanteBruto.nome_confirmado === false
+      ? await aplicarBebidasDoPerfilSeFaltar(participanteBruto)
+      : participanteBruto;
   if (!participante) {
     const pessoa = telefone ? await buscarOuRecuperarPessoa(telefone) : null;
     return {

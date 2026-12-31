@@ -1,9 +1,12 @@
 import { areasDe, type AreasEvento } from "@/lib/areas-evento";
+import { bebidasDeLinha, bebidasParaGravar, type DadosBebidas } from "@/lib/bebidas";
 import { origemValida, type OrigemBrincadeira } from "@/lib/brincadeiras";
 import {
   calcularChurrasco,
   composicaoDaLista,
+  contarBebidasDaLista,
   lerPrecosSalvos,
+  totalDaComposicao,
   NOME_PRECO,
   PRECOS_PADRAO,
   precoDoItem,
@@ -29,6 +32,7 @@ import type {
   TarefaPublica,
 } from "@/lib/tipos";
 import { listarNotificacoes } from "@/lib/notificacoes";
+import { buscarPessoa } from "@/lib/pessoas";
 
 type EventoLinha = {
   id: string;
@@ -89,11 +93,16 @@ type ParticipanteLinha = {
   nome_confirmado: boolean;
   organizador: boolean;
   whatsapp_recusado: boolean;
+  bebidas_marcadas: boolean;
+  bebe_cerveja: boolean;
+  bebe_refrigerante: boolean;
+  bebe_agua: boolean;
+  outra_bebida: string | null;
 };
 
 const COLUNAS_PARTICIPANTE = `id, evento_id, telefone, nome, perfil, come_carne,
   acompanhantes_adultos, acompanhantes_criancas, acompanhantes_sem_carne, pago, valor_pago, isento, nome_confirmado, organizador,
-  whatsapp_recusado`;
+  whatsapp_recusado, bebidas_marcadas, bebe_cerveja, bebe_refrigerante, bebe_agua, outra_bebida`;
 
 function perfilDe(valor: string): PerfilPresenca {
   return valor === "crianca" ? "crianca" : "adulto";
@@ -116,6 +125,10 @@ function presencaPublica(linha: ParticipanteLinha): PresencaPublica {
     temTelefone: Boolean(linha.telefone),
     whatsappRecusado: Boolean(linha.whatsapp_recusado),
   };
+}
+
+function bebidasPublicas(linha: ParticipanteLinha): DadosBebidas {
+  return bebidasDeLinha(linha);
 }
 
 export function participanteEhOrganizador(participante: { organizador?: boolean }): boolean {
@@ -293,6 +306,11 @@ export async function entrarOuAtualizarParticipante(
       nome_confirmado: true,
       organizador: organiza,
       whatsapp_recusado: false,
+      bebidas_marcadas: false,
+      bebe_cerveja: false,
+      bebe_refrigerante: false,
+      bebe_agua: false,
+      outra_bebida: null,
     },
   };
 }
@@ -343,6 +361,11 @@ export async function adicionarParticipantePendente(
     nome_confirmado: nomeConfirmado,
     organizador: organiza,
     whatsapp_recusado: false,
+    bebidas_marcadas: false,
+    bebe_cerveja: false,
+    bebe_refrigerante: false,
+    bebe_agua: false,
+    outra_bebida: null,
   };
 }
 
@@ -383,7 +406,8 @@ export async function criarEvento(
       areas.churrasco ? (churrasco?.pessoas ?? null) : null,
     ],
   );
-  await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
+  const criado = await entrarOuAtualizarParticipante(id, telefone, nomePessoa, PRESENCA_PADRAO);
+  await aplicarBebidasDoPerfilSeFaltar(criado.participante);
   if (areas.churrasco && churrasco && churrasco.itens.length > 0) {
     await montarListaDoChurrasco(id, churrasco.itens, churrasco.pessoas, idioma);
   }
@@ -426,23 +450,44 @@ export async function atualizarAreasEvento(eventoId: string, areas: AreasEvento)
   );
 }
 
+function contagemBebidasDasLinhas(linhas: ParticipanteLinha[], bebemCerveja: number, extrasAdultos = 0) {
+  return contarBebidasDaLista(
+    linhas.map((linha) => ({
+      nome: linha.nome,
+      perfil: perfilDe(linha.perfil),
+      acompanhantesAdultos: Number(linha.acompanhantes_adultos ?? 0),
+      acompanhantesCriancas: Number(linha.acompanhantes_criancas ?? 0),
+      bebidasMarcadas: Boolean(linha.bebidas_marcadas),
+      bebeCerveja: Boolean(linha.bebe_cerveja),
+      bebeRefrigerante: Boolean(linha.bebe_refrigerante),
+      bebeAgua: Boolean(linha.bebe_agua),
+      outraBebida: linha.outra_bebida,
+    })),
+    bebemCerveja,
+    extrasAdultos,
+  );
+}
+
 export async function montarListaDoChurrasco(
   eventoId: string,
   chaves: (keyof PrecosChurrasco)[],
   pessoas: number | null,
   idioma: Idioma = "pt",
 ): Promise<void> {
+  const evento = await buscarEvento(eventoId);
+  const linhas = await listarParticipantesLinhas(eventoId);
+  const bebemCerveja = evento?.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja);
+  const composicao = composicaoDaLista(linhas.map(presencaPublica));
+  const extras = pessoas == null ? 0 : Math.max(0, Math.floor(pessoas) - totalDaComposicao(composicao));
   const plano =
     pessoas == null
       ? null
       : calcularChurrasco({
-          composicao: {
-            adultosCarne: 0,
-            adultosSemCarne: 0,
-            criancasCarne: 0,
-            criancasSemCarne: 0,
-          },
+          composicao,
           pessoas,
+          bebemCerveja,
+          precos: evento ? lerPrecosSalvos(evento.churrasco_precos) : undefined,
+          bebidas: contagemBebidasDasLinhas(linhas, bebemCerveja, extras),
         });
   for (const chave of [...chaves].reverse()) {
     const calculado = plano?.itens.find((item) => item.chave === chave);
@@ -599,15 +644,48 @@ export async function atualizarPresencaParticipante(
   );
 }
 
-async function listarParticipantes(eventoId: string): Promise<PresencaPublica[]> {
-  const linhas = await sql<ParticipanteLinha>(
+async function listarParticipantesLinhas(eventoId: string): Promise<ParticipanteLinha[]> {
+  return sql<ParticipanteLinha>(
     `select ${COLUNAS_PARTICIPANTE}
      from participantes
      where evento_id = $1
      order by criado_em asc, nome asc`,
     [eventoId],
   );
-  return linhas.map(presencaPublica);
+}
+
+async function listarParticipantes(eventoId: string): Promise<PresencaPublica[]> {
+  return (await listarParticipantesLinhas(eventoId)).map(presencaPublica);
+}
+
+export async function atualizarBebidasParticipante(participanteId: string, bebidas: DadosBebidas): Promise<void> {
+  await sql(
+    `update participantes
+     set bebidas_marcadas = true,
+         bebe_cerveja = $1,
+         bebe_refrigerante = $2,
+         bebe_agua = $3,
+         outra_bebida = $4,
+         atualizado_em = now()
+     where id = $5`,
+    [bebidas.cerveja, bebidas.refrigerante, bebidas.agua, bebidas.outra, participanteId],
+  );
+}
+
+export async function aplicarBebidasDoPerfilSeFaltar(participante: ParticipanteLinha): Promise<ParticipanteLinha> {
+  if (!participante.telefone || participante.bebidas_marcadas) return participante;
+  const pessoa = await buscarPessoa(participante.telefone);
+  if (!pessoa?.bebidas.marcadas) return participante;
+  const bebidas = bebidasParaGravar(pessoa.bebidas, participante.perfil === "crianca");
+  await atualizarBebidasParticipante(participante.id, bebidas);
+  return {
+    ...participante,
+    bebidas_marcadas: true,
+    bebe_cerveja: bebidas.cerveja,
+    bebe_refrigerante: bebidas.refrigerante,
+    bebe_agua: bebidas.agua,
+    outra_bebida: bebidas.outra,
+  };
 }
 
 async function listarItens(eventoId: string): Promise<ItemPublico[]> {
@@ -771,27 +849,34 @@ export async function montarEventoAberto(
   evento: EventoLinha,
   participante: ParticipanteLinha,
 ): Promise<EventoAberto> {
-  const [participantes, itens, notas, tarefas, brincadeiras, notificacoes] = await Promise.all([
-    listarParticipantes(evento.id),
+  const [linhasParticipantes, itens, notas, tarefas, brincadeiras, notificacoes] = await Promise.all([
+    listarParticipantesLinhas(evento.id),
     listarItens(evento.id),
     listarNotasCompra(evento.id),
     listarTarefas(evento.id),
     listarBrincadeiras(evento.id, participante.id),
     listarNotificacoes(participante.id),
   ]);
+  const participantes = linhasParticipantes.map(presencaPublica);
 
   const organiza = participanteEhOrganizador(participante);
-  const participantesVisiveis = organiza
-    ? participantes
-    : participantes.map((pessoa) =>
-        pessoa.id === participante.id ? pessoa : { ...pessoa, valorPago: null },
-      );
+  const participantesVisiveis = participantes.map((pessoa) => {
+    const linha = linhasParticipantes.find((atual) => atual.id === pessoa.id);
+    const visivel = organiza || pessoa.id === participante.id ? pessoa : { ...pessoa, valorPago: null };
+    if (organiza && linha && !linha.telefone) {
+      return { ...visivel, bebidas: bebidasPublicas(linha) };
+    }
+    return visivel;
+  });
 
+  const bebemCerveja = evento.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja);
   const plano = calcularChurrasco({
     composicao: composicaoDaLista(participantes),
-    bebemCerveja: evento.churrasco_bebem_cerveja == null ? 70 : Number(evento.churrasco_bebem_cerveja),
+    bebemCerveja,
     precos: lerPrecosSalvos(evento.churrasco_precos),
+    bebidas: contagemBebidasDasLinhas(linhasParticipantes, bebemCerveja),
   });
+  const linhaEu = linhasParticipantes.find((linha) => linha.id === participante.id) ?? participante;
   const totais = totaisDaListaChurrasco(itens, plano.pessoas || plano.pessoasLista, (tags) =>
     tags.some((tag) => mesmaTag(tag, TAG_CHURRASCO)),
   );
@@ -799,7 +884,7 @@ export async function montarEventoAberto(
   return {
     autenticado: true,
     organizador: organiza,
-    eu: presencaPublica(participante),
+    eu: { ...presencaPublica(linhaEu), bebidas: bebidasPublicas(linhaEu) },
     evento: eventoPublico(evento),
     aviso: avisoDe(evento),
     notificacoes,

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AvatarClay } from "@/componentes/avatar-clay";
+import { CamposBebidas, camposDasBebidas, corpoDasBebidas, type CamposBebidasValor } from "@/componentes/campos-bebidas";
 import type { EnviarAcao } from "@/componentes/evento/acoes";
 import { BlocoPagamento } from "@/componentes/evento/bloco-pagamento";
 import { GavetaFormulario } from "@/componentes/evento/gaveta-formulario";
@@ -76,7 +77,10 @@ export function TelaPessoas({
   const [adicionandoOcupado, setAdicionandoOcupado] = useState(false);
   const [valorPagoId, setValorPagoId] = useState<string | null>(null);
   const [valorPagoTexto, setValorPagoTexto] = useState("");
+  const [bebidasPessoaId, setBebidasPessoaId] = useState<string | null>(null);
+  const [bebidasPessoa, setBebidasPessoa] = useState<CamposBebidasValor>(() => camposDasBebidas(null));
   const pessoaValorPago = dados.participantes.find((pessoa) => pessoa.id === valorPagoId) ?? null;
+  const pessoaBebidas = dados.participantes.find((pessoa) => pessoa.id === bebidasPessoaId) ?? null;
 
   function abrirValorPago(pessoa: PresencaPublica) {
     const atual = pessoa.valorPago ?? dados.pagamento.custoPorPessoa;
@@ -424,6 +428,20 @@ export function TelaPessoas({
                                 <TextoComIcone icone="sair">{textos.tirarOrganizacao}</TextoComIcone>
                               </button>
                             ) : null}
+                            {!pessoa.temTelefone ? (
+                              <button
+                                type="button"
+                                role="menuitem"
+                                disabled={estaOcupado(pessoa.id)}
+                                onClick={() => {
+                                  onOpcoesPessoaId(null);
+                                  setBebidasPessoaId(pessoa.id);
+                                  setBebidasPessoa(camposDasBebidas(pessoa.bebidas));
+                                }}
+                              >
+                                <TextoComIcone icone="churrasco">{textos.marcarBebidas}</TextoComIcone>
+                              </button>
+                            ) : null}
                             {podeTirar ? (
                               <button
                                 className="perigo"
@@ -500,6 +518,50 @@ export function TelaPessoas({
           })}
         </ul>
       )}
+      {pessoaBebidas ? (
+        <GavetaFormulario
+          aberto
+          tituloId="titulo-form-bebidas-pessoa"
+          titulo={textos.bebidasDe(pessoaBebidas.nome)}
+          icone="churrasco"
+          onFechar={() => setBebidasPessoaId(null)}
+        >
+          <form
+            className="mini-form"
+            onSubmit={async (evento) => {
+              evento.preventDefault();
+              await comPessoa(pessoaBebidas.id, async () => {
+                const ok = Boolean(
+                  await enviar(`/api/eventos/${eventoId}/participantes/${pessoaBebidas.id}`, "PATCH", {
+                    bebidas: corpoDasBebidas(bebidasPessoa),
+                  }),
+                );
+                if (ok) {
+                  setBebidasPessoaId(null);
+                  setAviso(textos.bebidasEventoSalvas);
+                }
+              });
+            }}
+          >
+            <CamposBebidas
+              idPrefixo={`bebidas-${pessoaBebidas.id}`}
+              valor={bebidasPessoa}
+              crianca={pessoaBebidas.perfil === "crianca"}
+              onChange={setBebidasPessoa}
+            />
+            <div className="acoes">
+              <button className="botao" type="submit" disabled={estaOcupado(pessoaBebidas.id)}>
+                <TextoComIcone icone="salvar">
+                  {estaOcupado(pessoaBebidas.id) ? textos.salvando : textos.salvarBebidas}
+                </TextoComIcone>
+              </button>
+              <button className="botao botao-cancelar" type="button" onClick={() => setBebidasPessoaId(null)}>
+                {textos.cancelar}
+              </button>
+            </div>
+          </form>
+        </GavetaFormulario>
+      ) : null}
       {pessoaValorPago ? (
         <GavetaFormulario
           aberto

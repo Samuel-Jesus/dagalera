@@ -74,7 +74,7 @@ Inclui:
 - Organizador colocar ou tirar outra pessoa de uma responsabilidade.
 - Várias pessoas no mesmo item ou na mesma tarefa.
 - Mostrar o que ainda está sem responsável.
-- Calcular as compras do churrasco pela lista de presença, com adulto, criança, quem não come carne, acompanhante e bebidas. O total soma preço e quantidade dos itens da lista de compras com a tag Churrasco.
+- Calcular as compras do churrasco pela lista de presença, com adulto, criança, quem não come carne, acompanhante e bebidas. A pessoa guarda as bebidas no perfil e no evento. O total soma preço e quantidade dos itens da lista de compras com a tag Churrasco.
 - Organizador ajustar a porcentagem de cerveja do churrasco, e o preço de cada item. A quantidade de pessoas vem da lista de presença.
 - Organizador informar ou corrigir data, horário e local.
 - Organizador corrigir o nome do evento e tirar alguém da lista.

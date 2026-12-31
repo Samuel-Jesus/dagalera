@@ -35,7 +35,9 @@ function partesDaConta(plano: PlanoChurrasco, textos: Textos): string[] {
     `${plano.pessoas} ${plano.pessoas === 1 ? textos.pessoa : textos.pessoasPlural}`,
     plano.criancas > 0 ? `${plano.criancas} ${plano.criancas === 1 ? textos.crianca : textos.criancas}` : "",
     plano.semCarne > 0 ? `${plano.semCarne} ${textos.semCarne}` : "",
-    plano.bebemCerveja > 0 ? textos.bebemCerveja(plano.bebemCerveja) : textos.semCerveja,
+    textos.bebemCervejaQtd(plano.bebemCervejaQtd),
+    textos.bebemRefrigeranteQtd(plano.bebemRefrigerante),
+    textos.bebemAguaQtd(plano.bebemAgua),
   ].filter(Boolean);
 }
 
@@ -232,6 +234,19 @@ export function BlocoChurrasco({
               ) : null}
 
               <p className="churrasco-contexto">{partesDaConta(plano, textos).join(" · ")}</p>
+
+              {plano.outrasBebidas.length > 0 ? (
+                <div className="churrasco-outras-bebidas">
+                  <h3>{textos.outrasBebidasPedidas}</h3>
+                  <ul className="conta-lista">
+                    {plano.outrasBebidas.map((pedido) => (
+                      <li key={`${pedido.nome}-${pedido.bebida}`}>
+                        <strong>{textos.outraBebidaDe(pedido.nome, pedido.bebida)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
 
               {mostrarSugestoes ? (
                 <p className="ajuda churrasco-fluxo">{textos.quantidadesFora}</p>

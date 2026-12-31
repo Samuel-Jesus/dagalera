@@ -91,6 +91,11 @@ const ERROS_EN: Record<string, string> = {
   "Este evento foi cancelado.": "This event was cancelled.",
   "Este evento foi encerrado.": "This event was finished.",
   "Este evento não aceita mais mudanças.": "This event no longer accepts changes.",
+  "Envie as bebidas.": "Send the drinks.",
+  "Marque cerveja, refrigerante e água, ou deixe desmarcado.": "Mark beer, soda and water, or leave them unmarked.",
+  "A outra bebida precisa ser um texto curto.": "The other drink needs to be a short text.",
+  "A outra bebida pode ter até 40 caracteres.": "The other drink can have up to 40 characters.",
+  "Só quem organiza marca as bebidas da pessoa sem telefone.": "Only the organizer marks drinks for a person without a phone.",
 };
 
 export function traduzirErro(mensagem: string, idioma: Idioma): string {

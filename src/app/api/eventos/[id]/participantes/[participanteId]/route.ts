@@ -1,5 +1,7 @@
 import { contextoDoOrganizador, respostaDoEvento } from "@/lib/acesso";
+import { bebidasParaGravar, lerDadosBebidas } from "@/lib/bebidas";
 import {
+  atualizarBebidasParticipante,
   atualizarIsentoParticipante,
   atualizarOrganizadorParticipante,
   atualizarPagamentoParticipante,
@@ -62,14 +64,21 @@ export async function PATCH(
   const corpo = await lerJson(request);
   const bruto =
     typeof corpo === "object" && corpo !== null
-      ? (corpo as { pago?: unknown; valorPago?: unknown; isento?: unknown; organizador?: unknown })
+      ? (corpo as {
+          pago?: unknown;
+          valorPago?: unknown;
+          isento?: unknown;
+          organizador?: unknown;
+          bebidas?: unknown;
+        })
       : {};
   const temPago = "pago" in bruto;
   const temValorPago = "valorPago" in bruto;
   const temIsento = "isento" in bruto;
   const temOrganizador = "organizador" in bruto;
+  const temBebidas = "bebidas" in bruto;
 
-  if (!temPago && !temValorPago && !temIsento && !temOrganizador) {
+  if (!temPago && !temValorPago && !temIsento && !temOrganizador && !temBebidas) {
     return erro("Diga se a pessoa já pagou, se está isenta ou se organiza o evento.", 400);
   }
   if (temPago && typeof bruto.pago !== "boolean") {
@@ -83,6 +92,18 @@ export async function PATCH(
   }
   if (temPago && temIsento && bruto.pago === true && bruto.isento === true) {
     return erro("Quem está isento não entra como pago.", 400);
+  }
+
+  if (temBebidas) {
+    if (participante.telefone) {
+      return erro("Só quem organiza marca as bebidas da pessoa sem telefone.", 400);
+    }
+    const bebidas = lerDadosBebidas(bruto.bebidas);
+    if ("erro" in bebidas) return erro(bebidas.erro, 400);
+    await atualizarBebidasParticipante(
+      participante.id,
+      bebidasParaGravar(bebidas, participante.perfil === "crianca"),
+    );
   }
 
   if (temOrganizador) {

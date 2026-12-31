@@ -32,6 +32,35 @@ export type ComposicaoChurrasco = {
   criancasSemCarne: number;
 };
 
+export type OutraBebidaPedido = {
+  nome: string;
+  bebida: string;
+};
+
+export type ContagemBebidas = {
+  pessoasCerveja: number;
+  adultosRefri: number;
+  criancasRefri: number;
+  adultosAgua: number;
+  criancasAgua: number;
+  bebemCervejaQtd: number;
+  bebemRefrigerante: number;
+  bebemAgua: number;
+  outras: OutraBebidaPedido[];
+};
+
+export type PessoaBebidaChurrasco = {
+  nome: string;
+  perfil: "adulto" | "crianca";
+  acompanhantesAdultos: number;
+  acompanhantesCriancas: number;
+  bebidasMarcadas: boolean;
+  bebeCerveja: boolean;
+  bebeRefrigerante: boolean;
+  bebeAgua: boolean;
+  outraBebida: string | null;
+};
+
 export type PlanoChurrasco = {
   pessoasLista: number;
   pessoas: number;
@@ -39,6 +68,10 @@ export type PlanoChurrasco = {
   criancas: number;
   semCarne: number;
   bebemCerveja: number;
+  bebemCervejaQtd: number;
+  bebemRefrigerante: number;
+  bebemAgua: number;
+  outrasBebidas: OutraBebidaPedido[];
   precos: PrecosChurrasco;
   itens: ItemCalculado[];
   totalBebidas: number;
@@ -178,6 +211,68 @@ function teto(valor: number, casas = 1): number {
   return Math.ceil(valor * fator - 1e-9) / fator;
 }
 
+export function contarBebidasDaLista(
+  pessoas: PessoaBebidaChurrasco[],
+  bebemCervejaPct: number,
+  extrasAdultos = 0,
+): ContagemBebidas {
+  const pct = Math.min(100, Math.max(0, Math.floor(bebemCervejaPct)));
+  let cervejaMarcada = 0;
+  let adultosCervejaAbertos = Math.max(0, extrasAdultos);
+  let adultosRefri = Math.max(0, extrasAdultos);
+  let criancasRefri = 0;
+  let adultosAgua = Math.max(0, extrasAdultos);
+  let criancasAgua = 0;
+  const outras: OutraBebidaPedido[] = [];
+
+  for (const pessoa of pessoas) {
+    const crianca = pessoa.perfil === "crianca";
+    if (pessoa.outraBebida) {
+      outras.push({ nome: pessoa.nome, bebida: pessoa.outraBebida });
+    }
+
+    if (pessoa.bebidasMarcadas) {
+      if (!crianca && pessoa.bebeCerveja) cervejaMarcada += 1;
+      if (pessoa.bebeRefrigerante) {
+        if (crianca) criancasRefri += 1;
+        else adultosRefri += 1;
+      }
+      if (pessoa.bebeAgua) {
+        if (crianca) criancasAgua += 1;
+        else adultosAgua += 1;
+      }
+    } else if (crianca) {
+      criancasRefri += 1;
+      criancasAgua += 1;
+    } else {
+      adultosCervejaAbertos += 1;
+      adultosRefri += 1;
+      adultosAgua += 1;
+    }
+
+    const adultosAcomp = Math.max(0, Math.floor(pessoa.acompanhantesAdultos));
+    const criancasAcomp = Math.max(0, Math.floor(pessoa.acompanhantesCriancas));
+    adultosCervejaAbertos += adultosAcomp;
+    adultosRefri += adultosAcomp;
+    adultosAgua += adultosAcomp;
+    criancasRefri += criancasAcomp;
+    criancasAgua += criancasAcomp;
+  }
+
+  const pessoasCerveja = cervejaMarcada + Math.ceil((adultosCervejaAbertos * pct) / 100);
+  return {
+    pessoasCerveja,
+    adultosRefri,
+    criancasRefri,
+    adultosAgua,
+    criancasAgua,
+    bebemCervejaQtd: pessoasCerveja,
+    bebemRefrigerante: adultosRefri + criancasRefri,
+    bebemAgua: adultosAgua + criancasAgua,
+    outras,
+  };
+}
+
 function kg(valor: number): string {
   return `${valor.toLocaleString("pt-BR")} kg`;
 }
@@ -216,6 +311,7 @@ export function calcularChurrasco(entrada: {
   listaDesatualizada?: boolean;
   itensMarcados?: number;
   itensSemPreco?: number;
+  bebidas?: ContagemBebidas | null;
 }): PlanoChurrasco {
   const composicao = { ...entrada.composicao };
   const pessoasLista = totalDaComposicao(composicao);
@@ -242,6 +338,10 @@ export function calcularChurrasco(entrada: {
       criancas: 0,
       semCarne: 0,
       bebemCerveja,
+      bebemCervejaQtd: 0,
+      bebemRefrigerante: 0,
+      bebemAgua: 0,
+      outrasBebidas: [],
       precos,
       itens: [],
       totalBebidas: 0,
@@ -264,12 +364,22 @@ export function calcularChurrasco(entrada: {
   const farofaKg = teto(adultos * 0.05 + criancas * 0.03);
   const vinagreteKg = teto(adultos * 0.1 + criancas * 0.05);
 
-  const pessoasCerveja = Math.ceil((adultos * bebemCerveja) / 100);
+  const bebidas = entrada.bebidas;
+  const pessoasCerveja = bebidas
+    ? bebidas.pessoasCerveja
+    : Math.ceil((adultos * bebemCerveja) / 100);
   const latas = pessoasCerveja > 0 ? Math.ceil((pessoasCerveja * 1.5) / 0.35) : 0;
-  const refrigeranteLitros = teto(adultos * 0.5 + criancas * 0.25);
+  const refrigeranteLitros = bebidas
+    ? teto(bebidas.adultosRefri * 0.5 + bebidas.criancasRefri * 0.25)
+    : teto(adultos * 0.5 + criancas * 0.25);
   const garrafasRefri = refrigeranteLitros > 0 ? Math.ceil(refrigeranteLitros / 2) : 0;
-  const aguaLitros = teto(adultos * 0.5 + criancas * 0.25);
+  const aguaLitros = bebidas
+    ? teto(bebidas.adultosAgua * 0.5 + bebidas.criancasAgua * 0.25)
+    : teto(adultos * 0.5 + criancas * 0.25);
   const garrafasAgua = aguaLitros > 0 ? Math.ceil(aguaLitros / 1.5) : 0;
+  const bebemRefrigerante = bebidas ? bebidas.bebemRefrigerante : adultos + criancas;
+  const bebemAgua = bebidas ? bebidas.bebemAgua : adultos + criancas;
+  const outrasBebidas = bebidas ? bebidas.outras : [];
 
   const carvaoKg = comeCarne > 0 ? Math.max(3, Math.ceil(carneTotalKg)) : 0;
   const sacosCarvao = carvaoKg > 0 ? Math.ceil(carvaoKg / 4) : 0;
@@ -317,6 +427,10 @@ export function calcularChurrasco(entrada: {
     criancas,
     semCarne,
     bebemCerveja,
+    bebemCervejaQtd: pessoasCerveja,
+    bebemRefrigerante,
+    bebemAgua,
+    outrasBebidas,
     precos,
     itens,
     totalBebidas: Math.round(totalBebidas * 100) / 100,

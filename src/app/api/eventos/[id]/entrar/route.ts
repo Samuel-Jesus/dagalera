@@ -1,4 +1,5 @@
 import {
+  aplicarBebidasDoPerfilSeFaltar,
   buscarEvento,
   buscarParticipante,
   entrarOuAtualizarParticipante,
@@ -41,8 +42,10 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
     const existente = await entrarParticipanteExistente(id, telefone);
     if (existente) {
       await cadastrarPessoaSeFaltar(telefone, existente.nome);
+      const atual =
+        existente.nome_confirmado === false ? await aplicarBebidasDoPerfilSeFaltar(existente) : existente;
       await abrirSessao(telefone);
-      return json({ ...(await montarEventoAberto(evento, existente)), primeiraVez: false });
+      return json({ ...(await montarEventoAberto(evento, atual)), primeiraVez: false });
     }
     if (!eventoAberto) {
       return erro(textoEventoFechado(status), 409);
@@ -53,17 +56,17 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
       return erro("Esse número ainda não tem conta. Toque em Cadastrar.", 409);
     }
 
-    const { participante, primeiraVez } = await entrarOuAtualizarParticipante(
-      id,
-      telefone,
-      pessoa.nome,
-      PRESENCA_PADRAO,
-    );
-    if (primeiraVez) {
+    const entrada = await entrarOuAtualizarParticipante(id, telefone, pessoa.nome, PRESENCA_PADRAO);
+    const participante = entrada.primeiraVez
+      ? await aplicarBebidasDoPerfilSeFaltar(entrada.participante)
+      : entrada.participante.nome_confirmado === false
+        ? await aplicarBebidasDoPerfilSeFaltar(entrada.participante)
+        : entrada.participante;
+    if (entrada.primeiraVez) {
       await notificarOrganizadores(id, `${participante.nome} entrou na lista.`, "pessoas", participante.id);
     }
     await abrirSessao(telefone);
-    return json({ ...(await montarEventoAberto(evento, participante)), primeiraVez });
+    return json({ ...(await montarEventoAberto(evento, participante)), primeiraVez: entrada.primeiraVez });
   }
 
   const nome = normalizarNome(nomeBruto);
@@ -74,18 +77,24 @@ export async function POST(request: Request, contexto: { params: Promise<{ id: s
   const jaEstava = await buscarParticipante(id, telefone);
   if (jaEstava) {
     await cadastrarPessoaSeFaltar(telefone, jaEstava.nome);
+    const atual = jaEstava.nome_confirmado === false ? await aplicarBebidasDoPerfilSeFaltar(jaEstava) : jaEstava;
     await abrirSessao(telefone);
-    return json({ ...(await montarEventoAberto(evento, jaEstava)), primeiraVez: false });
+    return json({ ...(await montarEventoAberto(evento, atual)), primeiraVez: false });
   }
   if (!eventoAberto) {
     return erro(textoEventoFechado(status), 409);
   }
 
   const pessoa = (await buscarOuRecuperarPessoa(telefone)) ?? (await cadastrarPessoaSeFaltar(telefone, nome));
-  const { participante, primeiraVez } = await entrarOuAtualizarParticipante(id, telefone, pessoa.nome, PRESENCA_PADRAO);
-  if (primeiraVez) {
+  const entrada = await entrarOuAtualizarParticipante(id, telefone, pessoa.nome, PRESENCA_PADRAO);
+  const participante = entrada.primeiraVez
+    ? await aplicarBebidasDoPerfilSeFaltar(entrada.participante)
+    : entrada.participante.nome_confirmado === false
+      ? await aplicarBebidasDoPerfilSeFaltar(entrada.participante)
+      : entrada.participante;
+  if (entrada.primeiraVez) {
     await notificarOrganizadores(id, `${participante.nome} entrou na lista.`, "pessoas", participante.id);
   }
   await abrirSessao(telefone);
-  return json({ ...(await montarEventoAberto(evento, participante)), primeiraVez });
+  return json({ ...(await montarEventoAberto(evento, participante)), primeiraVez: entrada.primeiraVez });
 }

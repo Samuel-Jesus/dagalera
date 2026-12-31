@@ -1,5 +1,10 @@
 import { contextoDoParticipante } from "@/lib/acesso";
-import { atualizarNomeParticipante, montarEventoAberto } from "@/lib/eventos";
+import {
+  aplicarBebidasDoPerfilSeFaltar,
+  atualizarNomeParticipante,
+  buscarParticipantePorId,
+  montarEventoAberto,
+} from "@/lib/eventos";
 import { erro, json, lerJson, textoDoCampo } from "@/lib/http";
 import { atualizarNomePessoa, cadastrarPessoaSeFaltar } from "@/lib/pessoas";
 import { eventoAceitaMudanca, statusEventoDe, textoEventoFechado } from "@/lib/status-evento";
@@ -21,10 +26,17 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
     return erro("Informe um nome com até 80 caracteres.", 400);
   }
 
+  const primeiraConfirmacao = acesso.participante.nome_confirmado === false;
   await atualizarNomeParticipante(acesso.participante.id, nome);
   if (acesso.participante.telefone) {
     await cadastrarPessoaSeFaltar(acesso.participante.telefone, nome);
     await atualizarNomePessoa(acesso.participante.telefone, nome);
   }
-  return json(await montarEventoAberto(acesso.evento, { ...acesso.participante, nome }));
+  const atualizado = (await buscarParticipantePorId(id, acesso.participante.id)) ?? {
+    ...acesso.participante,
+    nome,
+    nome_confirmado: true,
+  };
+  const participante = primeiraConfirmacao ? await aplicarBebidasDoPerfilSeFaltar(atualizado) : atualizado;
+  return json(await montarEventoAberto(acesso.evento, participante));
 }

@@ -142,10 +142,10 @@ export function PaginaInicial({ sessaoInicial }: { sessaoInicial: SessaoHome | n
             <div className="home-topo-linha">
               <h1>{textos.seusEventos}</h1>
               {nomeConta ? (
-                <p className="quem-sou quem-sou-home">
+                <Link className="quem-sou quem-sou-home" href="/perfil">
                   <AvatarClay id={nomeConta} nome={nomeConta} tamanho="sm" />
                   <span>{nomeConta}</span>
-                </p>
+                </Link>
               ) : null}
             </div>
             <p className="lead">{textos.homeLead}</p>
@@ -211,6 +211,9 @@ export function PaginaInicial({ sessaoInicial }: { sessaoInicial: SessaoHome | n
               <button className="botao" type="button" onClick={() => setCriando(true)}>
                 <TextoComIcone icone="adicionar">{textos.criarEvento}</TextoComIcone>
               </button>
+              <Link className="botao botao-secundario" href="/perfil">
+                <TextoComIcone icone="eu">{textos.perfil}</TextoComIcone>
+              </Link>
               <button className="botao botao-secundario" type="button" onClick={() => void sair()}>
                 <TextoComIcone icone="entrar">{textos.outroTelefone}</TextoComIcone>
               </button>

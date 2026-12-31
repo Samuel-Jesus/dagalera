@@ -1,5 +1,6 @@
 import { contextoDoEvento } from "@/lib/acesso";
-import { atualizarPresencaParticipante, montarEventoAberto } from "@/lib/eventos";
+import { atualizarBebidasParticipante, atualizarPresencaParticipante, buscarParticipante, montarEventoAberto } from "@/lib/eventos";
+import { bebidasDeLinha, bebidasParaGravar } from "@/lib/bebidas";
 import { erro, json, lerJson } from "@/lib/http";
 import { lerDadosPresenca } from "@/lib/presenca";
 
@@ -16,14 +17,22 @@ export async function PATCH(request: Request, contexto: { params: Promise<{ id: 
   }
 
   await atualizarPresencaParticipante(acesso.participante.id, presenca);
-  return json(
-    await montarEventoAberto(acesso.evento, {
+  if (presenca.perfil === "crianca" && acesso.participante.bebidas_marcadas && acesso.participante.bebe_cerveja) {
+    await atualizarBebidasParticipante(
+      acesso.participante.id,
+      bebidasParaGravar(bebidasDeLinha(acesso.participante), true),
+    );
+  }
+  const atual =
+    (acesso.participante.telefone
+      ? await buscarParticipante(id, acesso.participante.telefone)
+      : null) ?? {
       ...acesso.participante,
       perfil: presenca.perfil,
       come_carne: presenca.comeCarne,
       acompanhantes_adultos: presenca.acompanhantesAdultos,
       acompanhantes_criancas: presenca.acompanhantesCriancas,
       acompanhantes_sem_carne: presenca.acompanhantesSemCarne,
-    }),
-  );
+    };
+  return json(await montarEventoAberto(acesso.evento, atual));
 }

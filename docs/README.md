@@ -32,3 +32,5 @@ A primeira abertura da home e do evento mostra carregamento só enquanto os dado
 Campos têm rótulo, erros e sucesso são anunciados, o foco aparece no teclado e as ações da lista dizem de qual item, tarefa ou pessoa se trata. A gaveta leva o foco e devolve ao fechar.
 
 Quem confirmou pode ligar as notificações push em Você. O aviso que entra no sino também chega no aparelho, com o app fechado ou em segundo plano. O pedido de permissão só aparece quando a pessoa liga. No iPhone, o push pede o app na tela inicial.
+
+A pessoa guarda as bebidas habituais no perfil, pela home ou por Você. O evento começa com essas bebidas e cada um ajusta só aquela festa. O churrasco usa essas marcas. Quem organiza marca as bebidas da pessoa sem telefone.
